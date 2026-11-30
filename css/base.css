@@ -30,6 +30,8 @@
 
       html {
         font-size: 13.5px;
+        height: 100%;
+        overflow: hidden;
       }
 
       @media (max-width: 400px) {
@@ -40,31 +42,37 @@
 
       body {
         font-family:
-          -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-          "Inter", sans-serif;
-        background-color: #e6ece9;
+          -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "SF Pro Display",
+          "SF Pro Text", "Inter", sans-serif;
+        background-color: #dce4e0;
         color: var(--text-primary);
-        min-height: 100vh;
+        height: 100%;
+        height: 100dvh;
         display: flex;
         justify-content: center;
-        align-items: flex-start;
-        overflow-x: hidden;
-        line-height: 1.45;
+        align-items: stretch;
+        overflow: hidden;
+        line-height: 1.42;
         font-feature-settings: "cv02", "cv03", "cv04", "cv11";
         font-variant-numeric: tabular-nums;
+      }
+
+      html[data-theme="dark"] body {
+        background-color: #050908;
       }
 
       /* Phone Viewport Container */
       .app-viewport {
         width: 100%;
         max-width: 440px;
-        min-height: 100vh;
+        height: 100%;
+        height: 100dvh;
         background-color: var(--bg-body);
         position: relative;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
-        overflow-x: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+        overflow: hidden;
         transition:
           background-color 0.25s ease,
           color 0.25s ease;
@@ -77,84 +85,113 @@
         }
       }
 
-      /* iOS Sticky Glass Header with Brand Theme Gradient */
+      /* Clean Airy Reference Fintech Header */
       .app-header {
         position: sticky;
         top: 0;
         z-index: 40;
-        padding: calc(var(--safe-top) + 8px) 16px 8px;
-        background: var(--hero-gradient);
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+        padding: calc(var(--safe-top) + 10px) 14px 6px;
+        background: rgba(244, 243, 248, 0.86);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: none;
+        box-shadow: none;
         transition:
           background 0.25s ease,
-          border-color 0.25s ease;
-        color: #ffffff;
+          opacity 0.2s ease;
+        color: var(--text-primary);
       }
 
       [data-theme="dark"] .app-header {
-        background: var(--hero-gradient);
-        border-bottom-color: rgba(255, 255, 255, 0.1);
+        background: rgba(11, 14, 14, 0.86);
+        border-bottom: none;
       }
 
       .header-user {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
+        min-width: 0;
       }
 
       .header-avatar {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
         border-radius: var(--radius-full);
-        background: rgba(255, 255, 255, 0.2);
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        background: var(--hero-gradient);
+        border: 1.5px solid rgba(255, 255, 255, 0.65);
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 800;
-        font-size: 0.85rem;
+        font-size: 0.76rem;
         color: #ffffff;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        box-shadow: var(--shadow-sm);
         letter-spacing: -0.02em;
+        flex-shrink: 0;
+        transition: transform 0.18s var(--ease-pop);
+      }
+
+      .header-avatar:active {
+        transform: scale(0.9);
+      }
+
+      .header-meta {
+        min-width: 0;
       }
 
       .header-meta h1 {
-        font-size: 0.88rem;
+        font-size: 0.85rem;
         font-weight: 800;
-        color: #ffffff !important;
-        letter-spacing: -0.025em;
+        color: var(--text-primary) !important;
+        letter-spacing: -0.02em;
         line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .header-meta p {
-        font-size: 0.65rem;
-        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 0.62rem;
+        color: var(--text-secondary) !important;
         font-weight: 600;
+        white-space: nowrap;
       }
 
       .header-actions {
         display: flex;
         align-items: center;
         gap: 6px;
+        flex-shrink: 0;
       }
 
-      .header-actions .btn-icon-subtle {
-        background: rgba(255, 255, 255, 0.15) !important;
-        border: 1px solid rgba(255, 255, 255, 0.25) !important;
-        color: #ffffff !important;
+      .app-header .btn-icon-subtle,
+      #headerSidebarToggleBtn {
+        background: var(--bg-card) !important;
+        border: 1px solid var(--border-card) !important;
+        color: var(--text-primary) !important;
+        box-shadow: var(--shadow-sm) !important;
       }
 
-      .header-actions .btn-icon-subtle:active {
-        background: rgba(255, 255, 255, 0.3) !important;
+      .app-header .btn-icon-subtle i,
+      .app-header .btn-icon-subtle svg,
+      #headerSidebarToggleBtn i,
+      #headerSidebarToggleBtn svg {
+        color: var(--text-primary) !important;
+      }
+
+      .app-header .btn-icon-subtle:active,
+      #headerSidebarToggleBtn:active {
+        background: var(--bg-card-subtle) !important;
+        transform: scale(0.9);
       }
 
       .btn-icon-subtle {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border-radius: var(--radius-full);
         background-color: var(--bg-card);
         border: 1px solid var(--border-card);
@@ -164,11 +201,13 @@
         color: var(--text-primary);
         cursor: pointer;
         box-shadow: var(--shadow-sm);
-        transition: all 0.2s var(--ease-spring);
+        transition: all 0.18s var(--ease-spring);
+        position: relative;
+        overflow: hidden;
       }
 
       .btn-icon-subtle:active {
-        transform: scale(0.92);
+        transform: scale(0.9);
         background-color: var(--bg-card-subtle);
       }
 
@@ -185,49 +224,100 @@
         display: inline-block;
       }
 
-      /* Main Scroll View */
+      /* Main Scroll View with Finite Flex Height (Unlocks silky wheel & touch scroll) */
       .main-scroll-view {
-        flex: 1;
-        padding: 14px 16px calc(58px + var(--safe-bottom) + 24px);
-        overflow-y: auto;
-        overflow-x: hidden;
+        flex: 1 1 0%;
+        min-height: 0;
+        padding: 0;
+        position: relative;
+        z-index: 10;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        touch-action: pan-y;
         scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        background-color: transparent;
+      }
+
+      .header-color-spill {
+        display: none;
+      }
+
+      .main-body-sheet {
+        position: relative;
+        z-index: 2;
+        margin-top: 0;
+        background-color: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 4px 12px calc(var(--bottom-nav-height) + var(--safe-bottom) + 28px);
+        min-height: calc(100vh - 58px);
+        min-height: calc(100dvh - 58px);
+        width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        transition:
+          background-color 0.25s ease,
+          transform 0.34s var(--ease-sheet-spring),
+          border-radius 0.34s var(--ease-sheet-spring);
       }
 
       .screen-view {
         display: none;
         opacity: 0;
-        transform: translateY(8px);
-        transition:
-          opacity 0.28s var(--ease-smooth),
-          transform 0.28s var(--ease-smooth);
+        will-change: transform, opacity;
       }
 
       .screen-view.active {
         display: block;
         opacity: 1;
-        transform: translateY(0);
+      }
+
+      /* Full-screen Map mode hides shell chrome cleanly */
+      body.is-map-screen .app-header,
+      body.is-map-screen .header-color-spill,
+      body.is-map-screen .floating-nav-bar {
+        display: none !important;
+      }
+
+      body.is-map-screen .main-body-sheet {
+        padding: 0 !important;
+        margin-top: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        min-height: 100dvh !important;
+      }
+
+      /* Smooth Privacy Blur Mask */
+      .privacy-sensitive {
+        transition: filter 0.26s ease, opacity 0.26s ease;
+      }
+      body.privacy-masked .privacy-sensitive {
+        filter: blur(6px);
+        user-select: none;
       }
 
       /* 3D ICON STYLING & BADGES (3Dicons / Fluent 3D Effect) */
       .icon-3d-badge {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         position: relative;
         flex-shrink: 0;
         box-shadow:
-          0 8px 16px -4px rgba(0, 0, 0, 0.12),
-          inset 0 2px 4px rgba(255, 255, 255, 0.4),
-          inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+          0 6px 14px -4px rgba(0, 0, 0, 0.14),
+          inset 0 2px 4px rgba(255, 255, 255, 0.38),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.14);
         transition: transform 0.2s var(--ease-spring);
       }
 
       .icon-3d-badge:active {
-        transform: scale(0.94);
+        transform: scale(0.92);
       }
 
       .badge-cash {
@@ -270,9 +360,8 @@
         color: #ffffff;
       }
 
-
       /* ==========================================================================
-         SPLASH SCREEN (2s AUTO FADE-OUT WITH PULSING LUXURY LOGO)
+         SPLASH SCREEN (FAST INSTANT BRAND REVEAL)
          ========================================================================== */
       #appSplashScreen {
         position: fixed;
@@ -288,8 +377,9 @@
         justify-content: center;
         color: #ffffff;
         transition:
-          opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-          visibility 0.5s ease;
+          opacity 0.34s var(--ease-out-expo),
+          transform 0.34s var(--ease-out-expo),
+          visibility 0.34s ease;
         user-select: none;
         -webkit-user-select: none;
       }
@@ -302,9 +392,9 @@
 
       .splash-logo-wrap {
         position: relative;
-        width: 88px;
-        height: 88px;
-        margin-bottom: 20px;
+        width: 76px;
+        height: 76px;
+        margin-bottom: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -312,45 +402,44 @@
 
       .splash-pulse-ring {
         position: absolute;
-        inset: -12px;
-        border-radius: 28px;
-        border: 2px solid rgba(45, 168, 123, 0.4);
-        animation: splashPulse 2.2s infinite ease-in-out;
+        inset: -10px;
+        border-radius: 24px;
+        border: 2px solid rgba(45, 168, 123, 0.45);
+        animation: splashPulse 1.6s infinite ease-in-out;
       }
 
       @keyframes splashPulse {
         0%,
         100% {
-          transform: scale(0.96);
+          transform: scale(0.95);
           opacity: 0.3;
         }
         50% {
           transform: scale(1.08);
           opacity: 0.85;
-          filter: drop-shadow(0 0 16px rgba(45, 168, 123, 0.6));
+          filter: drop-shadow(0 0 14px rgba(45, 168, 123, 0.55));
         }
       }
 
       .splash-logo-img {
-        width: 80px;
-        height: 80px;
-        border-radius: 22px;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
         position: relative;
         z-index: 2;
       }
 
       .splash-title {
-        font-size: 1.45rem;
+        font-size: 1.35rem;
         font-weight: 800;
         letter-spacing: -0.02em;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
         color: #ffffff;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
       }
 
       .splash-subtitle {
-        font-size: 0.76rem;
+        font-size: 0.68rem;
         font-weight: 700;
         color: var(--mint-accent, #7fe0b8);
         letter-spacing: 0.08em;
@@ -374,7 +463,7 @@
           calc(var(--safe-bottom) + 30px);
         user-select: none;
         -webkit-user-select: none;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.28s ease;
       }
 
       #passcodeLockOverlay.active {
@@ -390,20 +479,20 @@
       }
 
       .passcode-lock-icon {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         background: var(--primary-light);
         color: var(--primary);
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
         box-shadow: var(--shadow-sm);
       }
 
       .passcode-title {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         font-weight: 800;
         color: var(--text-primary);
         margin-bottom: 4px;
@@ -411,20 +500,20 @@
       }
 
       .passcode-desc {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         color: var(--text-secondary);
         font-weight: 500;
       }
 
       .passcode-dots-row {
         display: flex;
-        gap: 16px;
-        margin: 28px 0;
+        gap: 14px;
+        margin: 24px 0;
       }
 
       .passcode-dot {
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
         border-radius: 50%;
         border: 1.5px solid var(--text-secondary);
         background: transparent;
@@ -434,7 +523,7 @@
       .passcode-dot.filled {
         background: var(--primary);
         border-color: var(--primary);
-        transform: scale(1.15);
+        transform: scale(1.16);
         box-shadow: 0 0 10px rgba(14, 56, 52, 0.35);
       }
 
@@ -446,14 +535,14 @@
 
       .passcode-keypad {
         display: grid;
-        grid-template-columns: repeat(3, 72px);
-        gap: 16px 22px;
+        grid-template-columns: repeat(3, 68px);
+        gap: 14px 20px;
         margin-bottom: 20px;
       }
 
       .passcode-key {
-        width: 72px;
-        height: 72px;
+        width: 68px;
+        height: 68px;
         border-radius: 50%;
         background: var(--bg-card);
         border: 1px solid var(--border-card);
@@ -469,25 +558,26 @@
       }
 
       .passcode-key:active {
-        transform: scale(0.92);
+        transform: scale(0.9);
         background: var(--border-card);
       }
 
       .passcode-key-num {
-        font-size: 1.6rem;
+        font-size: 1.5rem;
         font-weight: 700;
         line-height: 1;
       }
 
       .passcode-key-sub {
-        font-size: 0.58rem;
+        font-size: 0.54rem;
         font-weight: 700;
         letter-spacing: 0.12em;
         color: var(--text-secondary);
         margin-top: 2px;
       }
 
-      .shake-anim {
+      .shake-anim,
+      .shake-error {
         animation: shakeAnim 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
       }
 
@@ -512,15 +602,14 @@
       }
 
       /* ==========================================================================
-         FLYING COIN & MONEY PARTICLES ANIMATION
+         FLYING COIN & FACEBOOK-STYLE REACTION BURST PARTICLES
          ========================================================================== */
       .flying-coin-element {
         position: fixed;
         pointer-events: none;
         z-index: 99999;
-        font-size: 22px;
+        font-size: 20px;
         line-height: 1;
         filter: drop-shadow(0 4px 10px rgba(234, 179, 8, 0.45));
         will-change: transform, opacity;
       }
-

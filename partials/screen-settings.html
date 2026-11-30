@@ -1,0 +1,1461 @@
+        <!-- ======================================================================
+           TAB 4: PROFILE & CÀI ĐẶT (NATIVE PROFILE & SETTINGS UI)
+           ====================================================================== -->
+        <section class="screen-view" id="screen-settings">
+          <!-- Profile Hero Card (Click to Edit Profile & Avatar) -->
+          <div
+            class="profile-hero-card"
+            id="settingsProfileHeroCard"
+            onclick="openUserProfileModal()"
+            title="Chạm để chỉnh sửa hồ sơ & ảnh đại diện"
+          >
+            <div style="display: flex; align-items: center; gap: 14px">
+              <div class="profile-avatar-wrapper">
+                <div class="profile-avatar-img" id="settingsProfileAvatar">
+                  FM
+                </div>
+                <div class="profile-avatar-badge" title="Đổi ảnh đại diện">
+                  <i data-lucide="camera" style="width: 11px; height: 11px"></i>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <h2
+                    style="
+                      font-size: 1.1rem;
+                      font-weight: 800;
+                      margin: 0;
+                      color: #fff;
+                    "
+                    id="settingsProfileName"
+                  >Người dùng FinMaster</h2>
+                  <span
+                    style="
+                      font-size: 0.65rem;
+                      font-weight: 800;
+                      background: rgba(52, 211, 153, 0.2);
+                      color: #6ee7b7;
+                      padding: 2px 8px;
+                      border-radius: 99px;
+                      letter-spacing: 0.04em;
+                    "
+                    >PRO</span
+                  >
+                </div>
+                <p
+                  style="
+                    font-size: 0.74rem;
+                    color: rgba(255, 255, 255, 0.7);
+                    margin: 3px 0 0;
+                  "
+                  id="settingsProfileTitle"
+                >
+                  Quản lý tài khoản & Thiết lập
+                </p>
+              </div>
+            </div>
+            <button
+              class="btn-icon-subtle"
+              style="
+                background: rgba(255, 255, 255, 0.14);
+                color: #fff;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+              "
+              title="Chỉnh sửa hồ sơ"
+            >
+              <i data-lucide="pencil" style="width: 15px; height: 15px"></i>
+            </button>
+          </div>
+
+          <!-- Tiện ích & Tùy biến -->
+          <h3 class="section-title" style="margin-bottom: 8px">
+            <i
+              data-lucide="sparkles"
+              style="width: 14px; height: 14px; color: var(--primary)"
+            ></i>
+            Tùy biến
+          </h3>
+          <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
+            <div
+              class="settings-row"
+              id="settingNavCustomizerRow"
+              onclick="switchActiveScreen('nav-customizer')"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+              "
+            >
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div
+                  style="
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 8px;
+                    background: rgba(45, 212, 191, 0.15);
+                    color: var(--primary);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                  "
+                >
+                  <i
+                    data-lucide="layout-grid"
+                    style="width: 16px; height: 16px"
+                  ></i>
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 0.84rem;
+                      font-weight: 700;
+                      color: var(--text-primary);
+                    "
+                  >
+                    Thanh điều hướng
+                  </div>
+                  <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                    Gán 4 tab điều hướng
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px">
+                <span
+                  id="settingsNavCustomizerBadge"
+                  style="
+                    font-size: 0.68rem;
+                    font-weight: 700;
+                    color: var(--mint);
+                    background: var(--bg-card-subtle);
+                    padding: 1px 7px;
+                    border-radius: 99px;
+                    border: 1px solid var(--border-card);
+                  "
+                  >4 tab</span
+                >
+                <i
+                  data-lucide="chevron-right"
+                  style="
+                    width: 15px;
+                    height: 15px;
+                    color: var(--text-secondary);
+                  "
+                ></i>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-title" style="margin-bottom: 8px">
+            <i
+              data-lucide="wallet"
+              style="width: 14px; height: 14px; color: var(--primary)"
+            ></i>
+            Tài chính
+          </h3>
+          <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
+            <!-- Initial Balance -->
+            <div
+              class="settings-row"
+              id="settingInitialBalanceRow"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Số dư ban đầu
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Khởi điểm tài khoản
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px">
+                <span
+                  id="settingsInitialBalanceText"
+                  style="font-weight: 700; font-size: 0.82rem"
+                  >0 ₫</span
+                >
+                <i
+                  data-lucide="chevron-right"
+                  style="
+                    width: 15px;
+                    height: 15px;
+                    color: var(--text-secondary);
+                  "
+                ></i>
+              </div>
+            </div>
+
+            <!-- Wallet Manager -->
+            <div
+              class="settings-row"
+              id="settingWalletRow"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Ví tài khoản
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Quản lý & chuyển tiền
+                </div>
+              </div>
+              <i
+                data-lucide="chevron-right"
+                style="width: 15px; height: 15px; color: var(--text-secondary)"
+              ></i>
+            </div>
+
+            <!-- Category Budgets Manager -->
+            <div
+              class="settings-row"
+              id="settingCategoryBudgetsRow"
+              onclick="switchActiveScreen('budgets')"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Hạn mức danh mục
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Hạn mức từng nhóm chi
+                </div>
+              </div>
+              <i
+                data-lucide="chevron-right"
+                style="width: 15px; height: 15px; color: var(--text-secondary)"
+              ></i>
+            </div>
+
+            <!-- Monthly Budget Limit -->
+            <div
+              class="settings-row"
+              id="settingBudgetRow"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Hạn mức tháng
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Mục tiêu chi tiêu tổng
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px">
+                <span
+                  id="settingsBudgetText"
+                  style="font-weight: 700; font-size: 0.82rem"
+                  >0 ₫</span
+                >
+                <i
+                  data-lucide="chevron-right"
+                  style="
+                    width: 15px;
+                    height: 15px;
+                    color: var(--text-secondary);
+                  "
+                ></i>
+              </div>
+            </div>
+
+            <!-- Recurring Transactions -->
+            <div
+              class="settings-row"
+              id="settingRecurringRow"
+              onclick="switchActiveScreen('recurring')"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">Định kỳ</div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Lương, tiền nhà, hóa đơn
+                </div>
+              </div>
+              <i
+                data-lucide="chevron-right"
+                style="width: 15px; height: 15px; color: var(--text-secondary)"
+              ></i>
+            </div>
+
+            <!-- Category Manager -->
+            <div
+              class="settings-row"
+              id="settingManageCategoriesRow"
+              onclick="switchActiveScreen('categories')"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">Danh mục</div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Icon, màu sắc danh mục
+                </div>
+              </div>
+              <i
+                data-lucide="chevron-right"
+                style="width: 15px; height: 15px; color: var(--text-secondary)"
+              ></i>
+            </div>
+          </div>
+
+          <h3 class="section-title" style="margin-bottom: 8px">
+            <i
+              data-lucide="shield"
+              style="width: 14px; height: 14px; color: var(--primary)"
+            ></i>
+            Giao diện & Bảo mật
+          </h3>
+          <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
+            <!-- 20 UI Design Style Themes -->
+            <div class="ui-style-section">
+              <div class="ui-style-header">
+                <div>
+                  <div style="font-size: 0.84rem; font-weight: 700">
+                    Phong cách giao diện (UI Style)
+                  </div>
+                  <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                    20 phong cách thiết kế bề mặt, hiệu ứng & chiều sâu
+                  </div>
+                </div>
+                <span class="ui-style-active-badge" id="activeUiStyleBadge">
+                  Bento UI
+                </span>
+              </div>
+
+              <div class="ui-style-grid" id="uiStyleThemeGrid">
+                <button type="button" class="ui-style-card" data-uistyle="liquid-glass">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">01</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-liquid-glass">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Liquid Glass UI</div>
+                  <div class="ui-style-desc">Kính trong suốt, blur, phản chiếu, lớp giao diện nổi</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="spatial">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">02</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-spatial">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Spatial UI</div>
+                  <div class="ui-style-desc">Phân lớp, chiều sâu, thẻ nổi, không gian trực quan</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="material3">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">03</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-material3">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Material Design 3</div>
+                  <div class="ui-style-desc">Đồng bộ, màu thích ứng, bo góc, elevation</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="clay">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">04</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-clay">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Claymorphism</div>
+                  <div class="ui-style-desc">Thẻ nổi mềm mại, màu pastel, icon 3D</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="neu">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">05</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-neu">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Neumorphism</div>
+                  <div class="ui-style-desc">Nút lõm, nút nổi, bóng sáng tối mềm</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="minimalist">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">06</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-minimalist">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Minimalist UI</div>
+                  <div class="ui-style-desc">Tối giản, dễ sử dụng, tập trung chức năng</div>
+                </button>
+
+                <button type="button" class="ui-style-card active" data-uistyle="bento">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">07</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-bento">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Bento UI</div>
+                  <div class="ui-style-desc">Thẻ đa kích thước, bố cục dạng lưới</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="glassmorphism">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">08</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-glassmorphism">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Glassmorphism</div>
+                  <div class="ui-style-desc">Kính mờ, nền xuyên thấu, hiệu ứng blur</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="fluent">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">09</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-fluent">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Fluent Design</div>
+                  <div class="ui-style-desc">Ánh sáng, chiều sâu, chuyển động & chất liệu</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="flat">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">10</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-flat">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Flat Design</div>
+                  <div class="ui-style-desc">Thiết kế phẳng, màu rõ ràng, ít 3D</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="scandinavian">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">11</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-scandinavian">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Scandinavian UI</div>
+                  <div class="ui-style-desc">Trắng kem, be, xanh sage, thoáng nhẹ Bắc Âu</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="organic-modern">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">12</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-organic-modern">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Organic Modern UI</div>
+                  <div class="ui-style-desc">Đường cong bất đối xứng, màu thiên nhiên</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="neo-memphis">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">13</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-neo-memphis">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Neo-Memphis UI</div>
+                  <div class="ui-style-desc">Họa tiết hình học vui nhộn, màu dopamine</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="editorial-luxury">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">14</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-editorial-luxury">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Editorial Luxury UI</div>
+                  <div class="ui-style-desc">Chữ serif tạp chí, ít màu, sang trọng</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="retro-modern">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">15</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-retro-modern">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Retro Modern UI</div>
+                  <div class="ui-style-desc">Cam đất, kem, xanh rêu, cảm hứng cổ điển</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="monochrome">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">16</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-monochrome">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Monochrome UI</div>
+                  <div class="ui-style-desc">Một họ màu, phân cấp sáng tối sắc nét</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="isometric">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">17</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-isometric">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Isometric UI</div>
+                  <div class="ui-style-desc">Khối nổi 3D phối cảnh đùn cạnh sắc sảo</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="kinetic-typography">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">18</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-kinetic-typography">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Kinetic Typography UI</div>
+                  <div class="ui-style-desc">Số liệu thu chi chuyển động sống động</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="neo-futuristic">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">19</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-neo-futuristic">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Neo-Futuristic UI</div>
+                  <div class="ui-style-desc">Tương lai công nghệ, gradient & ánh sáng</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="dashboard-editorial">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">20</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-dashboard-editorial">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                  </div>
+                  <div class="ui-style-name">Dashboard Editorial UI</div>
+                  <div class="ui-style-desc">Số liệu lớn, chuẩn báo cáo tài chính</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Luxury Color Theme Presets -->
+            <div
+              style="
+                padding: 12px 14px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div style="margin-bottom: 8px">
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Chủ đề màu sắc
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  8 phong cách giao diện tài chính cao cấp
+                </div>
+              </div>
+              <div
+                class="theme-preset-grid"
+                style="
+                  padding: 0;
+                  display: grid;
+                  grid-template-columns: repeat(4, 1fr);
+                  gap: 6px;
+                "
+              >
+                <div
+                  class="theme-preset-chip active"
+                  data-colortheme="emerald"
+                  onclick="setColorTheme('emerald')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #0e3834, #2da87b);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700"
+                    >Emerald</span
+                  >
+                </div>
+                <div
+                  class="theme-preset-chip"
+                  data-colortheme="ocean"
+                  onclick="setColorTheme('ocean')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #1e3a8a, #38bdf8);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700"
+                    >Ocean</span
+                  >
+                </div>
+                <div
+                  class="theme-preset-chip"
+                  data-colortheme="amethyst"
+                  onclick="setColorTheme('amethyst')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #581c87, #a78bfa);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700"
+                    >Amethyst</span
+                  >
+                </div>
+                <div
+                  class="theme-preset-chip"
+                  data-colortheme="sunset"
+                  onclick="setColorTheme('sunset')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #7c2d12, #fbbf24);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700"
+                    >Sunset</span
+                  >
+                </div>
+                <div
+                  class="theme-preset-chip"
+                  data-colortheme="ruby"
+                  onclick="setColorTheme('ruby')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #991b1b, #e11d48);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700">Ruby</span>
+                </div>
+                <div
+                  class="theme-preset-chip"
+                  data-colortheme="nordic"
+                  onclick="setColorTheme('nordic')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #1e293b, #0ea5e9);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700"
+                    >Nordic</span
+                  >
+                </div>
+                <div
+                  class="theme-preset-chip"
+                  data-colortheme="rose"
+                  onclick="setColorTheme('rose')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #831843, #db2777);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700"
+                    >Rose Gold</span
+                  >
+                </div>
+                <div
+                  class="theme-preset-chip"
+                  data-colortheme="cyber"
+                  onclick="setColorTheme('cyber')"
+                >
+                  <span
+                    class="theme-color-dot"
+                    style="
+                      background: linear-gradient(135deg, #042f2e, #14b8a6);
+                    "
+                  ></span>
+                  <span style="font-size: 0.64rem; font-weight: 700"
+                    >Cyber</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Chất lượng ảnh giao dịch (Thanh trượt ngang: Thấp <50KB, TB <100KB, Cao <200KB) -->
+            <div
+              style="
+                padding: 12px 14px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 10px;
+                "
+              >
+                <div>
+                  <div style="font-size: 0.84rem; font-weight: 700">
+                    Chất lượng ảnh giao dịch
+                  </div>
+                  <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                    Thanh trượt nén ảnh hóa đơn tối ưu bộ nhớ
+                  </div>
+                </div>
+                <span
+                  id="imageQualityBadge"
+                  style="
+                    font-size: 0.7rem;
+                    font-weight: 800;
+                    color: var(--mint);
+                    background: var(--bg-card-subtle);
+                    padding: 3px 10px;
+                    border-radius: 99px;
+                    border: 1px solid var(--border-card);
+                  "
+                  >Cao (&lt;200KB)</span
+                >
+              </div>
+              <div style="padding: 4px 6px">
+                <input
+                  type="range"
+                  id="imageQualitySlider"
+                  min="1"
+                  max="3"
+                  step="1"
+                  value="3"
+                  oninput="onImageQualitySliderInput(this.value)"
+                  style="
+                    width: 100%;
+                    height: 6px;
+                    accent-color: var(--mint);
+                    cursor: pointer;
+                  "
+                />
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.68rem;
+                    font-weight: 700;
+                    color: var(--text-secondary);
+                    margin-top: 6px;
+                  "
+                >
+                  <span
+                    onclick="setImageQualitySetting('low')"
+                    style="cursor: pointer"
+                    >Thấp (&lt;50KB)</span
+                  >
+                  <span
+                    onclick="setImageQualitySetting('medium')"
+                    style="cursor: pointer"
+                    >TB (&lt;100KB)</span
+                  >
+                  <span
+                    onclick="setImageQualitySetting('high')"
+                    style="cursor: pointer"
+                    >Cao (&lt;200KB)</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Mật khẩu số (PIN iPhone) -->
+            <div
+              style="
+                padding: 12px 14px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <div style="font-size: 0.84rem; font-weight: 700">
+                    Mật khẩu số (PIN iPhone)
+                  </div>
+                  <div
+                    style="font-size: 0.65rem; color: var(--text-secondary)"
+                    id="pinLockStatusText"
+                  >
+                    Chưa bật mã PIN bảo vệ
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px">
+                  <button
+                    type="button"
+                    id="changePinBtn"
+                    onclick="openPasscodeSettingsModal()"
+                    style="
+                      display: none;
+                      padding: 4px 10px;
+                      border-radius: 99px;
+                      background: var(--bg-card-subtle);
+                      border: 1px solid var(--border-card);
+                      font-size: 0.7rem;
+                      font-weight: 700;
+                      color: var(--primary);
+                      cursor: pointer;
+                    "
+                  >
+                    Đổi PIN
+                  </button>
+                  <label class="switch">
+                    <input
+                      type="checkbox"
+                      id="pinLockToggleSwitch"
+                      onchange="togglePinLockSetting(this.checked)"
+                    />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+              <div
+                id="pinLockActiveActions"
+                style="
+                  display: none;
+                  margin-top: 8px;
+                  padding-top: 8px;
+                  border-top: 1px dashed var(--border-subtle);
+                "
+              >
+                <button
+                  type="button"
+                  onclick="lockAppNow()"
+                  style="
+                    width: 100%;
+                    height: 36px;
+                    border-radius: var(--radius-full);
+                    background: var(--primary-light);
+                    color: var(--primary);
+                    border: 1px solid var(--border-card);
+                    font-size: 0.75rem;
+                    font-weight: 800;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                  "
+                >
+                  <i data-lucide="lock" style="width: 14px; height: 14px"></i>
+                  Khóa màn hình ngay để nhập PIN
+                </button>
+              </div>
+            </div>
+
+            <!-- Âm thanh hệ thống (Web Audio API) -->
+            <div
+              style="
+                padding: 12px 14px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 8px;
+                "
+              >
+                <div>
+                  <div style="font-size: 0.84rem; font-weight: 700">
+                    Hiệu ứng âm thanh
+                  </div>
+                  <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                    Phản hồi thính giác cao cấp khi thao tác
+                  </div>
+                </div>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    id="soundMasterSwitch"
+                    checked
+                    onchange="toggleSoundMaster(this.checked)"
+                  />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <!-- Volume Slider -->
+              <div
+                id="soundSubControls"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  margin-top: 10px;
+                  padding-top: 8px;
+                  border-top: 1px dashed var(--border-subtle);
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    font-size: 0.74rem;
+                  "
+                >
+                  <span
+                    style="
+                      font-weight: 600;
+                      color: var(--text-secondary);
+                      display: flex;
+                      align-items: center;
+                      gap: 4px;
+                    "
+                  >
+                    <i
+                      data-lucide="volume-2"
+                      style="width: 14px; height: 14px"
+                    ></i>
+                    Âm lượng:
+                  </span>
+                  <span
+                    id="soundVolumeLabel"
+                    style="font-weight: 800; color: var(--primary)"
+                    >80%</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="soundVolumeSlider"
+                  min="0"
+                  max="100"
+                  value="80"
+                  oninput="onSoundVolumeChange(this.value)"
+                  style="width: 100%; accent-color: var(--mint)"
+                />
+
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 8px;
+                    margin-top: 4px;
+                  "
+                >
+                  <label
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 6px;
+                      font-size: 0.74rem;
+                      font-weight: 600;
+                      color: var(--text-secondary);
+                      cursor: pointer;
+                    "
+                  >
+                    <input
+                      type="checkbox"
+                      id="soundClickToggle"
+                      checked
+                      onchange="saveSoundToggles()"
+                    />
+                    Nút bấm
+                  </label>
+                  <label
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 6px;
+                      font-size: 0.74rem;
+                      font-weight: 600;
+                      color: var(--text-secondary);
+                      cursor: pointer;
+                    "
+                  >
+                    <input
+                      type="checkbox"
+                      id="soundNotifyToggle"
+                      checked
+                      onchange="saveSoundToggles()"
+                    />
+                    Thông báo
+                  </label>
+                  <label
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 6px;
+                      font-size: 0.74rem;
+                      font-weight: 600;
+                      color: var(--text-secondary);
+                      cursor: pointer;
+                    "
+                  >
+                    <input
+                      type="checkbox"
+                      id="soundSuccessToggle"
+                      checked
+                      onchange="saveSoundToggles()"
+                    />
+                    Hoàn tất
+                  </label>
+                  <label
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 6px;
+                      font-size: 0.74rem;
+                      font-weight: 600;
+                      color: var(--text-secondary);
+                      cursor: pointer;
+                    "
+                  >
+                    <input
+                      type="checkbox"
+                      id="soundDeleteToggle"
+                      checked
+                      onchange="saveSoundToggles()"
+                    />
+                    Xóa
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Giao diện tối
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Dịu mắt ban đêm
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="darkModeSwitch" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Rung phản hồi xúc giác
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Cảm giác chạm phím chân thực
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="hapticFeedbackSwitch" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Ẩn số dư mặc định
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Bảo mật khi mở app
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="hideBalanceDefaultSwitch" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <h3 class="section-title" style="margin-bottom: 8px">
+            <i
+              data-lucide="database"
+              style="width: 14px; height: 14px; color: var(--primary)"
+            ></i>
+            Dữ liệu
+          </h3>
+          <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
+            <!-- Backup JSON -->
+            <div
+              class="settings-row"
+              id="backupDataBtn"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Sao lưu JSON
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Xuất file về máy
+                </div>
+              </div>
+              <i
+                data-lucide="download"
+                style="width: 16px; height: 16px; color: var(--primary)"
+              ></i>
+            </div>
+
+            <!-- Restore JSON -->
+            <div
+              class="settings-row"
+              id="restoreDataBtn"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Khôi phục JSON
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Nhập file sao lưu
+                </div>
+              </div>
+              <i
+                data-lucide="upload"
+                style="width: 16px; height: 16px; color: var(--mint)"
+              ></i>
+            </div>
+            <input
+              type="file"
+              id="restoreFileInput"
+              accept=".json"
+              style="display: none"
+            />
+
+            <!-- Export CSV -->
+            <div
+              class="settings-row"
+              id="exportCsvBtn"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Xuất CSV (Excel)
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Bảng tính Excel
+                </div>
+              </div>
+              <i
+                data-lucide="file-spreadsheet"
+                style="width: 16px; height: 16px; color: #b7791f"
+              ></i>
+            </div>
+
+            <!-- Storage Status -->
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Bộ nhớ máy
+                </div>
+                <div
+                  style="font-size: 0.65rem; color: var(--text-secondary)"
+                  id="dbStorageStatusText"
+                >
+                  Đang tính toán...
+                </div>
+              </div>
+              <i
+                data-lucide="hard-drive"
+                style="width: 16px; height: 16px; color: var(--text-secondary)"
+              ></i>
+            </div>
+          </div>
+
+          <h3 class="section-title" style="margin-bottom: 8px">
+            <i
+              data-lucide="smartphone"
+              style="width: 14px; height: 14px; color: var(--primary)"
+            ></i>
+            Ứng dụng & Ngoại tuyến
+          </h3>
+          <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
+            <!-- App Logo & PWA Status -->
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div style="display: flex; align-items: center; gap: 12px">
+                <img
+                  src="./icon.svg"
+                  alt="FinMaster Logo"
+                  style="
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 11px;
+                    box-shadow: 0 4px 12px rgba(14, 56, 52, 0.2);
+                    flex-shrink: 0;
+                  "
+                />
+                <div>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <span
+                      style="
+                        font-size: 0.88rem;
+                        font-weight: 800;
+                        color: var(--text-primary);
+                      "
+                      >FinMaster Pro</span
+                    >
+                    <span
+                      style="
+                        font-size: 0.62rem;
+                        font-weight: 800;
+                        background: var(--income-bg);
+                        color: var(--income);
+                        padding: 1px 6px;
+                        border-radius: 99px;
+                      "
+                      >PWA</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      font-size: 0.66rem;
+                      color: var(--mint);
+                      font-weight: 700;
+                      margin-top: 2px;
+                    "
+                    id="pwaOfflineStatusBadge"
+                  >
+                    ✓ Hệ thống: Sẵn sàng dùng ngoại tuyến và trực tuyến
+                  </div>
+                </div>
+              </div>
+              <button
+                id="pwaManualInstallBtn"
+                style="
+                  padding: 6px 12px;
+                  border-radius: var(--radius-full);
+                  background: var(--primary);
+                  color: #fff;
+                  border: none;
+                  font-size: 0.72rem;
+                  font-weight: 700;
+                  cursor: pointer;
+                  display: none;
+                "
+              >
+                Cài app
+              </button>
+            </div>
+
+            <!-- Cache Update Check Row -->
+            <div
+              class="settings-row"
+              id="checkSwUpdateBtn"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Kiểm tra bản cập nhật hệ thống
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Đồng bộ bộ nhớ đệm Service Worker
+                </div>
+              </div>
+              <i
+                data-lucide="refresh-cw"
+                style="width: 15px; height: 15px; color: var(--mint)"
+              ></i>
+            </div>
+          </div>
+
+          <h3
+            class="section-title"
+            style="margin-bottom: 8px; color: var(--expense)"
+          >
+            <i
+              data-lucide="alert-triangle"
+              style="width: 14px; height: 14px; color: var(--expense)"
+            ></i>
+            Vùng nguy hiểm
+          </h3>
+          <div class="editorial-card" style="padding: 0">
+            <div
+              class="settings-row"
+              id="resetAllDataBtn"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div
+                  style="
+                    font-size: 0.84rem;
+                    font-weight: 700;
+                    color: var(--expense);
+                  "
+                >
+                  Xóa tất cả dữ liệu
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Khôi phục trạng thái gốc
+                </div>
+              </div>
+              <i
+                data-lucide="trash-2"
+                style="width: 16px; height: 16px; color: var(--expense)"
+              ></i>
+            </div>
+          </div>
+        </section>
+

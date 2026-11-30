@@ -1,0 +1,931 @@
+      /* FULL-SCREEN 4-STEP TRANSACTION WIZARD OVERLAY */
+      .wizard-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 100%;
+        height: 100dvh;
+        background: var(--bg-body);
+        z-index: 1000;
+        display: none;
+        flex-direction: column;
+        width: 100% !important;
+        max-width: 440px !important;
+        margin: 0 auto;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        transform: translateY(18px) scale(0.985);
+        opacity: 0;
+        transition:
+          transform 0.34s var(--ease-sheet-spring),
+          opacity 0.22s ease;
+      }
+
+      .wizard-overlay.active {
+        display: flex;
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .wizard-header {
+        padding: calc(var(--safe-top) + 8px) 12px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-shrink: 0;
+        z-index: 20;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .wizard-step-title-badge {
+        font-size: 0.68rem;
+        font-weight: 800;
+        color: var(--mint);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .wizard-progress-bar {
+        display: flex;
+        gap: 4px;
+        flex: 1;
+        max-width: 96px;
+        margin: 0 6px;
+      }
+
+      .wizard-step-dot {
+        flex: 1;
+        height: 3.5px;
+        background: var(--border-card);
+        border-radius: var(--radius-full);
+        transition: background 0.3s ease;
+      }
+
+      .wizard-step-dot.active {
+        background: var(--primary);
+      }
+
+      [data-theme="dark"] .wizard-step-dot.active {
+        background: var(--mint);
+      }
+
+      .wizard-body {
+        flex: 1 1 0% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 10px 12px calc(var(--safe-bottom) + 74px) !important;
+        display: block !important;
+        position: relative;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .wizard-body.step1-body {
+        padding: 0 !important;
+        overflow: hidden !important;
+        height: 100% !important;
+        display: block !important;
+      }
+
+      .wizard-step-view {
+        display: none;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding-bottom: 50px;
+      }
+
+      .wizard-step-view.active {
+        display: block !important;
+      }
+
+      .wizard-step-view > * {
+        flex-shrink: 0 !important;
+      }
+
+      /* STEP 1: IMMERSIVE FULL-PAGE CAMERA SCANNER */
+      .step1-fullscreen-container {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #000000;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 30;
+      }
+
+      .step1-fullscreen-container.active {
+        display: flex !important;
+      }
+
+      .camera-fullscreen-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Top Floating Glass Header */
+      .camera-floating-header {
+        position: absolute;
+        top: calc(var(--safe-top) + 12px);
+        left: 16px;
+        right: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 40;
+      }
+
+      .camera-glass-circle-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.52);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .camera-glass-circle-btn:active {
+        transform: scale(0.92);
+        background: rgba(0, 0, 0, 0.75);
+      }
+
+      .camera-glass-pill {
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 99px;
+        padding: 5px 12px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        letter-spacing: 0.03em;
+      }
+
+      .camera-pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+        display: inline-block;
+        animation: cameraDotPulse 1.8s infinite;
+      }
+
+      @keyframes cameraDotPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.3);
+          opacity: 0.6;
+        }
+      }
+
+      /* Target Framing Document Overlay with Dark Scrim */
+      .camera-viewfinder-scrim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .camera-doc-frame {
+        position: relative;
+        width: 82%;
+        aspect-ratio: 3/4.2;
+        max-height: 56vh;
+        border-radius: 20px;
+        box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+      }
+
+      .camera-frame-corner {
+        position: absolute;
+        width: 32px;
+        height: 32px;
+        border-color: #2da87b;
+        border-style: solid;
+        border-width: 0;
+      }
+
+      .corner-tl {
+        top: 0;
+        left: 0;
+        border-top-width: 4px;
+        border-left-width: 4px;
+        border-top-left-radius: 12px;
+      }
+      .corner-tr {
+        top: 0;
+        right: 0;
+        border-top-width: 4px;
+        border-right-width: 4px;
+        border-top-right-radius: 12px;
+      }
+      .corner-bl {
+        bottom: 0;
+        left: 0;
+        border-bottom-width: 4px;
+        border-left-width: 4px;
+        border-bottom-left-radius: 12px;
+      }
+      .corner-br {
+        bottom: 0;
+        right: 0;
+        border-bottom-width: 4px;
+        border-right-width: 4px;
+        border-bottom-right-radius: 12px;
+      }
+
+      .camera-scan-laser {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        height: 2.5px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #2da87b,
+          #7fe0b8,
+          #2da87b,
+          transparent
+        );
+        box-shadow:
+          0 0 14px #2da87b,
+          0 0 6px #7fe0b8;
+        pointer-events: none;
+        animation: cameraLaserSweep 2.6s ease-in-out infinite alternate;
+      }
+
+      @keyframes cameraLaserSweep {
+        0% {
+          top: 15px;
+          opacity: 0.2;
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          top: calc(100% - 15px);
+          opacity: 0.2;
+        }
+      }
+
+      .camera-doc-hint {
+        margin-top: 18px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 99px;
+        padding: 6px 14px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.74rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        pointer-events: auto;
+      }
+
+      /* Bottom Floating Action Bar */
+      .camera-floating-bottombar {
+        position: absolute;
+        bottom: calc(var(--safe-bottom) + 20px);
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 20px;
+        z-index: 40;
+      }
+
+      .camera-glass-text-btn {
+        background: rgba(0, 0, 0, 0.52);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 99px;
+        padding: 8px 16px;
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.15s ease;
+      }
+
+      .camera-glass-text-btn:active {
+        transform: scale(0.94);
+      }
+
+      .camera-shutter-btn-full {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        border: 4px solid #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+        transition: transform 0.15s ease;
+        outline: none;
+      }
+
+      .camera-shutter-btn-full:active {
+        transform: scale(0.92);
+      }
+
+      .camera-shutter-inner-full {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2da87b 0%, #10b981 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+      }
+
+      .camera-fallback-box {
+        display: none;
+        position: absolute;
+        inset: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
+        text-align: center;
+        width: 100%;
+        height: 100%;
+        color: #ffffff;
+        background: linear-gradient(145deg, #0a2e2a 0%, #112f2c 100%);
+        z-index: 28;
+      }
+
+      /* FULLSCREEN PHOTO PREVIEW STATE */
+      .receipt-preview-fullscreen {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #0b0f12;
+        display: flex;
+        flex-direction: column;
+        z-index: 35;
+        overflow: hidden;
+      }
+
+      .receipt-preview-fullscreen-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .receipt-preview-card-bottom {
+        position: absolute;
+        bottom: calc(var(--safe-bottom) + 16px);
+        left: 14px;
+        right: 14px;
+        background: rgba(14, 56, 52, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 40;
+      }
+
+      .receipt-preview-actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .receipt-preview-mini-btn {
+        flex: 1;
+        height: 36px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        font-size: 0.74rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .receipt-preview-mini-btn:active {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .receipt-preview-mini-btn.btn-delete {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #fca5a5;
+      }
+
+      /* STEP HEADERS */
+      .wizard-step-header {
+        text-align: center;
+        margin-bottom: 14px;
+      }
+
+      .wizard-step-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 2px;
+      }
+
+      .wizard-step-subtitle {
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+      }
+
+      /* STEP 2 TYPE CHOICE CARDS (REFINED & COMPACT) */
+      .type-choice-card-v2 {
+        background: var(--bg-card);
+        border: 2px solid var(--border-card);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.2s var(--ease-spring);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .type-choice-card-v2:active {
+        transform: scale(0.98);
+      }
+
+      .type-choice-card-v2.active.expense {
+        border-color: var(--expense);
+        background: rgba(231, 90, 77, 0.05);
+        box-shadow: 0 4px 18px rgba(231, 90, 77, 0.12);
+      }
+
+      .type-choice-card-v2.active.income {
+        border-color: var(--income);
+        background: rgba(40, 167, 107, 0.05);
+        box-shadow: 0 4px 18px rgba(40, 167, 107, 0.12);
+      }
+
+      /* STEP 3 COMPACT UNIFIED COMPOSER */
+      .step3-amount-box {
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        padding: 10px 12px;
+        border: 1px solid var(--border-card);
+        text-align: center;
+        margin-bottom: 8px;
+        box-shadow: var(--shadow-sm);
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: hidden;
+      }
+
+      .step3-amount-val {
+        font-size: 1.78rem;
+        font-weight: 900;
+        margin: 1px 0 5px;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .step3-chip-bar {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 1px;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .step3-chip-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .step3-chip-bar .chip-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 0.68rem;
+        padding: 4px 9px;
+      }
+
+      .step3-numpad {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        margin-bottom: 8px;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .step3-numpad.collapsed {
+        display: none;
+      }
+
+      .step3-numpad-btn {
+        height: 39px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-xs);
+        transition:
+          transform 0.14s var(--ease-pop),
+          background 0.12s ease;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .step3-numpad-btn:active {
+        transform: scale(0.94);
+        background: var(--bg-card-subtle);
+      }
+
+      /* STEP 4 DIGITAL RECEIPT TICKET */
+      .receipt-ticket-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-lg);
+        padding: 16px 14px;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 12px;
+        position: relative;
+      }
+
+      .receipt-ticket-divider {
+        border-bottom: 1.5px dashed var(--border-subtle);
+        margin: 12px 0;
+        position: relative;
+      }
+
+      .receipt-ticket-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        padding: 4px 0;
+      }
+
+      .type-check-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-card);
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+      }
+
+      .type-choice-card-v2.active.expense .type-check-badge {
+        background: var(--expense);
+        border-color: var(--expense);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(231, 90, 77, 0.35);
+      }
+
+      .type-choice-card-v2.active.income .type-check-badge {
+        background: var(--income);
+        border-color: var(--income);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(40, 167, 107, 0.35);
+      }
+
+      /* Wizard Navigation Action Rows */
+      .wizard-btn-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        margin-bottom: 24px;
+        padding-top: 10px;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .btn-wizard-back {
+        height: 48px;
+        padding: 0 18px;
+        border-radius: var(--radius-full);
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-card);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.15s ease;
+      }
+
+      .btn-wizard-back:active {
+        transform: scale(0.96);
+      }
+
+      .btn-wizard-next {
+        flex: 1;
+        height: 48px;
+        border-radius: var(--radius-full);
+        background: var(--primary);
+        color: #ffffff;
+        border: none;
+        font-size: 0.92rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 18px rgba(10, 46, 43, 0.25);
+        transition: all 0.2s var(--ease-spring);
+      }
+
+      .btn-wizard-next:active {
+        transform: scale(0.97);
+      }
+
+      [data-theme="dark"] .btn-wizard-next {
+        background: var(--mint);
+        color: #0e3834;
+        box-shadow: 0 6px 18px rgba(45, 212, 191, 0.25);
+      }
+
+      /* Custom Keypad */
+      .numpad-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .numpad-btn {
+        height: 52px;
+        border-radius: var(--radius-md);
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.15s var(--ease-spring);
+      }
+
+      .numpad-btn:active {
+        transform: scale(0.94);
+        background: var(--bg-card-subtle);
+      }
+
+      /* SWIPE TO APPLY SLIDER (PRECISE 95% THRESHOLD) */
+      .swipe-container {
+        width: 100%;
+        height: 60px;
+        background: var(--bg-card-subtle);
+        border-radius: var(--radius-full);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--border-card);
+        user-select: none;
+        touch-action: none;
+        cursor: grab;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+      }
+
+      .swipe-container:active {
+        cursor: grabbing;
+      }
+
+      .swipe-track-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 0%;
+        background: linear-gradient(90deg, #0e3834, #28a76b);
+        border-radius: var(--radius-full);
+        pointer-events: none;
+        transition: width 0.05s linear;
+      }
+
+      .swipe-text {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: var(--primary);
+        letter-spacing: 0.02em;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      [data-theme="dark"] .swipe-text {
+        color: #ffffff;
+      }
+
+      .swipe-thumb {
+        position: absolute;
+        left: 5px;
+        top: 5px;
+        width: 50px;
+        height: 50px;
+        border-radius: var(--radius-full);
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        z-index: 3;
+        touch-action: none;
+        transition: transform 0.05s linear;
+      }
+
+      .swipe-thumb.springing {
+        transition: transform 0.35s var(--ease-spring);
+      }
+
+      .swipe-track-fill.springing {
+        transition: width 0.35s var(--ease-spring);
+      }
+
+      /* ==========================================================================
+         COMPACT & THEMED SLIDE-TO-CONFIRM SLIDERS FOR FORMS & MODALS
+         ========================================================================== */
+      .swipe-container.compact {
+        height: 48px;
+      }
+
+      .swipe-container.compact .swipe-thumb {
+        width: 38px;
+        height: 38px;
+        left: 5px;
+        top: 5px;
+      }
+
+      .swipe-container.compact .swipe-text {
+        font-size: 0.8rem;
+        letter-spacing: 0.01em;
+      }
+
+      /* VÙNG NGUY HIỂM & XÁC NHẬN XÓA (DANGER SLIDE) */
+      .swipe-container.danger-swipe {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.28);
+      }
+
+      .swipe-container.danger-swipe .swipe-track-fill {
+        background: linear-gradient(90deg, #991b1b, #ef4444);
+      }
+
+      .swipe-container.danger-swipe .swipe-text {
+        color: var(--expense);
+      }
+
+      [data-theme="dark"] .swipe-container.danger-swipe .swipe-text {
+        color: #fca5a5;
+      }
+
+      .swipe-container.danger-swipe .swipe-thumb {
+        color: var(--expense);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+      }
+
+      /* TIẾT KIỆM (SAVINGS SLIDE - PINK GRADIENT) */
+      .swipe-container.savings-swipe {
+        background: rgba(219, 39, 119, 0.08);
+        border: 1px solid rgba(219, 39, 119, 0.28);
+      }
+
+      .swipe-container.savings-swipe .swipe-track-fill {
+        background: linear-gradient(90deg, #be185d, #ec4899);
+      }
+
+      .swipe-container.savings-swipe .swipe-text {
+        color: #db2777;
+      }
+
+      [data-theme="dark"] .swipe-container.savings-swipe .swipe-text {
+        color: #f472b6;
+      }
+
+      .swipe-container.savings-swipe .swipe-thumb {
+        color: #db2777;
+        box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+      }
+
+      /* NHẬT KÝ (JOURNAL SLIDE - PURPLE GRADIENT) */
+      .swipe-container.journal-swipe {
+        background: rgba(147, 51, 234, 0.08);
+        border: 1px solid rgba(147, 51, 234, 0.28);
+      }
+
+      .swipe-container.journal-swipe .swipe-track-fill {
+        background: linear-gradient(90deg, #7e22ce, #a855f7);
+      }
+
+      .swipe-container.journal-swipe .swipe-text {
+        color: #9333ea;
+      }
+
+      [data-theme="dark"] .swipe-container.journal-swipe .swipe-text {
+        color: #c084fc;
+      }
+
+      .swipe-container.journal-swipe .swipe-thumb {
+        color: #9333ea;
+        box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);
+      }
+
+

@@ -1,0 +1,204 @@
+      /* ==========================================================================
+       SIDEBAR DRAWER CONTROLLER
+       ========================================================================== */
+      function openSidebar() {
+        const overlay = document.getElementById("appSidebarOverlay");
+        if (!overlay) return;
+        overlay.classList.add("active");
+
+        // Cập nhật thông tin nhanh trên Sidebar
+        const { currentAvailableBalance } = calculateFinancialBalances();
+        const userBalanceEl = document.getElementById("sidebarUserBalance");
+        if (userBalanceEl) {
+          userBalanceEl.textContent = State.isBalanceHidden
+            ? "•••••• ₫"
+            : formatVND(currentAvailableBalance);
+        }
+
+        const walletsBadge = document.getElementById("sidebarWalletsBadge");
+        if (walletsBadge)
+          walletsBadge.textContent = `${State.wallets.length} ví`;
+
+        const txBadge = document.getElementById("sidebarTxCountBadge");
+        if (txBadge) txBadge.textContent = `${State.transactions.length} GD`;
+
+        // Cập nhật active state cho menu item
+        document.querySelectorAll(".sidebar-nav-item").forEach((btn) => {
+          const snav = btn.dataset.snav;
+          const isActive =
+            snav === State.activeTab ||
+            (snav === "settings" &&
+              (State.activeTab === "nav-customizer" ||
+                State.activeTab === "budgets" ||
+                State.activeTab === "categories" ||
+                State.activeTab === "recurring"));
+          btn.classList.toggle("active", isActive);
+        });
+
+        lucide.createIcons();
+      }
+
+      function closeSidebar() {
+        const overlay = document.getElementById("appSidebarOverlay");
+        if (overlay) overlay.classList.remove("active");
+      }
+
+      /* Directional Facebook/iOS Screen Navigation */
+      function navigateBackScreen() {
+        const hist = State.navHistory || [];
+        while (hist.length > 0) {
+          const prev = hist.pop();
+          if (prev && prev !== State.activeTab) {
+            switchActiveScreen(prev, { isBack: true });
+            return;
+          }
+        }
+        switchActiveScreen("overview", { isBack: true });
+      }
+      window.navigateBackScreen = navigateBackScreen;
+
+      function switchActiveScreen(tabName, opts = {}) {
+        if (typeof triggerHaptic === "function") triggerHaptic("light");
+        if (typeof closeCurrentSwipe === "function") closeCurrentSwipe();
+        if (typeof closeCurrentWalletSwipe === "function")
+          closeCurrentWalletSwipe();
+        if (typeof closeCurrentBudgetSwipe === "function")
+          closeCurrentBudgetSwipe();
+        if (typeof closeCurrentCategorySwipe === "function")
+          closeCurrentCategorySwipe();
+        if (typeof closeCurrentRecurringSwipe === "function")
+          closeCurrentRecurringSwipe();
+        if (
+          document
+            .getElementById("txWizardOverlay")
+            ?.classList.contains("active")
+        ) {
+          closeTransactionWizard();
+        }
+
+        const prevTab = State.activeTab || "overview";
+        if (!opts.isBack && prevTab && prevTab !== tabName) {
+          if (!Array.isArray(State.navHistory)) State.navHistory = [];
+          State.navHistory.push(prevTab);
+          if (State.navHistory.length > 12) State.navHistory.shift();
+        }
+        const isGoingBack = Boolean(opts.isBack || (tabName === "overview" && prevTab !== "overview"));
+
+        State.activeTab = tabName;
+        document.body.classList.toggle("is-map-screen", tabName === "map");
+
+        const navSlots = State.settings.bottom_nav_slots || [
+          "overview",
+          "wallets",
+          "analytics",
+          "settings",
+        ];
+        document
+          .querySelectorAll("#bottomNavItemsGrid .nav-item")
+          .forEach((btn) => {
+            const t = btn.dataset.tab;
+            const isActive =
+              t === tabName ||
+              (t === "analytics" &&
+                tabName === "calendar" &&
+                !navSlots.includes("calendar")) ||
+              (t === "settings" &&
+                (tabName === "work" ||
+                  tabName === "nav-customizer" ||
+                  tabName === "budgets" ||
+                  tabName === "categories" ||
+                  tabName === "recurring") &&
+                !navSlots.includes(tabName));
+            btn.classList.toggle("active", isActive);
+          });
+
+        // Cập nhật trạng thái nút Sidebar
+        document.querySelectorAll(".sidebar-nav-item").forEach((btn) => {
+          const snav = btn.dataset.snav;
+          const isActive =
+            snav === tabName ||
+            (snav === "settings" &&
+              (tabName === "nav-customizer" ||
+                tabName === "budgets" ||
+                tabName === "categories" ||
+                tabName === "recurring"));
+          btn.classList.toggle("active", isActive);
+        });
+
+        // Smooth directional screen reveal
+        document.querySelectorAll(".screen-view").forEach((screen) => {
+          if (screen.id === `screen-${tabName}`) {
+            screen.classList.add("active");
+            if (window.anime && tabName !== "map") {
+              anime({
+                targets: screen,
+                opacity: [0, 1],
+                translateX: [isGoingBack ? -22 : 22, 0],
+                duration: 210,
+                easing: "easeOutCubic",
+              });
+            }
+          } else {
+            screen.classList.remove("active");
+          }
+        });
+
+        // Tự động cuộn lên đầu màn hình
+        const scrollContainer = document.querySelector(".main-scroll-view");
+        if (scrollContainer && tabName !== "map")
+          scrollContainer.scrollTo({ top: 0, behavior: "instant" });
+
+        if (tabName === "overview") {
+          renderOverviewScreen();
+          setTimeout(() => {
+            if (overviewMiniMap) overviewMiniMap.invalidateSize();
+          }, 260);
+        } else if (tabName === "wallets") renderWalletsScreen();
+        else if (tabName === "transactions") renderTransactionsScreen();
+        else if (tabName === "analytics") renderAnalyticsScreen();
+        else if (tabName === "calendar") renderFinancialCalendar();
+        else if (tabName === "work") renderWorkFinanceScreen();
+        else if (tabName === "settings") renderSettingsScreen();
+        else if (tabName === "nav-customizer") renderBottomNavCustomizer();
+        else if (tabName === "budgets") renderBudgetsScreen();
+        else if (tabName === "categories") renderCategoriesScreen();
+        else if (tabName === "recurring") renderRecurringScreen();
+        else if (tabName === "journal") renderJournalScreen();
+        else if (tabName === "savings") renderSavingsGoalsScreen();
+        else if (tabName === "map") {
+          renderSpendingMapScreen();
+          setTimeout(() => {
+            if (spendingMap) {
+              spendingMap.invalidateSize();
+            }
+          }, 150);
+        }
+
+        const activeScreenEl = document.getElementById(`screen-${tabName}`);
+        if (activeScreenEl && window.anime && tabName !== "map") {
+          setTimeout(() => {
+            const cards = activeScreenEl.querySelectorAll(
+              ".editorial-card, .hero-balance-card, .wallet-card-item, .bento-stat-card, .journal-card, .savings-card, .settings-group-card",
+            );
+            if (cards.length > 0 && cards.length <= 16) {
+              anime({
+                targets: cards,
+                opacity: [0, 1],
+                translateY: [10, 0],
+                delay: anime.stagger(24),
+                duration: 240,
+                easing: "easeOutCubic",
+              });
+            }
+          }, 30);
+        }
+
+        window.FinMasterMotion?.refreshGliders?.();
+        window.FinMasterMotion?.syncLiquidNavPill?.(false);
+        if (typeof refreshIcons === "function") {
+          refreshIcons(activeScreenEl || document.body);
+        } else {
+          lucide.createIcons();
+        }
+      }
+

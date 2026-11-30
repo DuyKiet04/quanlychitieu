@@ -1,0 +1,794 @@
+/* ==========================================================================
+         ANALYTICS SCREEN LUXURY REDESIGN (CLEAN, INTUITIVE & EFFORTLESS)
+         ========================================================================== */
+      .analytics-filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .analytics-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-full);
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .analytics-filter-btn:active {
+        transform: scale(0.96);
+        background: var(--border-card);
+      }
+
+      .analytics-hero-card {
+        background: var(
+          --hero-gradient,
+          linear-gradient(145deg, #092825 0%, #0e3834 60%, #154d46 100%)
+        );
+        border-radius: var(--radius-lg);
+        padding: 13px 14px 11px;
+        color: #ffffff;
+        box-shadow: var(--shadow-hero);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        margin-bottom: 10px;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.3s ease;
+      }
+
+      .analytics-tabs-bar {
+        position: relative;
+        display: flex;
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-full);
+        padding: 3px;
+        gap: 3px;
+        margin-bottom: 10px;
+      }
+
+      .analytics-tab-btn {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 6px 4px;
+        border-radius: var(--radius-full);
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 0.7rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: color 0.2s ease, transform 0.18s var(--ease-spring);
+        white-space: nowrap;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .analytics-tab-btn.active {
+        background: #ffffff;
+        color: var(--primary);
+        box-shadow: var(--shadow-sm);
+      }
+
+      [data-theme="dark"] .analytics-tab-btn.active {
+        background: var(--bg-card);
+        color: var(--mint);
+      }
+
+      .analytics-tab-btn:active {
+        transform: scale(0.96);
+      }
+
+      .cat-rank-item {
+        display: flex;
+        flex-direction: column;
+        padding: 10px 12px;
+        background: var(--bg-card-subtle);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-card);
+        transition: background-color 0.15s ease;
+      }
+
+      .cat-rank-bar-bg {
+        height: 5px;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.06);
+        border-radius: 99px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+
+      [data-theme="dark"] .cat-rank-bar-bg {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .cat-rank-bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        transition: width 0.35s ease;
+      }
+
+      .cat-rank-item:active {
+        background: var(--bg-card-hover);
+      }
+
+      /* ==========================================
+         BUDGET & CATEGORY FULL-SCREEN STYLES
+         ========================================== */
+      .screen-budget-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: relative;
+        z-index: 2;
+        will-change: transform;
+        transition:
+          transform 0.25s var(--ease-spring),
+          background-color 0.15s ease;
+        cursor: pointer;
+      }
+      .screen-budget-card:hover {
+        box-shadow: var(--shadow-md);
+      }
+      .screen-budget-card.dragging {
+        transition: none !important;
+      }
+
+      .budget-quick-adjust-btn {
+        padding: 3px 8px;
+        border-radius: 99px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        border: 1px solid var(--border-card);
+        background: var(--bg-card-subtle);
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .budget-quick-adjust-btn:hover {
+        background: var(--primary-light);
+        color: var(--primary);
+        border-color: var(--mint);
+      }
+      .budget-quick-adjust-btn:active {
+        transform: scale(0.95);
+      }
+
+      /* QUICK NOTE PRESET CHIPS (BƯỚC 3 NHẬP LIỆU) */
+      .quick-note-chips-bar {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 0 6px;
+        margin-bottom: 8px;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .quick-note-chips-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .quick-note-chip {
+        padding: 4px 10px;
+        border-radius: var(--radius-full);
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-card);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        flex-shrink: 0;
+        user-select: none;
+      }
+      .quick-note-chip:active {
+        transform: scale(0.94);
+        background: var(--primary-light);
+        color: var(--primary);
+        border-color: var(--mint);
+      }
+
+      /* THEME PRESET CHIPS IN SETTINGS */
+      .theme-preset-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        padding: 12px 14px;
+      }
+      .theme-preset-chip {
+        padding: 8px 4px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--border-card);
+        background: var(--bg-card);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        transition: all 0.2s var(--ease-spring);
+      }
+      .theme-preset-chip:active {
+        transform: scale(0.95);
+      }
+      .theme-preset-chip.active {
+        border-color: var(--primary);
+        background: var(--primary-light);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+      }
+      .theme-color-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      }
+
+      /* TRANSACTIONS QUICK FILTER BAR */
+      .tx-quick-filter-scroll {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 2px 0 8px;
+        margin-bottom: 8px;
+        scrollbar-width: none;
+      }
+      .tx-quick-filter-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      .tx-quick-chip {
+        padding: 5px 12px;
+        border-radius: var(--radius-full);
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.15s ease;
+        flex-shrink: 0;
+        user-select: none;
+      }
+      .tx-quick-chip:active {
+        transform: scale(0.95);
+      }
+      .tx-quick-chip.active {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+
+      /* ==========================================================================
+         MAP CLUSTERING & QUIET LUXURY POPUP
+         ========================================================================== */
+      .luxury-cluster-pin {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+        transition: transform 0.2s var(--ease-spring);
+      }
+
+      .luxury-cluster-pin:hover,
+      .luxury-cluster-pin.active {
+        transform: scale(1.12);
+        z-index: 1000 !important;
+      }
+
+      .cluster-counter-badge {
+        position: absolute;
+        top: -10px;
+        right: -8px;
+        background: #e11d48;
+        color: #ffffff;
+        font-size: 0.65rem;
+        font-weight: 800;
+        padding: 1.5px 6px;
+        border-radius: 99px;
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 2px 6px rgba(225, 29, 72, 0.45);
+        white-space: nowrap;
+        z-index: 10;
+      }
+
+      .quiet-luxury-popup .leaflet-popup-content-wrapper {
+        background: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border-radius: 18px !important;
+        box-shadow:
+          0 12px 32px rgba(10, 46, 43, 0.2),
+          0 4px 10px rgba(0, 0, 0, 0.06) !important;
+        border: 1px solid var(--border-card) !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .quiet-luxury-popup .leaflet-popup-content {
+        margin: 10px 12px !important;
+        line-height: 1.3 !important;
+        font-family: inherit !important;
+      }
+
+      .quiet-luxury-popup .leaflet-popup-tip {
+        background: var(--bg-card) !important;
+        box-shadow: none !important;
+      }
+
+      .map-popup-thumb-img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        border: 1px solid var(--border-card);
+        display: block;
+        cursor: pointer;
+      }
+
+
+      /* ==========================================================================
+         FINANCIAL JOURNAL & SAVINGS GOALS STYLES
+         ========================================================================== */
+      .journal-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform 0.2s var(--ease-spring),
+          box-shadow 0.2s ease;
+      }
+
+      .journal-card:active {
+        transform: scale(0.99);
+      }
+
+      .mood-chip-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 12px;
+        border-radius: var(--radius-full);
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-card);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.18s var(--ease-spring);
+      }
+
+      .mood-chip-btn:active,
+      .mood-chip-btn.active {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(14, 56, 52, 0.25);
+      }
+
+      .savings-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .savings-progress-track {
+        height: 8px;
+        background: var(--bg-card-subtle);
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 10px 0 8px;
+        border: 1px solid var(--border-subtle);
+      }
+
+      .savings-progress-bar {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #2da87b 0%, #10b981 100%);
+        transition: width 0.6s var(--ease-spring);
+      }
+
+      /* Quality Chip Selector in Settings */
+      .quality-chip {
+        flex: 1;
+        height: 38px;
+        border-radius: var(--radius-full);
+        background: var(--bg-card);
+        border: 1px solid var(--border-card);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s var(--ease-spring);
+      }
+
+      .quality-chip.active {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+        box-shadow: var(--shadow-sm);
+      }
+      /* ==========================================================================
+   QUIET LUXURY WORKPLACE FINANCE (COMPACT & FOCUSED #screen-work)
+   ========================================================================== */
+.work-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.work-month-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  padding: 2px 6px;
+  height: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.work-month-nav-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.work-month-nav-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.work-month-nav-btn:active {
+  transform: scale(0.92);
+}
+
+.work-month-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  padding: 0 4px;
+}
+
+/* Compact Flow Card */
+.work-flow-card {
+  background: linear-gradient(135deg, #091e3a 0%, #153e75 55%, #1e5ba0 100%);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 13px 15px;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.2);
+  margin-bottom: 12px;
+}
+
+.work-flow-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.work-flow-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.work-flow-pct {
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.work-metrics-trio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.work-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  text-align: center;
+}
+
+.work-metric-item .lbl {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.work-metric-item .val {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.work-metric-div {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.work-burn-bar-bg {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.work-burn-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #f87171);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+/* Top Expense Card */
+.work-top-expense-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.work-card-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.work-card-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.work-daily-avg-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-card-subtle);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-card);
+}
+
+.work-top-expense-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.top-cat-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(249, 115, 22, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.top-cat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-cat-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-cat-sub {
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.top-cat-amount-wrap {
+  text-align: right;
+}
+
+.top-cat-amount {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--expense);
+}
+
+.top-cat-pct {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #f97316;
+  margin-top: 1px;
+}
+
+/* Category Stacked Bar */
+.work-category-stacked-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--bg-card-subtle);
+}
+
+.work-stacked-segment {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Mini Calendar badges */
+.work-cal-day-badge {
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 1px 3px;
+  border-radius: 4px;
+  line-height: 1.1;
+  margin-top: 1px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-cal-day-badge.expense {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--expense);
+}
+
+.work-cal-day-badge.income {
+  background: rgba(40, 167, 107, 0.15);
+  color: var(--income);
+}
+
+
+/* Mini Work Calendar Day Cell */
+.work-cal-day {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 3px 1.5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.work-cal-day:hover {
+  background: var(--bg-card-hover);
+}
+
+.work-cal-day:active {
+  transform: scale(0.96);
+}
+
+.work-cal-day.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.work-cal-day.today {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+}
+
+.work-cal-day.active-day-filter {
+  border-color: var(--primary);
+  background: rgba(14, 56, 52, 0.12);
+  box-shadow: 0 0 0 1.5px var(--primary);
+}
+
+.work-cal-day-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+/* Work Transactions List Item */
+.work-tx-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.work-tx-item:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--primary);
+}
+
+.work-tx-item:active {
+  transform: scale(0.98);
+}
+
+

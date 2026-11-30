@@ -1,0 +1,699 @@
+      function triggerMoneyFlyAnimation(type, categoryObj) {
+        const count = 14;
+        const startX = window.innerWidth / 2;
+        const startY = window.innerHeight * 0.68;
+
+        let targetX = window.innerWidth / 2;
+        let targetY = 65; // Header balance position
+        if (type === "expense") {
+          targetY = window.innerHeight * 0.82; // Downward into category
+        }
+
+        for (let i = 0; i < count; i++) {
+          const coin = document.createElement("div");
+          coin.className = "flying-coin-element";
+          coin.textContent = type === "income" ? "🪙" : "💸";
+          coin.style.left = `${startX + (Math.random() - 0.5) * 50}px`;
+          coin.style.top = `${startY + (Math.random() - 0.5) * 35}px`;
+          coin.style.opacity = "1";
+          document.body.appendChild(coin);
+
+          const angle = (Math.PI * 2 * i) / count;
+          const scatterDist = 45 + Math.random() * 65;
+          const midX = startX + Math.cos(angle) * scatterDist;
+          const midY =
+            startY +
+            Math.sin(angle) * scatterDist -
+            (type === "income" ? 35 : 0);
+
+          if (window.anime) {
+            anime({
+              targets: coin,
+              left: [
+                { value: midX, duration: 240, easing: "easeOutQuad" },
+                {
+                  value: targetX + (Math.random() - 0.5) * 60,
+                  duration: 560,
+                  easing: "easeInCubic",
+                },
+              ],
+              top: [
+                { value: midY, duration: 240, easing: "easeOutQuad" },
+                {
+                  value: targetY + (Math.random() - 0.5) * 35,
+                  duration: 560,
+                  easing: "easeInCubic",
+                },
+              ],
+              scale: [
+                { value: 1.35, duration: 240 },
+                { value: 0.25, duration: 560 },
+              ],
+              opacity: [
+                { value: 1, duration: 600 },
+                { value: 0, duration: 200 },
+              ],
+              rotate: { value: (Math.random() - 0.5) * 720, duration: 800 },
+              complete: () => {
+                coin.remove();
+              },
+            });
+          } else {
+            setTimeout(() => coin.remove(), 750);
+          }
+        }
+      }
+      window.triggerMoneyFlyAnimation = triggerMoneyFlyAnimation;
+
+      /* Instant Splash Handoff -> Skeleton Screen Loader */
+      window._appBootTimestamp = Date.now();
+      function initSplashScreen() {
+        const splash = document.getElementById("appSplashScreen");
+        if (splash) splash.style.display = "none";
+        checkPasscodeOnLaunch();
+        setTimeout(() => hideAppSkeleton(0), 2200);
+      }
+
+      function showAppSkeleton() {
+        const sk = document.getElementById("appSkeletonOverlay");
+        if (sk) sk.classList.remove("is-hidden");
+      }
+
+      function hideAppSkeleton(minVisibleMs = 420) {
+        const sk = document.getElementById("appSkeletonOverlay");
+        if (!sk) return;
+        const elapsed = Date.now() - (window._appBootTimestamp || 0);
+        const wait = Math.max(0, minVisibleMs - elapsed);
+        setTimeout(() => {
+          sk.classList.add("is-hidden");
+        }, wait);
+      }
+
+      function renderSkeletonList(container, count = 4) {
+        if (!container) return;
+        let html = "";
+        for (let i = 0; i < count; i++) {
+          html += `
+            <div class="skeleton-list-row">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div class="skeleton-shimmer" style="width:36px;height:36px;border-radius:10px;flex-shrink:0"></div>
+                <div style="flex:1;">
+                  <div class="skeleton-line skeleton-shimmer" style="width:${52 + ((i * 13) % 28)}%"></div>
+                  <div class="skeleton-line skeleton-shimmer" style="width:${32 + ((i * 11) % 24)}%;margin-bottom:0"></div>
+                </div>
+              </div>
+              <div class="skeleton-shimmer" style="width:60px;height:13px;border-radius:99px"></div>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      }
+
+      window.showAppSkeleton = showAppSkeleton;
+      window.hideAppSkeleton = hideAppSkeleton;
+      window.renderSkeletonList = renderSkeletonList;
+
+
+      /* Quick Note Preset Chips in Wizard Step 3 */
+      window.setWizardQuickNote = (noteText) => {
+        const input = document.getElementById("wizardNoteInput");
+        if (!input) return;
+        input.value = noteText;
+        triggerHaptic("light");
+        showToast(`Ghi chú: ${noteText}`);
+      };
+
+      /* Transactions Quick Filter Chips */
+      window.setTxQuickChipFilter = (
+        filterType,
+        minAmt = null,
+        maxAmt = null,
+      ) => {
+        triggerHaptic("light");
+        if (!State.txFilterConfig) {
+          State.txFilterConfig = {
+            sort: "date_desc",
+            type: "all",
+            categoryId: "all",
+            walletId: "all",
+            period: "all",
+            customStart: null,
+            customEnd: null,
+            minAmount: null,
+            maxAmount: null,
+            hasReceipt: false,
+            hasLocation: false,
+          };
+        }
+        if (filterType === "all") {
+          State.txFilterConfig.type = "all";
+          State.txFilterConfig.minAmount = null;
+          State.txFilterConfig.maxAmount = null;
+        } else if (
+          filterType === "expense" ||
+          filterType === "income" ||
+          filterType === "work"
+        ) {
+          State.txFilterConfig.type = filterType;
+          State.txFilterConfig.minAmount = null;
+          State.txFilterConfig.maxAmount = null;
+        } else if (filterType === "range") {
+          State.txFilterConfig.minAmount = minAmt;
+          State.txFilterConfig.maxAmount = maxAmt;
+        }
+        renderTransactionsScreen();
+        document
+          .querySelectorAll("#txQuickFilterChipsBar .tx-quick-chip")
+          .forEach((c) => {
+            const isMatch =
+              c.dataset.qfilter === filterType &&
+              (filterType !== "range" ||
+                (c.dataset.qmin == minAmt && c.dataset.qmax == maxAmt));
+            c.classList.toggle("active", isMatch);
+          });
+      };
+
+      /* Daily Financial Spending Pulse (Hôm nay) */
+      function renderTodaySpendingPulse() {
+        const expenseEl = document.getElementById("overviewTodayExpense");
+        const badgeEl = document.getElementById("overviewTodayStatusBadge");
+        const countEl = document.getElementById("overviewTodayCount");
+        if (!expenseEl || !badgeEl || !countEl) return;
+
+        const todayStr = getTodayString();
+        const todayExpenseTxs = State.transactions.filter(
+          (t) => t.date === todayStr && t.type === "expense",
+        );
+        const todayExpense = todayExpenseTxs.reduce(
+          (sum, t) => sum + (Number(t.amount) || 0),
+          0,
+        );
+        const count = todayExpenseTxs.length;
+
+        expenseEl.textContent =
+          todayExpense > 0 ? "-" + formatVND(todayExpense) : "0 ₫";
+        expenseEl.style.color =
+          todayExpense > 0 ? "var(--expense)" : "var(--text-primary)";
+        countEl.textContent = `${count} khoản chi`;
+
+        // Monthly benchmark
+        const thisMonthPrefix = todayStr.slice(0, 7);
+        const monthExpenseTxs = State.transactions.filter(
+          (t) => t.date.startsWith(thisMonthPrefix) && t.type === "expense",
+        );
+        const monthTotalExp = monthExpenseTxs.reduce(
+          (sum, t) => sum + (Number(t.amount) || 0),
+          0,
+        );
+        const dayNum = parseInt(todayStr.split("-")[2], 10) || 1;
+        const avgDaily = dayNum > 0 ? Math.round(monthTotalExp / dayNum) : 0;
+
+        if (todayExpense === 0) {
+          badgeEl.textContent = "Chưa chi tiêu";
+          badgeEl.style.background = "var(--income-bg)";
+          badgeEl.style.color = "var(--income)";
+        } else if (avgDaily > 0 && todayExpense <= avgDaily) {
+          badgeEl.textContent = "Chi tiêu tốt (Dưới TB)";
+          badgeEl.style.background = "var(--income-bg)";
+          badgeEl.style.color = "var(--income)";
+        } else if (avgDaily > 0 && todayExpense <= avgDaily * 1.3) {
+          badgeEl.textContent = "Chi vừa phải";
+          badgeEl.style.background = "var(--warning-bg)";
+          badgeEl.style.color = "var(--warning)";
+        } else {
+          badgeEl.textContent = "Chi nhiều (Vượt TB)";
+          badgeEl.style.background = "var(--expense-bg)";
+          badgeEl.style.color = "var(--expense)";
+        }
+      }
+
+      /* Anime.js Smooth Count-Up */
+      function animateCountUp(element, endVal, prefix = "", suffix = " ₫") {
+        if (!element) return;
+        const numSpan = element.querySelector ? element.querySelector(".num") : null;
+        const targetEl = numSpan || element;
+        const startVal = parseVNDInput(targetEl.textContent) || 0;
+        const targetVal = Number(endVal) || 0;
+        if (startVal === targetVal || typeof anime === "undefined") {
+          if (numSpan) {
+            numSpan.textContent = formatNumberOnly(targetVal);
+          } else {
+            targetEl.textContent = prefix + formatNumberOnly(targetVal) + suffix;
+          }
+          return;
+        }
+        const obj = { val: startVal };
+        anime({
+          targets: obj,
+          val: targetVal,
+          round: 1,
+          easing: "easeOutExpo",
+          duration: 480,
+          update: () => {
+            if (numSpan) {
+              numSpan.textContent = formatNumberOnly(obj.val);
+            } else {
+              targetEl.textContent = prefix + formatNumberOnly(obj.val) + suffix;
+            }
+          },
+        });
+      }
+
+      function showToast(message, isError = false, undoAction = null) {
+        if (typeof SoundEngine !== "undefined" && SoundEngine.play) {
+          SoundEngine.play("notify");
+        }
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+        const toast = document.createElement("div");
+        toast.className = `toast-pill ${isError ? "error" : ""}`;
+
+        let undoBtnHtml = "";
+        if (undoAction && typeof undoAction === "function") {
+          undoBtnHtml = `<button type="button" class="toast-undo-btn" style="background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 99px; padding: 2px 9px; font-size: 0.72rem; font-weight: 800; margin-left: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">Hoàn tác</button>`;
+        }
+
+        toast.innerHTML = `
+        <i data-lucide="${isError ? "alert-circle" : "check-circle"}" style="width: 17px; height: 17px; flex-shrink: 0;"></i>
+        <span>${message}</span>
+        ${undoBtnHtml}
+      `;
+        container.appendChild(toast);
+        lucide.createIcons();
+
+        if (undoAction && typeof undoAction === "function") {
+          const btn = toast.querySelector(".toast-undo-btn");
+          if (btn) {
+            btn.addEventListener("click", async (e) => {
+              e.stopPropagation();
+              toast.classList.add("dismissing");
+              setTimeout(() => toast.remove(), 250);
+              await undoAction();
+            });
+          }
+        }
+
+        setTimeout(() => {
+          if (toast.isConnected) {
+            toast.classList.add("dismissing");
+            setTimeout(() => toast.remove(), 350);
+          }
+        }, undoAction ? 4500 : 2600);
+      }
+
+      /**
+       * Universal Slide-to-Confirm Controller
+       * Attaches drag-to-confirm interaction to any .swipe-container
+       * @param {string|HTMLElement} containerOrId - Container ID or element
+       * @param {Object} options - Configuration options
+       */
+      function attachSlideToConfirm(containerOrId, options = {}) {
+        const container = typeof containerOrId === "string" ? document.getElementById(containerOrId) : containerOrId;
+        if (!container) return null;
+
+        const defaultText = options.text || "Trượt để xác nhận";
+        const confirmText = options.confirmText || "Thả để xác nhận...";
+        const doneText = options.doneText || "Đang xử lý...";
+        const onConfirm = options.onConfirm || (() => {});
+        const threshold = options.threshold || 0.90;
+
+        const trackFill = container.querySelector(".swipe-track-fill");
+        const textEl = container.querySelector(".swipe-text");
+        const thumb = container.querySelector(".swipe-thumb");
+        const thumbIcon = thumb ? thumb.querySelector("[data-lucide]") : null;
+
+        if (!trackFill || !textEl || !thumb) return null;
+
+        let isDragging = false;
+        let startX = 0;
+        let currentX = 0;
+        let maxDrag = 0;
+        let isSubmitting = false;
+
+        function reset() {
+          currentX = 0;
+          isDragging = false;
+          isSubmitting = false;
+          thumb.classList.add("springing");
+          trackFill.classList.add("springing");
+          thumb.style.transform = "translateX(0px)";
+          trackFill.style.width = "0px";
+          textEl.textContent = defaultText;
+
+          if (thumbIcon && options.thumbIcon) {
+            thumbIcon.setAttribute("data-lucide", options.thumbIcon);
+            if (window.lucide && lucide.createIcons) lucide.createIcons();
+          }
+
+          setTimeout(() => {
+            thumb.classList.remove("springing");
+            trackFill.classList.remove("springing");
+          }, 350);
+        }
+
+        const onPointerDown = (e) => {
+          if (isSubmitting) return;
+          isDragging = true;
+          startX = e.clientX;
+          currentX = 0;
+          const containerWidth = container.clientWidth || 280;
+          const thumbWidth = thumb.clientWidth || 38;
+          maxDrag = Math.max(10, containerWidth - thumbWidth - 10);
+
+          try {
+            thumb.setPointerCapture(e.pointerId);
+          } catch (err) {}
+
+          thumb.classList.remove("springing");
+          trackFill.classList.remove("springing");
+        };
+
+        const onPointerMove = (e) => {
+          if (!isDragging || isSubmitting) return;
+          const deltaX = e.clientX - startX;
+          currentX = Math.max(0, Math.min(deltaX, maxDrag));
+
+          thumb.style.transform = "translateX(" + currentX + "px)";
+          trackFill.style.width = (currentX + thumb.clientWidth) + "px";
+
+          const progress = maxDrag > 0 ? currentX / maxDrag : 0;
+          if (progress >= 0.85) {
+            textEl.textContent = confirmText;
+          } else {
+            textEl.textContent = defaultText;
+          }
+        };
+
+        const onPointerUp = async (e) => {
+          if (!isDragging || isSubmitting) return;
+          isDragging = false;
+
+          try {
+            thumb.releasePointerCapture(e.pointerId);
+          } catch (err) {}
+
+          const progress = maxDrag > 0 ? currentX / maxDrag : 0;
+
+          if (progress >= threshold) {
+            isSubmitting = true;
+            thumb.style.transform = "translateX(" + maxDrag + "px)";
+            trackFill.style.width = "100%";
+            textEl.textContent = doneText;
+
+            if (typeof SoundEngine !== "undefined" && SoundEngine.play) {
+              SoundEngine.play("success");
+            }
+            if (typeof triggerHaptic === "function") {
+              triggerHaptic("heavy");
+            }
+
+            try {
+              await onConfirm();
+            } catch (err) {
+              console.error("Lỗi thực thi xác nhận thanh trượt:", err);
+            } finally {
+              setTimeout(reset, 400);
+            }
+          } else {
+            if (typeof triggerHaptic === "function" && progress > 0.3) {
+              triggerHaptic("light");
+            }
+            reset();
+          }
+        };
+
+        const onPointerCancel = () => {
+          if (isDragging) reset();
+        };
+
+        thumb.onpointerdown = onPointerDown;
+        thumb.onpointermove = onPointerMove;
+        thumb.onpointerup = onPointerUp;
+        thumb.onpointercancel = onPointerCancel;
+
+        return { reset };
+      }
+      window.attachSlideToConfirm = attachSlideToConfirm;
+
+      function showConfirmDialog(title, message, onConfirm) {
+        const modal = document.getElementById("confirmDialogModal");
+        if (!modal) return;
+
+        const titleEl = document.getElementById("dialogTitle");
+        const msgEl = document.getElementById("dialogMessage");
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = message;
+
+        modal.classList.add("active");
+
+        const cancelBtn = document.getElementById("dialogCancelBtn");
+        const confirmBtn = document.getElementById("dialogConfirmBtn");
+
+        const cleanup = () => {
+          modal.classList.remove("active");
+          if (cancelBtn) cancelBtn.onclick = null;
+          if (confirmBtn) confirmBtn.onclick = null;
+        };
+
+        if (cancelBtn) cancelBtn.onclick = cleanup;
+        if (confirmBtn) {
+          confirmBtn.onclick = () => {
+            cleanup();
+            if (onConfirm) onConfirm();
+          };
+        }
+
+        // Attach danger slide-to-confirm if present
+        const swipeDialog = document.getElementById("swipeDialogConfirm");
+        if (swipeDialog) {
+          attachSlideToConfirm("swipeDialogConfirm", {
+            text: "Trượt để xác nhận",
+            confirmText: "Thả để thực hiện...",
+            doneText: "Đang xử lý...",
+            onConfirm: async () => {
+              cleanup();
+              if (onConfirm) await onConfirm();
+            }
+          });
+        }
+      }
+
+      /* Kitbitz Vector Illustrations for Empty States */
+      function getKitbitzEmptySvg(type = "tx") {
+        if (type === "tx") {
+          return `
+          <div style="text-align: center; padding: 40px 20px;">
+            <svg width="120" height="90" viewBox="0 0 120 90" fill="none" style="margin: 0 auto 12px; display: block;">
+              <rect x="25" y="20" width="70" height="50" rx="14" fill="#E8F7F0" stroke="#2DA87B" stroke-width="2"/>
+              <rect x="35" y="30" width="50" height="30" rx="8" fill="#FFFFFF" stroke="#2DA87B" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="60" cy="45" r="7" fill="#2DA87B"/>
+              <circle cx="85" cy="20" r="12" fill="#7FE0B8" opacity="0.6"/>
+              <path d="M85 14L85 26M79 20L91 20" stroke="#0E3834" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">Chưa có giao dịch nào</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); max-width: 260px; margin: 0 auto;">Nhấn nút + bên dưới để tạo khoản thu/chi đầu tiên của bạn.</div>
+          </div>
+        `;
+        }
+        return "";
+      }
+
+      /* Dynamic Blob Image Compression (Thấp <50KB, TB <100KB, Cao <200KB) */
+      async function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = (e) => {
+            const img = new Image();
+            img.src = e.target.result;
+            img.onload = async () => {
+              const qualityMode =
+                (State.settings && State.settings.image_quality) || "high";
+              let maxDim =
+                qualityMode === "low"
+                  ? 700
+                  : qualityMode === "medium"
+                    ? 950
+                    : 1200;
+              let quality =
+                qualityMode === "low"
+                  ? 0.58
+                  : qualityMode === "medium"
+                    ? 0.68
+                    : 0.75;
+              let canvas = document.createElement("canvas");
+              let ctx = canvas.getContext("2d");
+
+              const scaleAndExportBlob = (targetDim, q) => {
+                let w = img.width || 800;
+                let h = img.height || 600;
+                if (w > h) {
+                  if (w > targetDim) {
+                    h = Math.round((h * targetDim) / w);
+                    w = targetDim;
+                  }
+                } else {
+                  if (h > targetDim) {
+                    w = Math.round((w * targetDim) / h);
+                    h = targetDim;
+                  }
+                }
+                canvas.width = Math.max(w, 1);
+                canvas.height = Math.max(h, 1);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                return new Promise((res) => {
+                  if (canvas.toBlob) {
+                    canvas.toBlob(
+                      (b) => {
+                        if (b) res(b);
+                        else {
+                          try {
+                            const dataUrl = canvas.toDataURL("image/jpeg", q);
+                            fetch(dataUrl)
+                              .then((r) => r.blob())
+                              .then(res)
+                              .catch(() =>
+                                res(new Blob([], { type: "image/jpeg" })),
+                              );
+                          } catch (e) {
+                            res(new Blob([], { type: "image/jpeg" }));
+                          }
+                        }
+                      },
+                      "image/jpeg",
+                      q,
+                    );
+                  } else {
+                    try {
+                      const dataUrl = canvas.toDataURL("image/jpeg", q);
+                      fetch(dataUrl)
+                        .then((r) => r.blob())
+                        .then(res)
+                        .catch(() => res(new Blob([], { type: "image/jpeg" })));
+                    } catch (e) {
+                      res(new Blob([], { type: "image/jpeg" }));
+                    }
+                  }
+                });
+              };
+
+              let blob = await scaleAndExportBlob(maxDim, quality);
+
+              // Set MAX_BYTES strictly:
+              // low: 50KB (51,200 bytes)
+              // medium: 100KB (102,400 bytes)
+              // high: 200KB (204,800 bytes)
+              const MAX_BYTES =
+                qualityMode === "low"
+                  ? 50 * 1024
+                  : qualityMode === "medium"
+                    ? 100 * 1024
+                    : 200 * 1024;
+              const steps =
+                qualityMode === "low"
+                  ? [
+                      { dim: 600, q: 0.5 },
+                      { dim: 500, q: 0.42 },
+                      { dim: 420, q: 0.35 },
+                      { dim: 360, q: 0.28 },
+                    ]
+                  : qualityMode === "medium"
+                    ? [
+                        { dim: 850, q: 0.6 },
+                        { dim: 700, q: 0.5 },
+                        { dim: 550, q: 0.42 },
+                        { dim: 450, q: 0.35 },
+                      ]
+                    : [
+                        { dim: 1000, q: 0.68 },
+                        { dim: 800, q: 0.6 },
+                        { dim: 640, q: 0.5 },
+                        { dim: 500, q: 0.4 },
+                      ];
+
+              let stepIdx = 0;
+              while (blob.size > MAX_BYTES && stepIdx < steps.length) {
+                const cfg = steps[stepIdx];
+                blob = await scaleAndExportBlob(cfg.dim, cfg.q);
+                stepIdx++;
+              }
+
+              // Convert to DataURL for IndexedDB storage
+              const blobReader = new FileReader();
+              blobReader.readAsDataURL(blob);
+              blobReader.onloadend = () => {
+                resolve({
+                  dataUrl: blobReader.result,
+                  blob: blob,
+                  sizeBytes: blob.size,
+                });
+              };
+            };
+            img.onerror = reject;
+          };
+          reader.onerror = reject;
+        });
+      }
+
+      /* Confetti Burst */
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const colors = [
+          "#0E3834",
+          "#2DA87B",
+          "#7FE0B8",
+          "#F16758",
+          "#EBF3F1",
+          "#FBBF24",
+          "#60A5FA",
+        ];
+
+        for (let i = 0; i < 60; i++) {
+          particles.push({
+            x: canvas.width / 2,
+            y: canvas.height * 0.7,
+            vx: (Math.random() - 0.5) * 14,
+            vy: (Math.random() - 0.85) * 16,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - 0.5) * 10,
+            opacity: 1,
+          });
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let active = false;
+
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.38;
+            p.rotation += p.rotationSpeed;
+            p.opacity -= 0.015;
+
+            if (p.opacity > 0) {
+              active = true;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate((p.rotation * Math.PI) / 180);
+              ctx.fillStyle = p.color;
+              ctx.globalAlpha = p.opacity;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+              ctx.restore();
+            }
+          });
+
+          if (active) requestAnimationFrame(animate);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(animate);
+      }
+

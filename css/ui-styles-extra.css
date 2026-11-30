@@ -1,0 +1,1118 @@
+/* ==========================================================================
+   FINMASTER PRO — 10 ADDITIONAL UI DESIGN STYLE THEMES (11 - 20)
+   11. scandinavian      12. organic-modern     13. neo-memphis
+   14. editorial-luxury  15. retro-modern       16. monochrome
+   17. isometric         18. kinetic-typography 19. neo-futuristic
+   20. dashboard-editorial
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   MINIATURE VISUAL SWATCHES (11 - 20) FOR SETTINGS PICKER
+   -------------------------------------------------------------------------- */
+.preview-scandinavian {
+  background: #f6f2ea;
+  border: 1px solid #e2dacb;
+}
+.preview-scandinavian .ui-style-preview-dot {
+  background: #7c9885;
+  border-radius: 50%;
+}
+.preview-scandinavian .ui-style-preview-pill {
+  background: #fffdf9;
+  border: 1px solid #dfd7c6;
+  border-radius: 999px;
+}
+
+.preview-organic-modern {
+  background: linear-gradient(135deg, #f3ede2, #e5ebdf);
+}
+.preview-organic-modern .ui-style-preview-dot {
+  background: #c96f4a;
+  border-radius: 12px 6px 12px 6px;
+}
+.preview-organic-modern .ui-style-preview-pill {
+  background: #ffffff;
+  border: 1.5px solid #9ab099;
+  border-radius: 16px 6px 16px 6px;
+}
+
+.preview-neo-memphis {
+  background-color: #fff3b0;
+  background-image: radial-gradient(#18181b 1px, transparent 1px);
+  background-size: 7px 7px;
+  border: 2px solid #18181b;
+}
+.preview-neo-memphis .ui-style-preview-dot {
+  background: #ff5e7e;
+  border: 2px solid #18181b;
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 #18181b;
+}
+.preview-neo-memphis .ui-style-preview-pill {
+  background: #06d6a0;
+  border: 2px solid #18181b;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #18181b;
+}
+
+.preview-editorial-luxury {
+  background: #faf7f0;
+  border: 1px solid #d6cbb8;
+}
+.preview-editorial-luxury .ui-style-preview-dot {
+  background: #141414;
+  border-radius: 2px;
+}
+.preview-editorial-luxury .ui-style-preview-pill {
+  background: #ffffff;
+  border: 1px solid #d6cbb8;
+  border-bottom: 2px solid #b89456;
+  border-radius: 2px;
+}
+
+.preview-retro-modern {
+  background: #f5ebd6;
+  border: 2px solid #4a3525;
+}
+.preview-retro-modern .ui-style-preview-dot {
+  background: #c85a32;
+  border: 1.5px solid #4a3525;
+  border-radius: 50%;
+}
+.preview-retro-modern .ui-style-preview-pill {
+  background: #3f5e4d;
+  border: 1.5px solid #4a3525;
+  border-radius: 8px;
+}
+
+.preview-monochrome {
+  background: #e5e5e5;
+  border: 1px solid #a3a3a3;
+}
+.preview-monochrome .ui-style-preview-dot {
+  background: #171717;
+  border-radius: 4px;
+}
+.preview-monochrome .ui-style-preview-pill {
+  background: #ffffff;
+  border: 1.5px solid #525252;
+  border-radius: 4px;
+}
+
+.preview-isometric {
+  background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 100%);
+}
+.preview-isometric .ui-style-preview-dot {
+  background: #4f46e5;
+  border-radius: 5px;
+  box-shadow: -2px 2px 0 #312e81;
+}
+.preview-isometric .ui-style-preview-pill {
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  box-shadow: -3px 3px 0 #cbd5e1;
+}
+
+.preview-kinetic-typography {
+  background: #111116;
+  border: 1px solid #2e2e3a;
+}
+.preview-kinetic-typography .ui-style-preview-dot {
+  background: #d9f99d;
+  border-radius: 4px;
+}
+.preview-kinetic-typography .ui-style-preview-pill {
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  border-radius: 999px;
+}
+
+.preview-neo-futuristic {
+  background: linear-gradient(135deg, #060b19, #0f1d3a);
+  border: 1px solid #22d3ee;
+}
+.preview-neo-futuristic .ui-style-preview-dot {
+  background: #22d3ee;
+  border-radius: 2px;
+  box-shadow: 0 0 8px #22d3ee;
+}
+.preview-neo-futuristic .ui-style-preview-pill {
+  background: rgba(34, 211, 238, 0.18);
+  border: 1px solid rgba(34, 211, 238, 0.65);
+  border-radius: 3px;
+}
+
+.preview-dashboard-editorial {
+  background: #edf1f7;
+  border: 1px solid #cbd5e1;
+}
+.preview-dashboard-editorial .ui-style-preview-dot {
+  background: #0f2942;
+  border-radius: 4px;
+}
+.preview-dashboard-editorial .ui-style-preview-pill {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #059669;
+  border-radius: 4px;
+}
+
+
+/* ==========================================================================
+   11. SCANDINAVIAN UI
+   Tối giản kiểu Bắc Âu: Trắng kem, be, nâu nhạt, xanh sage, thoáng nhẹ
+   ========================================================================== */
+html[data-ui-style="scandinavian"] body,
+html[data-ui-style="scandinavian"] .app-viewport {
+  --bg-body: #f5f1e8;
+  --bg-card: #fffdf8;
+  --bg-card-subtle: #ede6d8;
+  --primary: #5e7a66;
+  --primary-rgb: 94, 122, 102;
+  --primary-light: #e7efe9;
+  --mint: #74927c;
+  --border-card: #dfd6c5;
+  --text-primary: #2d2720;
+  --text-secondary: #75695b;
+  background: #f5f1e8 !important;
+}
+html[data-ui-style="scandinavian"][data-theme="dark"] body,
+html[data-ui-style="scandinavian"][data-theme="dark"] .app-viewport {
+  --bg-body: #1b1916;
+  --bg-card: #24211c;
+  --bg-card-subtle: #2d2923;
+  --primary: #89a892;
+  --primary-light: #243027;
+  --border-card: #3b352c;
+  --text-primary: #f2ede4;
+  --text-secondary: #ada294;
+  background: #1b1916 !important;
+}
+
+html[data-ui-style="scandinavian"] .app-header {
+  background: rgba(245, 241, 232, 0.9) !important;
+  border-bottom: 1px solid #e3dacb !important;
+}
+html[data-ui-style="scandinavian"][data-theme="dark"] .app-header {
+  background: rgba(27, 25, 22, 0.9) !important;
+  border-bottom-color: #363028 !important;
+}
+
+html[data-ui-style="scandinavian"] .editorial-card,
+html[data-ui-style="scandinavian"] .bento-stat-card,
+html[data-ui-style="scandinavian"] .bento-balance-hero,
+html[data-ui-style="scandinavian"] .smart-quick-add-card,
+html[data-ui-style="scandinavian"] .health-pulse-combo,
+html[data-ui-style="scandinavian"] .tx-card-item,
+html[data-ui-style="scandinavian"] .wallet-card-item,
+html[data-ui-style="scandinavian"] .screen-budget-card,
+html[data-ui-style="scandinavian"] .journal-card,
+html[data-ui-style="scandinavian"] .savings-card,
+html[data-ui-style="scandinavian"] .work-flow-card,
+html[data-ui-style="scandinavian"] .calendar-card,
+html[data-ui-style="scandinavian"] .ui-style-card:not(.active),
+html[data-ui-style="scandinavian"] .bottom-sheet,
+html[data-ui-style="scandinavian"] .modal-box {
+  background: #fffdf8 !important;
+  border: 1px solid #e2d9c8 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 3px 14px rgba(102, 86, 63, 0.05) !important;
+  backdrop-filter: none !important;
+}
+html[data-ui-style="scandinavian"][data-theme="dark"] .editorial-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .bento-stat-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .bento-balance-hero,
+html[data-ui-style="scandinavian"][data-theme="dark"] .smart-quick-add-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .health-pulse-combo,
+html[data-ui-style="scandinavian"][data-theme="dark"] .tx-card-item,
+html[data-ui-style="scandinavian"][data-theme="dark"] .wallet-card-item,
+html[data-ui-style="scandinavian"][data-theme="dark"] .screen-budget-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .journal-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .savings-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .work-flow-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .calendar-card,
+html[data-ui-style="scandinavian"][data-theme="dark"] .ui-style-card:not(.active),
+html[data-ui-style="scandinavian"][data-theme="dark"] .bottom-sheet,
+html[data-ui-style="scandinavian"][data-theme="dark"] .modal-box {
+  background: #24211c !important;
+  border-color: #3a332a !important;
+}
+
+html[data-ui-style="scandinavian"] .bento-budget-folder {
+  background: #e9efe6 !important;
+  border: 1px solid #cfdbc9 !important;
+  border-radius: 18px !important;
+}
+html[data-ui-style="scandinavian"][data-theme="dark"] .bento-budget-folder {
+  background: #242f26 !important;
+  border-color: #364539 !important;
+}
+
+html[data-ui-style="scandinavian"] .profile-hero-card,
+html[data-ui-style="scandinavian"] .dark-chart-hero,
+html[data-ui-style="scandinavian"] .wallet-hero-card,
+html[data-ui-style="scandinavian"] .theme-hero-sync {
+  background: linear-gradient(145deg, #4b6352 0%, #68836f 100%) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 26px rgba(75, 99, 82, 0.22) !important;
+}
+
+html[data-ui-style="scandinavian"] .bento-mini-action,
+html[data-ui-style="scandinavian"] .quick-preset-chip,
+html[data-ui-style="scandinavian"] .smart-input-wrapper {
+  background: #f0eadf !important;
+  border-color: #ddd2c0 !important;
+}
+html[data-ui-style="scandinavian"][data-theme="dark"] .bento-mini-action,
+html[data-ui-style="scandinavian"][data-theme="dark"] .quick-preset-chip,
+html[data-ui-style="scandinavian"][data-theme="dark"] .smart-input-wrapper {
+  background: #2f2a24 !important;
+  border-color: #423b32 !important;
+}
+
+html[data-ui-style="scandinavian"] .floating-nav-bar {
+  background: rgba(45, 40, 34, 0.88) !important;
+  border-color: rgba(235, 226, 210, 0.22) !important;
+}
+
+
+/* ==========================================================================
+   12. ORGANIC MODERN UI
+   Hình khối tự nhiên, đường cong bất đối xứng, màu thiên nhiên thân thiện
+   ========================================================================== */
+html[data-ui-style="organic-modern"] body,
+html[data-ui-style="organic-modern"] .app-viewport {
+  --primary: #3f6b4e;
+  --primary-rgb: 63, 107, 78;
+  --primary-light: #e5f0e7;
+  --mint: #5c8d6a;
+  background: linear-gradient(165deg, #f3ede2 0%, #e7ede2 52%, #f7ebdf 100%) !important;
+}
+html[data-ui-style="organic-modern"][data-theme="dark"] body,
+html[data-ui-style="organic-modern"][data-theme="dark"] .app-viewport {
+  --primary: #74a684;
+  --primary-light: #1e2d23;
+  background: linear-gradient(165deg, #151c16 0%, #1d2219 55%, #221b17 100%) !important;
+}
+
+html[data-ui-style="organic-modern"] .app-viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(201, 111, 74, 0.16), transparent 45%),
+    radial-gradient(ellipse at 10% 70%, rgba(92, 141, 106, 0.18), transparent 48%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+html[data-ui-style="organic-modern"] .editorial-card,
+html[data-ui-style="organic-modern"] .bento-stat-card,
+html[data-ui-style="organic-modern"] .bento-balance-hero,
+html[data-ui-style="organic-modern"] .smart-quick-add-card,
+html[data-ui-style="organic-modern"] .health-pulse-combo,
+html[data-ui-style="organic-modern"] .tx-card-item,
+html[data-ui-style="organic-modern"] .wallet-card-item,
+html[data-ui-style="organic-modern"] .journal-card,
+html[data-ui-style="organic-modern"] .savings-card,
+html[data-ui-style="organic-modern"] .work-flow-card,
+html[data-ui-style="organic-modern"] .calendar-card,
+html[data-ui-style="organic-modern"] .ui-style-card {
+  background: #fffcf6 !important;
+  border: 1.5px solid #d7dfcf !important;
+  border-radius: 26px 10px 26px 14px !important;
+  box-shadow: 0 8px 22px -8px rgba(63, 107, 78, 0.12) !important;
+}
+html[data-ui-style="organic-modern"][data-theme="dark"] .editorial-card,
+html[data-ui-style="organic-modern"][data-theme="dark"] .bento-stat-card,
+html[data-ui-style="organic-modern"][data-theme="dark"] .bento-balance-hero,
+html[data-ui-style="organic-modern"][data-theme="dark"] .smart-quick-add-card,
+html[data-ui-style="organic-modern"][data-theme="dark"] .health-pulse-combo,
+html[data-ui-style="organic-modern"][data-theme="dark"] .tx-card-item,
+html[data-ui-style="organic-modern"][data-theme="dark"] .wallet-card-item,
+html[data-ui-style="organic-modern"][data-theme="dark"] .journal-card,
+html[data-ui-style="organic-modern"][data-theme="dark"] .savings-card,
+html[data-ui-style="organic-modern"][data-theme="dark"] .work-flow-card,
+html[data-ui-style="organic-modern"][data-theme="dark"] .calendar-card,
+html[data-ui-style="organic-modern"][data-theme="dark"] .ui-style-card {
+  background: #1f2720 !important;
+  border-color: #334034 !important;
+}
+
+html[data-ui-style="organic-modern"] .bento-budget-folder {
+  background: #faecdf !important;
+  border: 1.5px solid #e7c9ae !important;
+  border-radius: 12px 28px 14px 26px !important;
+}
+html[data-ui-style="organic-modern"][data-theme="dark"] .bento-budget-folder {
+  background: #2e241d !important;
+  border-color: #4b392c !important;
+}
+html[data-ui-style="organic-modern"] .bento-budget-folder::before,
+html[data-ui-style="organic-modern"] .top-mover-card::before {
+  display: none !important;
+}
+
+html[data-ui-style="organic-modern"] .profile-hero-card,
+html[data-ui-style="organic-modern"] .dark-chart-hero,
+html[data-ui-style="organic-modern"] .wallet-hero-card,
+html[data-ui-style="organic-modern"] .theme-hero-sync {
+  background: linear-gradient(135deg, #2f543d 0%, #527d58 60%, #a56444 100%) !important;
+  border-radius: 32px 14px 30px 16px !important;
+  box-shadow: 0 14px 28px rgba(47, 84, 61, 0.25) !important;
+}
+
+html[data-ui-style="organic-modern"] .bento-mini-action,
+html[data-ui-style="organic-modern"] .hero-action-btn,
+html[data-ui-style="organic-modern"] .btn-cta-primary,
+html[data-ui-style="organic-modern"] .btn-cta-secondary,
+html[data-ui-style="organic-modern"] .icon-3d-badge {
+  border-radius: 16px 6px 16px 8px !important;
+}
+
+html[data-ui-style="organic-modern"] .bento-mini-action {
+  background: #edf3ea !important;
+  border: 1px solid #cddbc8 !important;
+}
+html[data-ui-style="organic-modern"][data-theme="dark"] .bento-mini-action {
+  background: #263228 !important;
+  border-color: #394b3b !important;
+}
+
+
+/* ==========================================================================
+   13. NEO-MEMPHIS UI
+   Hình học, họa tiết vui nhộn, màu sắc dopamine nổi bật, viền đen dày 2.5px
+   ========================================================================== */
+html[data-ui-style="neo-memphis"] body,
+html[data-ui-style="neo-memphis"] .app-viewport {
+  background-color: #fff6cc !important;
+  background-image:
+    radial-gradient(#18181b 1.25px, transparent 1.25px),
+    radial-gradient(#ff5e7e 1px, transparent 1px) !important;
+  background-size: 20px 20px, 20px 20px !important;
+  background-position: 0 0, 10px 10px !important;
+}
+html[data-ui-style="neo-memphis"][data-theme="dark"] body,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .app-viewport {
+  background-color: #161426 !important;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.2) 1.2px, transparent 1.2px) !important;
+  background-size: 18px 18px !important;
+}
+
+html[data-ui-style="neo-memphis"] .app-header {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  border-bottom: 2.5px solid #18181b !important;
+  box-shadow: 0 4px 0 #18181b !important;
+}
+html[data-ui-style="neo-memphis"][data-theme="dark"] .app-header {
+  background: #23203d !important;
+  border-bottom-color: #ffd166 !important;
+  box-shadow: 0 4px 0 #ffd166 !important;
+}
+
+html[data-ui-style="neo-memphis"] .editorial-card,
+html[data-ui-style="neo-memphis"] .bento-stat-card,
+html[data-ui-style="neo-memphis"] .bento-balance-hero,
+html[data-ui-style="neo-memphis"] .smart-quick-add-card,
+html[data-ui-style="neo-memphis"] .health-pulse-combo,
+html[data-ui-style="neo-memphis"] .tx-card-item,
+html[data-ui-style="neo-memphis"] .wallet-card-item,
+html[data-ui-style="neo-memphis"] .screen-budget-card,
+html[data-ui-style="neo-memphis"] .journal-card,
+html[data-ui-style="neo-memphis"] .savings-card,
+html[data-ui-style="neo-memphis"] .work-flow-card,
+html[data-ui-style="neo-memphis"] .calendar-card,
+html[data-ui-style="neo-memphis"] .ui-style-card,
+html[data-ui-style="neo-memphis"] .bottom-sheet,
+html[data-ui-style="neo-memphis"] .modal-box {
+  background: #ffffff !important;
+  border: 2.5px solid #18181b !important;
+  border-radius: 14px !important;
+  box-shadow: 4px 4px 0 #18181b !important;
+  backdrop-filter: none !important;
+}
+html[data-ui-style="neo-memphis"][data-theme="dark"] .editorial-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .bento-stat-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .bento-balance-hero,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .smart-quick-add-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .health-pulse-combo,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .tx-card-item,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .wallet-card-item,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .screen-budget-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .journal-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .savings-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .work-flow-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .calendar-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .ui-style-card,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .bottom-sheet,
+html[data-ui-style="neo-memphis"][data-theme="dark"] .modal-box {
+  background: #23203d !important;
+  border: 2.5px solid #ffd166 !important;
+  box-shadow: 4px 4px 0 #ffd166 !important;
+}
+
+html[data-ui-style="neo-memphis"] .bento-budget-folder {
+  background: #80ed99 !important;
+  color: #18181b !important;
+}
+html[data-ui-style="neo-memphis"] .smart-quick-add-card {
+  background: #e0f2fe !important;
+}
+html[data-ui-style="neo-memphis"][data-theme="dark"] .smart-quick-add-card {
+  background: #1f2d47 !important;
+}
+html[data-ui-style="neo-memphis"] .ui-style-card.active {
+  background: #ffd166 !important;
+  color: #18181b !important;
+}
+
+html[data-ui-style="neo-memphis"] .profile-hero-card,
+html[data-ui-style="neo-memphis"] .dark-chart-hero,
+html[data-ui-style="neo-memphis"] .wallet-hero-card,
+html[data-ui-style="neo-memphis"] .theme-hero-sync {
+  background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%) !important;
+  border: 2.5px solid #18181b !important;
+  border-radius: 16px !important;
+  box-shadow: 5px 5px 0 #18181b !important;
+}
+
+html[data-ui-style="neo-memphis"] .bento-mini-action,
+html[data-ui-style="neo-memphis"] .subpage-back-btn,
+html[data-ui-style="neo-memphis"] .subpage-action-btn,
+html[data-ui-style="neo-memphis"] .btn-cta-primary,
+html[data-ui-style="neo-memphis"] .quick-preset-chip,
+html[data-ui-style="neo-memphis"] .smart-input-wrapper,
+html[data-ui-style="neo-memphis"] .icon-3d-badge {
+  border: 2px solid #18181b !important;
+  border-radius: 10px !important;
+  box-shadow: 2px 2px 0 #18181b !important;
+}
+html[data-ui-style="neo-memphis"] .bento-mini-action:nth-child(1) { background: #ffe066 !important; }
+html[data-ui-style="neo-memphis"] .bento-mini-action:nth-child(2) { background: #a5f3fc !important; }
+html[data-ui-style="neo-memphis"] .bento-mini-action:nth-child(3) { background: #fda4af !important; }
+html[data-ui-style="neo-memphis"] .bento-mini-action:nth-child(4) { background: #bef264 !important; }
+html[data-ui-style="neo-memphis"] .bento-mini-action span,
+html[data-ui-style="neo-memphis"] .bento-mini-action i { color: #18181b !important; }
+
+html[data-ui-style="neo-memphis"] .floating-nav-bar {
+  background: #18181b !important;
+  border: 2.5px solid #ffd166 !important;
+  box-shadow: 0 5px 0 #ff5e7e !important;
+}
+
+
+/* ==========================================================================
+   14. EDITORIAL LUXURY UI
+   Typography lớn, bố cục tạp chí, ít màu sang trọng, nhấn mạnh số dư & báo cáo
+   ========================================================================== */
+html[data-ui-style="editorial-luxury"] body,
+html[data-ui-style="editorial-luxury"] .app-viewport {
+  --bg-body: #faf7f2;
+  --bg-card: #ffffff;
+  --primary: #141414;
+  --primary-rgb: 20, 20, 20;
+  --mint: #a88446;
+  --border-card: #e2dacb;
+  background: #faf7f2 !important;
+}
+html[data-ui-style="editorial-luxury"][data-theme="dark"] body,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .app-viewport {
+  --bg-body: #0d0d0e;
+  --bg-card: #151517;
+  --primary: #d4b070;
+  --mint: #d4b070;
+  --border-card: #2c2822;
+  background: #0d0d0e !important;
+}
+
+/* Magazine Serif Display Hierarchy */
+html[data-ui-style="editorial-luxury"] .header-meta h1,
+html[data-ui-style="editorial-luxury"] .section-title,
+html[data-ui-style="editorial-luxury"] .bento-balance-num,
+html[data-ui-style="editorial-luxury"] .hero-main-amount,
+html[data-ui-style="editorial-luxury"] #settingsProfileName,
+html[data-ui-style="editorial-luxury"] #budgetRemainingAmount {
+  font-family: "Georgia", "Times New Roman", serif !important;
+  letter-spacing: -0.02em !important;
+}
+
+html[data-ui-style="editorial-luxury"] .bento-balance-num {
+  font-size: 1.72rem !important;
+  border-bottom: 1.5px solid #c5a467;
+  padding-bottom: 4px;
+}
+
+html[data-ui-style="editorial-luxury"] .app-header {
+  background: rgba(250, 247, 242, 0.94) !important;
+  border-bottom: 1px solid #ddd4c4 !important;
+}
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .app-header {
+  background: rgba(13, 13, 14, 0.94) !important;
+  border-bottom-color: #29251e !important;
+}
+
+html[data-ui-style="editorial-luxury"] .editorial-card,
+html[data-ui-style="editorial-luxury"] .bento-stat-card,
+html[data-ui-style="editorial-luxury"] .bento-balance-hero,
+html[data-ui-style="editorial-luxury"] .bento-budget-folder,
+html[data-ui-style="editorial-luxury"] .smart-quick-add-card,
+html[data-ui-style="editorial-luxury"] .health-pulse-combo,
+html[data-ui-style="editorial-luxury"] .tx-card-item,
+html[data-ui-style="editorial-luxury"] .wallet-card-item,
+html[data-ui-style="editorial-luxury"] .calendar-card,
+html[data-ui-style="editorial-luxury"] .ui-style-card,
+html[data-ui-style="editorial-luxury"] .bottom-sheet,
+html[data-ui-style="editorial-luxury"] .modal-box {
+  background: #ffffff !important;
+  border: 1px solid #dfd7c8 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .editorial-card,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .bento-stat-card,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .bento-balance-hero,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .bento-budget-folder,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .smart-quick-add-card,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .health-pulse-combo,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .tx-card-item,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .wallet-card-item,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .calendar-card,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .ui-style-card,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .bottom-sheet,
+html[data-ui-style="editorial-luxury"][data-theme="dark"] .modal-box {
+  background: #141416 !important;
+  border-color: #2d2820 !important;
+}
+
+html[data-ui-style="editorial-luxury"] .profile-hero-card,
+html[data-ui-style="editorial-luxury"] .dark-chart-hero,
+html[data-ui-style="editorial-luxury"] .wallet-hero-card,
+html[data-ui-style="editorial-luxury"] .theme-hero-sync {
+  background: #111111 !important;
+  border: 1px solid #c5a467 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14) !important;
+}
+
+html[data-ui-style="editorial-luxury"] .bento-mini-action,
+html[data-ui-style="editorial-luxury"] .btn-cta-primary,
+html[data-ui-style="editorial-luxury"] .btn-cta-secondary,
+html[data-ui-style="editorial-luxury"] .icon-3d-badge {
+  border-radius: 3px !important;
+}
+
+html[data-ui-style="editorial-luxury"] .bento-budget-folder::before,
+html[data-ui-style="editorial-luxury"] .top-mover-card::before {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   15. RETRO MODERN UI
+   Cảm hứng cổ điển, bố cục hiện đại: Cam đất, Kem, Xanh rêu
+   ========================================================================== */
+html[data-ui-style="retro-modern"] body,
+html[data-ui-style="retro-modern"] .app-viewport {
+  --bg-body: #f6eedc;
+  --bg-card: #fffaf0;
+  --primary: #c85a32;
+  --primary-rgb: 200, 90, 50;
+  --primary-light: #fbe8de;
+  --mint: #3f5e4d;
+  --text-primary: #332419;
+  --text-secondary: #6e5846;
+  background: #f6eedc !important;
+}
+html[data-ui-style="retro-modern"][data-theme="dark"] body,
+html[data-ui-style="retro-modern"][data-theme="dark"] .app-viewport {
+  --bg-body: #1f1914;
+  --bg-card: #29221b;
+  --primary: #e07248;
+  --primary-light: #3d241b;
+  --text-primary: #f6ead6;
+  --text-secondary: #b9a48d;
+  background: #1f1914 !important;
+}
+
+html[data-ui-style="retro-modern"] .app-header {
+  background: #f6eedc !important;
+  border-bottom: 2px solid #513b2a !important;
+}
+html[data-ui-style="retro-modern"][data-theme="dark"] .app-header {
+  background: #231c16 !important;
+  border-bottom-color: #694d37 !important;
+}
+
+html[data-ui-style="retro-modern"] .editorial-card,
+html[data-ui-style="retro-modern"] .bento-stat-card,
+html[data-ui-style="retro-modern"] .bento-balance-hero,
+html[data-ui-style="retro-modern"] .smart-quick-add-card,
+html[data-ui-style="retro-modern"] .health-pulse-combo,
+html[data-ui-style="retro-modern"] .tx-card-item,
+html[data-ui-style="retro-modern"] .wallet-card-item,
+html[data-ui-style="retro-modern"] .calendar-card,
+html[data-ui-style="retro-modern"] .ui-style-card,
+html[data-ui-style="retro-modern"] .bottom-sheet,
+html[data-ui-style="retro-modern"] .modal-box {
+  background: #fff9ec !important;
+  border: 2px solid #513b2a !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 0 #d5c3a6 !important;
+}
+html[data-ui-style="retro-modern"][data-theme="dark"] .editorial-card,
+html[data-ui-style="retro-modern"][data-theme="dark"] .bento-stat-card,
+html[data-ui-style="retro-modern"][data-theme="dark"] .bento-balance-hero,
+html[data-ui-style="retro-modern"][data-theme="dark"] .smart-quick-add-card,
+html[data-ui-style="retro-modern"][data-theme="dark"] .health-pulse-combo,
+html[data-ui-style="retro-modern"][data-theme="dark"] .tx-card-item,
+html[data-ui-style="retro-modern"][data-theme="dark"] .wallet-card-item,
+html[data-ui-style="retro-modern"][data-theme="dark"] .calendar-card,
+html[data-ui-style="retro-modern"][data-theme="dark"] .ui-style-card,
+html[data-ui-style="retro-modern"][data-theme="dark"] .bottom-sheet,
+html[data-ui-style="retro-modern"][data-theme="dark"] .modal-box {
+  background: #2b231c !important;
+  border-color: #7b5d44 !important;
+  box-shadow: 0 4px 0 #140f0c !important;
+}
+
+html[data-ui-style="retro-modern"] .bento-budget-folder {
+  background: #e2e8db !important;
+  border: 2px solid #3f5e4d !important;
+}
+html[data-ui-style="retro-modern"][data-theme="dark"] .bento-budget-folder {
+  background: #223026 !important;
+  border-color: #5b7e68 !important;
+}
+
+html[data-ui-style="retro-modern"] .profile-hero-card,
+html[data-ui-style="retro-modern"] .dark-chart-hero,
+html[data-ui-style="retro-modern"] .wallet-hero-card,
+html[data-ui-style="retro-modern"] .theme-hero-sync {
+  background: linear-gradient(145deg, #2d4739 0%, #3f5e4d 65%, #c85a32 100%) !important;
+  border: 2px solid #332419 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 0 rgba(51, 36, 25, 0.28) !important;
+}
+
+html[data-ui-style="retro-modern"] .bento-mini-action,
+html[data-ui-style="retro-modern"] .smart-input-wrapper {
+  background: #f5e6ca !important;
+  border: 1.5px solid #513b2a !important;
+  border-radius: 10px !important;
+}
+html[data-ui-style="retro-modern"][data-theme="dark"] .bento-mini-action,
+html[data-ui-style="retro-modern"][data-theme="dark"] .smart-input-wrapper {
+  background: #3a2e23 !important;
+  border-color: #7b5d44 !important;
+}
+
+html[data-ui-style="retro-modern"] .floating-nav-bar {
+  background: #2d4739 !important;
+  border: 2px solid #f6eedc !important;
+}
+
+
+/* ==========================================================================
+   16. MONOCHROME UI
+   Một họ màu duy nhất, phân cấp bằng độ sáng và độ đậm, rõ bảng giao dịch
+   ========================================================================== */
+html[data-ui-style="monochrome"] body,
+html[data-ui-style="monochrome"] .app-viewport {
+  --primary: #171717;
+  --primary-rgb: 23, 23, 23;
+  --primary-light: #e5e5e5;
+  --mint: #404040;
+  --bg-body: #f4f4f4;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #ebebeb;
+  --text-primary: #0a0a0a;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --income: #171717;
+  --income-bg: #e5e5e5;
+  --expense: #404040;
+  --expense-bg: #f0f0f0;
+  --work: #262626;
+  --work-bg: #e5e5e5;
+  background: #f4f4f4 !important;
+}
+html[data-ui-style="monochrome"][data-theme="dark"] body,
+html[data-ui-style="monochrome"][data-theme="dark"] .app-viewport {
+  --primary: #ffffff;
+  --primary-light: #262626;
+  --mint: #d4d4d4;
+  --bg-body: #0a0a0a;
+  --bg-card: #141414;
+  --bg-card-subtle: #1f1f1f;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --income: #ffffff;
+  --income-bg: #262626;
+  --expense: #a3a3a3;
+  --expense-bg: #1f1f1f;
+  background: #0a0a0a !important;
+}
+
+/* Force pure single-hue luminance across cards, badges & swatches inside app (excluding Map) */
+html[data-ui-style="monochrome"] .main-body-sheet,
+html[data-ui-style="monochrome"] .app-header,
+html[data-ui-style="monochrome"] .app-sidebar {
+  filter: grayscale(100%) contrast(1.06);
+}
+
+html[data-ui-style="monochrome"] .editorial-card,
+html[data-ui-style="monochrome"] .bento-stat-card,
+html[data-ui-style="monochrome"] .bento-balance-hero,
+html[data-ui-style="monochrome"] .tx-card-item,
+html[data-ui-style="monochrome"] .ui-style-card {
+  border: 1.5px solid #d4d4d4 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+html[data-ui-style="monochrome"][data-theme="dark"] .editorial-card,
+html[data-ui-style="monochrome"][data-theme="dark"] .bento-stat-card,
+html[data-ui-style="monochrome"][data-theme="dark"] .bento-balance-hero,
+html[data-ui-style="monochrome"][data-theme="dark"] .tx-card-item,
+html[data-ui-style="monochrome"][data-theme="dark"] .ui-style-card {
+  border-color: #2e2e2e !important;
+}
+
+html[data-ui-style="monochrome"] .profile-hero-card,
+html[data-ui-style="monochrome"] .dark-chart-hero,
+html[data-ui-style="monochrome"] .wallet-hero-card {
+  background: #171717 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #404040 !important;
+}
+
+html[data-ui-style="monochrome"] .bento-balance-num,
+html[data-ui-style="monochrome"] .tx-amount {
+  font-weight: 900 !important;
+}
+
+
+/* ==========================================================================
+   17. ISOMETRIC UI
+   Minh họa 3D phối cảnh, khối nổi đùn cạnh 3D cho thẻ, ví và biểu tượng
+   ========================================================================== */
+html[data-ui-style="isometric"] body,
+html[data-ui-style="isometric"] .app-viewport {
+  background-color: #eef2ff !important;
+  background-image:
+    linear-gradient(30deg, rgba(99, 102, 241, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(99, 102, 241, 0.06) 87.5%),
+    linear-gradient(150deg, rgba(99, 102, 241, 0.06) 12%, transparent 12.5%, transparent 87%, rgba(99, 102, 241, 0.06) 87.5%) !important;
+  background-size: 28px 48px !important;
+}
+html[data-ui-style="isometric"][data-theme="dark"] body,
+html[data-ui-style="isometric"][data-theme="dark"] .app-viewport {
+  background-color: #0e1324 !important;
+  background-image:
+    linear-gradient(30deg, rgba(129, 140, 248, 0.07) 12%, transparent 12.5%, transparent 87%, rgba(129, 140, 248, 0.07) 87.5%),
+    linear-gradient(150deg, rgba(129, 140, 248, 0.07) 12%, transparent 12.5%, transparent 87%, rgba(129, 140, 248, 0.07) 87.5%) !important;
+  background-size: 28px 48px !important;
+}
+
+html[data-ui-style="isometric"] .editorial-card,
+html[data-ui-style="isometric"] .bento-stat-card,
+html[data-ui-style="isometric"] .bento-balance-hero,
+html[data-ui-style="isometric"] .bento-budget-folder,
+html[data-ui-style="isometric"] .smart-quick-add-card,
+html[data-ui-style="isometric"] .health-pulse-combo,
+html[data-ui-style="isometric"] .tx-card-item,
+html[data-ui-style="isometric"] .wallet-card-item,
+html[data-ui-style="isometric"] .calendar-card,
+html[data-ui-style="isometric"] .ui-style-card {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  box-shadow:
+    -3px 3px 0 #cbd5e1,
+    -6px 6px 0 #94a3b8,
+    -10px 14px 22px rgba(15, 23, 42, 0.14) !important;
+  margin-left: 3px;
+}
+html[data-ui-style="isometric"][data-theme="dark"] .editorial-card,
+html[data-ui-style="isometric"][data-theme="dark"] .bento-stat-card,
+html[data-ui-style="isometric"][data-theme="dark"] .bento-balance-hero,
+html[data-ui-style="isometric"][data-theme="dark"] .bento-budget-folder,
+html[data-ui-style="isometric"][data-theme="dark"] .smart-quick-add-card,
+html[data-ui-style="isometric"][data-theme="dark"] .health-pulse-combo,
+html[data-ui-style="isometric"][data-theme="dark"] .tx-card-item,
+html[data-ui-style="isometric"][data-theme="dark"] .wallet-card-item,
+html[data-ui-style="isometric"][data-theme="dark"] .calendar-card,
+html[data-ui-style="isometric"][data-theme="dark"] .ui-style-card {
+  background: #1a2138 !important;
+  border-color: #3b4970 !important;
+  box-shadow:
+    -3px 3px 0 #111629,
+    -6px 6px 0 #090c17,
+    -10px 14px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-ui-style="isometric"] .profile-hero-card,
+html[data-ui-style="isometric"] .dark-chart-hero,
+html[data-ui-style="isometric"] .wallet-hero-card {
+  border-radius: 16px !important;
+  box-shadow:
+    -4px 4px 0 rgba(var(--primary-rgb), 0.7),
+    -8px 8px 0 rgba(var(--primary-rgb), 0.4),
+    -14px 18px 28px rgba(0, 0, 0, 0.24) !important;
+}
+
+html[data-ui-style="isometric"] .icon-3d-badge,
+html[data-ui-style="isometric"] .bento-mini-action {
+  box-shadow: -3px 3px 0 #94a3b8 !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+}
+html[data-ui-style="isometric"] .bento-mini-action:active,
+html[data-ui-style="isometric"] .ui-style-card:active {
+  transform: translate(-3px, 3px) !important;
+  box-shadow: 0 0 0 transparent !important;
+}
+
+
+/* ==========================================================================
+   18. KINETIC TYPOGRAPHY UI
+   Chữ chuyển động theo tương tác, con số thu nhập/chi tiêu nổi bật sống động
+   ========================================================================== */
+@keyframes fmKineticGlowShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fmKineticPulseType {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+html[data-ui-style="kinetic-typography"] body,
+html[data-ui-style="kinetic-typography"] .app-viewport {
+  background: linear-gradient(160deg, #faf7ff 0%, #f3f0ff 100%) !important;
+}
+html[data-ui-style="kinetic-typography"][data-theme="dark"] body,
+html[data-ui-style="kinetic-typography"][data-theme="dark"] .app-viewport {
+  background: #0b0a12 !important;
+}
+
+html[data-ui-style="kinetic-typography"] .bento-balance-num,
+html[data-ui-style="kinetic-typography"] .hero-main-amount,
+html[data-ui-style="kinetic-typography"] #overviewTotalIncome,
+html[data-ui-style="kinetic-typography"] #overviewTotalExpense,
+html[data-ui-style="kinetic-typography"] #budgetRemainingAmount {
+  font-size: 1.62rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.05em !important;
+  animation: fmKineticPulseType 3.6s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+html[data-ui-style="kinetic-typography"] #overviewTotalIncome,
+html[data-ui-style="kinetic-typography"] #overviewTotalExpense,
+html[data-ui-style="kinetic-typography"] .dark-hero-stat-val {
+  font-size: 0.86rem !important;
+}
+
+html[data-ui-style="kinetic-typography"] .profile-hero-card,
+html[data-ui-style="kinetic-typography"] .dark-chart-hero,
+html[data-ui-style="kinetic-typography"] .wallet-hero-card {
+  background: linear-gradient(125deg, #1e1b4b 0%, #6d28d9 45%, #db2777 85%, #1e1b4b 100%) !important;
+  background-size: 220% 220% !important;
+  animation: fmKineticGlowShift 7s ease infinite !important;
+  border-radius: 20px !important;
+}
+
+html[data-ui-style="kinetic-typography"] .editorial-card,
+html[data-ui-style="kinetic-typography"] .bento-balance-hero,
+html[data-ui-style="kinetic-typography"] .tx-card-item,
+html[data-ui-style="kinetic-typography"] .ui-style-card {
+  border-radius: 16px !important;
+  border: 1.5px solid #d8cff8 !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+html[data-ui-style="kinetic-typography"] .tx-card-item:active,
+html[data-ui-style="kinetic-typography"] .ui-style-card:active,
+html[data-ui-style="kinetic-typography"] .bento-mini-action:active {
+  transform: scale(0.92) skewX(-2deg) !important;
+}
+html[data-ui-style="kinetic-typography"] .ui-style-name,
+html[data-ui-style="kinetic-typography"] .header-meta h1,
+html[data-ui-style="kinetic-typography"] .section-title {
+  letter-spacing: -0.03em !important;
+  font-weight: 900 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-style="kinetic-typography"] * {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   19. NEO-FUTURISTIC UI
+   Hình khối tương lai sắc nét, gradient phát sáng, công nghệ tài chính
+   ========================================================================== */
+html[data-ui-style="neo-futuristic"] body,
+html[data-ui-style="neo-futuristic"] .app-viewport {
+  --bg-body: #090e1c;
+  --bg-card: #0f172a;
+  --bg-card-subtle: #15213b;
+  --primary: #22d3ee;
+  --primary-rgb: 34, 211, 238;
+  --primary-light: #0d2b3e;
+  --mint: #22d3ee;
+  --text-primary: #eef6ff;
+  --text-secondary: #8ea6c9;
+  --text-muted: #5a7094;
+  --border-card: rgba(34, 211, 238, 0.3);
+  --border-subtle: rgba(34, 211, 238, 0.14);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.22), transparent 45%),
+    radial-gradient(circle at 15% 60%, rgba(34, 211, 238, 0.18), transparent 48%),
+    linear-gradient(180deg, #070b16 0%, #0b1224 100%) !important;
+  color: #eef6ff !important;
+}
+
+html[data-ui-style="neo-futuristic"] .app-header {
+  background: rgba(9, 14, 28, 0.85) !important;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.35) !important;
+  box-shadow: 0 4px 20px rgba(34, 211, 238, 0.12) !important;
+}
+
+html[data-ui-style="neo-futuristic"] .editorial-card,
+html[data-ui-style="neo-futuristic"] .bento-stat-card,
+html[data-ui-style="neo-futuristic"] .bento-balance-hero,
+html[data-ui-style="neo-futuristic"] .bento-budget-folder,
+html[data-ui-style="neo-futuristic"] .smart-quick-add-card,
+html[data-ui-style="neo-futuristic"] .health-pulse-combo,
+html[data-ui-style="neo-futuristic"] .tx-card-item,
+html[data-ui-style="neo-futuristic"] .wallet-card-item,
+html[data-ui-style="neo-futuristic"] .screen-budget-card,
+html[data-ui-style="neo-futuristic"] .journal-card,
+html[data-ui-style="neo-futuristic"] .savings-card,
+html[data-ui-style="neo-futuristic"] .work-flow-card,
+html[data-ui-style="neo-futuristic"] .calendar-card,
+html[data-ui-style="neo-futuristic"] .ui-style-card:not(.active),
+html[data-ui-style="neo-futuristic"] .bottom-sheet,
+html[data-ui-style="neo-futuristic"] .modal-box {
+  background: linear-gradient(155deg, rgba(16, 26, 48, 0.94) 0%, rgba(10, 16, 30, 0.96) 100%) !important;
+  border: 1px solid rgba(34, 211, 238, 0.34) !important;
+  border-radius: 6px 18px 6px 18px !important;
+  box-shadow:
+    0 0 22px rgba(34, 211, 238, 0.1),
+    inset 0 1px 0 rgba(34, 211, 238, 0.35) !important;
+}
+
+html[data-ui-style="neo-futuristic"] .profile-hero-card,
+html[data-ui-style="neo-futuristic"] .dark-chart-hero,
+html[data-ui-style="neo-futuristic"] .wallet-hero-card,
+html[data-ui-style="neo-futuristic"] .theme-hero-sync {
+  background: linear-gradient(135deg, #061428 0%, #0e2e4f 50%, #311042 100%) !important;
+  border: 1px solid #22d3ee !important;
+  border-radius: 8px 22px 8px 22px !important;
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-ui-style="neo-futuristic"] .bento-mini-action,
+html[data-ui-style="neo-futuristic"] .smart-input-wrapper,
+html[data-ui-style="neo-futuristic"] .quick-preset-chip,
+html[data-ui-style="neo-futuristic"] .subpage-back-btn,
+html[data-ui-style="neo-futuristic"] .subpage-action-btn,
+html[data-ui-style="neo-futuristic"] .app-header .btn-icon-subtle,
+html[data-ui-style="neo-futuristic"] #headerSidebarToggleBtn {
+  background: rgba(21, 33, 59, 0.9) !important;
+  border: 1px solid rgba(34, 211, 238, 0.4) !important;
+  color: #eef6ff !important;
+  border-radius: 6px !important;
+}
+
+html[data-ui-style="neo-futuristic"] .bento-balance-num,
+html[data-ui-style="neo-futuristic"] .hero-main-amount {
+  color: #67e8f9 !important;
+  text-shadow: 0 0 14px rgba(34, 211, 238, 0.38);
+}
+
+html[data-ui-style="neo-futuristic"] .bento-budget-folder::before,
+html[data-ui-style="neo-futuristic"] .top-mover-card::before {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   20. DASHBOARD EDITORIAL UI
+   Số liệu lớn, biểu đồ nổi bật, bố cục báo cáo tài chính cao cấp
+   ========================================================================== */
+html[data-ui-style="dashboard-editorial"] body,
+html[data-ui-style="dashboard-editorial"] .app-viewport {
+  --bg-body: #eef2f6;
+  --bg-card: #ffffff;
+  --primary: #0f2942;
+  --primary-rgb: 15, 41, 66;
+  --primary-light: #e6edf5;
+  --mint: #059669;
+  --border-card: #d0d9e4;
+  background: #eef2f6 !important;
+}
+html[data-ui-style="dashboard-editorial"][data-theme="dark"] body,
+html[data-ui-style="dashboard-editorial"][data-theme="dark"] .app-viewport {
+  --bg-body: #0c131d;
+  --bg-card: #131c29;
+  --primary: #38bdf8;
+  --primary-light: #15263a;
+  --border-card: #243347;
+  background: #0c131d !important;
+}
+
+html[data-ui-style="dashboard-editorial"] .editorial-card,
+html[data-ui-style="dashboard-editorial"] .bento-stat-card,
+html[data-ui-style="dashboard-editorial"] .bento-balance-hero,
+html[data-ui-style="dashboard-editorial"] .smart-quick-add-card,
+html[data-ui-style="dashboard-editorial"] .health-pulse-combo,
+html[data-ui-style="dashboard-editorial"] .tx-card-item,
+html[data-ui-style="dashboard-editorial"] .wallet-card-item,
+html[data-ui-style="dashboard-editorial"] .calendar-card,
+html[data-ui-style="dashboard-editorial"] .ui-style-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-card) !important;
+  border-top: 3px solid var(--primary) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.05) !important;
+}
+
+html[data-ui-style="dashboard-editorial"] .bento-budget-folder {
+  background: #ffffff !important;
+  border: 1px solid var(--border-card) !important;
+  border-top: 3px solid #059669 !important;
+  border-radius: 10px !important;
+}
+html[data-ui-style="dashboard-editorial"][data-theme="dark"] .bento-budget-folder {
+  background: #131c29 !important;
+}
+
+html[data-ui-style="dashboard-editorial"] .bento-balance-num,
+html[data-ui-style="dashboard-editorial"] .hero-main-amount,
+html[data-ui-style="dashboard-editorial"] #budgetRemainingAmount,
+html[data-ui-style="dashboard-editorial"] #overviewTodayExpense {
+  font-size: 1.56rem !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html[data-ui-style="dashboard-editorial"] .profile-hero-card,
+html[data-ui-style="dashboard-editorial"] .dark-chart-hero,
+html[data-ui-style="dashboard-editorial"] .wallet-hero-card,
+html[data-ui-style="dashboard-editorial"] .theme-hero-sync {
+  background: linear-gradient(150deg, #0b1f33 0%, #143656 100%) !important;
+  border: 1px solid #284c70 !important;
+  border-radius: 12px !important;
+}
+
+html[data-ui-style="dashboard-editorial"] .bento-budget-folder::before,
+html[data-ui-style="dashboard-editorial"] .top-mover-card::before {
+  display: none !important;
+}

@@ -1,0 +1,683 @@
+/* ==========================================================================
+   FINMASTER PRO — APPLE iOS 26 LIQUID GLASS DOCK + 19 THEME-SYNCED NAV BARS
+   Rule: True Apple iOS 26 Liquid Glass Pill + Detached Orb renders ONLY on
+   html[data-ui-style="liquid-glass"]. All other 19 themes get synchronized docks.
+   ========================================================================== */
+
+/* Hide Liquid Glass Refraction Droplet unless Liquid Glass UI style is active */
+html:not([data-ui-style="liquid-glass"]) .nav-liquid-glass-pill {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Adjust main scroll bottom breathing room cleanly when docked flat bars sit at bottom: 0 */
+html[data-ui-style="minimalist"] .main-body-sheet,
+html[data-ui-style="flat"] .main-body-sheet,
+html[data-ui-style="material3"] .main-body-sheet,
+html[data-ui-style="fluent"] .main-body-sheet,
+html[data-ui-style="dashboard-editorial"] .main-body-sheet {
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 18px) !important;
+}
+
+
+/* ==========================================================================
+   01. APPLE iOS 26 LIQUID GLASS FLOATING TAB PILL + DETACHED ACTION ORB
+   ========================================================================== */
+html[data-ui-style="liquid-glass"] .floating-nav-bar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: 60px !important;
+  bottom: calc(11px + var(--safe-bottom)) !important;
+  width: calc(100% - 22px) !important;
+  max-width: 416px !important;
+  pointer-events: none !important;
+}
+
+/* Left Floating Crystalline Tab Capsule */
+html[data-ui-style="liquid-glass"] #bottomNavItemsGrid {
+  position: relative;
+  width: calc(100% - 68px);
+  height: 60px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  padding: 0 5px;
+  border-radius: 9999px;
+  pointer-events: auto;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.46) 55%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(28px) saturate(215%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(215%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.06),
+    0 14px 36px -6px rgba(15, 23, 42, 0.16);
+}
+
+html[data-ui-style="liquid-glass"][data-theme="dark"] #bottomNavItemsGrid {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 40, 56, 0.68) 0%,
+    rgba(18, 24, 36, 0.56) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+    0 16px 38px rgba(0, 0, 0, 0.52);
+}
+
+html[data-ui-style="liquid-glass"] .nav-center-spacer {
+  display: none !important;
+}
+
+/* Tabs inside Apple iOS 26 Capsule */
+html[data-ui-style="liquid-glass"] .nav-item {
+  z-index: 10;
+  color: rgba(15, 23, 42, 0.74) !important;
+}
+html[data-ui-style="liquid-glass"][data-theme="dark"] .nav-item {
+  color: rgba(235, 242, 255, 0.72) !important;
+}
+html[data-ui-style="liquid-glass"] .nav-item.active,
+html[data-ui-style="liquid-glass"] .nav-item.glass-hovered {
+  color: #ff6b00 !important;
+  filter: none !important;
+}
+html[data-ui-style="liquid-glass"] .nav-item.active .nav-icon-wrap,
+html[data-ui-style="liquid-glass"] .nav-item.glass-hovered .nav-icon-wrap {
+  transform: translateY(-1px) scale(1.16) !important;
+}
+html[data-ui-style="liquid-glass"] .nav-item.active .nav-label {
+  font-weight: 800 !important;
+}
+
+/* True Apple iOS 26 Floating Lens Bead Indicator */
+html[data-ui-style="liquid-glass"] .nav-liquid-glass-pill {
+  display: block !important;
+  height: 50px !important;
+  z-index: 6 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.44) 55%,
+    rgba(255, 255, 255, 0.72) 100%
+  ) !important;
+  backdrop-filter: url(#ios26-liquid-glass-refraction) blur(2px) brightness(1.12) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(12px) brightness(1.12) saturate(185%) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.08),
+    0 5px 16px rgba(15, 23, 42, 0.1) !important;
+}
+html[data-ui-style="liquid-glass"][data-theme="dark"] .nav-liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(255, 107, 0, 0.14) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.56),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3),
+    0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Detached Circular Apple Liquid Glass Action Orb (+) */
+html[data-ui-style="liquid-glass"] .nav-center-action-btn {
+  left: auto !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 60px !important;
+  height: 60px !important;
+  pointer-events: auto !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.44) 100%
+  ) !important;
+  backdrop-filter: blur(28px) saturate(215%) brightness(1.08) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(215%) brightness(1.08) !important;
+  color: #ff6b00 !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.08),
+    0 14px 32px -6px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-ui-style="liquid-glass"] .nav-center-action-btn:active {
+  transform: translateY(-50%) scale(0.88) rotate(32deg) !important;
+}
+html[data-ui-style="liquid-glass"][data-theme="dark"] .nav-center-action-btn {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 107, 0, 0.34) 0%,
+    rgba(24, 30, 44, 0.68) 100%
+  ) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.38),
+    0 14px 32px rgba(0, 0, 0, 0.52) !important;
+}
+
+
+/* ==========================================================================
+   02. SPATIAL UI — Floating visionOS Frosted Glass Window Bar
+   ========================================================================== */
+html[data-ui-style="spatial"] .floating-nav-bar {
+  bottom: calc(14px + var(--safe-bottom)) !important;
+  background: rgba(25, 34, 52, 0.72) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    0 24px 52px rgba(0, 0, 0, 0.48) !important;
+}
+html[data-ui-style="spatial"] .nav-item { color: rgba(226, 232, 240, 0.72) !important; }
+html[data-ui-style="spatial"] .nav-item.active {
+  color: #ffffff !important;
+  filter: none !important;
+}
+html[data-ui-style="spatial"] .nav-item.active .nav-icon-wrap {
+  background: rgba(255, 255, 255, 0.22) !important;
+  width: 44px;
+  height: 26px;
+}
+html[data-ui-style="spatial"] .nav-center-action-btn {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+
+/* ==========================================================================
+   03. MATERIAL DESIGN 3 — Full-Width Tonal Navigation Bar + M3 Active Pill
+   ========================================================================== */
+html[data-ui-style="material3"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(64px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--primary) 11%, #ffffff) !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-top: 1px solid rgba(var(--primary-rgb), 0.12) !important;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+html[data-ui-style="material3"][data-theme="dark"] .floating-nav-bar {
+  background: color-mix(in srgb, var(--primary) 16%, #141a18) !important;
+}
+html[data-ui-style="material3"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="material3"] .nav-item.active {
+  color: var(--primary) !important;
+  filter: none !important;
+}
+html[data-ui-style="material3"] .nav-item.active .nav-icon-wrap {
+  width: 54px !important;
+  height: 28px !important;
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  transform: none !important;
+}
+html[data-ui-style="material3"] .nav-center-action-btn {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-radius: 15px !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.32) !important;
+}
+
+
+/* ==========================================================================
+   04. CLAYMORPHISM — Puffy Pastel 3D Floating Toy Dock
+   ========================================================================== */
+html[data-ui-style="clay"] .floating-nav-bar {
+  border-radius: 28px !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow:
+    0 14px 28px -6px rgba(139, 92, 246, 0.24),
+    inset 0 5px 10px #ffffff,
+    inset 0 -5px 10px rgba(139, 92, 246, 0.14) !important;
+}
+html[data-ui-style="clay"][data-theme="dark"] .floating-nav-bar {
+  background: #2b2745 !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 4px 8px rgba(255, 255, 255, 0.14) !important;
+}
+html[data-ui-style="clay"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="clay"] .nav-item.active { color: var(--primary) !important; filter: none !important; }
+html[data-ui-style="clay"] .nav-item.active .nav-icon-wrap {
+  background: #f3e8ff !important;
+  width: 44px;
+  height: 28px;
+  box-shadow: inset 0 2px 4px #ffffff, 0 4px 8px rgba(139, 92, 246, 0.18) !important;
+}
+html[data-ui-style="clay"] .nav-center-action-btn {
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #a78bfa, #ec4899) !important;
+  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.32), inset 0 3px 5px rgba(255, 255, 255, 0.7) !important;
+}
+
+
+/* ==========================================================================
+   05. NEUMORPHISM — Extruded Soft Bar + Concave Active Tab
+   ========================================================================== */
+html[data-ui-style="neu"] .floating-nav-bar {
+  background: #e2e7ef !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 22px !important;
+  box-shadow: 7px 7px 14px #c1c8d4, -7px -7px 14px #ffffff !important;
+}
+html[data-ui-style="neu"][data-theme="dark"] .floating-nav-bar {
+  background: #232833 !important;
+  border-color: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: 7px 7px 14px #151921, -7px -7px 14px #303644 !important;
+}
+html[data-ui-style="neu"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="neu"] .nav-item.active { color: var(--primary) !important; filter: none !important; }
+html[data-ui-style="neu"] .nav-item.active .nav-icon-wrap {
+  width: 42px;
+  height: 28px;
+  border-radius: 12px !important;
+  background: #e2e7ef !important;
+  box-shadow: inset 3px 3px 6px #bec6d2, inset -3px -3px 6px #ffffff !important;
+}
+html[data-ui-style="neu"][data-theme="dark"] .nav-item.active .nav-icon-wrap {
+  background: #232833 !important;
+  box-shadow: inset 3px 3px 6px #151921, inset -3px -3px 6px #303644 !important;
+}
+html[data-ui-style="neu"] .nav-center-action-btn {
+  background: #e2e7ef !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 4px 4px 9px #bec6d2, -4px -4px 9px #ffffff !important;
+}
+html[data-ui-style="neu"][data-theme="dark"] .nav-center-action-btn {
+  background: #232833 !important;
+  color: var(--mint) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 4px 4px 9px #151921, -4px -4px 9px #303644 !important;
+}
+
+
+/* ==========================================================================
+   06. MINIMALIST UI — Pure Monochrome Edge-to-Edge Dock
+   ========================================================================== */
+html[data-ui-style="minimalist"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(58px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-top: 1px solid #e4e4e7 !important;
+  box-shadow: none !important;
+}
+html[data-ui-style="minimalist"][data-theme="dark"] .floating-nav-bar {
+  background: #09090b !important;
+  border-top-color: #27272a !important;
+}
+html[data-ui-style="minimalist"] .nav-item { color: #71717a !important; }
+html[data-ui-style="minimalist"] .nav-item.active {
+  color: #09090b !important;
+  filter: none !important;
+}
+html[data-ui-style="minimalist"][data-theme="dark"] .nav-item.active {
+  color: #ffffff !important;
+}
+html[data-ui-style="minimalist"] .nav-center-action-btn {
+  background: #18181b !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border: 1px solid #27272a !important;
+  box-shadow: none !important;
+}
+html[data-ui-style="minimalist"][data-theme="dark"] .nav-center-action-btn {
+  background: #ffffff !important;
+  color: #09090b !important;
+}
+
+
+/* ==========================================================================
+   07. BENTO UI — Structured Modular Framed Dock
+   ========================================================================== */
+html[data-ui-style="bento"] .floating-nav-bar {
+  background: var(--bg-card) !important;
+  backdrop-filter: none !important;
+  border: 1.5px solid var(--border-card) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.1) !important;
+}
+html[data-ui-style="bento"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="bento"] .nav-item.active { color: var(--primary) !important; filter: none !important; }
+html[data-ui-style="bento"] .nav-item.active .nav-icon-wrap {
+  background: var(--primary-light) !important;
+  width: 42px;
+  height: 26px;
+  border-radius: 9px !important;
+}
+html[data-ui-style="bento"] .nav-center-action-btn {
+  background: var(--hero-gradient) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.32) !important;
+}
+
+
+/* ==========================================================================
+   08. GLASSMORPHISM — Vibrant Frosted Aurora Capsule
+   ========================================================================== */
+html[data-ui-style="glassmorphism"] .floating-nav-bar {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 10px 30px rgba(31, 38, 135, 0.16) !important;
+}
+html[data-ui-style="glassmorphism"][data-theme="dark"] .floating-nav-bar {
+  background: rgba(15, 23, 42, 0.56) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+html[data-ui-style="glassmorphism"] .nav-item { color: var(--text-primary) !important; opacity: 0.65; }
+html[data-ui-style="glassmorphism"] .nav-item.active {
+  color: var(--primary) !important;
+  opacity: 1;
+  filter: none !important;
+}
+html[data-ui-style="glassmorphism"] .nav-item.active .nav-icon-wrap {
+  background: rgba(255, 255, 255, 0.55) !important;
+  width: 44px;
+  height: 26px;
+}
+html[data-ui-style="glassmorphism"][data-theme="dark"] .nav-item.active .nav-icon-wrap {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+html[data-ui-style="glassmorphism"] .nav-center-action-btn {
+  background: linear-gradient(135deg, #10b981, #3b82f6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+}
+
+
+/* ==========================================================================
+   09. FLUENT DESIGN — Full-Width Acrylic Top-Lit Taskbar
+   ========================================================================== */
+html[data-ui-style="fluent"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(60px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  background: rgba(243, 246, 251, 0.84) !important;
+  backdrop-filter: blur(28px) saturate(145%) !important;
+  border: none !important;
+  border-top: 1.5px solid #ffffff !important;
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-ui-style="fluent"][data-theme="dark"] .floating-nav-bar {
+  background: rgba(34, 38, 46, 0.86) !important;
+  border-top-color: rgba(255, 255, 255, 0.18) !important;
+}
+html[data-ui-style="fluent"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="fluent"] .nav-item.active { color: var(--primary) !important; filter: none !important; }
+html[data-ui-style="fluent"] .nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 18px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--primary);
+}
+html[data-ui-style="fluent"] .nav-center-action-btn {
+  border-radius: 6px !important;
+  background: var(--primary) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.3) !important;
+}
+
+
+/* ==========================================================================
+   10. FLAT DESIGN — Crisp Solid 2D Dock (Zero Shadows / Zero Blur)
+   ========================================================================== */
+html[data-ui-style="flat"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(60px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-top: 2px solid #cbd5e1 !important;
+  box-shadow: none !important;
+}
+html[data-ui-style="flat"][data-theme="dark"] .floating-nav-bar {
+  background: #18212e !important;
+  border-top-color: #2c394d !important;
+}
+html[data-ui-style="flat"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="flat"] .nav-item.active {
+  color: var(--primary) !important;
+  filter: none !important;
+  border-top: 3px solid var(--primary);
+}
+html[data-ui-style="flat"] .nav-center-action-btn {
+  background: var(--primary) !important;
+  background-image: none !important;
+  border-radius: 6px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ==========================================================================
+   11 - 20. THEME-SYNCED BOTTOM NAVIGATION BARS
+   ========================================================================== */
+/* 11. Scandinavian */
+html[data-ui-style="scandinavian"] .floating-nav-bar {
+  background: #fffdf8 !important;
+  border: 1px solid #dfd6c5 !important;
+  box-shadow: 0 6px 20px rgba(94, 122, 102, 0.1) !important;
+}
+html[data-ui-style="scandinavian"][data-theme="dark"] .floating-nav-bar {
+  background: #24211c !important;
+  border-color: #3b352c !important;
+}
+html[data-ui-style="scandinavian"] .nav-item { color: #75695b !important; }
+html[data-ui-style="scandinavian"] .nav-item.active { color: #5e7a66 !important; filter: none !important; }
+html[data-ui-style="scandinavian"] .nav-item.active .nav-icon-wrap { background: #e7efe9 !important; width: 42px; height: 26px; }
+html[data-ui-style="scandinavian"] .nav-center-action-btn { background: #5e7a66 !important; box-shadow: 0 4px 12px rgba(94, 122, 102, 0.3) !important; }
+
+/* 12. Organic Modern */
+html[data-ui-style="organic-modern"] .floating-nav-bar {
+  background: #fffcf6 !important;
+  border: 1.5px solid #cbd6c4 !important;
+  border-radius: 26px 12px 26px 14px !important;
+}
+html[data-ui-style="organic-modern"][data-theme="dark"] .floating-nav-bar {
+  background: #1f2720 !important;
+  border-color: #354236 !important;
+}
+html[data-ui-style="organic-modern"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="organic-modern"] .nav-item.active { color: #3f6b4e !important; filter: none !important; }
+html[data-ui-style="organic-modern"] .nav-center-action-btn {
+  background: #c96f4a !important;
+  border-radius: 16px 8px 16px 8px !important;
+}
+
+/* 13. Neo-Memphis */
+html[data-ui-style="neo-memphis"] .floating-nav-bar {
+  background: #fffdf5 !important;
+  border: 2.5px solid #18181b !important;
+  border-radius: 16px !important;
+  box-shadow: 4px 4px 0 #18181b !important;
+}
+html[data-ui-style="neo-memphis"][data-theme="dark"] .floating-nav-bar {
+  background: #23203d !important;
+  border-color: #ffd166 !important;
+  box-shadow: 4px 4px 0 #ffd166 !important;
+}
+html[data-ui-style="neo-memphis"] .nav-item { color: #18181b !important; }
+html[data-ui-style="neo-memphis"][data-theme="dark"] .nav-item { color: #e2e8f0 !important; }
+html[data-ui-style="neo-memphis"] .nav-item.active .nav-icon-wrap {
+  background: #ffd166 !important;
+  color: #18181b !important;
+  border: 2px solid #18181b;
+  width: 40px;
+  height: 26px;
+  border-radius: 8px !important;
+}
+html[data-ui-style="neo-memphis"] .nav-center-action-btn {
+  background: #ff5e7e !important;
+  color: #18181b !important;
+  border: 2px solid #18181b !important;
+  border-radius: 10px !important;
+  box-shadow: 2px 2px 0 #18181b !important;
+}
+
+/* 14. Editorial Luxury */
+html[data-ui-style="editorial-luxury"] .floating-nav-bar {
+  background: #141414 !important;
+  border: 1px solid #c5a467 !important;
+  border-radius: 4px !important;
+}
+html[data-ui-style="editorial-luxury"] .nav-item { color: rgba(250, 247, 242, 0.65) !important; }
+html[data-ui-style="editorial-luxury"] .nav-item.active {
+  color: #e4c587 !important;
+  filter: none !important;
+  border-bottom: 2px solid #c5a467;
+}
+html[data-ui-style="editorial-luxury"] .nav-center-action-btn {
+  background: #c5a467 !important;
+  color: #141414 !important;
+  border-radius: 4px !important;
+}
+
+/* 15. Retro Modern */
+html[data-ui-style="retro-modern"] .floating-nav-bar {
+  background: #2f4739 !important;
+  border: 2px solid #f6eedc !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 0 #332419 !important;
+}
+html[data-ui-style="retro-modern"] .nav-item { color: #e2d6be !important; }
+html[data-ui-style="retro-modern"] .nav-item.active { color: #ffd166 !important; filter: none !important; }
+html[data-ui-style="retro-modern"] .nav-center-action-btn {
+  background: #c85a32 !important;
+  border: 2px solid #f6eedc !important;
+}
+
+/* 16. Monochrome */
+html[data-ui-style="monochrome"] .floating-nav-bar {
+  background: #ffffff !important;
+  border: 1.5px solid #171717 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+html[data-ui-style="monochrome"][data-theme="dark"] .floating-nav-bar {
+  background: #141414 !important;
+  border-color: #ffffff !important;
+}
+html[data-ui-style="monochrome"] .nav-item { color: #737373 !important; }
+html[data-ui-style="monochrome"] .nav-item.active { color: #0a0a0a !important; filter: none !important; font-weight: 900; }
+html[data-ui-style="monochrome"][data-theme="dark"] .nav-item.active { color: #ffffff !important; }
+html[data-ui-style="monochrome"] .nav-center-action-btn {
+  background: #171717 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html[data-ui-style="monochrome"][data-theme="dark"] .nav-center-action-btn {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+}
+
+/* 17. Isometric */
+html[data-ui-style="isometric"] .floating-nav-bar {
+  background: #ffffff !important;
+  border: 1.5px solid #94a3b8 !important;
+  border-radius: 14px !important;
+  box-shadow: -3px 3px 0 #cbd5e1, -6px 6px 0 #94a3b8 !important;
+}
+html[data-ui-style="isometric"][data-theme="dark"] .floating-nav-bar {
+  background: #1a2138 !important;
+  border-color: #3b4970 !important;
+  box-shadow: -3px 3px 0 #111629, -6px 6px 0 #090c17 !important;
+}
+html[data-ui-style="isometric"] .nav-item { color: var(--text-secondary) !important; }
+html[data-ui-style="isometric"] .nav-item.active { color: #4f46e5 !important; filter: none !important; }
+html[data-ui-style="isometric"] .nav-center-action-btn {
+  background: #4f46e5 !important;
+  border-radius: 12px !important;
+  box-shadow: -3px 3px 0 #312e81 !important;
+}
+
+/* 18. Kinetic Typography */
+html[data-ui-style="kinetic-typography"] .floating-nav-bar {
+  background: linear-gradient(125deg, #1e1b4b, #4c1d95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+html[data-ui-style="kinetic-typography"] .nav-item.active { color: #d9f99d !important; filter: none !important; }
+html[data-ui-style="kinetic-typography"] .nav-item.active .nav-icon-wrap { transform: translateY(-2px) scale(1.22) !important; }
+html[data-ui-style="kinetic-typography"] .nav-center-action-btn {
+  background: linear-gradient(135deg, #ec4899, #a855f7) !important;
+}
+
+/* 19. Neo-Futuristic */
+html[data-ui-style="neo-futuristic"] .floating-nav-bar {
+  background: rgba(9, 14, 28, 0.92) !important;
+  border: 1px solid #22d3ee !important;
+  border-radius: 8px 20px 8px 20px !important;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.28) !important;
+}
+html[data-ui-style="neo-futuristic"] .nav-item { color: #8ea6c9 !important; }
+html[data-ui-style="neo-futuristic"] .nav-item.active {
+  color: #22d3ee !important;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.65)) !important;
+}
+html[data-ui-style="neo-futuristic"] .nav-center-action-btn {
+  background: linear-gradient(135deg, #06b6d4, #6366f1) !important;
+  border: 1px solid #67e8f9 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.55) !important;
+}
+
+/* 20. Dashboard Editorial */
+html[data-ui-style="dashboard-editorial"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(60px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  background: #0f2942 !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-top: 2px solid #059669 !important;
+}
+html[data-ui-style="dashboard-editorial"] .nav-item { color: rgba(226, 232, 240, 0.72) !important; }
+html[data-ui-style="dashboard-editorial"] .nav-item.active { color: #34d399 !important; filter: none !important; }
+html[data-ui-style="dashboard-editorial"] .nav-center-action-btn {
+  background: #059669 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4) !important;
+}
