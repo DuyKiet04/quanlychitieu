@@ -86,6 +86,8 @@
 
         State.activeTab = tabName;
         document.body.classList.toggle("is-map-screen", tabName === "map");
+        document.body.classList.toggle("is-overview-screen", tabName === "overview");
+        document.querySelector(".app-header")?.classList.remove("is-scrolled");
 
         const navSlots = State.settings.bottom_nav_slots || [
           "overview",
@@ -145,6 +147,17 @@
 
         // Tự động cuộn lên đầu màn hình
         const scrollContainer = document.querySelector(".main-scroll-view");
+        if (scrollContainer && !scrollContainer._waveScrollBound) {
+          scrollContainer._waveScrollBound = true;
+          scrollContainer.addEventListener(
+            "scroll",
+            () => {
+              const hdr = document.querySelector(".app-header");
+              if (hdr) hdr.classList.toggle("is-scrolled", scrollContainer.scrollTop > 18);
+            },
+            { passive: true },
+          );
+        }
         if (scrollContainer && tabName !== "map")
           scrollContainer.scrollTo({ top: 0, behavior: "instant" });
 

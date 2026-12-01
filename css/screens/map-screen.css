@@ -1245,10 +1245,10 @@
 }
 .gmap-chips-strip .map-chip-btn.active,
 .gmap-type-chip.active {
-  background: #1a73e8 !important;
+  background: var(--primary) !important;
   color: #ffffff !important;
-  border-color: #1a73e8 !important;
-  box-shadow: 0 3px 12px rgba(26, 115, 232, 0.35) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 3px 12px rgba(var(--primary-rgb), 0.35) !important;
 }
 .gmap-type-chip.active i,
 .gmap-type-chip.active svg {
@@ -1346,9 +1346,9 @@
   cursor: pointer;
 }
 .gmap-layer-tile.active {
-  border-color: #1a73e8;
-  color: #1a73e8;
-  background: rgba(26, 115, 232, 0.08);
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
 }
 .gmap-layer-thumb {
   width: 36px;
@@ -1388,8 +1388,10 @@
 .gmap-explore-sheet {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  transform: translate3d(0, 0, 0);
   width: 100%;
   max-width: 440px;
   height: 158px;
@@ -1404,7 +1406,7 @@
   overflow: hidden;
   padding-bottom: calc(var(--safe-bottom) + 6px);
   transition: height 0.34s cubic-bezier(0.22, 1.22, 0.36, 1);
-  will-change: height;
+  will-change: height, transform;
 }
 .gmap-explore-sheet.is-dragging {
   transition: none !important;
@@ -1538,7 +1540,7 @@
   border-radius: 20px !important;
 }
 .gmap-place-sheet .map-card-primary-btn {
-  background: #1a73e8 !important;
+  background: var(--primary) !important;
 }
 
 

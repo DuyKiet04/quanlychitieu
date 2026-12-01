@@ -144,7 +144,7 @@ async function handleSmartQuickAddSubmit(e) {
       walletId: parsed.walletId,
       note: parsed.note,
       isWork: !!parsed.isWork,
-      date: getTodayString(),
+      date: parsed.date || getTodayString(),
       location: parsed.location || null,
       locationName: parsed.locationName || null,
       createdAt: Date.now()
@@ -217,6 +217,7 @@ function updateSmartLivePreview(rawText) {
   preview.innerHTML = `
     <span class="smart-live-pill" style="color:${isInc ? "var(--income)" : "var(--expense)"}">${isInc ? "+ Thu" : "- Chi"} ${formatVND(parsed.amount)}</span>
     <span class="smart-live-pill">${catName}</span>
+    ${parsed.dateLabel && parsed.dateLabel !== "Hôm nay" ? `<span class="smart-live-pill" style="color:var(--primary)">📅 ${parsed.dateLabel}</span>` : ""}
     ${wObj ? `<span class="smart-live-pill">${wObj.name}</span>` : ""}
     ${parsed.isWork ? `<span class="smart-live-pill" style="color:var(--work)">💼 Đi làm</span>` : ""}
   `;
@@ -451,7 +452,7 @@ async function executeAutoCreateCategoryAndSave() {
       walletId: p.walletId,
       note: p.note,
       isWork: !!p.isWork,
-      date: getTodayString(),
+      date: p.date || getTodayString(),
       location: p.location || null,
       locationName: p.locationName || (p.location ? p.location.address : null),
       createdAt: Date.now()
@@ -502,7 +503,7 @@ async function executeAssignExistingCategoryAndSave(specificCatId) {
     walletId: p.walletId,
     note: p.note,
     isWork: !!p.isWork,
-    date: getTodayString(),
+    date: p.date || getTodayString(),
       location: p.location || null,
       locationName: p.locationName || (p.location ? p.location.address : null),
       createdAt: Date.now()
@@ -570,7 +571,7 @@ async function executeCustomCreateCategoryAndSave() {
       walletId: p.walletId,
       note: p.note,
       isWork: !!p.isWork,
-      date: getTodayString(),
+      date: p.date || getTodayString(),
       location: p.location || null,
       locationName: p.locationName || (p.location ? p.location.address : null),
       createdAt: Date.now()

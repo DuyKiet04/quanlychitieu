@@ -847,63 +847,22 @@
 }
 
 /* ==========================================================================
-   SPOTLIGHT SEARCH & QUICK COMMAND HUB MODAL + SUMMARY STRIP
+   SPOTLIGHT SEARCH & QUICK COMMAND HUB MODAL (STANDARD DRAGGABLE BOTTOM SHEET)
    ========================================================================== */
-.spotlight-overlay {
-  align-items: flex-start;
-  padding-top: calc(var(--safe-top) + 18px);
-}
-
 .spotlight-sheet {
-  width: calc(100% - 20px);
-  max-width: 420px;
-  margin: 0 auto;
-  background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-  overflow: hidden;
-  transform: translateY(-16px) scale(0.96);
-  opacity: 0;
-  transition: transform 0.28s var(--ease-sheet-spring), opacity 0.2s ease;
-}
-
-.modal-overlay.active .spotlight-sheet {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
-
-.spotlight-search-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border-card);
-  background: var(--bg-card);
-}
-
-.spotlight-search-box input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  outline: none;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  width: 100%;
+  max-width: 440px;
 }
 
 .spotlight-body {
-  max-height: 70dvh;
-  overflow-y: auto;
-  padding: 10px 12px 14px;
+  padding-top: 10px;
 }
 
 .spotlight-hub-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 7px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .spotlight-hub-tile {
@@ -911,13 +870,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 8px 4px;
+  gap: 5px;
+  padding: 10px 4px;
   border-radius: var(--radius-sm);
   background: var(--bg-card-subtle);
   border: 1px solid var(--border-card);
   color: var(--text-primary);
-  font-size: 0.64rem;
+  font-size: 0.66rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.16s var(--ease-pop), border-color 0.16s ease, background-color 0.16s ease;
@@ -935,7 +894,7 @@
 .spotlight-results {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .spotlight-result-item {
@@ -943,7 +902,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 9px 11px;
   border-radius: var(--radius-sm);
   background: var(--bg-card-subtle);
   border: 1px solid var(--border-card);

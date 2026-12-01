@@ -65,26 +65,74 @@
       }
       window.triggerMoneyFlyAnimation = triggerMoneyFlyAnimation;
 
-      /* Instant Splash Handoff -> Skeleton Screen Loader */
-      window._appBootTimestamp = Date.now();
-      function initSplashScreen() {
+      /* Branded Splash Screen -> Skeleton Screen Handoff */
+      window._splashBootAt = Date.now();
+      window._skeletonShownAt = Date.now();
+      let _skeletonHideTimer = null;
+      let _splashHideTimer = null;
+      let _pendingSkeletonHideMs = null;
+
+      function dismissSplashScreen() {
         const splash = document.getElementById("appSplashScreen");
-        if (splash) splash.style.display = "none";
+        if (!splash || splash.classList.contains("hidden")) return;
+        splash.classList.add("hidden");
+        window._skeletonShownAt = Date.now();
+        setTimeout(() => {
+          if (splash.classList.contains("hidden")) {
+            splash.style.display = "none";
+          }
+        }, 380);
+        if (_pendingSkeletonHideMs !== null) {
+          const waitMs = _pendingSkeletonHideMs;
+          _pendingSkeletonHideMs = null;
+          hideAppSkeleton(waitMs);
+        }
+      }
+
+      function initSplashScreen() {
+        window._splashBootAt = Date.now();
+        const splash = document.getElementById("appSplashScreen");
+        if (splash) {
+          splash.style.display = "flex";
+          splash.style.opacity = "";
+          splash.classList.remove("hidden");
+        }
         checkPasscodeOnLaunch();
-        setTimeout(() => hideAppSkeleton(0), 2200);
+        clearTimeout(_splashHideTimer);
+        _splashHideTimer = setTimeout(dismissSplashScreen, 700);
+        setTimeout(() => {
+          dismissSplashScreen();
+          hideAppSkeleton(0);
+        }, 3200);
       }
 
       function showAppSkeleton() {
+        clearTimeout(_skeletonHideTimer);
+        _pendingSkeletonHideMs = null;
+        window._skeletonShownAt = Date.now();
         const sk = document.getElementById("appSkeletonOverlay");
-        if (sk) sk.classList.remove("is-hidden");
+        if (sk) {
+          sk.classList.remove("is-hidden");
+        }
       }
 
-      function hideAppSkeleton(minVisibleMs = 420) {
+      function hideAppSkeleton(minVisibleMs = 680) {
         const sk = document.getElementById("appSkeletonOverlay");
         if (!sk) return;
-        const elapsed = Date.now() - (window._appBootTimestamp || 0);
+        const splash = document.getElementById("appSplashScreen");
+        if (
+          minVisibleMs > 0 &&
+          splash &&
+          splash.style.display !== "none" &&
+          !splash.classList.contains("hidden")
+        ) {
+          _pendingSkeletonHideMs = minVisibleMs;
+          return;
+        }
+        clearTimeout(_skeletonHideTimer);
+        const elapsed = Date.now() - (window._skeletonShownAt || Date.now());
         const wait = Math.max(0, minVisibleMs - elapsed);
-        setTimeout(() => {
+        _skeletonHideTimer = setTimeout(() => {
           sk.classList.add("is-hidden");
         }, wait);
       }
@@ -270,7 +318,7 @@
 
         let undoBtnHtml = "";
         if (undoAction && typeof undoAction === "function") {
-          undoBtnHtml = `<button type="button" class="toast-undo-btn" style="background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 99px; padding: 2px 9px; font-size: 0.72rem; font-weight: 800; margin-left: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">Hoàn tác</button>`;
+          undoBtnHtml = `<button type="button" class="toast-undo-btn">Hoàn tác</button>`;
         }
 
         toast.innerHTML = `

@@ -287,20 +287,30 @@
       }
 
       @keyframes fbShimmer {
-        0% { background-position: -200% 0; }
-        100% { background-position: 200% 0; }
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
       }
 
       .skeleton-shimmer {
         background: linear-gradient(
-          90deg,
-          var(--bg-card-subtle) 25%,
-          var(--bg-card-hover) 50%,
-          var(--bg-card-subtle) 75%
+          100deg,
+          rgba(128, 138, 150, 0.14) 18%,
+          rgba(255, 255, 255, 0.56) 50%,
+          rgba(128, 138, 150, 0.14) 82%
         );
-        background-size: 200% 100%;
-        animation: fbShimmer 1.3s infinite linear;
+        background-size: 220% 100%;
+        animation: fbShimmer 1.15s infinite linear;
         border-radius: 8px;
+      }
+
+      [data-theme="dark"] .skeleton-shimmer {
+        background: linear-gradient(
+          100deg,
+          rgba(255, 255, 255, 0.06) 18%,
+          rgba(255, 255, 255, 0.24) 50%,
+          rgba(255, 255, 255, 0.06) 82%
+        );
+        background-size: 220% 100%;
       }
 
       .tap-ripple {
@@ -333,9 +343,209 @@
       }
 
       /* Underlying Sheet Push-Back Depth when Bottom Sheet is Open */
-      body.sheet-depth-active .main-body-sheet {
-        transform: scale(0.968);
-        border-top-left-radius: 26px;
-        border-top-right-radius: 26px;
+      body.sheet-depth-active .main-scroll-view {
+        transform: scale(0.956) translateY(3px);
+        border-radius: 22px;
+        filter: brightness(0.92);
+        transition:
+          transform 0.36s var(--ease-sheet-spring),
+          border-radius 0.36s var(--ease-sheet-spring),
+          filter 0.3s ease;
+      }
+
+      .main-scroll-view {
+        transition:
+          transform 0.36s var(--ease-sheet-spring),
+          border-radius 0.36s var(--ease-sheet-spring),
+          filter 0.3s ease;
+        transform-origin: center top;
+      }
+
+      /* ==========================================================================
+         WAVE HEADER HERO + FLOATING CARD ARCHITECTURE (MAIN SCREEN & SIDEBAR)
+         Transparent below wave crest so translucent themes never show dark slabs
+         ========================================================================== */
+      .wave-header-hero {
+        position: relative;
+        width: 100%;
+        height: 22px;
+        margin-bottom: -18px;
+        background: transparent !important;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+        transition: height 0.28s var(--ease-sheet-spring), margin-bottom 0.28s var(--ease-sheet-spring);
+      }
+
+      body.is-overview-screen .wave-header-hero {
+        height: 64px;
+        margin-bottom: -60px;
+      }
+
+      body.is-map-screen .wave-header-hero {
+        display: none !important;
+      }
+
+      .sidebar-wave-hero {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 152px;
+        background: transparent !important;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .wave-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 100%;
+        background: var(--fm-rich-hero-bg, var(--hero-gradient));
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        will-change: transform;
+      }
+
+      .wave-layer-back {
+        opacity: 0.36;
+        -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,56 C1200,104 960,26 720,68 C480,108 240,28 0,68 Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,56 C1200,104 960,26 720,68 C480,108 240,28 0,68 Z'/%3E%3C/svg%3E");
+        animation: waveDriftBack 14s ease-in-out infinite;
+      }
+
+      .wave-layer-front {
+        opacity: 0.94;
+        -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,48 C1180,96 920,18 680,58 C440,98 200,22 0,54 Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,48 C1180,96 920,18 680,58 C440,98 200,22 0,54 Z'/%3E%3C/svg%3E");
+        animation: waveDriftFront 11s ease-in-out infinite;
+      }
+
+      @keyframes waveDriftBack {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(-18%, 2px, 0); }
+      }
+      @keyframes waveDriftFront {
+        0%, 100% { transform: translate3d(-10%, 0, 0); }
+        50% { transform: translate3d(0, -1px, 0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wave-layer-back,
+        .wave-layer-front {
+          animation: none !important;
+        }
+      }
+
+      body.is-overview-screen .modern-top-bento {
+        position: relative;
+        z-index: 6;
+      }
+
+      body.is-overview-screen .bento-budget-folder::before {
+        display: none !important;
+      }
+
+      /* Notification Unread Badge on Header Bell */
+      #openNotificationsBtn {
+        overflow: visible !important;
+      }
+
+      .notif-badge {
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 9999px;
+        background: #ef4444;
+        color: #ffffff;
+        font-size: 0.56rem;
+        font-weight: 900;
+        line-height: 16px;
+        text-align: center;
+        border: 1.5px solid var(--bg-card);
+        box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+        pointer-events: none;
+      }
+
+      /* Quick Action Radial Popover on Center + Long-Press */
+      .nav-quick-popover {
+        position: absolute;
+        bottom: calc(100% + 12px);
+        left: 50%;
+        transform: translate3d(-50%, 0, 0) scale(1);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 8px;
+        width: min(312px, calc(100vw - 24px));
+        background: var(--fm-sheet-bg, var(--bg-card));
+        border: var(--fm-card-border, 1px solid var(--border-card));
+        border-radius: var(--fm-card-radius, 20px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        backdrop-filter: var(--fm-sheet-blur, blur(20px));
+        -webkit-backdrop-filter: var(--fm-sheet-blur, blur(20px));
+        z-index: 80;
+        transition: opacity 0.2s ease, transform 0.24s var(--ease-pop);
+      }
+
+      .nav-quick-popover.hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(-50%, 10px, 0) scale(0.92);
+      }
+
+      .nav-quick-pop-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 8px 4px;
+        border: var(--fm-inset-border, 1px solid var(--border-card));
+        background: var(--fm-inset-bg, var(--bg-card-subtle));
+        border-radius: var(--fm-input-radius, 12px);
+        color: var(--text-primary);
+        font-size: 0.64rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .nav-quick-pop-item:active {
+        transform: scale(0.92);
+      }
+
+      /* iPhone App Switcher Privacy Curtain */
+      .privacy-curtain-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 99998;
+        background: rgba(10, 20, 22, 0.68);
+        backdrop-filter: blur(28px) saturate(160%);
+        -webkit-backdrop-filter: blur(28px) saturate(160%);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        pointer-events: all;
+      }
+
+      .privacy-curtain-overlay.active {
+        display: flex;
+      }
+
+      .privacy-curtain-card {
+        background: var(--fm-sheet-bg, var(--bg-card));
+        border: var(--fm-card-border, 1px solid var(--border-card));
+        border-radius: var(--fm-card-radius, 22px);
+        padding: 22px 28px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
       }
 

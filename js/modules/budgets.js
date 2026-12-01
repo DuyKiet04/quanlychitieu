@@ -471,7 +471,7 @@
           <div class="editorial-card" style="text-align: center; padding: 28px 16px; color: var(--text-secondary);">
             <i data-lucide="inbox" style="width: 28px; height: 28px; margin: 0 auto 8px; opacity: 0.5;"></i>
             <div style="font-size: 0.82rem; font-weight: 700;">Không có danh mục nào khớp bộ lọc</div>
-            <button type="button" onclick="openCreateBudgetModal()" style="margin-top: 10px; padding: 6px 14px; border-radius: 99px; background: var(--primary); color: #fff; border: none; font-size: 0.74rem; font-weight: 700; cursor: pointer;">+ Thiết lập ngân sách</button>
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openCreateBudgetModal()" style="margin-top: 10px;">+ Thiết lập ngân sách</button>
           </div>
         `;
           lucide.createIcons();
@@ -588,9 +588,9 @@
               <span style="font-size: 0.88rem; font-weight: 700;">${cat.name}</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
-              <input type="text" inputmode="numeric" value="${budgetAmt > 0 ? formatNumberOnly(budgetAmt) : ""}" placeholder="Chưa đặt"
+              <input type="text" inputmode="numeric" class="form-input" value="${budgetAmt > 0 ? formatNumberOnly(budgetAmt) : ""}" placeholder="Chưa đặt"
                 id="catBudgetValue_${cat.id}"
-                style="width: 100px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--border-card); padding: 0 8px; font-size: 0.82rem; font-weight: 700; text-align: right;"
+                style="width: 100px; height: 32px; padding: 0 8px; font-size: 0.82rem; font-weight: 700; text-align: right;"
                 onchange="saveSingleCategoryBudget('${cat.id}', this.value)">
               <span style="font-size: 0.75rem; color: var(--text-secondary);">₫</span>
             </div>

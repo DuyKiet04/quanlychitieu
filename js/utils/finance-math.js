@@ -290,6 +290,26 @@ function parseSmartExpenseText(inputStr, existingCategories = [], existingWallet
 
   let cleanText = " " + raw + " ";
 
+  // 0. Detect Relative Date ("hôm qua", "tối qua", "hôm kia", "hôm nay")
+  let dateOffsetDays = 0;
+  let dateLabel = "";
+  const relDateRules = [
+    { re: /(?:^|\s+)(hôm kia|hom kia)(?:\s+|$)/i, offset: -2, label: "Hôm kia" },
+    { re: /(?:^|\s+)(hôm qua|hom qua|tối qua|toi qua|đêm qua|dem qua|sáng qua|sang qua|trưa qua|trua qua|chiều qua|chieu qua)(?:\s+|$)/i, offset: -1, label: "Hôm qua" },
+    { re: /(?:^|\s+)(hôm nay|hom nay|tối nay|toi nay)(?:\s+|$)/i, offset: 0, label: "Hôm nay" },
+  ];
+  for (const rule of relDateRules) {
+    if (rule.re.test(cleanText)) {
+      dateOffsetDays = rule.offset;
+      dateLabel = rule.label;
+      cleanText = cleanText.replace(rule.re, " ");
+      break;
+    }
+  }
+  const dObj = new Date();
+  dObj.setDate(dObj.getDate() + dateOffsetDays);
+  const parsedDate = `${dObj.getFullYear()}-${String(dObj.getMonth() + 1).padStart(2, "0")}-${String(dObj.getDate()).padStart(2, "0")}`;
+
   // 1. Detect Work
   const workRegex = /(?:^|\s+)(đi làm|di lam|công việc|cong viec|công ty|cong ty|cty|work|job)(?:\s+|$)/i;
   const isWork = workRegex.test(cleanText);
@@ -459,6 +479,8 @@ function parseSmartExpenseText(inputStr, existingCategories = [], existingWallet
     type,
     isWork,
     walletId,
+    date: parsedDate,
+    dateLabel,
     candidateCategoryName,
     note: note || candidateCategoryName,
     matchedCategory,

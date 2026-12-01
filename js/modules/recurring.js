@@ -215,7 +215,7 @@
             <i data-lucide="repeat" style="width: 28px; height: 28px; margin: 0 auto 8px; opacity: 0.5;"></i>
             <div style="font-size: 0.82rem; font-weight: 700;">Chưa có khoản định kỳ nào</div>
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">Chạm vào dấu + ở thanh điều hướng dưới đáy để tạo khoản định kỳ đầu tiên.</div>
-            <button type="button" onclick="openRecurringFormModal()" style="margin-top: 12px; padding: 6px 16px; border-radius: 99px; background: var(--primary); color: #fff; border: none; font-size: 0.74rem; font-weight: 700; cursor: pointer;">+ Thêm định kỳ</button>
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openRecurringFormModal()" style="margin-top: 12px;">+ Thêm định kỳ</button>
           </div>
         `;
           lucide.createIcons();
@@ -292,7 +292,7 @@
             <div style="font-size: 0.95rem; font-weight: 800; color: ${isInc ? "var(--income)" : "var(--expense)"};">
               ${isInc ? "+" : "-"}${formatVND(item.amount)}
             </div>
-            <button type="button" class="btn-icon-subtle" onclick="event.stopPropagation(); applyRecurringNow('${item.id}')" title="Ghi nhận ngay hôm nay" style="margin-top: 4px; padding: 3px 8px; height: 24px; width: auto; border-radius: 99px; font-size: 0.65rem; font-weight: 700; color: var(--primary); background: var(--primary-light); border: 1px solid var(--border-card);">
+            <button type="button" class="btn-cta-secondary btn-cta-sm recurring-apply-btn" onclick="event.stopPropagation(); applyRecurringNow('${item.id}')" title="Ghi nhận ngay hôm nay" style="margin-top: 4px; padding: 3px 9px; height: 24px; font-size: 0.65rem;">
               Ghi nhận ngay
             </button>
           </div>

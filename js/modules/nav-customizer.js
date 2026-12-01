@@ -209,7 +209,7 @@
                 </div>
               `
                   : `
-                <button type="button" onclick="quickAssignFirstEmptyNavSlot('${page.id}')" style="padding: 5px 12px; border-radius: 99px; background: var(--primary); color: #fff; border: none; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 3px;">
+                <button type="button" class="btn-cta-primary btn-cta-sm" onclick="quickAssignFirstEmptyNavSlot('${page.id}')" style="display: flex; align-items: center; gap: 3px;">
                   <i data-lucide="plus" style="width: 12px; height: 12px;"></i> Ghim
                 </button>
               `
@@ -333,7 +333,7 @@
               </span>
             `
                   : `
-              <button type="button" style="padding: 6px 14px; border-radius: 99px; background: var(--primary); color: #fff; border: none; font-size: 0.75rem; font-weight: 700; cursor: pointer;">
+              <button type="button" class="btn-cta-primary btn-cta-sm">
                 Ghim vào
               </button>
             `

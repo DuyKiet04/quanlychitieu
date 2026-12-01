@@ -23,23 +23,8 @@
     <link rel="alternate icon" href="favicon.svg" />
     <link rel="apple-touch-icon" href="icon.svg" />
 
-    <!-- Fonts: SF Pro via System Font Stack + Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- CDNs: Anime.js, Lucide Icons, Chart.js, Leaflet.js (Spending Map) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Offline-Ready Native Font Stack & Leaflet Map CSS -->
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 
     <!-- Modular Stylesheets (Separated by Core, Components & Screens) -->
     <link rel="stylesheet" href="css/variables.css" />
@@ -59,7 +44,7 @@
     <link rel="stylesheet" href="css/ui-styles-extra.css" />
     <link rel="stylesheet" href="css/ui-tokens-sync.css" />
     <link rel="stylesheet" href="css/ui-nav-styles.css" />
-    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style");if(s)document.documentElement.setAttribute("data-ui-style",s);}catch(_){}})();</script>
+    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style");if(s)document.documentElement.setAttribute("data-ui-style",s);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
   </head>
 
     <body>
@@ -77,8 +62,8 @@
       </defs>
     </svg>
 
-    <!-- App Initial Splash Screen (Instant handoff to Skeleton Screen) -->
-    <div id="appSplashScreen" style="display:none;opacity:0">
+    <!-- App Initial Splash Screen (Smoothly hands off to Skeleton Screen) -->
+    <div id="appSplashScreen">
       <div class="splash-logo-wrap">
         <div class="splash-pulse-ring"></div>
         <img src="./icon.svg" alt="FinMaster Pro" class="splash-logo-img" />
@@ -109,7 +94,16 @@
       </div>
     </div>
 
-    <!-- iOS-Style Passcode PIN Lock Screen -->
+    <!-- iPhone App Switcher Privacy Curtain (Prevents snapshot leaks) -->
+    <div id="privacyCurtainOverlay" class="privacy-curtain-overlay" aria-hidden="true">
+      <div class="privacy-curtain-card">
+        <img src="./icon.svg" alt="FinMaster" style="width:48px;height:48px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.22)" />
+        <div style="font-size:0.95rem;font-weight:800;margin-top:10px;color:var(--text-primary)">FinMaster Pro</div>
+        <div style="font-size:0.72rem;color:var(--text-secondary);margin-top:3px">Thông tin tài chính đã được bảo vệ</div>
+      </div>
+    </div>
+
+    <!-- iOS-Style Passcode PIN & Face ID Lock Screen -->
     <div id="passcodeLockOverlay">
       <div class="passcode-header">
         <div class="passcode-lock-icon">
@@ -135,6 +129,16 @@
             margin-top: 4px;
           "
         ></div>
+        <button
+          type="button"
+          id="passcodeFaceIdBtn"
+          class="btn-cta-secondary btn-cta-sm"
+          style="display:none;margin-top:6px;gap:6px;padding:7px 14px"
+          onclick="unlockWithBiometricFaceId()"
+        >
+          <i data-lucide="scan-face" style="width:16px;height:16px;color:var(--primary)"></i>
+          <span>Mở khóa Face ID</span>
+        </button>
       </div>
 
       <!-- 3x4 iOS Numeric Keypad -->
@@ -271,7 +275,17 @@
             </p>
           </div>
         </div>
-        <div class="header-actions" style="display: flex; align-items: center; gap: 6px;">
+        <div class="header-actions" style="display: flex; align-items: center; gap: 5px;">
+          <button
+            class="btn-icon-subtle"
+            id="openNotificationsBtn"
+            title="Thông báo & Nhắc nhở"
+            aria-label="Thông báo"
+            style="position: relative"
+          >
+            <i data-lucide="bell" style="width: 15px; height: 15px"></i>
+            <span class="notif-badge" id="notifUnreadBadge" style="display: none">0</span>
+          </button>
           <button
             class="btn-icon-subtle"
             id="openGlobalSearchBtn"
@@ -300,7 +314,13 @@
       </header>
 
       <!-- Main Scroll View -->
-      <main class="main-scroll-view">
+      <main class="main-scroll-view" id="mainScrollView">
+        <!-- Layered Wave Header Backdrop (Translucent CSS-Masked Waves, Zero Hard Seam) -->
+        <div class="wave-header-hero" id="appWaveHeader" aria-hidden="true">
+          <div class="wave-layer wave-layer-back"></div>
+          <div class="wave-layer wave-layer-front"></div>
+        </div>
+
         <!-- Boot Skeleton Loading Screen -->
         <div id="appSkeletonOverlay" class="app-skeleton-overlay" aria-hidden="true">
           <div class="skeleton-row-grid">
@@ -381,6 +401,26 @@
 
       <!-- iOS 26 Liquid Glass Floating Pill Navigation -->
       <nav class="floating-nav-bar ios26-liquid-dock" id="appBottomNavBar">
+        <!-- Long-Press Quick Action Radial Popover above Center Plus -->
+        <div class="nav-quick-popover hidden" id="navCenterQuickPopover" role="menu" aria-label="Thao tác nhanh">
+          <button type="button" class="nav-quick-pop-item" data-quick-action="expense">
+            <i data-lucide="arrow-up-right" style="width:14px;height:14px;color:var(--expense)"></i>
+            <span>Chi tiêu</span>
+          </button>
+          <button type="button" class="nav-quick-pop-item" data-quick-action="income">
+            <i data-lucide="arrow-down-left" style="width:14px;height:14px;color:var(--income)"></i>
+            <span>Thu nhập</span>
+          </button>
+          <button type="button" class="nav-quick-pop-item" data-quick-action="transfer">
+            <i data-lucide="arrow-left-right" style="width:14px;height:14px;color:var(--primary)"></i>
+            <span>Chuyển ví</span>
+          </button>
+          <button type="button" class="nav-quick-pop-item" data-quick-action="scan">
+            <i data-lucide="camera" style="width:14px;height:14px;color:var(--mint)"></i>
+            <span>Quét bill</span>
+          </button>
+        </div>
+
         <!-- Liquid Glass Refraction Indicator Droplet -->
         <div class="nav-liquid-glass-pill" id="navLiquidGlassPill" aria-hidden="true"></div>
 
@@ -520,6 +560,12 @@
     <div data-partial="partials/modals-core.html" style="display:none" aria-hidden="true"></div>
     <div data-partial="partials/modals-date-filters.html" style="display:none" aria-hidden="true"></div>
     <div data-partial="partials/modals-tx-extras.html" style="display:none" aria-hidden="true"></div>
+    <!-- Self-Hosted Offline Vendor Libraries (Loaded non-blocking after Skeleton paints) -->
+    <script src="vendor/anime.min.js"></script>
+    <script src="vendor/lucide.min.js"></script>
+    <script src="vendor/chart.umd.min.js"></script>
+    <script src="vendor/leaflet/leaflet.js"></script>
+
     <!-- Modular Application Scripts -->
     <!-- 1. Core Foundation -->
     <script src="js/core/db.js"></script>
@@ -552,6 +598,7 @@
     <script src="js/modules/recurring.js"></script>
     <script src="js/modules/journal.js"></script>
     <script src="js/modules/savings.js"></script>
+    <script src="js/modules/notifications.js"></script>
     <script src="js/modules/wizard-camera.js"></script>
     <script src="js/modules/wizard-steps-gps.js"></script>
     <script src="js/modules/wizard-composer.js"></script>

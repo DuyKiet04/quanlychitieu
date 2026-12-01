@@ -95,37 +95,127 @@
             }
           });
 
-        // Center Add Button (+): Tích hợp đồng bộ toàn hệ thống theo màn hình hiện tại
-        document
-          .getElementById("openAddTransactionBtn")
-          ?.addEventListener("click", () => {
+        // Center Add Button (+): Tap = mở form theo màn hình, Giữ lâu (Long-press) = Quick Action Popover
+        (function setupCenterAddButtonAndPopover() {
+          const addBtn = document.getElementById("openAddTransactionBtn");
+          const popover = document.getElementById("navCenterQuickPopover");
+          let holdTimer = null;
+          let longPressed = false;
+
+          const closePopover = () => {
+            if (popover) popover.classList.add("hidden");
+          };
+          const openPopover = () => {
+            if (!popover) return;
+            popover.classList.remove("hidden");
+            if (typeof refreshIcons === "function") refreshIcons(popover);
             triggerHaptic("medium");
-            if (State.activeTab === "wallets") {
-              openAddWalletModal();
-              return;
+          };
+
+          if (addBtn) {
+            addBtn.addEventListener("pointerdown", (e) => {
+              if (e.button !== 0 && e.pointerType === "mouse") return;
+              longPressed = false;
+              clearTimeout(holdTimer);
+              holdTimer = setTimeout(() => {
+                longPressed = true;
+                openPopover();
+              }, 360);
+            });
+            ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => {
+              addBtn.addEventListener(ev, () => clearTimeout(holdTimer));
+            });
+            addBtn.addEventListener("contextmenu", (e) => {
+              e.preventDefault();
+              longPressed = true;
+              openPopover();
+            });
+            addBtn.addEventListener("click", (e) => {
+              if (longPressed) {
+                e.preventDefault();
+                longPressed = false;
+                return;
+              }
+              closePopover();
+              triggerHaptic("medium");
+              if (State.activeTab === "wallets") {
+                openAddWalletModal();
+                return;
+              }
+              if (State.activeTab === "budgets") {
+                openCreateBudgetModal();
+                return;
+              }
+              if (State.activeTab === "categories") {
+                openCreateCategoryModal();
+                return;
+              }
+              if (State.activeTab === "recurring") {
+                openRecurringFormModal();
+                return;
+              }
+              if (State.activeTab === "journal") {
+                openNewJournalModal();
+                return;
+              }
+              if (State.activeTab === "savings") {
+                openCreateSavingsGoalModal();
+                return;
+              }
+              const isFromWork = State.activeTab === "work";
+              openTransactionWizard(null, false, { isWork: isFromWork });
+            });
+          }
+
+          if (popover) {
+            popover.querySelectorAll("[data-quick-action]").forEach((itemBtn) => {
+              itemBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const action = itemBtn.dataset.quickAction;
+                closePopover();
+                triggerHaptic("medium");
+                const isFromWork = State.activeTab === "work";
+                if (action === "expense") {
+                  openTransactionWizard(null, false, { type: "expense", isWork: isFromWork });
+                } else if (action === "income") {
+                  openTransactionWizard(null, false, { type: "income", isWork: isFromWork });
+                } else if (action === "transfer") {
+                  if (typeof openTransferModal === "function") openTransferModal();
+                } else if (action === "scan") {
+                  openTransactionWizard(null, true, { step: 1, type: "expense", isWork: isFromWork });
+                }
+              });
+            });
+
+            document.addEventListener("pointerdown", (e) => {
+              if (!popover.classList.contains("hidden")) {
+                if (!e.target.closest("#navCenterQuickPopover") && !e.target.closest("#openAddTransactionBtn")) {
+                  closePopover();
+                }
+              }
+            });
+          }
+        })();
+
+        // Notification Bell Button
+        document
+          .getElementById("openNotificationsBtn")
+          ?.addEventListener("click", () => {
+            if (typeof openNotificationCenterModal === "function") {
+              openNotificationCenterModal();
             }
-            if (State.activeTab === "budgets") {
-              openCreateBudgetModal();
-              return;
+          });
+
+        // Backup Password Input Enter Key
+        document
+          .getElementById("backupPasswordInput")
+          ?.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (typeof resolveBackupPasswordModal === "function") {
+                resolveBackupPasswordModal(true);
+              }
             }
-            if (State.activeTab === "categories") {
-              openCreateCategoryModal();
-              return;
-            }
-            if (State.activeTab === "recurring") {
-              openRecurringFormModal();
-              return;
-            }
-            if (State.activeTab === "journal") {
-              openNewJournalModal();
-              return;
-            }
-            if (State.activeTab === "savings") {
-              openCreateSavingsGoalModal();
-              return;
-            }
-            const isFromWork = State.activeTab === "work";
-            openTransactionWizard(null, false, { isWork: isFromWork });
           });
 
         // Passcode Keypad Button Clicks
@@ -381,6 +471,7 @@
             document.getElementById("themeIcon")?.setAttribute("data-lucide", "moon");
             document.getElementById("headerThemeIcon")?.setAttribute("data-lucide", "moon");
             State.settings.dark_mode = false;
+            try { localStorage.setItem("finmaster_dark_mode", "0"); } catch {}
             DB.put("settings", { key: "dark_mode", value: false });
           } else {
             document.documentElement.setAttribute("data-theme", "dark");
@@ -389,6 +480,7 @@
             document.getElementById("themeIcon")?.setAttribute("data-lucide", "sun");
             document.getElementById("headerThemeIcon")?.setAttribute("data-lucide", "sun");
             State.settings.dark_mode = true;
+            try { localStorage.setItem("finmaster_dark_mode", "1"); } catch {}
             DB.put("settings", { key: "dark_mode", value: true });
           }
           updateMapThemeLayer();
@@ -550,11 +642,13 @@
         function openGlobalSearchModal() {
           const modal = document.getElementById("globalSearchModal");
           const inp = document.getElementById("globalSearchInput");
+          const clearBtn = document.getElementById("clearGlobalSearchBtn");
           if (!modal) return;
           if (inp) inp.value = "";
+          if (clearBtn) clearBtn.style.display = "none";
           renderGlobalSearchResults("");
           openModalSmooth(modal);
-          setTimeout(() => inp?.focus(), 110);
+          setTimeout(() => inp?.focus(), 140);
         }
 
         document
@@ -562,7 +656,24 @@
           ?.addEventListener("click", openGlobalSearchModal);
         document
           .getElementById("globalSearchInput")
-          ?.addEventListener("input", (e) => renderGlobalSearchResults(e.target.value));
+          ?.addEventListener("input", (e) => {
+            const val = e.target.value;
+            const clearBtn = document.getElementById("clearGlobalSearchBtn");
+            if (clearBtn) clearBtn.style.display = val.trim() ? "inline-flex" : "none";
+            renderGlobalSearchResults(val);
+          });
+        document
+          .getElementById("clearGlobalSearchBtn")
+          ?.addEventListener("click", () => {
+            const inp = document.getElementById("globalSearchInput");
+            const clearBtn = document.getElementById("clearGlobalSearchBtn");
+            if (inp) {
+              inp.value = "";
+              inp.focus();
+            }
+            if (clearBtn) clearBtn.style.display = "none";
+            renderGlobalSearchResults("");
+          });
         document.querySelectorAll("#spotlightHubGrid [data-jump]").forEach((tile) => {
           tile.addEventListener("click", () => {
             const targetTab = tile.dataset.jump;

@@ -73,11 +73,11 @@
           </div>
 
           <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-subtle); padding-top: 10px; margin-top: 4px;">
-            <button type="button" class="btn-wallet-transfer" style="flex: 1; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--bg-card-subtle); border: 1px solid var(--border-card); font-size: 0.74rem; font-weight: 700; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;">
+            <button type="button" class="btn-cta-secondary btn-wallet-transfer" style="flex: 1; padding: 7px 10px; font-size: 0.74rem; display: flex; align-items: center; justify-content: center; gap: 5px;">
               <i data-lucide="arrow-left-right" style="width: 13px; height: 13px; color: var(--primary);"></i>
               Chuyển tiền
             </button>
-            <button type="button" class="btn-wallet-txs" style="flex: 1; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--bg-card-subtle); border: 1px solid var(--border-card); font-size: 0.74rem; font-weight: 700; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;">
+            <button type="button" class="btn-cta-secondary btn-wallet-txs" style="flex: 1; padding: 7px 10px; font-size: 0.74rem; display: flex; align-items: center; justify-content: center; gap: 5px;">
               <i data-lucide="receipt" style="width: 13px; height: 13px; color: var(--mint);"></i>
               Sổ giao dịch
             </button>

@@ -54,11 +54,11 @@
                 <span>Thu nhập</span>
               </button>
               <button class="gmap-type-chip" data-gmap-type="work">
-                <i data-lucide="briefcase" style="width: 12px; height: 12px; color:#1a73e8;"></i>
+                <i data-lucide="briefcase" style="width: 12px; height: 12px; color: var(--work);"></i>
                 <span>Đi làm</span>
               </button>
               <button class="gmap-type-chip" id="mapFabRadiusBtn" title="Lọc theo bán kính GPS">
-                <i data-lucide="radar" style="width: 12px; height: 12px; color:#1a73e8;"></i>
+                <i data-lucide="radar" style="width: 12px; height: 12px; color: var(--primary);"></i>
                 <span id="mapFabRadiusBadge">Gần tôi</span>
               </button>
             </div>
@@ -106,7 +106,7 @@
               <i data-lucide="compass" style="width: 19px; height: 19px"></i>
             </button>
             <button class="gmap-round-fab gmap-gps-fab" id="mapFabGpsBtn" title="Vị trí của tôi" aria-label="Định vị">
-              <i data-lucide="locate-fixed" style="width: 20px; height: 20px; color: #1a73e8;"></i>
+              <i data-lucide="locate-fixed" style="width: 20px; height: 20px; color: var(--primary);"></i>
             </button>
           </div>
 
@@ -212,18 +212,18 @@
               <div style="margin-bottom: 14px">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                   <span style="font-size: 0.68rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase;">Top khu vực</span>
-                  <span style="font-size: 0.65rem; color: #1a73e8; font-weight: 700;">Chạm để bay tới</span>
+                  <span style="font-size: 0.65rem; color: var(--primary); font-weight: 700;">Chạm để bay tới</span>
                 </div>
                 <div id="mapHotspotsList"></div>
               </div>
 
-              <div id="mapUnlocatedHelperCard" style="display: none; padding: 12px; background: var(--bg-card-subtle); border-radius: var(--radius-md); border: 1px dashed var(--border-card);">
+              <div id="mapUnlocatedHelperCard" class="surface-inset-box" style="display: none; padding: 12px; border-style: dashed;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
                   <div>
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);" id="mapUnlocatedCountText">Giao dịch chưa có GPS</div>
                     <div style="font-size: 0.7rem; color: var(--text-secondary)">Gắn vị trí mẫu tại TP.HCM để trải nghiệm</div>
                   </div>
-                  <button id="mapAutoAssignCoordsBtn" style="padding: 6px 12px; border-radius: 99px; background: #1a73e8; color: #fff; border: none; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+                  <button id="mapAutoAssignCoordsBtn" class="btn-cta-primary btn-cta-sm">
                     Gắn vị trí
                   </button>
                 </div>

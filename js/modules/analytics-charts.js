@@ -365,6 +365,18 @@
 
         const catTotals = {};
         const catCounts = {};
+        const prevCatTotals = {};
+        const dStartObj = new Date(`${startStr}T00:00:00`);
+        const dEndObj = new Date(`${endStr}T00:00:00`);
+        const spanDays = Math.max(1, Math.round((dEndObj - dStartObj) / 86400000) + 1);
+        const prevEndObj = new Date(dStartObj.getTime() - 86400000);
+        const prevStartObj = new Date(prevEndObj.getTime() - (spanDays - 1) * 86400000);
+        const fmtIsoLocal = (d) =>
+          `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const prevStartStr = fmtIsoLocal(prevStartObj);
+        const prevEndStr = fmtIsoLocal(prevEndObj);
+        let hasPrevPeriodData = false;
+
         State.transactions
           .filter(
             (t) =>
@@ -376,6 +388,17 @@
             catCounts[t.categoryId] = (catCounts[t.categoryId] || 0) + 1;
           });
 
+        State.transactions
+          .filter(
+            (t) =>
+              t.type === "expense" && t.date >= prevStartStr && t.date <= prevEndStr,
+          )
+          .forEach((t) => {
+            hasPrevPeriodData = true;
+            const amt = Number(t.amount) || 0;
+            prevCatTotals[t.categoryId] = (prevCatTotals[t.categoryId] || 0) + amt;
+          });
+
         const catIds = Object.keys(catTotals).sort(
           (a, b) => catTotals[b] - catTotals[a],
         );
@@ -384,11 +407,6 @@
           if (catIds.length === 0 || totalExp === 0) {
             topMoversEl.innerHTML = "";
           } else {
-            const moverPastels = [
-              "rgba(139, 92, 246, 0.13)",
-              "rgba(245, 158, 11, 0.14)",
-              "rgba(16, 185, 129, 0.13)",
-            ];
             topMoversEl.innerHTML = catIds
               .slice(0, 3)
               .map((id, idx) => {
@@ -398,7 +416,7 @@
                 const pct = ((amt / totalExp) * 100).toFixed(0);
                 const shortAmt = typeof formatShortVND === "function" ? formatShortVND(amt) : formatVND(amt);
                 return `
-                  <div class="top-mover-card" style="background: ${moverPastels[idx % 3]};">
+                  <div class="top-mover-card mover-tone-${idx % 3}">
                     <div>
                       <div class="top-mover-name">${c.name}</div>
                       <div style="font-size:0.56rem;color:var(--text-muted);font-weight:700;">${cnt} GD</div>
@@ -459,7 +477,19 @@
             icon: "tag",
           };
           const amt = catTotals[id];
+          const prevAmt = prevCatTotals[id] || 0;
           const pct = ((amt / totalExp) * 100).toFixed(1);
+          let deltaBadge = "";
+          if (hasPrevPeriodData) {
+            if (prevAmt > 0) {
+              const delta = Math.round(((amt - prevAmt) / prevAmt) * 100);
+              const sign = delta > 0 ? "+" : "";
+              const col = delta > 0 ? "var(--expense)" : delta < 0 ? "var(--income)" : "var(--text-muted)";
+              deltaBadge = `<span style="font-size: 0.65rem; font-weight: 800; color: ${col}; margin-left: 5px;">${sign}${delta}%</span>`;
+            } else if (amt > 0) {
+              deltaBadge = `<span style="font-size: 0.65rem; font-weight: 800; color: var(--primary); margin-left: 5px;">Mới</span>`;
+            }
+          }
 
           labels.push(cat.name);
           data.push(amt);
@@ -478,6 +508,7 @@
             <div style="text-align: right; flex-shrink: 0;">
               <span style="font-size: 0.82rem; font-weight: 800; color: var(--text-primary);">${formatVND(amt)}</span>
               <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); margin-left: 4px;">(${pct}%)</span>
+              ${deltaBadge}
             </div>
           </div>
           <div class="cat-rank-bar-bg">
@@ -740,4 +771,164 @@
           container.appendChild(cell);
         });
       }
+
+      /* ---------- Export Offline Analytics PNG Summary Card ---------- */
+      function exportAnalyticsSummaryImage() {
+        const { startStr, endStr } = getDateRangeFilter(
+          State.analyticsPeriod,
+          State.analyticsStartDate,
+          State.analyticsEndDate,
+        );
+        const filtered = (State.transactions || []).filter(
+          (t) => t && t.date >= startStr && t.date <= endStr && t.type !== "transfer",
+        );
+
+        let totalInc = 0;
+        let totalExp = 0;
+        const catTotals = {};
+        filtered.forEach((t) => {
+          const amt = Number(t.amount) || 0;
+          if (t.type === "income") {
+            totalInc += amt;
+          } else if (t.type === "expense") {
+            totalExp += amt;
+            catTotals[t.categoryId] = (catTotals[t.categoryId] || 0) + amt;
+          }
+        });
+        const net = totalInc - totalExp;
+        const sortedCats = Object.entries(catTotals)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6);
+
+        const cTheme =
+          typeof getChartThemeColors === "function"
+            ? getChartThemeColors()
+            : { bgCard: "#ffffff", textPrimary: "#0f172a", textMuted: "#64748b", primary: "#10b981", borderCard: "#e2e8f0" };
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 760;
+        canvas.height = 920;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // Background
+        ctx.fillStyle = cTheme.bgCard || "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Header banner
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, 160);
+        grad.addColorStop(0, cTheme.primary || "#0f766e");
+        grad.addColorStop(1, "#0b4f4a");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, 152);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 30px system-ui, -apple-system, sans-serif";
+        ctx.fillText("FinMaster Pro · Báo cáo Tài chính", 40, 62);
+
+        const periodText =
+          document.getElementById("analyticsPeriodRangeDisplay")?.textContent ||
+          `${startStr} → ${endStr}`;
+        ctx.font = "600 18px system-ui, -apple-system, sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.fillText(`Kỳ báo cáo: ${periodText} · Xuất ngày ${getTodayString()}`, 40, 102);
+
+        // KPI Summary boxes
+        const drawBox = (x, y, w, h, label, value, color) => {
+          ctx.fillStyle = "rgba(128,128,128,0.08)";
+          ctx.strokeStyle = cTheme.borderCard || "rgba(128,128,128,0.18)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = cTheme.textMuted || "#64748b";
+          ctx.font = "700 16px system-ui, -apple-system, sans-serif";
+          ctx.fillText(label, x + 18, y + 36);
+
+          ctx.fillStyle = color;
+          ctx.font = "800 24px system-ui, -apple-system, sans-serif";
+          ctx.fillText(value, x + 18, y + 76);
+        };
+
+        drawBox(40, 180, 214, 102, "THU NHẬP", "+" + formatVND(totalInc), "#10B981");
+        drawBox(272, 180, 214, 102, "CHI TIÊU", "-" + formatVND(totalExp), "#EF4444");
+        drawBox(
+          504,
+          180,
+          216,
+          102,
+          "DÒNG TIỀN RÒNG",
+          (net >= 0 ? "+" : "") + formatVND(net),
+          net >= 0 ? cTheme.primary || "#0f766e" : "#EF4444",
+        );
+
+        // Top categories section
+        ctx.fillStyle = cTheme.textPrimary || "#0f172a";
+        ctx.font = "800 22px system-ui, -apple-system, sans-serif";
+        ctx.fillText("Cơ cấu chi tiêu nổi bật", 40, 338);
+
+        let rowY = 376;
+        if (sortedCats.length === 0) {
+          ctx.fillStyle = cTheme.textMuted || "#64748b";
+          ctx.font = "600 17px system-ui, -apple-system, sans-serif";
+          ctx.fillText("Chưa có dữ liệu chi tiêu trong kỳ này.", 40, rowY + 20);
+        } else {
+          sortedCats.forEach(([catId, amt]) => {
+            const cat = (State.categories || []).find((c) => c.id === catId) || {
+              name: "Khác",
+              color: cTheme.primary || "#2DA87B",
+            };
+            const ratio = totalExp > 0 ? amt / totalExp : 0;
+            const pct = (ratio * 100).toFixed(1);
+
+            ctx.fillStyle = cTheme.textPrimary || "#0f172a";
+            ctx.font = "700 18px system-ui, -apple-system, sans-serif";
+            ctx.fillText(cat.name, 40, rowY);
+
+            const amtLabel = `${formatVND(amt)} (${pct}%)`;
+            const tw = ctx.measureText(amtLabel).width;
+            ctx.fillText(amtLabel, 720 - tw, rowY);
+
+            ctx.fillStyle = "rgba(128,128,128,0.16)";
+            ctx.beginPath();
+            ctx.roundRect(40, rowY + 12, 680, 12, 6);
+            ctx.fill();
+
+            ctx.fillStyle = cat.color || cTheme.primary || "#2DA87B";
+            ctx.beginPath();
+            ctx.roundRect(40, rowY + 12, Math.max(12, 680 * ratio), 12, 6);
+            ctx.fill();
+
+            rowY += 72;
+          });
+        }
+
+        // Footer
+        ctx.fillStyle = cTheme.textMuted || "#64748b";
+        ctx.font = "600 14px system-ui, -apple-system, sans-serif";
+        ctx.fillText(
+          `FinMaster Pro · 100% Offline Privacy · ${filtered.length} giao dịch được tổng hợp`,
+          40,
+          878,
+        );
+
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `FinMaster_BaoCao_${getTodayString()}.png`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            URL.revokeObjectURL(url);
+            a.remove();
+          }, 500);
+          if (typeof triggerHaptic === "function") triggerHaptic("success");
+          showToast("Đã xuất ảnh PNG báo cáo tài chính!");
+        }, "image/png");
+      }
+      window.exportAnalyticsSummaryImage = exportAnalyticsSummaryImage;
 

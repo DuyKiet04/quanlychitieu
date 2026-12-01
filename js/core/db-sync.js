@@ -175,12 +175,14 @@
         // Apply Dark Mode Setting
         if (State.settings.dark_mode) {
           document.documentElement.setAttribute("data-theme", "dark");
+          try { localStorage.setItem("finmaster_dark_mode", "1"); } catch {}
           const sw = document.getElementById("darkModeSwitch");
           if (sw) sw.checked = true;
           document.getElementById("themeIcon")?.setAttribute("data-lucide", "sun");
           document.getElementById("headerThemeIcon")?.setAttribute("data-lucide", "sun");
         } else {
           document.documentElement.removeAttribute("data-theme");
+          try { localStorage.setItem("finmaster_dark_mode", "0"); } catch {}
           const sw = document.getElementById("darkModeSwitch");
           if (sw) sw.checked = false;
           document.getElementById("themeIcon")?.setAttribute("data-lucide", "moon");
@@ -261,15 +263,35 @@
         }
 
         applyUserProfileSettings();
+        if (typeof updatePinLockUI === "function") updatePinLockUI();
+        if (typeof updateNotificationSettingsUI === "function") updateNotificationSettingsUI();
+        if (typeof renderQuickTemplatesStrip === "function") renderQuickTemplatesStrip();
         renderBottomNavigationTabs();
         renderBottomNavCustomizer();
 
         populateWalletOptions();
         await checkAndProcessRecurringTransactions();
         renderAllScreens();
+        if (typeof refreshNotificationsCenter === "function") refreshNotificationsCenter(false);
+        saveLocalAutoSnapshot();
         if (typeof refreshIcons === "function") refreshIcons(document.body);
         else lucide.createIcons();
         window.FinMasterMotion?.syncLiquidNavPill?.(true);
-        if (typeof hideAppSkeleton === "function") hideAppSkeleton(420);
+        if (typeof hideAppSkeleton === "function") hideAppSkeleton(680);
       }
+
+      function saveLocalAutoSnapshot() {
+        try {
+          const snapshot = {
+            savedAt: Date.now(),
+            wallets: State.wallets || [],
+            categories: State.categories || [],
+            recentTransactions: (State.transactions || []).slice(0, 80),
+            recurring: State.recurring || [],
+            savingsGoals: State.savingsGoals || [],
+          };
+          localStorage.setItem("finmaster_auto_snapshot", JSON.stringify(snapshot));
+        } catch {}
+      }
+      window.saveLocalAutoSnapshot = saveLocalAutoSnapshot;
 

@@ -286,7 +286,7 @@
           <div class="editorial-card" style="text-align: center; padding: 28px 16px; color: var(--text-secondary);">
             <i data-lucide="tag" style="width: 28px; height: 28px; margin: 0 auto 8px; opacity: 0.5;"></i>
             <div style="font-size: 0.82rem; font-weight: 700;">Không tìm thấy danh mục nào</div>
-            <button type="button" onclick="openCreateCategoryModal()" style="margin-top: 10px; padding: 6px 14px; border-radius: 99px; background: var(--primary); color: #fff; border: none; font-size: 0.74rem; font-weight: 700; cursor: pointer;">+ Thêm danh mục</button>
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openCreateCategoryModal()" style="margin-top: 10px;">+ Thêm danh mục</button>
           </div>
         `;
           lucide.createIcons();
@@ -605,18 +605,58 @@
           wallets: State.wallets,
           recurring: State.recurring,
           categoryBudgets: State.categoryBudgets,
+          journals: State.journals || [],
+          savingsGoals: State.savingsGoals || [],
         };
 
-        const blob = new Blob([JSON.stringify(backupData, null, 2)], {
+        let outputPayload = backupData;
+        let isEncryptedFile = false;
+
+        if (State.settings?.encrypt_backup) {
+          if (
+            typeof promptBackupPasswordModal !== "function" ||
+            typeof encryptBackupPayload !== "function"
+          ) {
+            showToast("Tính năng mã hóa AES-256 yêu cầu HTTPS hoặc localhost", true);
+            return;
+          }
+          const pwd = await promptBackupPasswordModal({
+            title: "Mã hóa sao lưu AES-256",
+            description: "Đặt mật khẩu bảo vệ tệp JSON (quên mật khẩu sẽ không khôi phục được).",
+            confirmText: "Mã hóa & Tải về",
+          });
+          if (!pwd) return;
+          try {
+            outputPayload = await encryptBackupPayload(backupData, pwd);
+            isEncryptedFile = true;
+          } catch (err) {
+            console.error(err);
+            showToast("Không thể mã hóa dữ liệu (kiểm tra HTTPS/Secure Context)", true);
+            return;
+          }
+        }
+
+        const blob = new Blob([JSON.stringify(outputPayload, null, 2)], {
           type: "application/json",
         });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `FinMaster_Backup_${getTodayString()}.json`;
+        a.download = `${isEncryptedFile ? "FinMaster_Encrypted" : "FinMaster_Backup"}_${getTodayString()}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast("Đã tải xuống tệp sao lưu JSON!");
+
+        const nowTs = Date.now();
+        State.settings.last_backup_at = nowTs;
+        await DB.put("settings", { key: "last_backup_at", value: nowTs });
+        if (typeof refreshNotificationsCenter === "function") {
+          refreshNotificationsCenter(false);
+        }
+        showToast(
+          isEncryptedFile
+            ? "Đã mã hóa AES-256 & tải xuống tệp sao lưu!"
+            : "Đã tải xuống tệp sao lưu JSON!",
+        );
       }
 
       async function restoreFromJSONFile(file) {
@@ -624,8 +664,30 @@
         const reader = new FileReader();
         reader.onload = async (e) => {
           try {
-            const data = JSON.parse(e.target.result);
-            if (!data.transactions || !Array.isArray(data.transactions)) {
+            let data = JSON.parse(e.target.result);
+            if (data && data.fmEncrypted && data.cipher) {
+              if (
+                typeof promptBackupPasswordModal !== "function" ||
+                typeof decryptBackupPayload !== "function"
+              ) {
+                showToast("Trình duyệt không hỗ trợ giải mã AES-256 tại đây", true);
+                return;
+              }
+              const pwd = await promptBackupPasswordModal({
+                title: "Giải mã tệp sao lưu",
+                description: "Tệp này được bảo vệ bằng AES-256. Nhập mật khẩu để mở khóa.",
+                confirmText: "Giải mã",
+              });
+              if (!pwd) return;
+              try {
+                data = await decryptBackupPayload(data, pwd);
+              } catch {
+                showToast("Mật khẩu giải mã không chính xác!", true);
+                return;
+              }
+            }
+
+            if (!data || !data.transactions || !Array.isArray(data.transactions)) {
               throw new Error("Cấu trúc tệp không hợp lệ!");
             }
 
@@ -638,6 +700,8 @@
                 await DB.clear("wallets");
                 await DB.clear("recurring");
                 await DB.clear("category_budgets");
+                await DB.clear("journals");
+                await DB.clear("savings_goals");
 
                 for (const tx of data.transactions)
                   await DB.put("transactions", tx);
@@ -647,6 +711,18 @@
                   await DB.put("wallets", w);
                 for (const r of data.recurring || [])
                   await DB.put("recurring", r);
+                if (data.categoryBudgets && typeof data.categoryBudgets === "object") {
+                  for (const [catId, amt] of Object.entries(data.categoryBudgets)) {
+                    await DB.put("category_budgets", {
+                      categoryId: catId,
+                      amount: Number(amt) || 0,
+                    });
+                  }
+                }
+                for (const j of data.journals || [])
+                  await DB.put("journals", j);
+                for (const g of data.savingsGoals || [])
+                  await DB.put("savings_goals", g);
                 if (data.settings) {
                   for (const [k, v] of Object.entries(data.settings)) {
                     await DB.put("settings", { key: k, value: v });

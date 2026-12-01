@@ -193,10 +193,43 @@
           `Còn ${daysLeft} ngày`;
         const safePill = document.getElementById("budgetSafeDailyPill");
         if (safePill) {
-          const safeDaily = remaining > 0 ? Math.round(remaining / Math.max(1, daysLeft + 1)) : 0;
-          if (remaining > 0) {
+          const pad2 = (n) => String(n).padStart(2, "0");
+          const todayStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+          const monthEndStr = thisMonthEnd;
+          let upcomingFixedExp = 0;
+          if (Array.isArray(State.recurring)) {
+            State.recurring.forEach((r) => {
+              if (!r || r.active === false || r.type !== "expense") return;
+              const dayOfMonth =
+                Number(r.dayOfMonth) ||
+                (r.startDate ? parseInt(String(r.startDate).split("-")[2], 10) : 1) ||
+                1;
+              const baseDate = r.lastExecutedDate || r.startDate || todayStr;
+              const nextDue =
+                typeof calculateNextMonthlyDate === "function"
+                  ? calculateNextMonthlyDate(baseDate, dayOfMonth)
+                  : baseDate;
+              if (nextDue > todayStr && nextDue <= monthEndStr) {
+                upcomingFixedExp += Number(r.amount) || 0;
+              }
+            });
+          }
+          const disposableRemaining = remaining - upcomingFixedExp;
+          const safeDaily =
+            disposableRemaining > 0
+              ? Math.round(disposableRemaining / Math.max(1, daysLeft + 1))
+              : 0;
+          if (disposableRemaining > 0) {
             safePill.style.display = "inline-flex";
             safePill.textContent = `~${typeof formatShortVND === "function" ? formatShortVND(safeDaily) : formatVND(safeDaily)}/ng`;
+            safePill.title =
+              upcomingFixedExp > 0
+                ? `Hạn mức an toàn mỗi ngày (đã trừ ${formatVND(upcomingFixedExp)} khoản định kỳ sắp tới)`
+                : "Mức chi an toàn mỗi ngày còn lại trong tháng";
+          } else if (remaining > 0 && upcomingFixedExp > 0) {
+            safePill.style.display = "inline-flex";
+            safePill.textContent = "Chờ định kỳ";
+            safePill.title = `Còn ${formatVND(upcomingFixedExp)} khoản định kỳ sắp tới tháng này`;
           } else {
             safePill.style.display = "none";
           }

@@ -190,33 +190,16 @@
             <button
               type="button"
               id="cancelBudgetCreateBtn"
-              style="
-                flex: 1;
-                height: 42px;
-                border-radius: var(--radius-full);
-                background: var(--bg-card-subtle);
-                border: 1px solid var(--border-card);
-                font-weight: 700;
-                cursor: pointer;
-                font-size: 0.82rem;
-              "
+              class="btn-cta-secondary"
+              style="flex: 1; height: 42px; font-size: 0.82rem"
             >
               Hủy
             </button>
             <button
               type="button"
               id="saveBudgetCreateBtn"
-              style="
-                flex: 1;
-                height: 42px;
-                border-radius: var(--radius-full);
-                background: var(--primary);
-                color: #fff;
-                border: none;
-                font-weight: 700;
-                cursor: pointer;
-                font-size: 0.82rem;
-              "
+              class="btn-cta-primary"
+              style="flex: 1; height: 42px; font-size: 0.82rem"
             >
               Lưu ngân sách
             </button>
@@ -423,15 +406,13 @@
 
           <!-- Tùy chọn nâng cao: Thuộc công việc / Đi làm & Kích hoạt -->
           <div
+            class="surface-inset-box"
             style="
               display: flex;
               flex-direction: column;
               gap: 10px;
               margin-top: 8px;
               padding: 10px 12px;
-              background: var(--bg-card-subtle);
-              border-radius: var(--radius-sm);
-              border: 1px solid var(--border-card);
             "
           >
             <div
@@ -497,33 +478,16 @@
             <button
               type="button"
               id="cancelRecurringFormBtn"
-              style="
-                flex: 1;
-                height: 42px;
-                border-radius: var(--radius-full);
-                background: var(--bg-card-subtle);
-                border: 1px solid var(--border-card);
-                font-weight: 700;
-                cursor: pointer;
-                font-size: 0.82rem;
-              "
+              class="btn-cta-secondary"
+              style="flex: 1; height: 42px; font-size: 0.82rem"
             >
               Hủy
             </button>
             <button
               type="button"
               id="saveRecurringFormBtn"
-              style="
-                flex: 1;
-                height: 42px;
-                border-radius: var(--radius-full);
-                background: var(--primary);
-                color: #fff;
-                border: none;
-                font-weight: 700;
-                cursor: pointer;
-                font-size: 0.82rem;
-              "
+              class="btn-cta-primary"
+              style="flex: 1; height: 42px; font-size: 0.82rem"
             >
               Lưu định kỳ
             </button>
@@ -660,14 +624,12 @@
             </div>
 
             <div
+              class="surface-inset-box"
               style="
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 padding: 10px 12px;
-                background: var(--bg-card-subtle);
-                border-radius: var(--radius-sm);
-                border: 1px solid var(--border-card);
                 margin-bottom: 14px;
               "
             >
@@ -691,17 +653,8 @@
             <button
               type="submit"
               id="saveWalletFormBtn"
-              style="
-                width: 100%;
-                height: 42px;
-                border-radius: var(--radius-full);
-                background: var(--primary);
-                color: #fff;
-                border: none;
-                font-weight: 800;
-                font-size: 0.86rem;
-                cursor: pointer;
-              "
+              class="btn-cta-primary"
+              style="width: 100%; height: 42px; font-size: 0.86rem"
             >
               Lưu ví
             </button>
@@ -748,16 +701,8 @@
             </div>
             <button
               id="openCreateCategoryModalBtn"
-              style="
-                padding: 5px 12px;
-                border-radius: var(--radius-full);
-                background: var(--primary);
-                color: #fff;
-                border: none;
-                font-size: 0.72rem;
-                font-weight: 700;
-                cursor: pointer;
-              "
+              class="btn-cta-primary btn-cta-sm"
+            >
             >
               + Thêm
             </button>
@@ -852,7 +797,7 @@
             <div class="smart-cat-icon-row" id="smartCatIconRow"></div>
             <div class="smart-cat-color-row" id="smartCatColorRow" style="margin-top: 4px"></div>
 
-            <button type="button" class="btn-primary" style="width: 100%; margin-top: 9px; height: 32px; padding: 0; font-size: 0.76rem; font-weight: 700; border-radius: 9px" onclick="executeCustomCreateCategoryAndSave()">
+            <button type="button" class="btn-primary" style="width: 100%; margin-top: 9px; height: 32px; padding: 0; font-size: 0.76rem; font-weight: 700" onclick="executeCustomCreateCategoryAndSave()">
               Tạo danh mục & Ghi
             </button>
           </div>
@@ -938,6 +883,7 @@
             <!-- Categorized Icon Grid -->
             <div
               id="catIconPicker"
+              class="surface-inset-box"
               style="
                 display: grid;
                 grid-template-columns: repeat(6, 1fr);
@@ -945,26 +891,13 @@
                 max-height: 180px;
                 overflow-y: auto;
                 padding: 4px;
-                border: 1px solid var(--border-card);
-                border-radius: var(--radius-sm);
-                background: var(--bg-card-subtle);
               "
             ></div>
           </div>
           <button
             id="saveCatBtn"
-            style="
-              width: 100%;
-              height: 42px;
-              border-radius: var(--radius-full);
-              background: var(--primary);
-              color: #fff;
-              border: none;
-              font-weight: 700;
-              font-size: 0.86rem;
-              margin-top: 12px;
-              cursor: pointer;
-            "
+            class="btn-cta-primary"
+            style="width: 100%; height: 42px; font-size: 0.86rem; margin-top: 12px"
           >
             Lưu danh mục
           </button>
@@ -1102,30 +1035,15 @@
         <div style="display: flex; gap: 10px">
           <button
             id="dialogCancelBtn"
-            style="
-              flex: 1;
-              height: 42px;
-              border-radius: var(--radius-full);
-              background: var(--bg-card-subtle);
-              border: 1px solid var(--border-card);
-              font-weight: 700;
-              cursor: pointer;
-            "
+            class="btn-cta-secondary"
+            style="flex: 1; height: 42px"
           >
             Hủy
           </button>
           <button
             id="dialogConfirmBtn"
-            style="
-              flex: 1;
-              height: 42px;
-              border-radius: var(--radius-full);
-              background: var(--expense);
-              color: #fff;
-              border: none;
-              font-weight: 700;
-              cursor: pointer;
-            "
+            class="btn-cta-danger"
+            style="flex: 1; height: 42px"
           >
             Đồng ý
           </button>
@@ -1273,19 +1191,8 @@
             <!-- Nút lưu -->
             <button
               type="submit"
-              style="
-                width: 100%;
-                height: 46px;
-                border-radius: var(--radius-full);
-                background: var(--primary);
-                color: #fff;
-                border: none;
-                font-weight: 800;
-                font-size: 0.92rem;
-                cursor: pointer;
-                margin-top: 10px;
-                box-shadow: 0 4px 14px rgba(14, 56, 52, 0.25);
-              "
+              class="btn-cta-primary"
+              style="width: 100%; height: 46px; font-size: 0.92rem; margin-top: 10px"
             >
               Lưu hồ sơ
             </button>

@@ -633,94 +633,24 @@
 
             <!-- Compact Quick Amount Chips -->
             <div class="step3-chip-bar">
-              <button
-                class="chip-btn"
-                data-add="50000"
-                style="
-                  padding: 4px 10px;
-                  border-radius: var(--radius-full);
-                  border: 1px solid var(--border-card);
-                  background: var(--bg-card-subtle);
-                  font-size: 0.72rem;
-                  font-weight: 700;
-                  cursor: pointer;
-                "
-              >
+              <button class="chip-btn wizard-quick-chip" data-add="50000">
                 +50k
               </button>
-              <button
-                class="chip-btn"
-                data-add="100000"
-                style="
-                  padding: 4px 10px;
-                  border-radius: var(--radius-full);
-                  border: 1px solid var(--border-card);
-                  background: var(--bg-card-subtle);
-                  font-size: 0.72rem;
-                  font-weight: 700;
-                  cursor: pointer;
-                "
-              >
+              <button class="chip-btn wizard-quick-chip" data-add="100000">
                 +100k
               </button>
-              <button
-                class="chip-btn"
-                data-add="500000"
-                style="
-                  padding: 4px 10px;
-                  border-radius: var(--radius-full);
-                  border: 1px solid var(--border-card);
-                  background: var(--bg-card-subtle);
-                  font-size: 0.72rem;
-                  font-weight: 700;
-                  cursor: pointer;
-                "
-              >
+              <button class="chip-btn wizard-quick-chip" data-add="500000">
                 +500k
               </button>
-              <button
-                class="chip-btn"
-                data-add="1000000"
-                style="
-                  padding: 4px 10px;
-                  border-radius: var(--radius-full);
-                  border: 1px solid var(--border-card);
-                  background: var(--bg-card-subtle);
-                  font-size: 0.72rem;
-                  font-weight: 700;
-                  cursor: pointer;
-                "
-              >
+              <button class="chip-btn wizard-quick-chip" data-add="1000000">
                 +1Tr
               </button>
-              <button
-                class="chip-btn"
-                data-add="5000000"
-                style="
-                  padding: 4px 10px;
-                  border-radius: var(--radius-full);
-                  border: 1px solid var(--border-card);
-                  background: var(--bg-card-subtle);
-                  font-size: 0.72rem;
-                  font-weight: 700;
-                  cursor: pointer;
-                "
-              >
+              <button class="chip-btn wizard-quick-chip" data-add="5000000">
                 +5Tr
               </button>
               <button
-                class="chip-btn"
+                class="chip-btn wizard-quick-chip wizard-quick-chip-danger"
                 id="chipClearAmount"
-                style="
-                  padding: 4px 9px;
-                  border-radius: var(--radius-full);
-                  border: 1px solid var(--border-card);
-                  background: var(--expense-bg);
-                  color: var(--expense);
-                  font-size: 0.72rem;
-                  font-weight: 700;
-                  cursor: pointer;
-                "
               >
                 Xóa
               </button>
@@ -1145,13 +1075,12 @@
             <!-- Mini Receipt Indicator -->
             <div
               id="step3ReceiptMiniRow"
+              class="surface-inset-box wizard-receipt-mini"
               style="
                 flex: 1;
                 min-width: 0;
                 padding: 6px 10px;
-                border-radius: var(--radius-sm);
-                background: var(--bg-card-subtle);
-                border: 1px dashed var(--border-card);
+                border-style: dashed;
                 display: flex;
                 align-items: center;
                 justify-content: space-between;

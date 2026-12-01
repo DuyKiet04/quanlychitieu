@@ -1,98 +1,95 @@
     <!-- Sidebar Navigation Drawer Overlay -->
     <div class="app-sidebar-overlay" id="appSidebarOverlay">
       <aside class="app-sidebar" id="appSidebar">
-        <!-- Theme-Synced Sidebar Header + Hero Balance -->
+        <!-- Theme-Synced Sidebar Wave Header + Floating Balance Card -->
         <div class="sidebar-header-sync">
-          <div class="sidebar-header" style="padding: 0 0 10px 0; border-bottom: none; background: transparent;">
-            <div class="header-user" onclick="closeSidebar(); switchActiveScreen('settings');" style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
-              <div
-                class="header-avatar"
-                id="sidebarUserAvatar"
-                style="
-                  width: 34px;
-                  height: 34px;
-                  font-size: 0.8rem;
-                "
-              >
-                FM
-              </div>
-              <div class="header-meta">
-                <h2
-                  id="sidebarHeaderGreeting"
-                  style="font-size: 0.86rem; font-weight: 800; color: #ffffff; margin: 0; line-height: 1.25;"
-                >
-                  FinMaster
-                </h2>
-                <p
-                  id="sidebarHeaderCurrentDate"
-                  style="font-size: 0.65rem; color: rgba(255, 255, 255, 0.78); margin: 0; line-height: 1.2;"
-                >
-                  Thứ ..., ...
-                </p>
-              </div>
-            </div>
-            <button
-              class="sidebar-close-btn"
-              id="closeSidebarBtn"
-              title="Đóng menu"
-              aria-label="Đóng menu"
-              style="background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.22); color: #ffffff;"
-            >
-              <i data-lucide="x" style="width: 17px; height: 17px"></i>
-            </button>
+          <div class="sidebar-wave-hero" aria-hidden="true">
+            <div class="wave-layer wave-layer-back"></div>
+            <div class="wave-layer wave-layer-front"></div>
           </div>
 
-          <!-- User Quick Balance Glance (Frosted Glass Synced Card) -->
-          <div
-            style="
-              padding: 10px 12px;
-              background: rgba(255, 255, 255, 0.12);
-              border: 1px solid rgba(255, 255, 255, 0.18);
-              backdrop-filter: blur(12px);
-              -webkit-backdrop-filter: blur(12px);
-              border-radius: 14px;
-              color: #ffffff;
-            "
-          >
-            <div
-              style="
-                font-size: 0.64rem;
-                font-weight: 800;
-                color: rgba(255, 255, 255, 0.78);
-                text-transform: uppercase;
-                letter-spacing: 0.04em;
-                display: flex;
-                align-items: center;
-                gap: 4px;
-              "
-            >
-              <i data-lucide="wallet" style="width: 11px; height: 11px"></i> Tài sản
+          <div style="position: relative; z-index: 2;">
+            <div class="sidebar-header" style="padding: 0 0 10px 0; border-bottom: none; background: transparent; box-shadow: none;">
+              <div class="header-user" onclick="closeSidebar(); switchActiveScreen('settings');" style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                <div
+                  class="header-avatar"
+                  id="sidebarUserAvatar"
+                  style="
+                    width: 34px;
+                    height: 34px;
+                    font-size: 0.8rem;
+                  "
+                >
+                  FM
+                </div>
+                <div class="header-meta">
+                  <h2
+                    id="sidebarHeaderGreeting"
+                    style="font-size: 0.86rem; font-weight: 800; margin: 0; line-height: 1.25;"
+                  >
+                    FinMaster
+                  </h2>
+                  <p
+                    id="sidebarHeaderCurrentDate"
+                    style="font-size: 0.65rem; opacity: 0.84; margin: 0; line-height: 1.2;"
+                  >
+                    Thứ ..., ...
+                  </p>
+                </div>
+              </div>
+              <button
+                class="sidebar-close-btn"
+                id="closeSidebarBtn"
+                title="Đóng menu"
+                aria-label="Đóng menu"
+              >
+                <i data-lucide="x" style="width: 17px; height: 17px"></i>
+              </button>
             </div>
-            <div
-              class="privacy-sensitive"
-              style="
-                font-size: 1.22rem;
-                font-weight: 900;
-                letter-spacing: -0.02em;
-                font-variant-numeric: tabular-nums;
-                margin-top: 2px;
-              "
-              id="sidebarUserBalance"
-            >
-              0 ₫
-            </div>
-            <div
-              style="
-                font-size: 0.62rem;
-                color: rgba(255, 255, 255, 0.82);
-                margin-top: 2px;
-                display: flex;
-                align-items: center;
-                gap: 4px;
-              "
-            >
-              <i data-lucide="shield-check" style="width: 11px; height: 11px"></i>
-              Thiết bị an toàn
+
+            <!-- User Quick Balance Glance (Floating Card Overlapping Sidebar Wave Crest) -->
+            <div class="sidebar-glance-card">
+              <div
+                style="
+                  font-size: 0.64rem;
+                  font-weight: 800;
+                  color: var(--text-secondary);
+                  text-transform: uppercase;
+                  letter-spacing: 0.04em;
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <i data-lucide="wallet" style="width: 11px; height: 11px; color: var(--primary);"></i> Tài sản
+              </div>
+              <div
+                class="privacy-sensitive"
+                style="
+                  font-size: 1.22rem;
+                  font-weight: 900;
+                  letter-spacing: -0.02em;
+                  font-variant-numeric: tabular-nums;
+                  color: var(--text-primary);
+                  margin-top: 2px;
+                "
+                id="sidebarUserBalance"
+              >
+                0 ₫
+              </div>
+              <div
+                style="
+                  font-size: 0.62rem;
+                  color: var(--text-secondary);
+                  margin-top: 2px;
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <i data-lucide="shield-check" style="width: 11px; height: 11px; color: var(--income);"></i>
+                Thiết bị an toàn
+              </div>
             </div>
           </div>
         </div>

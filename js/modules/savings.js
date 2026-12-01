@@ -136,7 +136,7 @@
             </span>
           </div>
 
-          <div class="savings-progress-track" style="height: 8px; background: var(--bg-card-subtle); border-radius: 99px; overflow: hidden; margin-bottom: 6px;">
+          <div class="savings-progress-track" style="height: 8px; overflow: hidden; margin-bottom: 6px;">
             <div class="savings-progress-fill" style="width: ${pct}%; height: 100%; background: ${pct >= 100 ? "var(--income)" : "linear-gradient(90deg, #F472B6, #DB2777)"}; border-radius: 99px; transition: width 0.4s var(--ease-spring);"></div>
           </div>
 
@@ -146,7 +146,7 @@
           </div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 8px;">
-            <button type="button" onclick="event.stopPropagation(); openDepositSavingsModal('${goal.id}')" style="height: 32px; padding: 0 14px; border-radius: var(--radius-full); background: var(--income); color: #fff; border: none; font-size: 0.74rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(40, 167, 107, 0.25);">
+            <button type="button" class="btn-cta-primary btn-cta-sm btn-income-accent" onclick="event.stopPropagation(); openDepositSavingsModal('${goal.id}')" style="height: 32px; padding: 0 14px; font-size: 0.74rem; display: inline-flex; align-items: center; gap: 4px;">
               <i data-lucide="plus" style="width: 13px; height: 13px;"></i> Nạp tiền
             </button>
             <div style="font-size: 0.65rem; color: var(--text-muted); display: flex; align-items: center; gap: 3px;">

@@ -80,10 +80,10 @@
           cardsContainer.innerHTML = "";
           if (State.wallets.length === 0) {
             cardsContainer.innerHTML = `
-            <div style="text-align: center; padding: 32px 16px; background: var(--bg-card-subtle); border-radius: var(--radius-md); border: 1px dashed var(--border-card);">
+            <div class="editorial-card" style="text-align: center; padding: 32px 16px;">
               <div style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">Chưa có ví tài khoản nào</div>
               <div style="font-size: 0.78rem; color: var(--text-secondary); max-width: 260px; margin: 0 auto 14px;">Bấm nút + ở thanh điều hướng để thêm ví tiền mặt hoặc tài khoản ngân hàng.</div>
-              <button onclick="openAddWalletModal()" style="padding: 8px 18px; border-radius: var(--radius-full); background: var(--primary); color: #fff; border: none; font-size: 0.8rem; font-weight: 700; cursor: pointer;">+ Thêm ví mới</button>
+              <button class="btn-cta-primary btn-cta-sm" onclick="openAddWalletModal()">+ Thêm ví mới</button>
             </div>
           `;
           } else {
@@ -124,7 +124,7 @@
 
           if (transfers.length === 0) {
             transferHistoryContainer.innerHTML =
-              '<div style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; padding: 18px 0; background: var(--bg-card-subtle); border-radius: var(--radius-md); border: 1px dashed var(--border-card);">Chưa có lịch sử chuyển tiền giữa các ví.</div>';
+              '<div class="surface-inset-box" style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; padding: 18px 0; border-style: dashed;">Chưa có lịch sử chuyển tiền giữa các ví.</div>';
           } else {
             transfers.forEach((tx) => {
               transferHistoryContainer.appendChild(

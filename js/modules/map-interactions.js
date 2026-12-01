@@ -699,6 +699,8 @@ function renderAllScreens() {
   if (State.activeTab === "budgets") renderBudgetsScreen();
   if (State.activeTab === "categories") renderCategoriesScreen();
   if (State.activeTab === "recurring") renderRecurringScreen();
+  if (typeof refreshNotificationsCenter === "function") refreshNotificationsCenter(true);
+  if (typeof saveLocalAutoSnapshot === "function") saveLocalAutoSnapshot();
 }
 
 // Window exports

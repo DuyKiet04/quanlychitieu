@@ -3,6 +3,9 @@
  ========================================================================== */
 window.addEventListener("DOMContentLoaded", async () => {
   initSplashScreen();
+  if (typeof document !== "undefined") {
+    document.body.classList.add("is-overview-screen");
+  }
   if (typeof loadAppPartials === "function") {
     await loadAppPartials();
   }
@@ -13,6 +16,12 @@ window.addEventListener("DOMContentLoaded", async () => {
   initEventListeners();
   await seedDefaultData();
   await loadAllDataFromIndexedDB();
+  if (typeof refreshNotificationsCenter === "function") {
+    refreshNotificationsCenter(false);
+  }
+  if (navigator.storage && typeof navigator.storage.persist === "function") {
+    navigator.storage.persist().catch(() => {});
+  }
   initServiceWorker();
 });
 

@@ -90,22 +90,22 @@
         </div>
 
         <div style="display: flex; gap: 7px;">
-          <button id="copyTxInfoBtn" type="button" style="width: 42px; height: 42px; border-radius: var(--radius-full); background: var(--bg-card-subtle); border: 1px solid var(--border-card); color: var(--text-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;" title="Sao chép thông tin">
+          <button id="copyTxInfoBtn" type="button" class="btn-cta-secondary btn-icon-action" title="Sao chép thông tin">
             <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
           </button>
           ${
             !isTransfer
               ? `
-            <button id="duplicateTxBtn" type="button" style="width: 42px; height: 42px; border-radius: var(--radius-full); background: var(--primary-glow); border: 1px solid var(--border-card); color: var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;" title="Nhân bản giao dịch">
+            <button id="duplicateTxBtn" type="button" class="btn-cta-secondary btn-icon-action" style="background: var(--primary-glow); color: var(--primary);" title="Nhân bản giao dịch">
               <i data-lucide="copy-plus" style="width: 16px; height: 16px;"></i>
             </button>
-            <button id="editTxBtn" style="flex: 1; height: 42px; border-radius: var(--radius-full); background: var(--primary); color: #fff; border: none; font-weight: 700; cursor: pointer; font-size: 0.8rem;">
+            <button id="editTxBtn" class="btn-cta-primary" style="flex: 1; height: 42px; font-size: 0.8rem;">
               Chỉnh sửa
             </button>
           `
               : ""
           }
-          <button id="deleteTxBtn" style="flex: 1; height: 42px; border-radius: var(--radius-full); background: var(--expense-bg); color: var(--expense); border: none; font-weight: 700; cursor: pointer; font-size: 0.8rem;">
+          <button id="deleteTxBtn" class="btn-cta-danger-soft" style="flex: 1; height: 42px; font-size: 0.8rem;">
             Xóa
           </button>
         </div>

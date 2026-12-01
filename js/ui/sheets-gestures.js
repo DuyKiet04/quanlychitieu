@@ -743,7 +743,7 @@
             safeHaptic("success");
           } catch (_) {}
           if (typeof window.hideAppSkeleton === "function") {
-            window.hideAppSkeleton(260);
+            window.hideAppSkeleton(480);
           }
           setTimeout(() => {
             indicator.classList.remove("refreshing");

@@ -401,11 +401,11 @@
       .app-skeleton-overlay {
         position: absolute;
         inset: 0;
-        z-index: 36;
+        z-index: 38;
         background: var(--bg-body);
-        padding: 6px 12px 98px;
+        padding: 10px 12px 98px;
         overflow: hidden;
-        transition: opacity 0.24s ease, visibility 0.24s ease;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
       }
 
       .app-skeleton-overlay.is-hidden {

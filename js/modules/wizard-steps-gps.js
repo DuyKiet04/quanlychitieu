@@ -115,8 +115,8 @@
           // Kích hoạt định vị GPS ngầm để chuẩn bị sẵn địa chỉ
           detectCurrentLocation();
 
-          // Mở thẳng Composer Bước 3 để ghi cực nhanh (Camera dùng nút Ảnh khi cần)
-          goToWizardStep(3);
+          // Mở thẳng Composer Bước 3 (hoặc Bước 1 Camera nếu chọn Quét hóa đơn)
+          goToWizardStep(defaults.step || 3);
         }
 
         resetSwipeSlider();
