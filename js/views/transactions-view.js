@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: TRANSACTIONS LEDGER SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["transactions"] = () => `        <!-- ======================================================================
            TAB: SỔ GIAO DỊCH CHUYÊN BIỆT (TIMELINE & SWIPE ACTIONS)
            ====================================================================== -->
         <section class="screen-view" id="screen-transactions">
@@ -155,3 +160,4 @@
           <div id="transactionsTimelineContainer"></div>
         </section>
 
+`;

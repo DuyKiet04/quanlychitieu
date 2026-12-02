@@ -1,4 +1,9 @@
-<!-- MODAL: BỘ LỌC & SẮP XẾP SỔ GIAO DỊCH CHUYÊN SÂU -->
+/* ==========================================================================
+   FINMASTER SPA VIEW: SPOTLIGHT SEARCH, LOCK, NOTIFICATIONS & EXTRA MODALS
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮP XẾP SỔ GIAO DỊCH CHUYÊN SÂU -->
 <div class="modal-overlay" id="txFilterModal">
   <div class="bottom-sheet" style="max-height: 92vh; display: flex; flex-direction: column">
     <div class="sheet-handle-bar"></div>
@@ -890,4 +895,4 @@
       </button>
     </div>
   </div>
-</div>
+</div>`;

@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: ANALYTICS & FINANCIAL HEALTH SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["analytics"] = () => `        <!-- ======================================================================
            TAB 3: PHÂN TÍCH & BÁO CÁO (LUXURY EXECUTIVE REPORT)
            ====================================================================== -->
         <section class="screen-view" id="screen-analytics">
@@ -738,3 +743,4 @@
           </div>
         </section>
 
+`;

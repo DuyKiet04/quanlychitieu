@@ -1,4 +1,9 @@
-    <!-- Sidebar Navigation Drawer Overlay -->
+/* ==========================================================================
+   FINMASTER SPA VIEW: SIDEBAR DRAWER & WAVE HEADER
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["sidebar"] = () => `    <!-- Sidebar Navigation Drawer Overlay -->
     <div class="app-sidebar-overlay" id="appSidebarOverlay">
       <aside class="app-sidebar" id="appSidebar">
         <!-- Theme-Synced Sidebar Wave Header + Floating Balance Card -->
@@ -380,3 +385,4 @@
       </aside>
     </div>
 
+`;

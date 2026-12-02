@@ -1,4 +1,9 @@
-    <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: 3-STEP TRANSACTION COMPOSER WIZARD
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["wizard"] = () => `    <!-- ======================================================================
        FULL-SCREEN 4-STEP TRANSACTION WIZARD OVERLAY
        ====================================================================== -->
     <div class="wizard-overlay" id="txWizardOverlay">
@@ -1381,3 +1386,4 @@
       </div>
     </div>
 
+`;

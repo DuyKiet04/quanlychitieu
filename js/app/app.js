@@ -6,7 +6,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (typeof document !== "undefined") {
     document.body.classList.add("is-overview-screen");
   }
-  if (typeof loadAppPartials === "function") {
+  if (typeof mountSpaViews === "function") {
+    mountSpaViews();
+  } else if (typeof loadAppPartials === "function") {
     await loadAppPartials();
   }
   if (window.FinMasterMotion && typeof window.FinMasterMotion.init === "function") {

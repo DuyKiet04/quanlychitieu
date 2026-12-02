@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: BUDGETS & CATEGORIES SCREENS
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["budgets-categories"] = () => `        <!-- ======================================================================
            TAB: QUẢN LÝ NGÂN SÁCH TOÀN DIỆN (FULL-SCREEN BUDGET HUB)
            ====================================================================== -->
         <section class="screen-view" id="screen-budgets">
@@ -327,3 +332,4 @@
           ></div>
         </section>
 
+`;

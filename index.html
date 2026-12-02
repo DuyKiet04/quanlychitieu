@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="css/ui-styles-extra.css" />
     <link rel="stylesheet" href="css/ui-tokens-sync.css" />
     <link rel="stylesheet" href="css/ui-nav-styles.css" />
-    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style");if(s)document.documentElement.setAttribute("data-ui-style",s);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style");if(s)document.documentElement.setAttribute("data-ui-style",s);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
   </head>
 
     <body>
@@ -226,7 +226,7 @@
     <!-- Toast Notification Container -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <div data-partial="partials/sidebar.html" style="display:none" aria-hidden="true"></div>
+    <div data-spa-view="sidebar" hidden></div>
     <!-- App Viewport -->
     <div class="app-viewport">
       <!-- iOS Sticky Glass Header with 3-Line Hamburger Menu Button -->
@@ -385,18 +385,18 @@
 
         <div class="header-color-spill" aria-hidden="true"></div>
         <div class="main-body-sheet">
-          <div data-partial="partials/screen-overview.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-wallets.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-transactions.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-analytics.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-calendar-work.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-settings.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-nav-customizer.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-budgets-categories.html" style="display:none" aria-hidden="true"></div>
-          <div data-partial="partials/screen-recurring-journal-savings.html" style="display:none" aria-hidden="true"></div>
+          <div data-spa-view="dashboard" hidden></div>
+          <div data-spa-view="wallets" hidden></div>
+          <div data-spa-view="transactions" hidden></div>
+          <div data-spa-view="analytics" hidden></div>
+          <div data-spa-view="calendar-work" hidden></div>
+          <div data-spa-view="settings" hidden></div>
+          <div data-spa-view="nav-customizer" hidden></div>
+          <div data-spa-view="budgets-categories" hidden></div>
+          <div data-spa-view="recurring-journal-savings" hidden></div>
         </div><!-- /.main-body-sheet -->
 
-        <div data-partial="partials/screen-map.html" style="display:none" aria-hidden="true"></div>
+        <div data-spa-view="map" hidden></div>
               </main>
 
       <!-- iOS 26 Liquid Glass Floating Pill Navigation -->
@@ -555,11 +555,11 @@
       </nav>
     </div>
 
-    <!-- Partial Overlays, Wizard & Modals (Mounted on Startup) -->
-    <div data-partial="partials/wizard.html" style="display:none" aria-hidden="true"></div>
-    <div data-partial="partials/modals-core.html" style="display:none" aria-hidden="true"></div>
-    <div data-partial="partials/modals-date-filters.html" style="display:none" aria-hidden="true"></div>
-    <div data-partial="partials/modals-tx-extras.html" style="display:none" aria-hidden="true"></div>
+    <!-- SPA Overlays, Wizard & Modals Mount Anchors -->
+    <div data-spa-view="wizard" hidden></div>
+    <div data-spa-view="modals-core" hidden></div>
+    <div data-spa-view="modals-date-filters" hidden></div>
+    <div data-spa-view="modals-tx-extras" hidden></div>
     <!-- Self-Hosted Offline Vendor Libraries (Loaded non-blocking after Skeleton paints) -->
     <script src="vendor/anime.min.js"></script>
     <script src="vendor/lucide.min.js"></script>
@@ -611,9 +611,26 @@
     <script src="js/ui/sheets-gestures.js"></script>
     <script src="js/ui/liquid-nav.js"></script>
 
-    <!-- 5. App Lifecycle, Routing & Bootstrap -->
+    <!-- 5. SPA UI Views (Presentation Templates separated cleanly from logic) -->
+    <script src="js/views/sidebar-view.js"></script>
+    <script src="js/views/dashboard-view.js"></script>
+    <script src="js/views/wallets-view.js"></script>
+    <script src="js/views/transactions-view.js"></script>
+    <script src="js/views/analytics-view.js"></script>
+    <script src="js/views/calendar-work-view.js"></script>
+    <script src="js/views/settings-view.js"></script>
+    <script src="js/views/nav-customizer-view.js"></script>
+    <script src="js/views/budgets-categories-view.js"></script>
+    <script src="js/views/recurring-journal-savings-view.js"></script>
+    <script src="js/views/map-view.js"></script>
+    <script src="js/views/wizard-view.js"></script>
+    <script src="js/views/modals-core-view.js"></script>
+    <script src="js/views/modals-date-filters-view.js"></script>
+    <script src="js/views/modals-tx-extras-view.js"></script>
+
+    <!-- 6. App Lifecycle, Routing & Bootstrap -->
     <script src="js/core/db-sync.js"></script>
-    <script src="js/app/partials-loader.js"></script>
+    <script src="js/app/spa-views.js"></script>
     <script src="js/app/navigation.js"></script>
     <script src="js/app/events-subscreens.js"></script>
     <script src="js/app/events-map.js"></script>

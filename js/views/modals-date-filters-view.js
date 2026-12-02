@@ -1,4 +1,9 @@
-    <!-- MODAL: TÙY CHỌN KHOẢNG THỜI GIAN PHÂN TÍCH TÀI CHÍNH -->
+/* ==========================================================================
+   FINMASTER SPA VIEW: DATE & TRANSACTION FILTER MODALS
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["modals-date-filters"] = () => `    <!-- MODAL: TÙY CHỌN KHOẢNG THỜI GIAN PHÂN TÍCH TÀI CHÍNH -->
     <div class="modal-overlay" id="overviewDateFilterModal">
       <div class="bottom-sheet" style="max-height: 90vh">
         <div class="sheet-handle-bar"></div>
@@ -1100,3 +1105,4 @@
       </div>
     </div>
 
+`;

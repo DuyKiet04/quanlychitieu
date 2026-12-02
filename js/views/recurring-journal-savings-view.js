@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: RECURRING, JOURNAL & SAVINGS GOALS SCREENS
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- ======================================================================
            TAB: GIAO DỊCH ĐỊNH KỲ TOÀN MÀN HÌNH (FULL-SCREEN RECURRING HUB)
            ====================================================================== -->
         <section class="screen-view" id="screen-recurring">
@@ -393,3 +398,4 @@
             "
           ></div>
         </section>
+`;

@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: BOTTOM NAVIGATION CUSTOMIZER SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["nav-customizer"] = () => `        <!-- ======================================================================
            SUB-SCREEN: TÙY BIẾN THANH ĐIỀU HƯỚNG (SLIDE IN FROM RIGHT TO LEFT)
            ====================================================================== -->
         <section class="screen-view" id="screen-nav-customizer">
@@ -131,3 +136,4 @@
           </div>
         </section>
 
+`;

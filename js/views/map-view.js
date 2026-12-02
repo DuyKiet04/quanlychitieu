@@ -1,4 +1,9 @@
-<!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: SPENDING GPS MAP SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["map"] = () => `<!-- ======================================================================
            TAB: BẢN ĐỒ CHI TIÊU THÔNG MINH (GOOGLE MAPS MOBILE UI)
            ====================================================================== -->
         <section class="screen-view" id="screen-map">
@@ -231,3 +236,4 @@
             </div>
           </div>
         </div>
+`;

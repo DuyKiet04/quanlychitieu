@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: FINANCIAL CALENDAR & WORK SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["calendar-work"] = () => `        <!-- ======================================================================
            TAB: LỊCH TÀI CHÍNH (FINANCIAL CALENDAR)
            ====================================================================== -->
         <section class="screen-view" id="screen-calendar">
@@ -269,3 +274,4 @@
           </div>
         </section>
 
+`;

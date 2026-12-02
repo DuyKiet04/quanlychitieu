@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: OVERVIEW DASHBOARD SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["dashboard"] = () => `        <!-- ======================================================================
            TAB 1: TỔNG QUAN (MODERN REFERENCE EDITORIAL LAYOUT)
            ====================================================================== -->
         <section class="screen-view active" id="screen-overview">
@@ -299,3 +304,4 @@
           <div id="overviewRecentList"></div>
         </section>
 
+`;

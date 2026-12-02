@@ -696,9 +696,26 @@ html[data-ui-style="dashboard-editorial"] .floating-nav-bar {
   width: 100% !important;
   max-width: 440px !important;
   height: auto !important;
-  min-height: calc(58px + var(--safe-bottom)) !important;
-  padding: 0 5px var(--safe-bottom) 5px !important;
+  min-height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 0 5px env(safe-area-inset-bottom, 0px) 5px !important;
   border-radius: 0 !important;
+}
+
+html[data-ui-style="minimalist"] .nav-center-action-btn,
+html[data-ui-style="flat"] .nav-center-action-btn,
+html[data-ui-style="material3"] .nav-center-action-btn,
+html[data-ui-style="fluent"] .nav-center-action-btn,
+html[data-ui-style="dashboard-editorial"] .nav-center-action-btn {
+  top: 30px !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+html[data-ui-style="minimalist"] .nav-center-action-btn:active,
+html[data-ui-style="flat"] .nav-center-action-btn:active,
+html[data-ui-style="material3"] .nav-center-action-btn:active,
+html[data-ui-style="fluent"] .nav-center-action-btn:active,
+html[data-ui-style="dashboard-editorial"] .nav-center-action-btn:active {
+  transform: translate(-50%, -50%) scale(0.86) rotate(32deg) !important;
 }
 
 @media (max-width: 480px) {
@@ -721,7 +738,7 @@ html[data-ui-style="dashboard-editorial"] .floating-nav-bar::after {
   left: 0;
   right: 0;
   top: 100%;
-  height: 64px;
+  height: 88px;
   background: inherit;
   pointer-events: none;
   z-index: -1;

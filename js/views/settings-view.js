@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: SETTINGS, THEMES, SECURITY & BACKUP SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["settings"] = () => `        <!-- ======================================================================
            TAB 4: PROFILE & CÀI ĐẶT (NATIVE PROFILE & SETTINGS UI)
            ====================================================================== -->
         <section class="screen-view" id="screen-settings">
@@ -1710,3 +1715,4 @@
           </div>
         </section>
 
+`;

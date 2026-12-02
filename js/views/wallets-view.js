@@ -1,4 +1,9 @@
-        <!-- ======================================================================
+/* ==========================================================================
+   FINMASTER SPA VIEW: WALLETS MANAGEMENT SCREEN
+   UI Layer cleanly separated from logic modules
+   ========================================================================== */
+window.FinMasterViews = window.FinMasterViews || {};
+window.FinMasterViews["wallets"] = () => `        <!-- ======================================================================
            TAB 2: VÍ TÀI KHOẢN CHUYÊN BIỆT (WALLETS MANAGEMENT)
            ====================================================================== -->
         <section class="screen-view" id="screen-wallets">
@@ -129,3 +134,4 @@
           <div id="walletsTransferHistoryList"></div>
         </section>
 
+`;
