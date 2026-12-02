@@ -109,6 +109,9 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
                 <span class="cal-legend-badge-sample"></span> Chi nhiều
               </span>
               <span class="cal-legend-item">
+                <span class="cal-legend-dot recurring"></span> Định kỳ
+              </span>
+              <span class="cal-legend-item">
                 <span class="cal-legend-ring-sample"></span> Hôm nay
               </span>
             </div>
@@ -182,7 +185,10 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
           <div class="work-flow-card theme-hero-sync">
             <div class="work-flow-top">
               <span class="work-flow-tag">Tài chính đi làm</span>
-              <span class="work-flow-pct" id="workBurnRateBadge">Đã tiêu 0%</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                <span class="work-flow-pct" id="workMarginBadge">Biên ròng --</span>
+                <span class="work-flow-pct" id="workBurnRateBadge">Đã tiêu 0%</span>
+              </div>
             </div>
             <div class="work-metrics-trio">
               <div class="work-metric-item">
@@ -196,7 +202,7 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
               </div>
               <div class="work-metric-div"></div>
               <div class="work-metric-item">
-                <span class="lbl">Còn lại</span>
+                <span class="lbl">Lãi ròng Đi làm</span>
                 <span class="val" id="workNetBalance" style="color: #ffffff">0 ₫</span>
               </div>
             </div>

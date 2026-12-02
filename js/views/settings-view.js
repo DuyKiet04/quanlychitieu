@@ -1044,6 +1044,35 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
               </label>
             </div>
 
+            <!-- Sensitive Tab Lock (Mở nhanh Tổng quan, Khóa Tab Nhạy Cảm) -->
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Khóa riêng tab nhạy cảm
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Mở app vào thẳng Tổng quan; chỉ hỏi PIN khi vào Ví, Sổ GD, Báo cáo
+                </div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="sensitiveTabLockSwitch"
+                  onchange="toggleSensitiveTabLockSetting(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
             <!-- Âm thanh hệ thống (Web Audio API) -->
             <div
               style="
@@ -1474,6 +1503,34 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
               ></i>
             </div>
 
+            <!-- Native iOS Share Sheet Backup -->
+            <div
+              class="settings-row"
+              id="shareBackupIosBtn"
+              onclick="shareEncryptedBackupViaOS()"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Chia sẻ sao lưu (iOS Share Sheet)
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Gửi qua AirDrop, iCloud Drive hoặc Tệp (.finmaster)
+                </div>
+              </div>
+              <i
+                data-lucide="share"
+                style="width: 16px; height: 16px; color: var(--mint)"
+              ></i>
+            </div>
+
             <!-- Restore JSON -->
             <div
               class="settings-row"
@@ -1534,18 +1591,47 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
               ></i>
             </div>
 
-            <!-- Storage Status -->
+            <!-- Bank SMS / CSV Bulk Import -->
+            <div
+              class="settings-row"
+              id="settingBankImportRow"
+              onclick="openBankImportModal()"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Nhập SMS Ngân hàng / CSV
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Phân tích &amp; nhập giao dịch hàng loạt offline
+                </div>
+              </div>
+              <i
+                data-lucide="file-down"
+                style="width: 16px; height: 16px; color: var(--primary)"
+              ></i>
+            </div>
+
+            <!-- Storage Status & Cleanup -->
             <div
               style="
                 padding: 12px 14px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: 8px;
               "
             >
-              <div>
+              <div style="min-width: 0; flex: 1">
                 <div style="font-size: 0.84rem; font-weight: 700">
-                  Bộ nhớ máy
+                  Bộ nhớ máy &amp; Ảnh hóa đơn
                 </div>
                 <div
                   style="font-size: 0.65rem; color: var(--text-secondary)"
@@ -1554,10 +1640,22 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   Đang tính toán...
                 </div>
               </div>
-              <i
-                data-lucide="hard-drive"
-                style="width: 16px; height: 16px; color: var(--text-secondary)"
-              ></i>
+              <button
+                type="button"
+                id="cleanupOldReceiptsBtn"
+                onclick="cleanupOldReceiptImages()"
+                class="btn-cta-secondary"
+                style="
+                  height: 30px;
+                  padding: 0 10px;
+                  font-size: 0.68rem;
+                  flex-shrink: 0;
+                  white-space: nowrap;
+                "
+              >
+                <i data-lucide="sparkles" style="width: 12px; height: 12px; color: var(--primary)"></i>
+                <span>Dọn ảnh &gt;6T</span>
+              </button>
             </div>
           </div>
 

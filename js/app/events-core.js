@@ -163,7 +163,7 @@
                 return;
               }
               const isFromWork = State.activeTab === "work";
-              openTransactionWizard(null, false, { isWork: isFromWork });
+              openTransactionWizard(null, true, { step: 1, isWork: isFromWork });
             });
           }
 
@@ -176,9 +176,9 @@
                 triggerHaptic("medium");
                 const isFromWork = State.activeTab === "work";
                 if (action === "expense") {
-                  openTransactionWizard(null, false, { type: "expense", isWork: isFromWork });
+                  openTransactionWizard(null, true, { step: 1, type: "expense", isWork: isFromWork });
                 } else if (action === "income") {
-                  openTransactionWizard(null, false, { type: "income", isWork: isFromWork });
+                  openTransactionWizard(null, true, { step: 1, type: "income", isWork: isFromWork });
                 } else if (action === "transfer") {
                   if (typeof openTransferModal === "function") openTransferModal();
                 } else if (action === "scan") {
@@ -315,12 +315,22 @@
         document
           .getElementById("closeBudgetCreateModalBtn")
           ?.addEventListener("click", closeCreateBudgetModal);
-        document
-          .getElementById("cancelBudgetCreateBtn")
-          ?.addEventListener("click", closeCreateBudgetModal);
-        document
-          .getElementById("saveBudgetCreateBtn")
-          ?.addEventListener("click", saveBudgetFromModal);
+        if (typeof attachDualSlideAction === "function") {
+          attachDualSlideAction("swipeBudgetCreateDual", {
+            leftLabel: "Hủy",
+            leftConfirmText: "Thả để hủy",
+            rightLabel: "Lưu ngân sách",
+            rightConfirmText: "Thả để lưu...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof closeCreateBudgetModal === "function") closeCreateBudgetModal();
+            },
+            onRight: () => {
+              if (typeof saveBudgetFromModal === "function") return saveBudgetFromModal();
+            },
+          });
+        }
         document
           .getElementById("budgetCreateModal")
           ?.addEventListener("click", (e) => {
@@ -596,13 +606,47 @@
             heading.textContent = q ? `Kết quả (${matches.length})` : "Giao dịch gần đây";
           }
 
+          const calcVal =
+            typeof evaluateInlineMathQuery === "function"
+              ? evaluateInlineMathQuery(query)
+              : null;
+          const calcHtml =
+            calcVal !== null
+              ? `
+                <div class="spotlight-calc-card" id="spotlightCalcResultCard">
+                  <div>
+                    <div style="font-size:0.64rem;font-weight:700;color:var(--text-secondary);">Máy tính nhanh</div>
+                    <div style="font-size:1.15rem;font-weight:800;color:var(--primary)">= ${formatVND(calcVal)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="spotlight-calc-btn expense" data-calc-type="expense">-Chi</button>
+                    <button type="button" class="spotlight-calc-btn income" data-calc-type="income">+Thu</button>
+                  </div>
+                </div>`
+              : "";
+
+          const bindSpotlightCalcBtns = () => {
+            if (!calcHtml) return;
+            container.querySelectorAll(".spotlight-calc-btn").forEach((b) => {
+              b.addEventListener("click", () => {
+                closeModalSmooth("globalSearchModal");
+                if (typeof openTransactionWizard === "function") {
+                  openTransactionWizard(null, false, { step: 3, type: b.dataset.calcType || "expense" });
+                  State.wizardAmountRaw = String(Math.abs(calcVal));
+                  if (typeof updateWizardAmountDisplay === "function") updateWizardAmountDisplay();
+                }
+              });
+            });
+          };
+
           if (matches.length === 0) {
-            container.innerHTML =
+            container.innerHTML = calcHtml ||
               '<div style="text-align:center;padding:16px;font-size:0.74rem;color:var(--text-muted);">Không tìm thấy giao dịch phù hợp</div>';
+            bindSpotlightCalcBtns();
             return;
           }
 
-          container.innerHTML = matches
+          container.innerHTML = calcHtml + matches
             .map((tx) => {
               const cat = catMap.get(tx.categoryId) || { name: "Khác", icon: "tag", color: "#2db892" };
               const isInc = tx.type === "income";
@@ -626,6 +670,7 @@
               `;
             })
             .join("");
+          bindSpotlightCalcBtns();
 
           container.querySelectorAll("[data-stx-id]").forEach((row) => {
             row.addEventListener("click", () => {

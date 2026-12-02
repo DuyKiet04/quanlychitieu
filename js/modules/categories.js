@@ -520,6 +520,8 @@
           "Xóa danh mục",
           `Bạn có chắc chắn muốn xóa danh mục "${catName}" không?`,
           async () => {
+            const catBackup = cat ? { ...cat } : null;
+            const prevBudget = State.categoryBudgets[catId];
             await DB.delete("categories", catId);
             State.categories = State.categories.filter((c) => c.id !== catId);
             if (State.categoryBudgets[catId]) {
@@ -530,7 +532,19 @@
             renderCategoriesScreen();
             renderBudgetsScreen();
             renderWizardCategoryGrid();
-            showToast("Đã xóa danh mục!");
+            showToast(`Đã xóa danh mục "${catName}"`, false, catBackup ? async () => {
+              await DB.put("categories", catBackup);
+              State.categories.push(catBackup);
+              if (prevBudget > 0) {
+                State.categoryBudgets[catId] = prevBudget;
+                await DB.put("category_budgets", { categoryId: catId, amount: prevBudget });
+              }
+              renderCategoryManagerList();
+              renderCategoriesScreen();
+              renderBudgetsScreen();
+              renderWizardCategoryGrid();
+              showToast(`Đã khôi phục danh mục "${catName}"!`);
+            } : null);
           },
         );
       };
@@ -595,7 +609,7 @@
       }
 
       /* Backup, Restore & CSV UTF-8 Export */
-      async function backupAllDataJSON() {
+      async function backupAllDataJSON(preferNativeShare = false) {
         const backupData = {
           version: DB_VERSION,
           exportedAt: new Date().toISOString(),
@@ -623,7 +637,7 @@
           const pwd = await promptBackupPasswordModal({
             title: "Mã hóa sao lưu AES-256",
             description: "Đặt mật khẩu bảo vệ tệp JSON (quên mật khẩu sẽ không khôi phục được).",
-            confirmText: "Mã hóa & Tải về",
+            confirmText: preferNativeShare ? "Mã hóa & Chia sẻ" : "Mã hóa & Tải về",
           });
           if (!pwd) return;
           try {
@@ -636,15 +650,37 @@
           }
         }
 
-        const blob = new Blob([JSON.stringify(outputPayload, null, 2)], {
-          type: "application/json",
-        });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${isEncryptedFile ? "FinMaster_Encrypted" : "FinMaster_Backup"}_${getTodayString()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
+        const jsonStr = JSON.stringify(outputPayload, null, 2);
+        const fileName = `${isEncryptedFile ? "FinMaster_Encrypted" : "FinMaster_Backup"}_${getTodayString()}${isEncryptedFile ? ".finmaster.json" : ".json"}`;
+        const blob = new Blob([jsonStr], { type: "application/json" });
+
+        let sharedViaOS = false;
+        if (preferNativeShare && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+          try {
+            const shareFile = typeof File !== "undefined"
+              ? new File([blob], fileName, { type: "application/json" })
+              : null;
+            if (shareFile && (!navigator.canShare || navigator.canShare({ files: [shareFile] }))) {
+              await navigator.share({
+                files: [shareFile],
+                title: "Sao lưu dữ liệu FinMaster",
+                text: isEncryptedFile ? "Bản sao lưu mã hóa AES-256 từ FinMaster" : "Bản sao lưu JSON từ FinMaster",
+              });
+              sharedViaOS = true;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        if (!sharedViaOS) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          a.click();
+          URL.revokeObjectURL(url);
+        }
 
         const nowTs = Date.now();
         State.settings.last_backup_at = nowTs;
@@ -653,11 +689,15 @@
           refreshNotificationsCenter(false);
         }
         showToast(
-          isEncryptedFile
-            ? "Đã mã hóa AES-256 & tải xuống tệp sao lưu!"
-            : "Đã tải xuống tệp sao lưu JSON!",
+          sharedViaOS
+            ? "Đã chia sẻ tệp sao lưu thành công!"
+            : (isEncryptedFile
+                ? "Đã mã hóa AES-256 & tải xuống tệp sao lưu!"
+                : "Đã tải xuống tệp sao lưu JSON!"),
         );
       }
+
+      window.shareEncryptedBackupViaOS = () => backupAllDataJSON(true);
 
       async function restoreFromJSONFile(file) {
         if (!file) return;
@@ -691,48 +731,79 @@
               throw new Error("Cấu trúc tệp không hợp lệ!");
             }
 
-            showConfirmDialog(
-              "Khôi phục dữ liệu",
-              "Toàn bộ dữ liệu hiện tại sẽ được thay thế bằng dữ liệu từ tệp sao lưu. Bạn có muốn tiếp tục?",
-              async () => {
-                await DB.clear("transactions");
-                await DB.clear("categories");
-                await DB.clear("wallets");
-                await DB.clear("recurring");
-                await DB.clear("category_budgets");
-                await DB.clear("journals");
-                await DB.clear("savings_goals");
+            const applyOverwriteRestore = async () => {
+              await DB.clear("transactions");
+              await DB.clear("categories");
+              await DB.clear("wallets");
+              await DB.clear("recurring");
+              await DB.clear("category_budgets");
+              await DB.clear("journals");
+              await DB.clear("savings_goals");
 
-                for (const tx of data.transactions)
-                  await DB.put("transactions", tx);
-                for (const c of data.categories || DEFAULT_CATEGORIES)
-                  await DB.put("categories", c);
-                for (const w of data.wallets || DEFAULT_WALLETS)
-                  await DB.put("wallets", w);
-                for (const r of data.recurring || [])
-                  await DB.put("recurring", r);
-                if (data.categoryBudgets && typeof data.categoryBudgets === "object") {
-                  for (const [catId, amt] of Object.entries(data.categoryBudgets)) {
-                    await DB.put("category_budgets", {
-                      categoryId: catId,
-                      amount: Number(amt) || 0,
-                    });
-                  }
+              for (const tx of data.transactions)
+                await DB.put("transactions", tx);
+              for (const c of data.categories || DEFAULT_CATEGORIES)
+                await DB.put("categories", c);
+              for (const w of data.wallets || DEFAULT_WALLETS)
+                await DB.put("wallets", w);
+              for (const r of data.recurring || [])
+                await DB.put("recurring", r);
+              if (data.categoryBudgets && typeof data.categoryBudgets === "object") {
+                for (const [catId, amt] of Object.entries(data.categoryBudgets)) {
+                  await DB.put("category_budgets", {
+                    categoryId: catId,
+                    amount: Number(amt) || 0,
+                  });
                 }
-                for (const j of data.journals || [])
-                  await DB.put("journals", j);
-                for (const g of data.savingsGoals || [])
-                  await DB.put("savings_goals", g);
-                if (data.settings) {
-                  for (const [k, v] of Object.entries(data.settings)) {
-                    await DB.put("settings", { key: k, value: v });
-                  }
+              }
+              for (const j of data.journals || [])
+                await DB.put("journals", j);
+              for (const g of data.savingsGoals || [])
+                await DB.put("savings_goals", g);
+              if (data.settings) {
+                for (const [k, v] of Object.entries(data.settings)) {
+                  await DB.put("settings", { key: k, value: v });
                 }
+              }
 
-                await loadAllDataFromIndexedDB();
-                showToast("Khôi phục dữ liệu thành công!");
-              },
-            );
+              await loadAllDataFromIndexedDB();
+              showToast("Khôi phục dữ liệu thành công!");
+            };
+
+            const restoreModal = document.getElementById("backupRestoreModeModal");
+            if (restoreModal && typeof attachDualSlideAction === "function" && typeof mergeBackupDataIntoIndexedDB === "function") {
+              const summaryEl = document.getElementById("restoreModeSummaryText");
+              if (summaryEl) summaryEl.textContent = `Tệp chứa ${data.transactions.length} giao dịch · Chọn chế độ nhập`;
+              if (typeof openModalSmooth === "function") openModalSmooth(restoreModal);
+              else restoreModal.classList.add("active");
+              attachDualSlideAction("swipeRestoreModeDual", {
+                leftLabel: "Gộp thông minh",
+                leftConfirmText: "Đang gộp dữ liệu thiếu...",
+                rightLabel: "Ghi đè tất cả",
+                rightConfirmText: "Đang thay thế toàn bộ...",
+                leftTone: "primary",
+                rightTone: "danger",
+                onLeft: async () => {
+                  const res = await mergeBackupDataIntoIndexedDB(data);
+                  if (typeof closeModalSmooth === "function") closeModalSmooth(restoreModal);
+                  else restoreModal.classList.remove("active");
+                  await loadAllDataFromIndexedDB();
+                  showToast(`✓ Đã gộp thêm ${res.addedTxs} giao dịch còn thiếu!`);
+                },
+                onRight: async () => {
+                  if (typeof closeModalSmooth === "function") closeModalSmooth(restoreModal);
+                  else restoreModal.classList.remove("active");
+                  await applyOverwriteRestore();
+                },
+              });
+              if (typeof refreshIcons === "function") refreshIcons(restoreModal);
+            } else {
+              showConfirmDialog(
+                "Khôi phục dữ liệu",
+                "Toàn bộ dữ liệu hiện tại sẽ được thay thế bằng dữ liệu từ tệp sao lưu. Bạn có muốn tiếp tục?",
+                applyOverwriteRestore,
+              );
+            }
           } catch (err) {
             console.error(err);
             showToast("Tệp sao lưu không hợp lệ hoặc bị lỗi!", true);
@@ -778,20 +849,75 @@
         showToast("Đã xuất báo cáo CSV thành công!");
       }
 
+      function getOldReceiptsSummary(monthsAgo = 6) {
+        const cutoff = new Date();
+        cutoff.setMonth(cutoff.getMonth() - monthsAgo);
+        const pad2 = (n) => String(n).padStart(2, "0");
+        const cutoffStr = `${cutoff.getFullYear()}-${pad2(cutoff.getMonth() + 1)}-${pad2(cutoff.getDate())}`;
+
+        let totalReceipts = 0;
+        let totalReceiptBytes = 0;
+        const oldTxs = [];
+        let oldBytes = 0;
+
+        (State.transactions || []).forEach((t) => {
+          if (t && t.receipt) {
+            const bytes = Math.round(String(t.receipt).length * 0.75);
+            totalReceipts += 1;
+            totalReceiptBytes += bytes;
+            if (t.date && t.date < cutoffStr) {
+              oldTxs.push(t);
+              oldBytes += bytes;
+            }
+          }
+        });
+        return { totalReceipts, totalReceiptBytes, oldTxs, oldBytes, cutoffStr };
+      }
+
       async function updateStorageStatus() {
         const text = document.getElementById("dbStorageStatusText");
+        if (!text) return;
+        const summary = getOldReceiptsSummary(6);
+        const receiptMb = (summary.totalReceiptBytes / (1024 * 1024)).toFixed(2);
+        const cleanBtnSpan = document.querySelector("#cleanupOldReceiptsBtn span");
+        if (cleanBtnSpan) {
+          cleanBtnSpan.textContent = summary.oldTxs.length > 0
+            ? `Dọn ${summary.oldTxs.length} ảnh cũ`
+            : "Đã gọn";
+        }
         if (navigator.storage && navigator.storage.estimate) {
           try {
             const est = await navigator.storage.estimate();
-            const usedMB = (est.usage / (1024 * 1024)).toFixed(2);
-            text.textContent = `Đang sử dụng ~${usedMB} MB IndexedDB`;
-          } catch {
-            text.textContent = `${State.transactions.length} giao dịch được lưu an toàn`;
-          }
-        } else {
-          text.textContent = `${State.transactions.length} giao dịch được lưu an toàn`;
+            const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
+            text.textContent = `~${usedMB} MB DB · ${summary.totalReceipts} ảnh (~${receiptMb} MB)${summary.oldTxs.length ? ` · ${summary.oldTxs.length} ảnh >6T` : ""}`;
+            return;
+          } catch {}
         }
+        text.textContent = `${State.transactions.length} GD · ${summary.totalReceipts} ảnh (~${receiptMb} MB)`;
       }
+
+      window.cleanupOldReceiptImages = () => {
+        const { oldTxs, oldBytes } = getOldReceiptsSummary(6);
+        if (oldTxs.length === 0) {
+          showToast("Tuyệt vời! Không có ảnh hóa đơn nào cũ hơn 6 tháng.");
+          return;
+        }
+        const savedMb = (oldBytes / (1024 * 1024)).toFixed(2);
+        showConfirmDialog(
+          "Dọn ảnh hóa đơn cũ (>6 tháng)",
+          `Gỡ ${oldTxs.length} ảnh hóa đơn cũ hơn 6 tháng để giải phóng ~${savedMb} MB bộ nhớ máy? (Mọi số tiền, danh mục & ghi chú vẫn giữ nguyên 100%).`,
+          async () => {
+            for (const tx of oldTxs) {
+              tx.receipt = null;
+              await DB.put("transactions", tx);
+            }
+            await updateStorageStatus();
+            if (typeof renderAllScreens === "function") renderAllScreens();
+            if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
+            showToast(`✓ Đã giải phóng ~${savedMb} MB từ ${oldTxs.length} ảnh cũ!`);
+          },
+        );
+      };
 
       /* Danger Zone Reset */
       async function resetAllData() {

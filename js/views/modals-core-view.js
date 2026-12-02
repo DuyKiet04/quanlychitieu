@@ -72,22 +72,19 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
             </div>
           </div>
 
-          <div style="display: flex; gap: 8px; margin-top: 12px">
-            <button
-              id="cancelTransferBtn"
-              class="btn-cta-secondary"
-              style="flex: 1"
-            >
-              Hủy
-            </button>
-            <button
-              id="saveTransferBtn"
-              class="btn-cta-primary"
-              style="flex: 1.5"
-            >
-              <i data-lucide="check" style="width: 15px; height: 15px"></i>
-              Xác nhận
-            </button>
+          <div style="margin-top: 14px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeTransferDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Chuyển ví</span><i data-lucide="arrow-right" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -191,23 +188,19 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
             </div>
           </div>
 
-          <div style="display: flex; gap: 10px; margin-top: 18px">
-            <button
-              type="button"
-              id="cancelBudgetCreateBtn"
-              class="btn-cta-secondary"
-              style="flex: 1; height: 42px; font-size: 0.82rem"
-            >
-              Hủy
-            </button>
-            <button
-              type="button"
-              id="saveBudgetCreateBtn"
-              class="btn-cta-primary"
-              style="flex: 1; height: 42px; font-size: 0.82rem"
-            >
-              Lưu ngân sách
-            </button>
+          <div style="margin-top: 18px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeBudgetCreateDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Lưu ngân sách</span><i data-lucide="arrow-right" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -478,24 +471,20 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
             </div>
           </div>
 
-          <!-- Nút thao tác -->
-          <div style="display: flex; gap: 10px; margin-top: 18px">
-            <button
-              type="button"
-              id="cancelRecurringFormBtn"
-              class="btn-cta-secondary"
-              style="flex: 1; height: 42px; font-size: 0.82rem"
-            >
-              Hủy
-            </button>
-            <button
-              type="button"
-              id="saveRecurringFormBtn"
-              class="btn-cta-primary"
-              style="flex: 1; height: 42px; font-size: 0.82rem"
-            >
-              Lưu định kỳ
-            </button>
+          <!-- Thanh trượt 2 chiều (Hủy / Lưu định kỳ) -->
+          <div style="margin-top: 18px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeRecurringDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Lưu định kỳ</span><i data-lucide="arrow-right" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -584,13 +573,46 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
 
             <div class="form-group">
               <label class="form-label">Loại tài khoản</label>
-              <select class="form-input" id="walletFormType">
+              <select class="form-input" id="walletFormType" onchange="syncWalletTypeExtraFields()">
                 <option value="bank">Ngân hàng</option>
                 <option value="cash">Tiền mặt</option>
                 <option value="ewallet">Ví điện tử</option>
                 <option value="credit">Thẻ tín dụng</option>
                 <option value="savings">Tiết kiệm</option>
+                <option value="asset">Tích sản (Vàng / Ngoại tệ)</option>
               </select>
+            </div>
+
+            <!-- Conditional: Credit Card Limit & Statement Day -->
+            <div id="walletCreditGroup" class="surface-inset-box" style="display: none; padding: 10px 12px; margin-bottom: 12px">
+              <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px">
+                <div>
+                  <label class="form-label" style="font-size: 0.7rem">Hạn mức thẻ (₫)</label>
+                  <input type="text" inputmode="numeric" class="form-input" id="walletCreditLimitInput" placeholder="VD: 30.000.000" style="height: 36px; font-size: 0.8rem" />
+                </div>
+                <div>
+                  <label class="form-label" style="font-size: 0.7rem">Ngày sao kê</label>
+                  <input type="number" min="1" max="31" class="form-input" id="walletStatementDayInput" placeholder="20" style="height: 36px; font-size: 0.8rem" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Conditional: Gold / Currency Asset Valuation -->
+            <div id="walletAssetGroup" class="surface-inset-box" style="display: none; padding: 10px 12px; margin-bottom: 12px">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
+                <div>
+                  <label class="form-label" style="font-size: 0.7rem">Đơn vị (chỉ, USD...)</label>
+                  <input type="text" class="form-input" id="walletAssetUnitInput" placeholder="chỉ" value="chỉ" oninput="recalcWalletAssetValue()" style="height: 36px; font-size: 0.8rem" />
+                </div>
+                <div>
+                  <label class="form-label" style="font-size: 0.7rem">Số lượng</label>
+                  <input type="number" step="0.01" class="form-input" id="walletAssetQtyInput" placeholder="1" oninput="recalcWalletAssetValue()" style="height: 36px; font-size: 0.8rem" />
+                </div>
+              </div>
+              <div>
+                <label class="form-label" style="font-size: 0.7rem">Đơn giá quy đổi (₫ / 1 đơn vị)</label>
+                <input type="text" inputmode="numeric" class="form-input" id="walletAssetRateInput" placeholder="VD: 8.500.000" oninput="recalcWalletAssetValue()" style="height: 36px; font-size: 0.8rem" />
+              </div>
             </div>
 
             <div class="form-group" id="walletFormInitialBalanceGroup">
@@ -655,14 +677,13 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
               </label>
             </div>
 
-            <button
-              type="submit"
-              id="saveWalletFormBtn"
-              class="btn-cta-primary"
-              style="width: 100%; height: 42px; font-size: 0.86rem"
-            >
-              Lưu ví
-            </button>
+            <div class="swipe-container compact" id="swipeWalletFormConfirm" data-no-sheet-drag="true" style="margin-top: 6px">
+              <div class="swipe-track-fill"></div>
+              <div class="swipe-text">Trượt sang phải để lưu ví</div>
+              <div class="swipe-thumb">
+                <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </form>
         </div>
       </div>
@@ -899,13 +920,13 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
               "
             ></div>
           </div>
-          <button
-            id="saveCatBtn"
-            class="btn-cta-primary"
-            style="width: 100%; height: 42px; font-size: 0.86rem; margin-top: 12px"
-          >
-            Lưu danh mục
-          </button>
+          <div class="swipe-container compact" id="swipeCategoryFormConfirm" data-no-sheet-drag="true" style="margin-top: 14px">
+            <div class="swipe-track-fill"></div>
+            <div class="swipe-text">Trượt sang phải để lưu danh mục</div>
+            <div class="swipe-thumb">
+              <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -942,12 +963,19 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
               id="initialBalanceDateInput"
             />
           </div>
-          <div style="display: flex; gap: 8px; margin-top: 14px">
-            <button id="cancelInitialBalanceBtn" class="btn-cta-secondary" style="flex: 1">Hủy</button>
-            <button id="saveInitialBalanceBtn" class="btn-cta-primary" style="flex: 1.5">
-              <i data-lucide="check" style="width: 15px; height: 15px"></i>
-              Lưu số dư
-            </button>
+          <div style="margin-top: 14px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeInitialBalanceDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Lưu số dư</span><i data-lucide="arrow-right" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -985,12 +1013,19 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
               <button type="button" class="quick-chip-btn" data-quick-amt="30000000">30Tr</button>
             </div>
           </div>
-          <div style="display: flex; gap: 8px; margin-top: 14px">
-            <button id="cancelBudgetBtn" class="btn-cta-secondary" style="flex: 1">Hủy</button>
-            <button id="saveBudgetBtn" class="btn-cta-primary" style="flex: 1.5">
-              <i data-lucide="check" style="width: 15px; height: 15px"></i>
-              Lưu hạn mức
-            </button>
+          <div style="margin-top: 14px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeBudgetDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Lưu hạn mức</span><i data-lucide="arrow-right" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1037,21 +1072,17 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
         >
           Bạn có chắc chắn muốn thực hiện hành động này?
         </p>
-        <div style="display: flex; gap: 10px">
-          <button
-            id="dialogCancelBtn"
-            class="btn-cta-secondary"
-            style="flex: 1; height: 42px"
-          >
-            Hủy
-          </button>
-          <button
-            id="dialogConfirmBtn"
-            class="btn-cta-danger"
-            style="flex: 1; height: 42px"
-          >
-            Đồng ý
-          </button>
+        <div class="swipe-container compact dual-swipe-container" id="swipeDialogConfirmDual" data-left-tone="neutral" data-right-tone="danger" data-no-sheet-drag="true">
+          <div class="dual-swipe-fill-left"></div>
+          <div class="dual-swipe-fill-right"></div>
+          <div class="dual-swipe-labels">
+            <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+            <span class="dual-swipe-lbl right"><span data-dual-text>Đồng ý</span><i data-lucide="check" style="width:13px;height:13px"></i></span>
+          </div>
+          <div class="dual-swipe-status"></div>
+          <div class="swipe-thumb dual-swipe-thumb">
+            <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+          </div>
         </div>
       </div>
     </div>
@@ -1193,14 +1224,14 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
               />
             </div>
 
-            <!-- Nút lưu -->
-            <button
-              type="submit"
-              class="btn-cta-primary"
-              style="width: 100%; height: 46px; font-size: 0.92rem; margin-top: 10px"
-            >
-              Lưu hồ sơ
-            </button>
+            <!-- Thanh trượt xác nhận lưu -->
+            <div class="swipe-container compact" id="swipeUserProfileConfirm" data-no-sheet-drag="true" style="margin-top: 12px">
+              <div class="swipe-track-fill"></div>
+              <div class="swipe-text">Trượt sang phải để lưu hồ sơ</div>
+              <div class="swipe-thumb">
+                <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </form>
         </div>
       </div>

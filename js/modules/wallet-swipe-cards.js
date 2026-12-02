@@ -61,7 +61,13 @@
                   ${w.isDefault ? '<span class="tx-badge" style="background: rgba(45,212,191,0.14); color: var(--mint); font-size: 0.62rem; flex-shrink: 0;">Mặc định</span>' : ""}
                 </div>
                 <div style="font-size: 0.68rem; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                  ${currentAvailableBalance > 0 ? `Chiếm ${pctOfTotal}% tài sản` : "Ví hoạt động"}
+                  ${
+                    w.type === "credit" && w.creditLimit > 0
+                      ? `Tín dụng · Còn ${formatVND(Math.max(0, w.creditLimit + bal))} / ${formatVND(w.creditLimit)} · Chốt ng.${w.statementDay || 20}`
+                      : (w.type === "asset" && w.assetQty > 0
+                          ? `Tích sản · ${w.assetQty} ${w.assetUnitName || "đv"} × ${formatVND(w.assetUnitRate || 0)}`
+                          : (currentAvailableBalance > 0 ? `Chiếm ${pctOfTotal}% tài sản` : "Ví hoạt động"))
+                  }
                 </div>
               </div>
             </div>

@@ -51,6 +51,28 @@ window.FinMasterViews["transactions"] = () => `        <!-- ====================
             </button>
             <button
               class="btn-icon-subtle"
+              id="txBulkModeBtn"
+              onclick="toggleTxBulkMode()"
+              title="Chọn nhiều giao dịch (Sửa / Xóa hàng loạt)"
+            >
+              <i
+                data-lucide="check-square"
+                style="width: 15px; height: 15px; color: var(--primary)"
+              ></i>
+            </button>
+            <button
+              class="btn-icon-subtle"
+              id="txOpenBankImportBtn"
+              onclick="openBankImportModal()"
+              title="Nhập SMS Ngân hàng / CSV"
+            >
+              <i
+                data-lucide="file-down"
+                style="width: 15px; height: 15px; color: var(--primary)"
+              ></i>
+            </button>
+            <button
+              class="btn-icon-subtle"
               id="txOpenFilterBtn"
               onclick="openTxFilterModal()"
               title="Bộ lọc & Sắp xếp"
@@ -106,6 +128,14 @@ window.FinMasterViews["transactions"] = () => `        <!-- ====================
             <button
               type="button"
               class="tx-quick-chip"
+              data-qfilter="debt"
+              onclick="setTxQuickChipFilter('debt')"
+            >
+              Cho mượn
+            </button>
+            <button
+              type="button"
+              class="tx-quick-chip"
               data-qfilter="range"
               data-qmax="100000"
               onclick="setTxQuickChipFilter('range', 0, 100000)"
@@ -153,6 +183,28 @@ window.FinMasterViews["transactions"] = () => `        <!-- ====================
             <div class="tx-summary-cell">
               <div class="tx-summary-lbl">Ròng (<span id="txSummaryCount">0</span>)</div>
               <div class="tx-summary-val privacy-sensitive" id="txSummaryNet">0 ₫</div>
+            </div>
+          </div>
+
+          <!-- Active Open IOU / Cho mượn Tracker Banner -->
+          <div id="txDebtSummaryBanner" class="tx-debt-summary-banner" style="display: none"></div>
+
+          <!-- Bulk Multi-Select Actions Bar -->
+          <div id="txBulkToolbar" class="tx-bulk-toolbar" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px">
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span id="txBulkCountText" style="font-size: 0.78rem; font-weight: 800; color: var(--primary)">Đã chọn 0 GD</span>
+                <button type="button" class="tx-bulk-pill-btn" onclick="selectAllVisibleTxs()">Chọn tất cả</button>
+              </div>
+              <button type="button" class="tx-bulk-pill-btn" onclick="toggleTxBulkMode(false)">Xong</button>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+              <select id="txBulkWalletSelect" class="form-input" style="flex: 1; min-width: 100px; height: 32px; font-size: 0.7rem; padding: 0 8px"></select>
+              <button type="button" class="tx-bulk-pill-btn" onclick="bulkMoveWalletSelectedTxs()">Đổi ví</button>
+              <select id="txBulkCategorySelect" class="form-input" style="flex: 1; min-width: 105px; height: 32px; font-size: 0.7rem; padding: 0 8px"></select>
+              <button type="button" class="tx-bulk-pill-btn" onclick="bulkMoveCategorySelectedTxs()">Đổi DM</button>
+              <button type="button" class="tx-bulk-pill-btn" onclick="bulkToggleWorkSelectedTxs()">💼 Đi làm</button>
+              <button type="button" class="tx-bulk-pill-btn danger" onclick="bulkDeleteSelectedTxs()">🗑️ Xóa</button>
             </div>
           </div>
 

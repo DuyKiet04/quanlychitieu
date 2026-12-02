@@ -684,7 +684,8 @@ function promptBackupPasswordModal(options = {}) {
   const titleEl = document.getElementById("backupPasswordTitle");
   const descEl = document.getElementById("backupPasswordDesc");
   const inputEl = document.getElementById("backupPasswordInput");
-  const confirmBtn = document.getElementById("backupPasswordConfirmBtn");
+  const rightDualTxt = document.querySelector("#swipeBackupPwdDual .dual-swipe-lbl.right [data-dual-text]");
+  const swipeDualEl = document.getElementById("swipeBackupPwdDual");
 
   if (!modal || !inputEl) return Promise.resolve(null);
 
@@ -693,7 +694,19 @@ function promptBackupPasswordModal(options = {}) {
     descEl.textContent =
       options.description || "Nhập mật khẩu để bảo vệ file sao lưu của bạn.";
   }
-  if (confirmBtn) confirmBtn.textContent = options.confirmText || "Xác nhận";
+  if (rightDualTxt) rightDualTxt.textContent = options.confirmText || "Xác nhận";
+  if (swipeDualEl && typeof window.attachDualSlideAction === "function") {
+    window.attachDualSlideAction(swipeDualEl, {
+      leftLabel: "Hủy",
+      leftConfirmText: "Thả để hủy",
+      rightLabel: options.confirmText || "Xác nhận",
+      rightConfirmText: `Thả để ${(options.confirmText || "xác nhận").toLowerCase()}`,
+      leftTone: "neutral",
+      rightTone: "primary",
+      onLeft: () => resolveBackupPasswordModal(false),
+      onRight: () => resolveBackupPasswordModal(true),
+    });
+  }
   inputEl.value = "";
 
   modal.classList.add("active");

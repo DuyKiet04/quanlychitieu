@@ -18,6 +18,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   initEventListeners();
   await seedDefaultData();
   await loadAllDataFromIndexedDB();
+  if (typeof handleLaunchUrlShortcuts === "function") {
+    await handleLaunchUrlShortcuts();
+  }
   if (typeof refreshNotificationsCenter === "function") {
     refreshNotificationsCenter(false);
   }

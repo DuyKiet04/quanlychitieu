@@ -3,13 +3,16 @@
        ========================================================================== */
 
       function triggerHaptic(type = "light") {
+        if (State.settings && State.settings.haptic_enabled === false) return;
         if (typeof navigator !== "undefined" && "vibrate" in navigator) {
           try {
-            if (type === "light") navigator.vibrate(12);
-            else if (type === "medium") navigator.vibrate(22);
-            else if (type === "success") navigator.vibrate([15, 40, 20]);
-            else if (type === "warning") navigator.vibrate([30, 50, 30]);
-            else if (type === "error") navigator.vibrate([40, 70, 40]);
+            if (type === "selection") navigator.vibrate(6);
+            else if (type === "light") navigator.vibrate(12);
+            else if (type === "medium") navigator.vibrate(24);
+            else if (type === "heavy") navigator.vibrate(36);
+            else if (type === "success") navigator.vibrate([18, 30, 38]);
+            else if (type === "warning") navigator.vibrate([35, 45]);
+            else if (type === "error") navigator.vibrate([45, 70, 45]);
           } catch (e) {
             // Non-blocking for browsers that require explicit gesture or ignore vibrate
           }

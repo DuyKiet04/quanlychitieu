@@ -395,10 +395,16 @@
           "Xóa nhật ký",
           `Bạn có chắc chắn muốn xóa bài nhật ký "${entry.subject || "này"}" không?`,
           async () => {
+            const entryBackup = { ...entry };
             await DB.delete("journals", id);
             State.journals = State.journals.filter((j) => j.id !== id);
             if (typeof SoundEngine !== "undefined") SoundEngine.play("delete");
-            showToast("Đã xóa nhật ký tài chính!");
+            showToast("Đã xóa nhật ký tài chính!", false, async () => {
+              await DB.put("journals", entryBackup);
+              State.journals.unshift(entryBackup);
+              renderJournalScreen();
+              showToast("Đã khôi phục bài nhật ký!");
+            });
             renderJournalScreen();
           },
         );

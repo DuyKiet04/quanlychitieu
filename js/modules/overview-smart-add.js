@@ -24,14 +24,19 @@ function refreshCurrentLocationCache() {
         }
       } catch (e) {}
 
+      const matchedPlace =
+        typeof findMatchingSavedPlace === "function"
+          ? findMatchingSavedPlace(lat, lng)
+          : null;
       cachedCurrentLocation = {
         lat,
         lng,
-        address: locResult?.address || `Tọa độ: ${lat.toFixed(4)}, ${lng.toFixed(4)}`,
+        address: matchedPlace ? `⭐ ${matchedPlace.name} (${locResult?.address || ""})` : (locResult?.address || `Tọa độ: ${lat.toFixed(4)}, ${lng.toFixed(4)}`),
         road: locResult?.road || "",
         ward: locResult?.ward || "",
         district: locResult?.district || "",
         city: locResult?.city || "",
+        savedPlaceId: matchedPlace?.id || null,
         timestamp: Date.now()
       };
     },
@@ -119,19 +124,29 @@ async function handleSmartQuickAddSubmit(e) {
     return;
   }
 
-  // Tự động nhận diện vị trí GPS hiện tại
+  // Tự động nhận diện vị trí GPS & điểm quen <= 120m
   const autoLoc = await getAutoLocationForSmartExpense(2800);
   if (autoLoc) {
+    const matchedPlace =
+      typeof findMatchingSavedPlace === "function"
+        ? findMatchingSavedPlace(autoLoc.lat, autoLoc.lng)
+        : null;
     parsed.location = {
-      address: autoLoc.address,
+      address: matchedPlace ? `⭐ ${matchedPlace.name} (${autoLoc.address})` : autoLoc.address,
       road: autoLoc.road || "",
       ward: autoLoc.ward || "",
       district: autoLoc.district || "",
       city: autoLoc.city || "",
       lat: autoLoc.lat,
-      lng: autoLoc.lng
+      lng: autoLoc.lng,
+      savedPlaceId: matchedPlace?.id || null,
     };
-    parsed.locationName = autoLoc.address;
+    parsed.locationName = parsed.location.address;
+    if (matchedPlace?.isWork) parsed.isWork = true;
+    if (matchedPlace?.defaultCategoryId && !parsed.matchedCategory) {
+      const placeCat = (State.categories || []).find((c) => c.id === matchedPlace.defaultCategoryId);
+      if (placeCat) parsed.matchedCategory = placeCat;
+    }
   }
 
   // A. Trường hợp đã khớp danh mục có sẵn
@@ -144,6 +159,9 @@ async function handleSmartQuickAddSubmit(e) {
       walletId: parsed.walletId,
       note: parsed.note,
       isWork: !!parsed.isWork,
+      isDebt: !!parsed.isDebt && parsed.type === "expense",
+      debtorName: parsed.debtorName || "",
+      debtSettled: false,
       date: parsed.date || getTodayString(),
       location: parsed.location || null,
       locationName: parsed.locationName || null,
@@ -161,12 +179,19 @@ async function handleSmartQuickAddSubmit(e) {
         launchConfetti();
       }
 
+      const anomalyCheck =
+        typeof checkTransactionDuplicateOrAnomaly === "function"
+          ? checkTransactionDuplicateOrAnomaly(newTx, State.transactions.slice(1))
+          : null;
       const sign = parsed.type === "income" ? "+" : "-";
       const workTag = parsed.isWork ? " · 💼 Đi làm" : "";
       const locTag = parsed.location?.road
         ? ` · 📍 ${parsed.location.road}`
         : (parsed.location?.address ? ` · 📍 ${parsed.location.address.split(",")[0]}` : "");
-      showToast(`✓ Đã ghi: ${parsed.note} (${sign}${formatVND(parsed.amount)}${workTag}${locTag})`);
+      const extraWarn = anomalyCheck?.isDuplicate
+        ? " · ⚠️ Có thể trùng"
+        : (anomalyCheck?.isAnomaly ? ` · ⚠️ Gấp ${anomalyCheck.anomaly.ratio}x TB` : "");
+      showToast(`✓ Đã ghi: ${parsed.note} (${sign}${formatVND(parsed.amount)}${workTag}${locTag}${extraWarn})`);
 
       input.value = "";
       input.blur();
@@ -188,6 +213,19 @@ async function handleSmartQuickAddSubmit(e) {
   window._pendingSmartTx = parsed;
   openSmartCategoryPromptModal(parsed);
 }
+
+function renderSmartQuickChips() {
+  const container = document.getElementById("overviewSmartQuickChips");
+  if (!container || typeof getSmartHabitPresets !== "function") return;
+  const { presets } = getSmartHabitPresets();
+  container.innerHTML = presets
+    .map((p) => {
+      const safeCmd = String(p.cmd || "").replace(/'/g, "\\'");
+      return `<button type="button" class="quick-preset-chip ${p.isHabit ? "is-habit" : ""}" onclick="applyQuickPreset('${safeCmd}')">${p.label}</button>`;
+    })
+    .join("");
+}
+window.renderSmartQuickChips = renderSmartQuickChips;
 
 function applyQuickPreset(text) {
   const input = document.getElementById("smartQuickAddInput");
@@ -220,8 +258,81 @@ function updateSmartLivePreview(rawText) {
     ${parsed.dateLabel && parsed.dateLabel !== "Hôm nay" ? `<span class="smart-live-pill" style="color:var(--primary)">📅 ${parsed.dateLabel}</span>` : ""}
     ${wObj ? `<span class="smart-live-pill">${wObj.name}</span>` : ""}
     ${parsed.isWork ? `<span class="smart-live-pill" style="color:var(--work)">💼 Đi làm</span>` : ""}
+    ${parsed.isDebt ? `<span class="smart-live-pill" style="color:#d97706">🤝 Cho mượn${parsed.debtorName ? `: ${parsed.debtorName}` : ""}</span>` : ""}
   `;
 }
+
+function startVoiceInputForTarget(inputId, opts = {}) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    showToast("Thiết bị hoặc trình duyệt này chưa hỗ trợ nhận diện giọng nói!", true);
+    return;
+  }
+  const inputEl = document.getElementById(inputId);
+  const btnEl = document.getElementById(opts.buttonId || (opts.mode === "wizard" ? "wizardVoiceNoteBtn" : "smartVoiceInputBtn"));
+  if (!inputEl) return;
+
+  try {
+    const rec = new SpeechRec();
+    rec.lang = "vi-VN";
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    if (btnEl) btnEl.classList.add("is-listening");
+    if (typeof triggerHaptic === "function") triggerHaptic("medium");
+    showToast("🎙️ Đang nghe (nói ví dụ: 'Cà phê 35k')...");
+
+    let finalTranscript = "";
+    rec.onresult = (ev) => {
+      let text = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        text += ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalTranscript = text;
+      }
+      const spoken = (finalTranscript || text).trim();
+      if (!spoken) return;
+      if (opts.mode === "wizard" && typeof parseSmartExpenseText === "function") {
+        const parsed = parseSmartExpenseText(spoken, State.categories, State.wallets);
+        if (parsed && parsed.amount > 0) {
+          State.wizardAmountRaw = String(parsed.amount);
+          if (typeof updateWizardAmountDisplay === "function") updateWizardAmountDisplay();
+          if (parsed.matchedCategory) {
+            State.wizardCategoryId = parsed.matchedCategory.id;
+            if (typeof renderWizardCategoryGrid === "function") renderWizardCategoryGrid();
+          }
+          if (parsed.isDebt) {
+            const dt = document.getElementById("wizardIsDebtToggle");
+            const bRow = document.getElementById("wizardBorrowerRow");
+            const bInp = document.getElementById("wizardBorrowerInput");
+            if (dt) dt.checked = true;
+            if (bRow) bRow.style.display = "block";
+            if (bInp && parsed.debtorName) bInp.value = parsed.debtorName;
+          }
+          inputEl.value = parsed.note || spoken;
+        } else {
+          inputEl.value = spoken;
+        }
+      } else {
+        inputEl.value = spoken;
+        updateSmartLivePreview(spoken);
+      }
+    };
+    rec.onend = () => {
+      if (btnEl) btnEl.classList.remove("is-listening");
+      if (opts.mode === "smart" && finalTranscript.trim()) {
+        updateSmartLivePreview(finalTranscript.trim());
+      }
+    };
+    rec.onerror = () => {
+      if (btnEl) btnEl.classList.remove("is-listening");
+      showToast("Không nhận được giọng nói, hãy thử lại!", true);
+    };
+    rec.start();
+  } catch (err) {
+    if (btnEl) btnEl.classList.remove("is-listening");
+    showToast("Không thể bật Micro!", true);
+  }
+}
+window.startVoiceInputForTarget = startVoiceInputForTarget;
 
 function renderOverviewUpcomingBills() {
   const strip = document.getElementById("overviewUpcomingStrip");
@@ -255,14 +366,17 @@ function renderOverviewUpcomingBills() {
   strip.style.display = "flex";
   strip.innerHTML = upcoming
     .map(({ item, diffDays }) => {
-      const dueTxt = diffDays <= 0 ? "Hôm nay" : `Còn ${diffDays}ng`;
+      const dueTxt = diffDays <= 0 ? "Hôm nay · Ghi ngay" : `Còn ${diffDays}ng`;
       const isInc = item.type === "income";
+      const clickHandler = diffDays <= 0
+        ? `applyRecurringNow('${item.id}')`
+        : `switchActiveScreen('recurring')`;
       return `
-        <button type="button" class="upcoming-bill-chip" onclick="switchActiveScreen('recurring')">
+        <button type="button" class="upcoming-bill-chip ${diffDays <= 0 ? "is-due-today" : ""}" onclick="${clickHandler}">
           <i data-lucide="repeat" style="width:12px;height:12px;color:${isInc ? "var(--income)" : "var(--accent)"}"></i>
           <span>${item.note || item.title || "Định kỳ"}</span>
           <span style="color:${isInc ? "var(--income)" : "var(--expense)"}" class="privacy-sensitive">${isInc ? "+" : "-"}${typeof formatShortVND === "function" ? formatShortVND(item.amount) : formatVND(item.amount)}</span>
-          <span style="font-size:0.58rem;color:var(--text-muted)">· ${dueTxt}</span>
+          <span style="font-size:0.58rem;color:${diffDays <= 0 ? "var(--primary)" : "var(--text-muted)"};font-weight:${diffDays <= 0 ? "800" : "600"}">· ${dueTxt}</span>
         </button>
       `;
     })
@@ -452,6 +566,9 @@ async function executeAutoCreateCategoryAndSave() {
       walletId: p.walletId,
       note: p.note,
       isWork: !!p.isWork,
+      isDebt: !!p.isDebt && p.type === "expense",
+      debtorName: p.debtorName || "",
+      debtSettled: false,
       date: p.date || getTodayString(),
       location: p.location || null,
       locationName: p.locationName || (p.location ? p.location.address : null),
@@ -503,6 +620,9 @@ async function executeAssignExistingCategoryAndSave(specificCatId) {
     walletId: p.walletId,
     note: p.note,
     isWork: !!p.isWork,
+    isDebt: !!p.isDebt && p.type === "expense",
+    debtorName: p.debtorName || "",
+    debtSettled: false,
     date: p.date || getTodayString(),
       location: p.location || null,
       locationName: p.locationName || (p.location ? p.location.address : null),
@@ -571,6 +691,9 @@ async function executeCustomCreateCategoryAndSave() {
       walletId: p.walletId,
       note: p.note,
       isWork: !!p.isWork,
+      isDebt: !!p.isDebt && catType === "expense",
+      debtorName: p.debtorName || "",
+      debtSettled: false,
       date: p.date || getTodayString(),
       location: p.location || null,
       locationName: p.locationName || (p.location ? p.location.address : null),

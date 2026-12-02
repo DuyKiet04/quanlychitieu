@@ -210,6 +210,7 @@
         else if (cfg.type === "transfer")
           list = list.filter((t) => t.type === "transfer");
         else if (cfg.type === "work") list = list.filter((t) => t.isWork);
+        else if (cfg.type === "debt") list = list.filter((t) => Boolean(t.isDebt));
         else if (cfg.type === "future")
           list = list.filter((t) => t.date > todayStr);
 

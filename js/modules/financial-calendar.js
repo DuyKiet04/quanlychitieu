@@ -82,6 +82,23 @@
           State.selectedCalDay = selectedDayStr;
         }
 
+        // Xây dựng map lịch định kỳ dự kiến cho tháng (y, m)
+        const recurringDueMap = {};
+        if (Array.isArray(State.recurring)) {
+          State.recurring.forEach((r) => {
+            if (!r || r.active === false) return;
+            const dom = Math.min(
+              totalDays,
+              Math.max(1, Number(r.dayOfMonth) || (r.startDate ? parseInt(String(r.startDate).split("-")[2], 10) : 1) || 1)
+            );
+            const dueDateStr = `${monthPrefix}-${String(dom).padStart(2, "0")}`;
+            if (dueDateStr >= todayStr && r.lastExecutedDate !== dueDateStr) {
+              if (!recurringDueMap[dueDateStr]) recurringDueMap[dueDateStr] = [];
+              recurringDueMap[dueDateStr].push(r);
+            }
+          });
+        }
+
         // Vẽ các ngày chính thức của tháng
         for (let d = 1; d <= totalDays; d++) {
           const curDateStr = `${monthPrefix}-${String(d).padStart(2, "0")}`;
@@ -105,6 +122,9 @@
             if (t.receipt) hasPhoto = true;
           });
 
+          const dueRecs = recurringDueMap[curDateStr] || [];
+          const recTotalAmt = dueRecs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
           // Hiệu ứng nhiệt nếu chi tiêu nhiều (>= 500k)
           if (dayExp >= 500000) {
             cell.classList.add("high-spending");
@@ -117,10 +137,16 @@
           if (dayInc > 0) {
             chipsHtml += `<span class="cal-amt-chip income">+${formatShortK(dayInc)}</span>`;
           }
+          if (dueRecs.length > 0) {
+            chipsHtml += `<span class="cal-amt-chip recurring" title="Đến hạn định kỳ (${dueRecs.length})">↻${formatShortK(recTotalAmt)}</span>`;
+          }
 
           let dotIconsHtml = "";
           if (hasPhoto) {
             dotIconsHtml += `<i data-lucide="paperclip" class="cal-chip-icon" style="width: 9px; height: 9px;"></i>`;
+          }
+          if (dueRecs.length > 0) {
+            dotIconsHtml += `<i data-lucide="repeat" class="cal-chip-icon cal-rec-icon" style="width: 9px; height: 9px;"></i>`;
           }
 
           cell.innerHTML = `
@@ -205,7 +231,35 @@
         if (!listContainer) return;
         listContainer.innerHTML = "";
 
-        if (dayTxs.length === 0) {
+        // Show upcoming/due recurring items on this calendar date
+        const todayStr = getTodayString();
+        const dueDayNum = parts[2];
+        const dueRecsForDay = (State.recurring || []).filter((r) => {
+          if (!r || r.active === false) return false;
+          const rDom = Number(r.dayOfMonth) || (r.startDate ? parseInt(String(r.startDate).split("-")[2], 10) : 1) || 1;
+          return rDom === dueDayNum && dateStr >= todayStr && r.lastExecutedDate !== dateStr;
+        });
+
+        dueRecsForDay.forEach((r) => {
+          const isInc = r.type === "income";
+          const recCard = document.createElement("div");
+          recCard.className = "cal-recurring-due-card";
+          recCard.innerHTML = `
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+              <div style="width:30px;height:30px;border-radius:10px;background:rgba(245,158,11,0.14);color:#d97706;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i data-lucide="repeat" style="width:14px;height:14px;"></i>
+              </div>
+              <div style="min-width:0;">
+                <div style="font-size:0.78rem;font-weight:800;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.title || r.note || "Định kỳ"}</div>
+                <div style="font-size:0.65rem;color:var(--text-secondary);">Dự kiến đến hạn · ${isInc ? "+" : "-"}${formatVND(r.amount)}</div>
+              </div>
+            </div>
+            <button type="button" class="cal-empty-add-btn" style="padding:5px 10px;font-size:0.68rem;flex-shrink:0;" onclick="applyRecurringNow('${r.id}')">Ghi ngay</button>
+          `;
+          listContainer.appendChild(recCard);
+        });
+
+        if (dayTxs.length === 0 && dueRecsForDay.length === 0) {
           listContainer.innerHTML = `
             <div class="cal-empty-day-state">
               <div class="cal-empty-icon-box">

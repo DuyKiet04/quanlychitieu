@@ -109,6 +109,9 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
             </div>
           </div>
 
+          <!-- Hidden Subscription Radar Card -->
+          <div id="recurringSubRadarBox" class="sub-radar-box" style="display: none"></div>
+
           <!-- Segmented Tab Filter & Search -->
           <div
             style="

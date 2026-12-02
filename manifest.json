@@ -13,5 +13,27 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ghi giao dịch nhanh",
+      "short_name": "Ghi nhanh",
+      "url": "./index.html?action=add"
+    },
+    {
+      "name": "Ghi Cà phê 35k",
+      "short_name": "Cafe 35k",
+      "url": "./index.html?quick=C%C3%A0%20ph%C3%AA%2035k"
+    },
+    {
+      "name": "Bản đồ chi tiêu GPS",
+      "short_name": "Bản đồ",
+      "url": "./index.html?tab=map"
+    },
+    {
+      "name": "Tài chính Đi làm",
+      "short_name": "Đi làm",
+      "url": "./index.html?tab=work"
+    }
   ]
 }

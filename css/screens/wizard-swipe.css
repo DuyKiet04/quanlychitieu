@@ -928,4 +928,262 @@
         box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);
       }
 
+      /* ==========================================================================
+         DUAL-DIRECTION CENTER SLIDE (KÉO GIỮA SANG TRÁI / SANG PHẢI CHO 2 TÁC VỤ)
+         ========================================================================== */
+      .dual-swipe-container {
+        position: relative;
+        justify-content: center;
+        height: 52px;
+        touch-action: none;
+        user-select: none;
+      }
+
+      .dual-swipe-container.compact {
+        height: 48px;
+      }
+
+      .dual-swipe-fill-left,
+      .dual-swipe-fill-right {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 0;
+        pointer-events: none;
+        z-index: 1;
+        transition: width 0.04s linear;
+      }
+
+      .dual-swipe-fill-left {
+        right: 50%;
+        border-radius: var(--radius-full) 0 0 var(--radius-full);
+        background: linear-gradient(270deg, rgba(100, 116, 139, 0.2), rgba(71, 85, 105, 0.45));
+      }
+
+      .dual-swipe-fill-right {
+        left: 50%;
+        border-radius: 0 var(--radius-full) var(--radius-full) 0;
+        background: linear-gradient(90deg, rgba(14, 56, 52, 0.72), var(--primary, #2da87b));
+      }
+
+      .dual-swipe-fill-left.springing,
+      .dual-swipe-fill-right.springing {
+        transition: width 0.32s var(--ease-spring);
+      }
+
+      .dual-swipe-container[data-left-tone="danger"] .dual-swipe-fill-left {
+        background: linear-gradient(270deg, rgba(239, 68, 68, 0.28), #ef4444);
+      }
+
+      .dual-swipe-container[data-right-tone="danger"] .dual-swipe-fill-right {
+        background: linear-gradient(90deg, rgba(185, 28, 28, 0.8), #ef4444);
+      }
+
+      .dual-swipe-container[data-right-tone="savings"] .dual-swipe-fill-right {
+        background: linear-gradient(90deg, #be185d, #ec4899);
+      }
+
+      .dual-swipe-container[data-right-tone="journal"] .dual-swipe-fill-right {
+        background: linear-gradient(90deg, #7e22ce, #a855f7);
+      }
+
+      .dual-swipe-labels {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        pointer-events: none;
+        z-index: 2;
+        transition: opacity 0.12s ease;
+      }
+
+      .dual-swipe-lbl {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        max-width: calc(50% - 26px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dual-swipe-lbl.left {
+        color: var(--text-secondary);
+      }
+
+      .dual-swipe-container[data-left-tone="danger"] .dual-swipe-lbl.left {
+        color: var(--expense);
+      }
+
+      .dual-swipe-lbl.right {
+        color: var(--primary);
+        justify-content: flex-end;
+      }
+
+      [data-theme="dark"] .dual-swipe-lbl.right {
+        color: var(--mint, #5eead4);
+      }
+
+      .dual-swipe-container[data-right-tone="danger"] .dual-swipe-lbl.right {
+        color: var(--expense);
+      }
+
+      .dual-swipe-status {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: 800;
+        pointer-events: none;
+        z-index: 3;
+        opacity: 0;
+        color: var(--text-primary);
+        transition: opacity 0.12s ease;
+      }
+
+      .dual-swipe-container.is-ready-left .dual-swipe-status,
+      .dual-swipe-container.is-ready-right .dual-swipe-status {
+        color: #ffffff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      }
+
+      .dual-swipe-thumb {
+        left: calc(50% - 21px) !important;
+        top: 5px;
+        width: 42px;
+        height: 42px;
+        cursor: grab;
+        z-index: 4;
+      }
+
+      .dual-swipe-container.compact .dual-swipe-thumb {
+        left: calc(50% - 19px) !important;
+        width: 38px;
+        height: 38px;
+      }
+
+      .dual-swipe-container.is-ready-left .dual-swipe-thumb {
+        transform-origin: center;
+        box-shadow: 0 4px 16px rgba(100, 116, 139, 0.4);
+      }
+
+      .dual-swipe-container[data-left-tone="danger"].is-ready-left .dual-swipe-thumb {
+        color: var(--expense);
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.42);
+      }
+
+      .dual-swipe-container.is-ready-right .dual-swipe-thumb {
+        color: var(--primary);
+        box-shadow: 0 4px 16px rgba(16, 185, 129, 0.42);
+      }
+
+      .dual-swipe-container[data-right-tone="danger"].is-ready-right .dual-swipe-thumb {
+        color: var(--expense);
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.42);
+      }
+
+      /* ==========================================================================
+         SYSTEM BOTTOM-SHEET MODAL OVERRIDES FOR 4-STEP TRANSACTION COMPOSER
+         ========================================================================== */
+      #txWizardOverlay {
+        z-index: 600;
+      }
+
+      #createCategoryModal {
+        z-index: 620;
+      }
+
+      #confirmDialogModal,
+      #backupPasswordModal {
+        z-index: 630;
+      }
+
+      #wizardSheetBox {
+        padding-bottom: calc(var(--safe-bottom) + 6px);
+      }
+
+      #standardWizardHeader.wizard-header {
+        background: transparent !important;
+        padding: 4px 16px 10px !important;
+        border-bottom: 1px solid var(--border-subtle);
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .wizard-sheet-body {
+        padding: 0 !important;
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+
+      .wizard-sheet-body .wizard-step-view {
+        display: none;
+        flex-direction: column;
+        flex: 1 1 0%;
+        min-height: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden;
+        padding: 0 !important;
+      }
+
+      .wizard-sheet-body .wizard-step-view.active {
+        display: flex !important;
+      }
+
+      .wizard-camera-form-card {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        min-height: 205px;
+        max-height: 265px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0a1b18;
+        border: 1px solid var(--border-card);
+        box-shadow: var(--shadow-sm);
+        flex-shrink: 0;
+      }
+
+      .wizard-form-scroll {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .wizard-form-card {
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-md);
+        padding: 12px;
+      }
+
+      .wizard-sticky-footer {
+        flex-shrink: 0;
+        padding: 10px 16px 4px;
+        background: transparent;
+        border-top: 1px solid var(--border-subtle);
+        z-index: 15;
+      }
+
+      .wizard-sticky-footer .swipe-container {
+        width: 100%;
+      }
+
+
 

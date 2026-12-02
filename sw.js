@@ -1,5 +1,5 @@
 // FinMaster Service Worker - True 100% Offline-First PWA + Map Tile Cache
-const CACHE_NAME = 'finmaster-v42';
+const CACHE_NAME = 'finmaster-v51';
 const MAP_TILE_CACHE = 'finmaster-map-tiles-v1';
 const MAX_MAP_TILES = 240;
 
@@ -84,6 +84,8 @@ const ASSETS_TO_CACHE = [
   './js/modules/wizard-steps-gps.js',
   './js/modules/wizard-composer.js',
   './js/modules/tx-detail-modal.js',
+  './js/modules/bank-import.js',
+  './js/modules/smart-automation-v51.js',
   './js/modules/categories.js',
   './js/modules/map-core.js',
   './js/modules/map-interactions.js',

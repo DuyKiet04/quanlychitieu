@@ -93,12 +93,20 @@
         const pct = Math.min(Math.round((current / target) * 100), 100);
 
         let daysLeftStr = "";
+        let paceStr = "";
         if (goal.deadline) {
           const diffDays = Math.ceil(
             (new Date(goal.deadline) - new Date()) / (1000 * 60 * 60 * 24),
           );
-          if (diffDays > 0) daysLeftStr = `Còn ${diffDays} ngày`;
-          else if (diffDays === 0) daysLeftStr = "Hôm nay đến hạn";
+          if (diffDays > 0) {
+            daysLeftStr = `Còn ${diffDays} ngày`;
+            const remaining = Math.max(0, target - current);
+            if (remaining > 0) {
+              const perDay = Math.ceil(remaining / diffDays);
+              const perMonth = Math.ceil(remaining / Math.max(1, diffDays / 30));
+              paceStr = `Cần cất ~${formatVND(perDay)}/ngày · ${formatVND(perMonth)}/tháng`;
+            }
+          } else if (diffDays === 0) daysLeftStr = "Hôm nay đến hạn";
           else daysLeftStr = `Quá hạn ${Math.abs(diffDays)} ngày`;
         }
 
@@ -140,10 +148,11 @@
             <div class="savings-progress-fill" style="width: ${pct}%; height: 100%; background: ${pct >= 100 ? "var(--income)" : "linear-gradient(90deg, #F472B6, #DB2777)"}; border-radius: 99px; transition: width 0.4s var(--ease-spring);"></div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: ${paceStr ? "4px" : "10px"};">
             <span>Đã tích lũy: <b style="color: var(--text-primary);">${formatVND(current)}</b></span>
             <span>Mục tiêu: <b style="color: var(--text-primary);">${formatVND(target)}</b></span>
           </div>
+          ${paceStr ? `<div class="savings-pace-pill"><i data-lucide="calendar-clock" style="width:12px;height:12px;flex-shrink:0"></i><span>${paceStr}</span></div>` : ""}
 
           <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 8px;">
             <button type="button" class="btn-cta-primary btn-cta-sm btn-income-accent" onclick="event.stopPropagation(); openDepositSavingsModal('${goal.id}')" style="height: 32px; padding: 0 14px; font-size: 0.74rem; display: inline-flex; align-items: center; gap: 4px;">
@@ -422,15 +431,27 @@
       window.saveSavingsGoal = saveSavingsGoal;
 
       async function deleteSavingsGoal(goalId) {
-        if (!confirm("Bạn có chắc chắn muốn xóa mục tiêu tiết kiệm này?"))
-          return;
         if (!State.savingsGoals) return;
-        State.savingsGoals = State.savingsGoals.filter((g) => g.id !== goalId);
-        await DB.delete("savings_goals", goalId);
-        if (typeof SoundEngine !== "undefined") SoundEngine.play("delete");
-        if (typeof triggerHaptic === "function") triggerHaptic("warning");
-        showToast("Đã xóa mục tiêu tiết kiệm!");
-        renderSavingsGoalsScreen();
+        const goal = State.savingsGoals.find((g) => g.id === goalId);
+        if (!goal) return;
+        const goalBackup = { ...goal };
+        showConfirmDialog(
+          "Xóa mục tiêu tiết kiệm",
+          `Bạn có chắc chắn muốn xóa mục tiêu "${goal.name || "này"}" không?`,
+          async () => {
+            State.savingsGoals = State.savingsGoals.filter((g) => g.id !== goalId);
+            await DB.delete("savings_goals", goalId);
+            if (typeof SoundEngine !== "undefined") SoundEngine.play("delete");
+            if (typeof triggerHaptic === "function") triggerHaptic("warning");
+            showToast(`Đã xóa mục tiêu "${goal.name || ""}"!`, false, async () => {
+              await DB.put("savings_goals", goalBackup);
+              State.savingsGoals.push(goalBackup);
+              renderSavingsGoalsScreen();
+              showToast("Đã khôi phục mục tiêu tiết kiệm!");
+            });
+            renderSavingsGoalsScreen();
+          },
+        );
       }
       window.deleteSavingsGoal = deleteSavingsGoal;
 

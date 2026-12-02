@@ -200,7 +200,8 @@
         } else if (
           filterType === "expense" ||
           filterType === "income" ||
-          filterType === "work"
+          filterType === "work" ||
+          filterType === "debt"
         ) {
           State.txFilterConfig.type = filterType;
           State.txFilterConfig.minAmount = null;
@@ -311,31 +312,37 @@
         if (typeof SoundEngine !== "undefined" && SoundEngine.play) {
           SoundEngine.play("notify");
         }
+        if (typeof triggerHaptic === "function") {
+          triggerHaptic(isError ? "error" : "selection");
+        }
         const container = document.getElementById("toastContainer");
         if (!container) return;
+        const hasUndo = typeof undoAction === "function";
+        const durationMs = hasUndo ? 5000 : 2800;
         const toast = document.createElement("div");
-        toast.className = `toast-pill ${isError ? "error" : ""}`;
+        toast.className = `toast-pill ${isError ? "error" : ""} ${hasUndo ? "has-undo" : ""}`.trim();
 
-        let undoBtnHtml = "";
-        if (undoAction && typeof undoAction === "function") {
-          undoBtnHtml = `<button type="button" class="toast-undo-btn">Hoàn tác</button>`;
-        }
+        const undoBtnHtml = hasUndo
+          ? `<button type="button" class="toast-undo-btn"><i data-lucide="rotate-ccw" style="width:12px;height:12px"></i>Hoàn tác</button><div class="toast-undo-progress"><span style="animation-duration:${durationMs}ms"></span></div>`
+          : "";
 
         toast.innerHTML = `
         <i data-lucide="${isError ? "alert-circle" : "check-circle"}" style="width: 17px; height: 17px; flex-shrink: 0;"></i>
-        <span>${message}</span>
+        <span style="flex:1;min-width:0">${message}</span>
         ${undoBtnHtml}
       `;
         container.appendChild(toast);
-        lucide.createIcons();
+        if (typeof refreshIcons === "function") refreshIcons(toast);
+        else if (window.lucide?.createIcons) lucide.createIcons();
 
-        if (undoAction && typeof undoAction === "function") {
+        if (hasUndo) {
           const btn = toast.querySelector(".toast-undo-btn");
           if (btn) {
             btn.addEventListener("click", async (e) => {
               e.stopPropagation();
+              if (typeof triggerHaptic === "function") triggerHaptic("success");
               toast.classList.add("dismissing");
-              setTimeout(() => toast.remove(), 250);
+              setTimeout(() => toast.remove(), 240);
               await undoAction();
             });
           }
@@ -344,13 +351,13 @@
         setTimeout(() => {
           if (toast.isConnected) {
             toast.classList.add("dismissing");
-            setTimeout(() => toast.remove(), 350);
+            setTimeout(() => toast.remove(), 320);
           }
-        }, undoAction ? 4500 : 2600);
+        }, durationMs);
       }
 
       /**
-       * Universal Slide-to-Confirm Controller
+       * Universal Slide-to-Confirm Controller (Left -> Right)
        * Attaches drag-to-confirm interaction to any .swipe-container
        * @param {string|HTMLElement} containerOrId - Container ID or element
        * @param {Object} options - Configuration options
@@ -359,11 +366,17 @@
         const container = typeof containerOrId === "string" ? document.getElementById(containerOrId) : containerOrId;
         if (!container) return null;
 
+        if (container._slideCleanup) {
+          container._slideCleanup();
+        }
+
+        container.setAttribute("data-no-sheet-drag", "true");
+
         const defaultText = options.text || "Trượt để xác nhận";
         const confirmText = options.confirmText || "Thả để xác nhận...";
         const doneText = options.doneText || "Đang xử lý...";
         const onConfirm = options.onConfirm || (() => {});
-        const threshold = options.threshold || 0.90;
+        const threshold = options.threshold || 0.88;
 
         const trackFill = container.querySelector(".swipe-track-fill");
         const textEl = container.querySelector(".swipe-text");
@@ -377,14 +390,17 @@
         let currentX = 0;
         let maxDrag = 0;
         let isSubmitting = false;
+        let lockSignaled = false;
 
         function reset() {
           currentX = 0;
           isDragging = false;
           isSubmitting = false;
+          lockSignaled = false;
+          container.classList.remove("is-ready");
           thumb.classList.add("springing");
           trackFill.classList.add("springing");
-          thumb.style.transform = "translateX(0px)";
+          thumb.style.transform = "translate3d(0px, 0, 0)";
           trackFill.style.width = "0px";
           textEl.textContent = defaultText;
 
@@ -400,10 +416,11 @@
         }
 
         const onPointerDown = (e) => {
-          if (isSubmitting) return;
+          if (isSubmitting || (e.pointerType === "mouse" && e.button !== 0)) return;
           isDragging = true;
           startX = e.clientX;
           currentX = 0;
+          lockSignaled = false;
           const containerWidth = container.clientWidth || 280;
           const thumbWidth = thumb.clientWidth || 38;
           maxDrag = Math.max(10, containerWidth - thumbWidth - 10);
@@ -421,15 +438,19 @@
           const deltaX = e.clientX - startX;
           currentX = Math.max(0, Math.min(deltaX, maxDrag));
 
-          thumb.style.transform = "translateX(" + currentX + "px)";
-          trackFill.style.width = (currentX + thumb.clientWidth) + "px";
+          thumb.style.transform = `translate3d(${currentX}px, 0, 0)`;
+          trackFill.style.width = `${currentX + (thumb.clientWidth || 38)}px`;
 
           const progress = maxDrag > 0 ? currentX / maxDrag : 0;
-          if (progress >= 0.85) {
-            textEl.textContent = confirmText;
-          } else {
-            textEl.textContent = defaultText;
+          const ready = progress >= threshold;
+          container.classList.toggle("is-ready", ready);
+          if (ready && !lockSignaled) {
+            lockSignaled = true;
+            if (typeof triggerHaptic === "function") triggerHaptic("light");
+          } else if (!ready) {
+            lockSignaled = false;
           }
+          textEl.textContent = progress >= 0.78 ? confirmText : defaultText;
         };
 
         const onPointerUp = async (e) => {
@@ -443,13 +464,21 @@
           const progress = maxDrag > 0 ? currentX / maxDrag : 0;
 
           if (progress >= threshold) {
+            const formEl = options.formId
+              ? document.getElementById(options.formId)
+              : container.closest("form");
+            if (formEl && typeof formEl.reportValidity === "function" && !formEl.reportValidity()) {
+              reset();
+              return;
+            }
+
             isSubmitting = true;
-            thumb.style.transform = "translateX(" + maxDrag + "px)";
+            thumb.style.transform = `translate3d(${maxDrag}px, 0, 0)`;
             trackFill.style.width = "100%";
             textEl.textContent = doneText;
 
             if (typeof SoundEngine !== "undefined" && SoundEngine.play) {
-              SoundEngine.play("success");
+              SoundEngine.play(container.classList.contains("danger-swipe") ? "delete" : "success");
             }
             if (typeof triggerHaptic === "function") {
               triggerHaptic("heavy");
@@ -474,16 +503,247 @@
           if (isDragging) reset();
         };
 
-        thumb.onpointerdown = onPointerDown;
-        thumb.onpointermove = onPointerMove;
-        thumb.onpointerup = onPointerUp;
-        thumb.onpointercancel = onPointerCancel;
+        thumb.addEventListener("pointerdown", onPointerDown);
+        thumb.addEventListener("pointermove", onPointerMove);
+        thumb.addEventListener("pointerup", onPointerUp);
+        thumb.addEventListener("pointercancel", onPointerCancel);
 
-        return { reset };
+        container._slideCleanup = () => {
+          thumb.removeEventListener("pointerdown", onPointerDown);
+          thumb.removeEventListener("pointermove", onPointerMove);
+          thumb.removeEventListener("pointerup", onPointerUp);
+          thumb.removeEventListener("pointercancel", onPointerCancel);
+        };
+        container._slideController = { reset };
+
+        return container._slideController;
       }
       window.attachSlideToConfirm = attachSlideToConfirm;
 
-      function showConfirmDialog(title, message, onConfirm) {
+      /**
+       * Universal Dual-Direction Center Slide Controller
+       * Center thumb drags LEFT (Action 1) or RIGHT (Action 2) and triggers on release past threshold
+       */
+      function attachDualSlideAction(containerOrId, options = {}) {
+        const container = typeof containerOrId === "string" ? document.getElementById(containerOrId) : containerOrId;
+        if (!container) return null;
+
+        if (container._dualSlideCleanup) {
+          container._dualSlideCleanup();
+        }
+
+        container.setAttribute("data-no-sheet-drag", "true");
+
+        const leftLabel = options.leftLabel || "Hủy";
+        const rightLabel = options.rightLabel || "Xác nhận";
+        const leftConfirmText = options.leftConfirmText || `Thả để ${leftLabel.toLowerCase()}`;
+        const rightConfirmText = options.rightConfirmText || `Thả để ${rightLabel.toLowerCase()}`;
+        const onLeft = options.onLeft || (() => {});
+        const onRight = options.onRight || (() => {});
+        const threshold = options.threshold || 0.80;
+
+        const fillLeft = container.querySelector(".dual-swipe-fill-left");
+        const fillRight = container.querySelector(".dual-swipe-fill-right");
+        const labelsEl = container.querySelector(".dual-swipe-labels");
+        const statusEl = container.querySelector(".dual-swipe-status");
+        const thumb = container.querySelector(".dual-swipe-thumb");
+        const leftLblEl = container.querySelector(".dual-swipe-lbl.left");
+        const rightLblEl = container.querySelector(".dual-swipe-lbl.right");
+
+        if (!fillLeft || !fillRight || !thumb) return null;
+
+        if (options.leftLabel && leftLblEl) {
+          const textNode = leftLblEl.querySelector("[data-dual-text]");
+          if (textNode) textNode.textContent = leftLabel;
+        }
+        if (options.rightLabel && rightLblEl) {
+          const textNode = rightLblEl.querySelector("[data-dual-text]");
+          if (textNode) textNode.textContent = rightLabel;
+        }
+        if (options.leftTone) container.dataset.leftTone = options.leftTone;
+        if (options.rightTone) container.dataset.rightTone = options.rightTone;
+
+        let isDragging = false;
+        let startX = 0;
+        let offsetX = 0;
+        let halfMaxDrag = 90;
+        let isSubmitting = false;
+        let signaledSide = null;
+
+        function reset() {
+          offsetX = 0;
+          isDragging = false;
+          isSubmitting = false;
+          signaledSide = null;
+          container.classList.remove("is-dragging", "is-ready-left", "is-ready-right");
+          thumb.classList.add("springing");
+          fillLeft.classList.add("springing");
+          fillRight.classList.add("springing");
+          thumb.style.transform = "translate3d(0px, 0, 0)";
+          fillLeft.style.width = "0px";
+          fillRight.style.width = "0px";
+          if (labelsEl) labelsEl.style.opacity = "";
+          if (statusEl) {
+            statusEl.textContent = "";
+            statusEl.style.opacity = "0";
+          }
+          setTimeout(() => {
+            thumb.classList.remove("springing");
+            fillLeft.classList.remove("springing");
+            fillRight.classList.remove("springing");
+          }, 340);
+        }
+
+        const onPointerDown = (e) => {
+          if (isSubmitting || (e.pointerType === "mouse" && e.button !== 0)) return;
+          isDragging = true;
+          startX = e.clientX;
+          offsetX = 0;
+          signaledSide = null;
+          const cw = container.clientWidth || 300;
+          const tw = thumb.clientWidth || 40;
+          halfMaxDrag = Math.max(28, (cw - tw) / 2 - 5);
+
+          try {
+            thumb.setPointerCapture(e.pointerId);
+          } catch (_) {}
+
+          container.classList.add("is-dragging");
+          thumb.classList.remove("springing");
+          fillLeft.classList.remove("springing");
+          fillRight.classList.remove("springing");
+        };
+
+        const onPointerMove = (e) => {
+          if (!isDragging || isSubmitting) return;
+          const dx = e.clientX - startX;
+          offsetX = Math.max(-halfMaxDrag, Math.min(halfMaxDrag, dx));
+          const thumbW = thumb.clientWidth || 40;
+
+          thumb.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+
+          const ratio = halfMaxDrag > 0 ? Math.abs(offsetX) / halfMaxDrag : 0;
+          if (labelsEl) {
+            labelsEl.style.opacity = String(Math.max(0.08, 1 - ratio * 1.4));
+          }
+
+          if (offsetX < -4) {
+            fillRight.style.width = "0px";
+            fillLeft.style.width = `${Math.abs(offsetX) + thumbW * 0.52}px`;
+            const ready = ratio >= threshold;
+            container.classList.toggle("is-ready-left", ready);
+            container.classList.remove("is-ready-right");
+            if (statusEl) {
+              statusEl.textContent = ready ? leftConfirmText : `◀ ${leftLabel}`;
+              statusEl.style.opacity = "1";
+              statusEl.dataset.side = "left";
+            }
+            if (ready && signaledSide !== "left") {
+              signaledSide = "left";
+              if (typeof triggerHaptic === "function") triggerHaptic("light");
+            } else if (!ready) {
+              signaledSide = null;
+            }
+          } else if (offsetX > 4) {
+            fillLeft.style.width = "0px";
+            fillRight.style.width = `${offsetX + thumbW * 0.52}px`;
+            const ready = ratio >= threshold;
+            container.classList.toggle("is-ready-right", ready);
+            container.classList.remove("is-ready-left");
+            if (statusEl) {
+              statusEl.textContent = ready ? rightConfirmText : `${rightLabel} ▶`;
+              statusEl.style.opacity = "1";
+              statusEl.dataset.side = "right";
+            }
+            if (ready && signaledSide !== "right") {
+              signaledSide = "right";
+              if (typeof triggerHaptic === "function") triggerHaptic("light");
+            } else if (!ready) {
+              signaledSide = null;
+            }
+          } else {
+            fillLeft.style.width = "0px";
+            fillRight.style.width = "0px";
+            container.classList.remove("is-ready-left", "is-ready-right");
+            if (statusEl) statusEl.style.opacity = "0";
+            signaledSide = null;
+          }
+        };
+
+        const finishDrag = async (e) => {
+          if (!isDragging || isSubmitting) return;
+          isDragging = false;
+          try {
+            if (e && e.pointerId !== undefined) thumb.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+
+          const ratio = halfMaxDrag > 0 ? Math.abs(offsetX) / halfMaxDrag : 0;
+
+          if (offsetX > 0 && ratio >= threshold) {
+            const formEl = options.formId
+              ? document.getElementById(options.formId)
+              : container.closest("form");
+            if (formEl && typeof formEl.reportValidity === "function" && !formEl.reportValidity()) {
+              reset();
+              return;
+            }
+
+            isSubmitting = true;
+            thumb.style.transform = `translate3d(${halfMaxDrag}px, 0, 0)`;
+            fillRight.style.width = "54%";
+            if (typeof SoundEngine !== "undefined" && SoundEngine.play) {
+              SoundEngine.play(container.dataset.rightTone === "danger" ? "delete" : "success");
+            }
+            if (typeof triggerHaptic === "function") triggerHaptic("heavy");
+            try {
+              await onRight();
+            } catch (err) {
+              console.error("Dual slide right error:", err);
+            } finally {
+              setTimeout(reset, 360);
+            }
+          } else if (offsetX < 0 && ratio >= threshold) {
+            isSubmitting = true;
+            thumb.style.transform = `translate3d(${-halfMaxDrag}px, 0, 0)`;
+            fillLeft.style.width = "54%";
+            if (typeof SoundEngine !== "undefined" && SoundEngine.play) {
+              SoundEngine.play(container.dataset.leftTone === "danger" ? "delete" : "click");
+            }
+            if (typeof triggerHaptic === "function") triggerHaptic("medium");
+            try {
+              await onLeft();
+            } catch (err) {
+              console.error("Dual slide left error:", err);
+            } finally {
+              setTimeout(reset, 360);
+            }
+          } else {
+            reset();
+          }
+        };
+
+        const onPointerCancel = () => {
+          if (isDragging) reset();
+        };
+
+        thumb.addEventListener("pointerdown", onPointerDown);
+        thumb.addEventListener("pointermove", onPointerMove);
+        thumb.addEventListener("pointerup", finishDrag);
+        thumb.addEventListener("pointercancel", onPointerCancel);
+
+        container._dualSlideCleanup = () => {
+          thumb.removeEventListener("pointerdown", onPointerDown);
+          thumb.removeEventListener("pointermove", onPointerMove);
+          thumb.removeEventListener("pointerup", finishDrag);
+          thumb.removeEventListener("pointercancel", onPointerCancel);
+        };
+        container._dualSlideController = { reset };
+
+        return container._dualSlideController;
+      }
+      window.attachDualSlideAction = attachDualSlideAction;
+
+      function showConfirmDialog(title, message, onConfirm, options = {}) {
         const modal = document.getElementById("confirmDialogModal");
         if (!modal) return;
 
@@ -494,34 +754,24 @@
 
         modal.classList.add("active");
 
-        const cancelBtn = document.getElementById("dialogCancelBtn");
-        const confirmBtn = document.getElementById("dialogConfirmBtn");
-
         const cleanup = () => {
           modal.classList.remove("active");
-          if (cancelBtn) cancelBtn.onclick = null;
-          if (confirmBtn) confirmBtn.onclick = null;
         };
 
-        if (cancelBtn) cancelBtn.onclick = cleanup;
-        if (confirmBtn) {
-          confirmBtn.onclick = () => {
-            cleanup();
-            if (onConfirm) onConfirm();
-          };
-        }
-
-        // Attach danger slide-to-confirm if present
-        const swipeDialog = document.getElementById("swipeDialogConfirm");
-        if (swipeDialog) {
-          attachSlideToConfirm("swipeDialogConfirm", {
-            text: "Trượt để xác nhận",
-            confirmText: "Thả để thực hiện...",
-            doneText: "Đang xử lý...",
-            onConfirm: async () => {
+        const swipeDual = document.getElementById("swipeDialogConfirmDual");
+        if (swipeDual) {
+          attachDualSlideAction(swipeDual, {
+            leftLabel: options.cancelText || "Hủy",
+            leftConfirmText: "Thả để hủy",
+            rightLabel: options.confirmText || "Đồng ý",
+            rightConfirmText: "Thả để thực hiện",
+            leftTone: "neutral",
+            rightTone: options.tone || "danger",
+            onLeft: () => cleanup(),
+            onRight: async () => {
               cleanup();
               if (onConfirm) await onConfirm();
-            }
+            },
           });
         }
       }
@@ -687,6 +937,7 @@
       /* Confetti Burst */
       function launchConfetti() {
         const canvas = document.getElementById("confettiCanvas");
+        if (!canvas || typeof canvas.getContext !== "function") return;
         const ctx = canvas.getContext("2d");
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;

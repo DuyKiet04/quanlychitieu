@@ -362,14 +362,14 @@
       }
 
       /* ==========================================================================
-         WAVE HEADER HERO + FLOATING CARD ARCHITECTURE (MAIN SCREEN & SIDEBAR)
+         WAVE HEADER HERO + FLOATING CARD ARCHITECTURE (1/3 VIEWPORT ACROSS PAGES)
          Transparent below wave crest so translucent themes never show dark slabs
          ========================================================================== */
       .wave-header-hero {
         position: relative;
         width: 100%;
-        height: 22px;
-        margin-bottom: -18px;
+        height: clamp(190px, 27dvh, 240px);
+        margin-bottom: calc(-1 * clamp(178px, 25.5dvh, 226px));
         background: transparent !important;
         overflow: hidden;
         pointer-events: none;
@@ -378,8 +378,8 @@
       }
 
       body.is-overview-screen .wave-header-hero {
-        height: 64px;
-        margin-bottom: -60px;
+        height: clamp(196px, 28dvh, 248px);
+        margin-bottom: calc(-1 * clamp(184px, 26.5dvh, 236px));
       }
 
       body.is-map-screen .wave-header-hero {
@@ -391,7 +391,7 @@
         top: 0;
         left: 0;
         right: 0;
-        height: 152px;
+        height: clamp(185px, 26dvh, 232px);
         background: transparent !important;
         overflow: hidden;
         pointer-events: none;
@@ -413,16 +413,16 @@
       }
 
       .wave-layer-back {
-        opacity: 0.36;
-        -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,56 C1200,104 960,26 720,68 C480,108 240,28 0,68 Z'/%3E%3C/svg%3E");
-        mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,56 C1200,104 960,26 720,68 C480,108 240,28 0,68 Z'/%3E%3C/svg%3E");
+        opacity: 0.38;
+        -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,78 C1190,104 950,54 710,84 C470,112 230,58 0,88 Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,78 C1190,104 950,54 710,84 C470,112 230,58 0,88 Z'/%3E%3C/svg%3E");
         animation: waveDriftBack 14s ease-in-out infinite;
       }
 
       .wave-layer-front {
-        opacity: 0.94;
-        -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,48 C1180,96 920,18 680,58 C440,98 200,22 0,54 Z'/%3E%3C/svg%3E");
-        mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,48 C1180,96 920,18 680,58 C440,98 200,22 0,54 Z'/%3E%3C/svg%3E");
+        opacity: 0.96;
+        -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,70 C1220,98 960,46 720,76 C480,104 240,52 0,80 Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,0 L1440,0 L1440,70 C1220,98 960,46 720,76 C480,104 240,52 0,80 Z'/%3E%3C/svg%3E");
         animation: waveDriftFront 11s ease-in-out infinite;
       }
 

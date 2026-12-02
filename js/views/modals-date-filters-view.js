@@ -381,33 +381,20 @@ window.FinMasterViews["modals-date-filters"] = () => `    <!-- MODAL: TÙY CHỌ
             </div>
           </div>
 
-          <!-- Action Buttons -->
-          <div style="display: flex; gap: 10px; margin-top: 18px">
-            <button
-              type="button"
-              class="btn-cta-secondary"
-              onclick="resetOverviewDateFilterToDefault()"
-              style="flex: 1; height: 44px; font-size: 0.82rem"
-            >
-              Mặc định
-            </button>
-            <button
-              type="button"
-              class="btn-cta-primary"
-              onclick="applyOverviewDateFilter()"
-              style="
-                flex: 2;
-                height: 44px;
-                font-size: 0.84rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 6px;
-              "
-            >
-              <i data-lucide="check" style="width: 15px; height: 15px"></i>
-              <span>Áp dụng</span>
-            </button>
+          <!-- Action Dual Slider -->
+          <div style="margin-top: 18px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeOverviewDateDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="rotate-ccw" style="width:13px;height:13px"></i><span data-dual-text>Mặc định</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Áp dụng</span><i data-lucide="check" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -727,33 +714,20 @@ window.FinMasterViews["modals-date-filters"] = () => `    <!-- MODAL: TÙY CHỌ
             </div>
           </div>
 
-          <!-- Action Buttons -->
-          <div style="display: flex; gap: 10px">
-            <button
-              type="button"
-              class="btn-cta-secondary"
-              onclick="resetAnalyticsDateModal()"
-              style="flex: 1; height: 44px; font-size: 0.82rem"
-            >
-              Mặc định
-            </button>
-            <button
-              type="button"
-              class="btn-cta-primary"
-              onclick="applyAnalyticsDateModal()"
-              style="
-                flex: 2;
-                height: 44px;
-                font-size: 0.84rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 6px;
-              "
-            >
-              <i data-lucide="check" style="width: 15px; height: 15px"></i>
-              <span>Áp dụng</span>
-            </button>
+          <!-- Action Dual Slider -->
+          <div style="margin-top: 6px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeAnalyticsDateDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="rotate-ccw" style="width:13px;height:13px"></i><span data-dual-text>Mặc định</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Áp dụng</span><i data-lucide="check" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1073,33 +1047,20 @@ window.FinMasterViews["modals-date-filters"] = () => `    <!-- MODAL: TÙY CHỌ
             </div>
           </div>
 
-          <!-- Action Buttons -->
-          <div style="display: flex; gap: 10px">
-            <button
-              type="button"
-              class="btn-cta-secondary"
-              onclick="resetWorkDateModal()"
-              style="flex: 1; height: 44px; font-size: 0.82rem"
-            >
-              Mặc định
-            </button>
-            <button
-              type="button"
-              class="btn-cta-primary btn-work-accent"
-              onclick="applyWorkDateModal()"
-              style="
-                flex: 2;
-                height: 44px;
-                font-size: 0.84rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 6px;
-              "
-            >
-              <i data-lucide="check" style="width: 15px; height: 15px"></i>
-              <span>Áp dụng</span>
-            </button>
+          <!-- Action Dual Slider -->
+          <div style="margin-top: 6px">
+            <div class="swipe-container compact dual-swipe-container" id="swipeWorkDateDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+              <div class="dual-swipe-fill-left"></div>
+              <div class="dual-swipe-fill-right"></div>
+              <div class="dual-swipe-labels">
+                <span class="dual-swipe-lbl left"><i data-lucide="rotate-ccw" style="width:13px;height:13px"></i><span data-dual-text>Mặc định</span></span>
+                <span class="dual-swipe-lbl right"><span data-dual-text>Áp dụng</span><i data-lucide="check" style="width:13px;height:13px"></i></span>
+              </div>
+              <div class="dual-swipe-status"></div>
+              <div class="swipe-thumb dual-swipe-thumb">
+                <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+              </div>
+            </div>
           </div>
         </div>
       </div>

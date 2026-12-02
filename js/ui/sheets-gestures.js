@@ -143,9 +143,13 @@
     let midH = Math.round(vh * 0.58);
     if (sheet) {
       const hdr = sheet.querySelector(".sheet-header")?.offsetHeight || 52;
-      const body = sheet.querySelector(".sheet-body");
+      const body =
+        sheet.querySelector(".wizard-step-view.active .wizard-form-scroll") ||
+        sheet.querySelector(".sheet-body");
+      const footer = sheet.querySelector(".wizard-step-view.active .wizard-sticky-footer");
       const bodyScrollH = body ? body.scrollHeight : 0;
-      const measured = bodyScrollH > 0 ? hdr + bodyScrollH + 28 : 0;
+      const footerH = footer ? footer.offsetHeight : 0;
+      const measured = bodyScrollH > 0 ? hdr + bodyScrollH + footerH + 28 : 0;
       if (measured > 140) {
         midH = Math.min(Math.round(vh * 0.62), Math.max(Math.round(vh * 0.36), measured));
       }
@@ -255,12 +259,14 @@
         "transform 340ms cubic-bezier(0.22, 1.24, 0.36, 1), height 340ms cubic-bezier(0.22, 1.24, 0.36, 1)";
       sheet.style.height = `${targetH}px`;
       sheet.style.transform = "translate3d(0, 0, 0)";
+      if (typeof opts.onHeightChange === "function") opts.onHeightChange(targetH, stops, false);
       if (typeof opts.onDetentChange === "function") opts.onDetentChange(detent, targetH);
       setTimeout(() => {
         sheet.classList.remove("snapping-back");
         sheet.style.transition = "";
       }, 360);
     };
+    sheet._snapToDetent = snapTo;
 
     let dragging = false;
     let decided = false;
@@ -277,7 +283,8 @@
 
     const startDrag = (e, isMouse) => {
       if (isMouse && e.button !== 0) return;
-      if (e.target.closest("button, a, input, select, textarea, label, [data-no-sheet-drag]")) {
+      if (e.target.closest("[data-no-sheet-drag], .gmap-quick-strip, .map-tx-carousel, .swipe-container, .dual-swipe-container")) return;
+      if (e.target.closest("button, a, input, select, textarea, label")) {
         if (!e.target.closest(".sheet-handle-bar, .sheet-drag-zone")) return;
       }
 
@@ -323,7 +330,10 @@
 
       const stops = getStops();
       const detent = getCurrentDetent();
-      const bodyEl = opts.bodySelector ? sheet.querySelector(opts.bodySelector) : sheet.querySelector(".sheet-body");
+      const bodyEl =
+        (opts.bodySelector ? sheet.querySelector(opts.bodySelector) : null) ||
+        sheet.querySelector(".wizard-step-view.active .wizard-form-scroll") ||
+        sheet.querySelector(".sheet-body");
       const atTop = !bodyEl || bodyEl.scrollTop <= 2;
 
       if (!decided) {
@@ -377,6 +387,7 @@
         if (finalH > maxCeiling) finalH = maxCeiling + (finalH - maxCeiling) * 0.22;
         if (finalH < minHeightStop) finalH = minHeightStop - (minHeightStop - finalH) * 0.25;
         sheet.style.height = `${Math.round(finalH)}px`;
+        if (typeof opts.onHeightChange === "function") opts.onHeightChange(finalH, stops, true);
       }
     };
 
@@ -836,6 +847,9 @@
             sheet.style.removeProperty("max-height");
             delete sheet.dataset.sheetDetent;
             resetBackgroundDepthInline();
+            if (ov.id === "txWizardOverlay" && typeof window.stopLiveCamera === "function") {
+              window.stopLiveCamera();
+            }
           }
         });
       });

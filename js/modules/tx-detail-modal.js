@@ -78,6 +78,16 @@
             <span style="font-weight: 700; text-align: right; max-width: 60%;">${tx.note || "Không có ghi chú"}</span>
           </div>
           ${
+            tx.isDebt && !isTransfer
+              ? `<div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="color: var(--text-secondary);">Cho mượn / IOU</span>
+                  <span style="font-weight: 800; color: ${tx.debtSettled ? "var(--income)" : "#d97706"};">
+                    ${tx.debtSettled ? "✓ Đã thu hồi" : (tx.debtorName ? `Đang cho ${tx.debtorName} mượn` : "Đang cho mượn")}
+                  </span>
+                </div>`
+              : ""
+          }
+          ${
             tx.receipt
               ? `
             <div style="margin-top: 10px;">
@@ -89,25 +99,47 @@
           }
         </div>
 
-        <div style="display: flex; gap: 7px;">
-          <button id="copyTxInfoBtn" type="button" class="btn-cta-secondary btn-icon-action" title="Sao chép thông tin">
-            <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
+        <div style="display: flex; gap: 7px; margin-bottom: 12px;">
+          <button id="copyTxInfoBtn" type="button" class="btn-cta-secondary" style="flex: 1; height: 36px; font-size: 0.74rem; gap: 5px;" title="Sao chép thông tin">
+            <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+            <span>Sao chép</span>
           </button>
           ${
             !isTransfer
               ? `
-            <button id="duplicateTxBtn" type="button" class="btn-cta-secondary btn-icon-action" style="background: var(--primary-glow); color: var(--primary);" title="Nhân bản giao dịch">
-              <i data-lucide="copy-plus" style="width: 16px; height: 16px;"></i>
-            </button>
-            <button id="editTxBtn" class="btn-cta-primary" style="flex: 1; height: 42px; font-size: 0.8rem;">
-              Chỉnh sửa
+            <button id="duplicateTxBtn" type="button" class="btn-cta-secondary" style="flex: 1; height: 36px; font-size: 0.74rem; gap: 5px; background: var(--primary-glow); color: var(--primary);" title="Nhân bản giao dịch">
+              <i data-lucide="copy-plus" style="width: 14px; height: 14px;"></i>
+              <span>Nhân bản</span>
             </button>
           `
               : ""
           }
-          <button id="deleteTxBtn" class="btn-cta-danger-soft" style="flex: 1; height: 42px; font-size: 0.8rem;">
-            Xóa
-          </button>
+        </div>
+        ${
+          tx.isDebt && !tx.debtSettled && !isTransfer
+            ? `<div class="swipe-container compact" id="swipeTxSettleDebt" data-no-sheet-drag="true" style="margin-bottom: 10px;">
+                <div class="swipe-track-fill"></div>
+                <div class="swipe-text">Trượt phải · Đã thu hồi ${formatVND(tx.amount)}</div>
+                <div class="swipe-thumb">
+                  <i data-lucide="hand-coins" style="width: 17px; height: 17px"></i>
+                </div>
+              </div>`
+            : ""
+        }
+        <div class="swipe-container compact dual-swipe-container" id="swipeTxDetailDual"
+          data-left-tone="${!isTransfer ? "danger" : "neutral"}"
+          data-right-tone="${!isTransfer ? "primary" : "danger"}"
+          data-no-sheet-drag="true">
+          <div class="dual-swipe-fill-left"></div>
+          <div class="dual-swipe-fill-right"></div>
+          <div class="dual-swipe-labels">
+            <span class="dual-swipe-lbl left"><i data-lucide="${!isTransfer ? "trash-2" : "x"}" style="width:13px;height:13px"></i><span data-dual-text>${!isTransfer ? "Xóa GD" : "Đóng"}</span></span>
+            <span class="dual-swipe-lbl right"><span data-dual-text>${!isTransfer ? "Chỉnh sửa" : "Xóa GD"}</span><i data-lucide="${!isTransfer ? "pencil" : "trash-2"}" style="width:13px;height:13px"></i></span>
+          </div>
+          <div class="dual-swipe-status"></div>
+          <div class="swipe-thumb dual-swipe-thumb">
+            <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+          </div>
         </div>
       `;
 
@@ -139,6 +171,7 @@
             if (typeof closeModalSmooth === "function") closeModalSmooth(modal);
             else modal.classList.remove("active");
             openTransactionWizard(null, false, {
+              step: 3,
               type: tx.type,
               categoryId: tx.categoryId,
               walletId: tx.walletId,
@@ -152,17 +185,7 @@
           };
         }
 
-        const editBtn = document.getElementById("editTxBtn");
-        if (editBtn) {
-          editBtn.onclick = () => {
-            if (typeof closeModalSmooth === "function") closeModalSmooth(modal);
-            else modal.classList.remove("active");
-            openTransactionWizard(tx.id, false);
-          };
-        }
-
-        const delBtn = document.getElementById("deleteTxBtn");
-        if (delBtn) delBtn.onclick = () => {
+        const triggerDeleteTx = () => {
           showConfirmDialog(
             "Xóa giao dịch",
             "Bạn có chắc chắn muốn xóa vĩnh viễn giao dịch này không?",
@@ -178,6 +201,56 @@
             },
           );
         };
+
+        const swipeSettleDebt = document.getElementById("swipeTxSettleDebt");
+        if (swipeSettleDebt && typeof window.attachSlideToConfirm === "function") {
+          window.attachSlideToConfirm(swipeSettleDebt, {
+            text: `Trượt phải · Đã thu hồi ${formatVND(tx.amount)}`,
+            confirmText: "Thả để tạo phiếu thu hồi...",
+            doneText: "Đang tất toán...",
+            thumbIcon: "hand-coins",
+            onConfirm: async () => {
+              if (typeof closeModalSmooth === "function") closeModalSmooth(modal);
+              else modal.classList.remove("active");
+              if (typeof settleDebtTransaction === "function") {
+                await settleDebtTransaction(tx.id);
+              }
+            },
+          });
+        }
+
+        const swipeTxDual = document.getElementById("swipeTxDetailDual");
+        if (swipeTxDual && typeof window.attachDualSlideAction === "function") {
+          window.attachDualSlideAction(swipeTxDual, !isTransfer
+            ? {
+                leftLabel: "Xóa GD",
+                leftConfirmText: "Thả để xóa...",
+                rightLabel: "Chỉnh sửa",
+                rightConfirmText: "Thả để sửa...",
+                leftTone: "danger",
+                rightTone: "primary",
+                onLeft: triggerDeleteTx,
+                onRight: () => {
+                  if (typeof closeModalSmooth === "function") closeModalSmooth(modal);
+                  else modal.classList.remove("active");
+                  openTransactionWizard(tx.id, false);
+                },
+              }
+            : {
+                leftLabel: "Đóng",
+                leftConfirmText: "Thả để đóng",
+                rightLabel: "Xóa GD",
+                rightConfirmText: "Thả để xóa...",
+                leftTone: "neutral",
+                rightTone: "danger",
+                onLeft: () => {
+                  if (typeof closeModalSmooth === "function") closeModalSmooth(modal);
+                  else modal.classList.remove("active");
+                },
+                onRight: triggerDeleteTx,
+              }
+          );
+        }
       }
 
 

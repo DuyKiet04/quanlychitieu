@@ -66,10 +66,13 @@
         if (State.settings && State.settings.haptic_enabled === false) return;
         if (!navigator.vibrate) return;
         try {
-          if (type === "light") navigator.vibrate(12);
-          else if (type === "medium") navigator.vibrate(25);
-          else if (type === "success") navigator.vibrate([20, 30, 40]);
-          else if (type === "warning") navigator.vibrate([40, 40]);
+          if (type === "selection") navigator.vibrate(6);
+          else if (type === "light") navigator.vibrate(12);
+          else if (type === "medium") navigator.vibrate(24);
+          else if (type === "heavy") navigator.vibrate(36);
+          else if (type === "success") navigator.vibrate([18, 30, 38]);
+          else if (type === "warning") navigator.vibrate([35, 45]);
+          else if (type === "error") navigator.vibrate([45, 70, 45]);
         } catch {}
       }
       window.triggerHaptic = triggerHaptic;

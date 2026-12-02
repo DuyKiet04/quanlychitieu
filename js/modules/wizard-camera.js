@@ -311,4 +311,5 @@
           goToWizardStep(2);
         }
       }
+      window.stopLiveCamera = stopLiveCamera;
 

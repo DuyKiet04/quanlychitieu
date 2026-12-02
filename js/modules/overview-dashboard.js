@@ -18,6 +18,21 @@
           }
         }
 
+        // Spendable Balance after Upcoming Recurring Bills
+        const spendSubEl = document.getElementById("overviewSpendableSub");
+        if (spendSubEl && typeof calculateSpendableAndRunway === "function") {
+          const runway = calculateSpendableAndRunway();
+          if (State.isBalanceHidden) {
+            spendSubEl.style.display = runway.upcomingRecurringExpense > 0 ? "block" : "none";
+            spendSubEl.innerHTML = `Khả dụng sau định kỳ: <strong>•••••• ₫</strong>`;
+          } else if (runway.upcomingRecurringExpense > 0) {
+            spendSubEl.style.display = "block";
+            spendSubEl.innerHTML = `Khả dụng sau định kỳ (${runway.upcomingRecurringCount}): <strong style="color:${runway.spendableBalance >= 0 ? "var(--income)" : "var(--expense)"}">${formatVND(runway.spendableBalance)}</strong>`;
+          } else {
+            spendSubEl.style.display = "none";
+          }
+        }
+
         // Filter transactions for selected overview period
         const { startStr, endStr } = getDateRangeFilter(
           State.overviewPeriod,
@@ -119,11 +134,14 @@
         // Mini Map Live Preview on Overview Card
         renderOverviewMiniMap();
 
-        // Realtime Financial Health Score, Upcoming Bills & Budget Alert
+        // Realtime Financial Health Score, Upcoming Bills, Habit Chips & Budget Alert
         renderFinancialHealthCard();
         renderBudgetAlertBanner();
         if (typeof renderOverviewUpcomingBills === "function") {
           renderOverviewUpcomingBills();
+        }
+        if (typeof renderSmartQuickChips === "function") {
+          renderSmartQuickChips();
         }
       }
 
@@ -192,28 +210,13 @@
         document.getElementById("budgetDaysLeftLabel").textContent =
           `Còn ${daysLeft} ngày`;
         const safePill = document.getElementById("budgetSafeDailyPill");
+        const runwayBadge = document.getElementById("budgetRunwayForecastBadge");
+        const runwayData =
+          typeof calculateSpendableAndRunway === "function"
+            ? calculateSpendableAndRunway()
+            : null;
         if (safePill) {
-          const pad2 = (n) => String(n).padStart(2, "0");
-          const todayStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
-          const monthEndStr = thisMonthEnd;
-          let upcomingFixedExp = 0;
-          if (Array.isArray(State.recurring)) {
-            State.recurring.forEach((r) => {
-              if (!r || r.active === false || r.type !== "expense") return;
-              const dayOfMonth =
-                Number(r.dayOfMonth) ||
-                (r.startDate ? parseInt(String(r.startDate).split("-")[2], 10) : 1) ||
-                1;
-              const baseDate = r.lastExecutedDate || r.startDate || todayStr;
-              const nextDue =
-                typeof calculateNextMonthlyDate === "function"
-                  ? calculateNextMonthlyDate(baseDate, dayOfMonth)
-                  : baseDate;
-              if (nextDue > todayStr && nextDue <= monthEndStr) {
-                upcomingFixedExp += Number(r.amount) || 0;
-              }
-            });
-          }
+          const upcomingFixedExp = runwayData ? runwayData.upcomingRecurringExpense : 0;
           const disposableRemaining = remaining - upcomingFixedExp;
           const safeDaily =
             disposableRemaining > 0
@@ -232,6 +235,31 @@
             safePill.title = `Còn ${formatVND(upcomingFixedExp)} khoản định kỳ sắp tới tháng này`;
           } else {
             safePill.style.display = "none";
+          }
+        }
+        if (runwayBadge && runwayData) {
+          if (runwayData.burnDailyRate > 0 && runwayData.monthSpent > 0) {
+            runwayBadge.style.display = "inline-flex";
+            const delta = runwayData.projectedBudgetDelta;
+            const shortDelta =
+              typeof formatShortVND === "function"
+                ? formatShortVND(Math.abs(delta))
+                : formatVND(Math.abs(delta));
+            if (delta >= 0) {
+              runwayBadge.textContent = `Dự kiến dư ${shortDelta}`;
+              runwayBadge.style.background = "var(--income-bg)";
+              runwayBadge.style.color = "var(--income)";
+            } else {
+              const rDays = runwayData.budgetRunwayDays;
+              runwayBadge.textContent =
+                rDays !== null && rDays < runwayData.daysLeftInMonth
+                  ? `Còn ~${rDays}ng`
+                  : `Dự vượt ${shortDelta}`;
+              runwayBadge.style.background = "var(--expense-bg)";
+              runwayBadge.style.color = "var(--expense)";
+            }
+          } else {
+            runwayBadge.style.display = "none";
           }
         }
       }

@@ -186,6 +186,41 @@
         if (expCountEl)
           expCountEl.textContent = `${expCount} khoản chi / tháng`;
 
+        // Hidden Subscription Radar (Phát hiện khoản lặp lại chưa đưa vào Định kỳ)
+        const radarBox = document.getElementById("recurringSubRadarBox");
+        if (radarBox && typeof detectHiddenSubscriptions === "function") {
+          const candidates = detectHiddenSubscriptions(State.transactions, State.recurring);
+          if (candidates.length === 0) {
+            radarBox.style.display = "none";
+            radarBox.innerHTML = "";
+          } else {
+            const annualSum = candidates.reduce((s, c) => s + c.annualCost, 0);
+            radarBox.style.display = "block";
+            radarBox.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+                <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:800;color:var(--primary);">
+                  <i data-lucide="radar" style="width:14px;height:14px;"></i>
+                  <span>Phát hiện ${candidates.length} khoản lặp lại (~${formatVND(annualSum)}/năm)</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${candidates
+                  .map(
+                    (c, idx) => `
+                  <div class="sub-radar-row">
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-size:0.76rem;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div>
+                      <div style="font-size:0.65rem;color:var(--text-secondary);">-${formatVND(c.amount)}/tháng · Lặp ${c.monthCount} tháng · Ngày ~${c.suggestedDay}</div>
+                    </div>
+                    <button type="button" class="btn-cta-secondary sub-radar-add-btn" onclick="convertDetectedSubToRecurring(${idx})">+ Tạo lịch</button>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            `;
+          }
+        }
+
         // Filter by Type & Search
         const filter = State.recurringFilter || "all";
         const search = (State.recurringSearch || "").toLowerCase().trim();
@@ -669,9 +704,16 @@
           "Xóa khoản định kỳ",
           `Bạn có chắc chắn muốn xóa khoản định kỳ "${item.title}" không? (Các giao dịch đã ghi nhận trong lịch sử sẽ vẫn được giữ nguyên).`,
           async () => {
+            const itemBackup = { ...item };
             await DB.delete("recurring", itemId);
             State.recurring = State.recurring.filter((r) => r.id !== itemId);
-            showToast(`Đã xóa khoản định kỳ "${item.title}"!`);
+            showToast(`Đã xóa khoản định kỳ "${item.title}"!`, false, async () => {
+              await DB.put("recurring", itemBackup);
+              State.recurring.push(itemBackup);
+              renderRecurringScreen();
+              renderOverviewScreen();
+              showToast(`Đã khôi phục "${itemBackup.title}"!`);
+            });
             renderRecurringScreen();
             renderOverviewScreen();
           },

@@ -10,6 +10,10 @@
         if (previewBox) previewBox.style.display = "none";
         const liveSection = document.getElementById("cameraLiveSection");
         if (liveSection) liveSection.style.display = "block";
+        const camBar = document.getElementById("step1CameraBar");
+        if (camBar) camBar.style.display = "flex";
+        const swipeTxt = document.getElementById("step1SwipeText");
+        if (swipeTxt) swipeTxt.textContent = "Trượt sang phải · Chọn loại";
         const cam = document.getElementById("cameraFileInput");
         if (cam) cam.value = "";
         const gal = document.getElementById("galleryFileInput");
@@ -43,6 +47,10 @@
             prevFull.src = compressed.dataUrl;
             prevFull.style.display = "block";
           }
+          const camBar = document.getElementById("step1CameraBar");
+          if (camBar) camBar.style.display = "none";
+          const swipeTxt = document.getElementById("step1SwipeText");
+          if (swipeTxt) swipeTxt.textContent = "Trượt sang phải · Tiếp tục với ảnh này";
           if (previewBox) previewBox.style.display = "flex";
           if (sizeBadge)
             sizeBadge.textContent = `${(compressed.sizeBytes / 1024).toFixed(0)} KB (Đạt chuẩn <200KB)`;
@@ -79,6 +87,7 @@
         const catTypeLabel = document.getElementById("wizardCatTypeLabel");
         const catTypeBadge = document.getElementById("wizardCatTypeBadge");
         const amtDisplay = document.getElementById("wizardAmountDisplay");
+        const amtInput = document.getElementById("wizardAmountInput");
 
         if (State.wizardType === "expense") {
           if (expCard) expCard.classList.add("active");
@@ -92,6 +101,7 @@
             catTypeBadge.style.color = "var(--expense)";
           }
           if (amtDisplay) amtDisplay.style.color = "var(--text-primary)";
+          if (amtInput) amtInput.style.color = "var(--text-primary)";
         } else {
           if (expCard) expCard.classList.remove("active");
           if (incCard) incCard.classList.add("active");
@@ -104,6 +114,7 @@
             catTypeBadge.style.color = "var(--income)";
           }
           if (amtDisplay) amtDisplay.style.color = "var(--income)";
+          if (amtInput) amtInput.style.color = "var(--income)";
         }
 
         renderWizardCategoryGrid();
@@ -113,10 +124,44 @@
         updateWizardTypeCards();
       }
 
+      function renderWizardQuickAmountChips() {
+        const bar = document.getElementById("wizardStep3ChipBar");
+        if (!bar) return;
+        const { habitAmounts } =
+          typeof getSmartHabitPresets === "function"
+            ? getSmartHabitPresets()
+            : { habitAmounts: [] };
+        const habitBtns = (habitAmounts || [])
+          .filter((h) => h.amount > 0)
+          .map(
+            (h) =>
+              `<button type="button" class="chip-btn quick-chip-btn wizard-quick-chip wizard-habit-chip" data-set="${h.amount}" title="Số tiền hay chi gần đây">${h.isHabit ? "⚡" : ""}${h.label}</button>`,
+          )
+          .join("");
+        const fixedAdds = [
+          { amt: 50000, lbl: "+50k" },
+          { amt: 100000, lbl: "+100k" },
+          { amt: 500000, lbl: "+500k" },
+          { amt: 1000000, lbl: "+1Tr" },
+          { amt: 5000000, lbl: "+5Tr" },
+        ]
+          .map(
+            (f) =>
+              `<button type="button" class="chip-btn quick-chip-btn wizard-quick-chip" data-add="${f.amt}">${f.lbl}</button>`,
+          )
+          .join("");
+        bar.innerHTML = `${habitBtns}${fixedAdds}<button type="button" class="chip-btn quick-chip-btn wizard-quick-chip wizard-quick-chip-danger" id="chipClearAmount">Xóa</button>`;
+      }
+      window.renderWizardQuickAmountChips = renderWizardQuickAmountChips;
+
       function updateWizardAmountDisplay() {
         const display = document.getElementById("wizardAmountDisplay");
+        const amtInput = document.getElementById("wizardAmountInput");
         const val = parseInt(State.wizardAmountRaw, 10) || 0;
         if (display) display.textContent = formatNumberOnly(val);
+        if (amtInput && document.activeElement !== amtInput) {
+          amtInput.value = val > 0 ? formatNumberOnly(val) : "";
+        }
       }
 
       function renderWizardCategoryGrid() {
@@ -227,6 +272,32 @@
         const workEl = document.getElementById("reviewWorkText");
         if (workEl) workEl.textContent = isWork ? "Có (Work Finance)" : "Không";
 
+        const isDebt = Boolean(document.getElementById("wizardIsDebtToggle")?.checked);
+        const debtorName = document.getElementById("wizardBorrowerInput")?.value.trim() || "";
+        const debtRow = document.getElementById("reviewDebtRow");
+        const debtText = document.getElementById("reviewDebtText");
+        const isSplitReview =
+          !State.editingTxId &&
+          State.wizardType === "expense" &&
+          Boolean(document.getElementById("wizardSplitToggle")?.checked) &&
+          typeof computeSplitBillShares === "function";
+        if (debtRow && debtText) {
+          if (isSplitReview) {
+            const s = computeSplitBillShares(
+              amt,
+              document.getElementById("wizardSplitCountInput")?.value,
+              document.getElementById("wizardSplitNamesInput")?.value,
+            );
+            debtRow.style.display = "flex";
+            debtText.textContent = `Chia ${s.count} người · Tạo ${s.othersCount} IOU (${formatVND(s.totalOwed)})`;
+          } else if (isDebt && State.wizardType === "expense") {
+            debtRow.style.display = "flex";
+            debtText.textContent = debtorName ? `Cho ${debtorName} mượn` : "Đang cho mượn";
+          } else {
+            debtRow.style.display = "none";
+          }
+        }
+
         const noteEl = document.getElementById("reviewNoteText");
         if (noteEl) noteEl.textContent = noteVal || "Không có ghi chú";
 
@@ -283,81 +354,34 @@
       function resetSwipeSlider() {
         currentX = 0;
         isDragging = false;
+        isSubmitting = false;
         if (!ensureWizardSwipeRefs()) return;
-        swipeThumb.classList.add("springing");
-        swipeTrackFill.classList.add("springing");
-        swipeThumb.style.transform = "translateX(0px)";
-        swipeTrackFill.style.width = "0px";
-        swipeText.textContent = "Trượt để lưu giao dịch";
+        swipeContainer._slideController?.reset?.();
+        swipeText.textContent = "Trượt sang phải để xác nhận lưu";
         swipeThumbIcon.setAttribute("data-lucide", "arrow-right");
-        lucide.createIcons();
-
-        setTimeout(() => {
-          swipeThumb.classList.remove("springing");
-          swipeTrackFill.classList.remove("springing");
-        }, 350);
+        if (window.lucide?.createIcons) lucide.createIcons();
       }
 
       function initSwipeToApply() {
         if (!ensureWizardSwipeRefs()) return;
-        if (swipeThumb.dataset.swipeBound === "true") return;
-        swipeThumb.dataset.swipeBound = "true";
-
-        const onPointerDown = (e) => {
-          if (isSubmitting) return;
-          isDragging = true;
-          startX = e.clientX;
-          currentX = 0;
-          maxDrag = swipeContainer.clientWidth - swipeThumb.clientWidth - 10;
-          try {
-            swipeThumb.setPointerCapture(e.pointerId);
-          } catch {}
-          swipeThumb.classList.remove("springing");
-          swipeTrackFill.classList.remove("springing");
-        };
-
-        const onPointerMove = (e) => {
-          if (!isDragging || isSubmitting) return;
-          const deltaX = e.clientX - startX;
-          currentX = Math.max(0, Math.min(deltaX, maxDrag));
-
-          swipeThumb.style.transform = `translateX(${currentX}px)`;
-          swipeTrackFill.style.width = `${currentX + 50}px`;
-
-          const progress = maxDrag > 0 ? currentX / maxDrag : 0;
-          if (progress >= 0.85) swipeText.textContent = "Thả để xác nhận...";
-          else swipeText.textContent = "Trượt để lưu giao dịch";
-        };
-
-        const onPointerUp = async (e) => {
-          if (!isDragging || isSubmitting) return;
-          isDragging = false;
-          try {
-            swipeThumb.releasePointerCapture(e.pointerId);
-          } catch {}
-
-          const progress = maxDrag > 0 ? currentX / maxDrag : 0;
-
-          // PRECISE 95% THRESHOLD REQUIREMENT
-          if (progress >= 0.95) {
-            isSubmitting = true;
-            swipeThumb.style.transform = `translateX(${maxDrag}px)`;
-            swipeTrackFill.style.width = "100%";
-
-            await executeSaveTransaction();
-            isSubmitting = false;
-          } else {
-            resetSwipeSlider();
-          }
-        };
-
-        swipeThumb.addEventListener("pointerdown", onPointerDown);
-        swipeThumb.addEventListener("pointermove", onPointerMove);
-        swipeThumb.addEventListener("pointerup", onPointerUp);
-        swipeThumb.addEventListener("pointercancel", () => {
-          isDragging = false;
-          resetSwipeSlider();
-        });
+        if (typeof window.attachSlideToConfirm === "function") {
+          window.attachSlideToConfirm(swipeContainer, {
+            text: "Trượt sang phải để xác nhận lưu",
+            confirmText: "Thả để lưu giao dịch...",
+            doneText: "Đang lưu giao dịch...",
+            thumbIcon: "arrow-right",
+            threshold: 0.88,
+            onConfirm: async () => {
+              if (isSubmitting) return;
+              isSubmitting = true;
+              try {
+                await executeSaveTransaction();
+              } finally {
+                isSubmitting = false;
+              }
+            },
+          });
+        }
       }
 
       async function executeSaveTransaction(isQuickSave = false) {
@@ -365,6 +389,9 @@
         const dateVal = document.getElementById("wizardDateInput").value;
         const noteVal = document.getElementById("wizardNoteInput").value.trim();
         const isWork = document.getElementById("wizardIsWorkToggle").checked;
+        const isDebt = Boolean(document.getElementById("wizardIsDebtToggle")?.checked) && State.wizardType === "expense";
+        const debtorName = isDebt ? (document.getElementById("wizardBorrowerInput")?.value.trim() || "") : "";
+        const existingEditingTx = State.editingTxId ? State.transactions.find((t) => t.id === State.editingTxId) : null;
         const walletId =
           document.getElementById("wizardWalletSelect").value || "w_cash";
         const locInputVal = document
@@ -406,29 +433,74 @@
           };
         }
 
+        const isSplitBill =
+          !State.editingTxId &&
+          State.wizardType === "expense" &&
+          Boolean(document.getElementById("wizardSplitToggle")?.checked) &&
+          typeof computeSplitBillShares === "function";
+        const splitData = isSplitBill
+          ? computeSplitBillShares(
+              amt,
+              document.getElementById("wizardSplitCountInput")?.value,
+              document.getElementById("wizardSplitNamesInput")?.value,
+            )
+          : null;
+
+        const baseNow = Date.now();
+        const splitGroupId = splitData ? `split_${baseNow}` : null;
         const txRecord = {
           id:
             State.editingTxId ||
-            "tx_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-          amount: amt,
+            "tx_" + baseNow + "_" + Math.floor(Math.random() * 1000),
+          amount: splitData ? splitData.myShare : amt,
           type: State.wizardType,
           categoryId: State.wizardCategoryId,
           walletId: walletId,
           date: dateVal,
-          note: noteVal,
+          note: splitData
+            ? `${noteVal || "Chia nhóm"} (Phần tôi 1/${splitData.count})`
+            : noteVal,
           isWork: isWork,
+          isDebt: splitData ? false : isDebt,
+          debtorName: splitData ? "" : debtorName,
+          debtSettled: !splitData && isDebt ? Boolean(existingEditingTx?.debtSettled) : false,
+          splitGroupId: splitGroupId,
           location: locData,
           receipt: State.wizardReceiptDataUrl || null,
-          updatedAt: Date.now(),
+          updatedAt: baseNow,
           createdAt: State.editingTxId
             ? State.transactions.find((t) => t.id === State.editingTxId)
-                ?.createdAt || Date.now()
-            : Date.now(),
+                ?.createdAt || baseNow
+            : baseNow,
         };
 
-        try {
+        const commitWizardRecords = async () => {
           // COMMIT TO INDEXEDDB FIRST!
           await DB.put("transactions", txRecord);
+          const extraDebtTxs = [];
+          if (splitData && splitData.friendShares.length > 0) {
+            for (let i = 0; i < splitData.friendShares.length; i++) {
+              const fs = splitData.friendShares[i];
+              const dTx = {
+                id: `tx_split_${baseNow}_${i + 1}`,
+                amount: fs.amount,
+                type: "expense",
+                categoryId: State.wizardCategoryId,
+                walletId: walletId,
+                date: dateVal,
+                note: `${noteVal || "Chia bill"} (Ứng hộ ${fs.debtorName})`,
+                isWork: isWork,
+                isDebt: true,
+                debtorName: fs.debtorName,
+                debtSettled: false,
+                splitGroupId: splitGroupId,
+                location: locData,
+                createdAt: baseNow + i + 1,
+              };
+              await DB.put("transactions", dTx);
+              extraDebtTxs.push(dTx);
+            }
+          }
 
           // ONLY RUN SUCCESS ANIMATIONS & CONFETTI AFTER INDEXEDDB SUCCESS!
           if (!isQuickSave && typeof swipeThumbIcon !== "undefined" && swipeThumbIcon) {
@@ -459,8 +531,18 @@
             if (idx !== -1) State.transactions[idx] = txRecord;
             showToast("Đã cập nhật giao dịch!");
           } else {
-            State.transactions.unshift(txRecord);
-            showToast("Đã lưu giao dịch!");
+            State.transactions.unshift(txRecord, ...extraDebtTxs);
+            const guardInfo =
+              typeof checkTransactionDuplicateOrAnomaly === "function"
+                ? checkTransactionDuplicateOrAnomaly(txRecord, State.transactions.slice(1 + extraDebtTxs.length))
+                : null;
+            if (splitData) {
+              showToast(`✓ Đã chia ${splitData.count} người & tạo ${extraDebtTxs.length} phiếu cho mượn!`);
+            } else if (guardInfo?.isAnomaly) {
+              showToast(`✓ Đã lưu · ⚠️ Cao gấp ${guardInfo.anomaly.ratio}x mức TB danh mục!`);
+            } else {
+              showToast("Đã lưu giao dịch!");
+            }
           }
 
           setTimeout(
@@ -470,6 +552,23 @@
             },
             isQuickSave ? 280 : 620,
           );
+        };
+
+        try {
+          if (!State.editingTxId && !isQuickSave && typeof checkTransactionDuplicateOrAnomaly === "function") {
+            const probe = checkTransactionDuplicateOrAnomaly(txRecord, State.transactions);
+            if (probe.isDuplicate) {
+              showConfirmDialog(
+                "Phát hiện giao dịch có thể trùng!",
+                `Bạn vừa ghi "${probe.duplicateTx.note || "giao dịch này"}" (${formatVND(amt)}) vào ${formatDateDisplay(dateVal)}. Bạn vẫn muốn lưu thêm bản nữa?`,
+                commitWizardRecords,
+                { confirmText: "Vẫn lưu thêm", cancelText: "Hủy bỏ" },
+              );
+              resetSwipeSlider();
+              return;
+            }
+          }
+          await commitWizardRecords();
         } catch (err) {
           console.error("Save failed:", err);
           showToast("Lỗi khi ghi dữ liệu vào IndexedDB!", true);

@@ -140,6 +140,19 @@ function renderWorkFinanceScreen() {
     }
   }
 
+  const marginBadge = document.getElementById("workMarginBadge");
+  if (marginBadge) {
+    if (workIncome > 0) {
+      const marginPct = Math.round((netBalance / workIncome) * 100);
+      marginBadge.textContent = `Biên ròng ${marginPct >= 0 ? "+" : ""}${marginPct}%`;
+      marginBadge.style.background =
+        marginPct >= 0 ? "rgba(16, 185, 129, 0.28)" : "rgba(239, 68, 68, 0.3)";
+    } else {
+      marginBadge.textContent = workExpense > 0 ? "Hụt công việc" : "Biên ròng --";
+      marginBadge.style.background = "rgba(255, 255, 255, 0.15)";
+    }
+  }
+
   const burnBar = document.getElementById("workBurnRateBar");
   if (burnBar) {
     burnBar.style.width = `${Math.min(burnRatePct, 100)}%`;

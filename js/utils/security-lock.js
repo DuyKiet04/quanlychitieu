@@ -10,6 +10,9 @@ let failedPinAttempts = 0;
 let lockoutUntilMs = 0;
 let lastBackgroundTimestamp = 0;
 let biometricPromptInFlight = false;
+let sensitiveTabsUnlockedUntil = 0;
+let pendingSensitiveTabCallback = null;
+const SENSITIVE_LOCK_TABS = new Set(["wallets", "transactions", "analytics", "journal", "savings"]);
 
 function bytesToBase64Url(bytes) {
   let bin = "";
@@ -399,6 +402,38 @@ async function togglePrivacyCurtainSetting(enabled) {
 }
 window.togglePrivacyCurtainSetting = togglePrivacyCurtainSetting;
 
+async function toggleSensitiveTabLockSetting(enabled) {
+  State.settings.sensitive_tab_lock = Boolean(enabled);
+  if (Boolean(enabled) && !hasPinConfigured()) {
+    await DB.put("settings", { key: "sensitive_tab_lock", value: true });
+    openPasscodeSettingsModal();
+    showToast("Thiết lập PIN 4 số để bảo vệ các tab nhạy cảm!");
+    return;
+  }
+  if (typeof DB !== "undefined" && DB.put) {
+    await DB.put("settings", { key: "sensitive_tab_lock", value: Boolean(enabled) });
+  }
+  if (!enabled) sensitiveTabsUnlockedUntil = Date.now() + 3600000;
+  else sensitiveTabsUnlockedUntil = 0;
+  updatePinLockUI();
+  showToast(
+    enabled
+      ? "Đã bật khóa riêng tab nhạy cảm (Mở nhanh Tổng quan)"
+      : "Đã tắt khóa từng tab (khóa toàn ứng dụng)",
+  );
+}
+window.toggleSensitiveTabLockSetting = toggleSensitiveTabLockSetting;
+
+function requireSensitiveTabUnlock(tabName, onGranted) {
+  if (!State.settings?.sensitive_tab_lock) return true;
+  if (!hasPinConfigured() || !SENSITIVE_LOCK_TABS.has(tabName)) return true;
+  if (sensitiveTabsUnlockedUntil > Date.now()) return true;
+  pendingSensitiveTabCallback = typeof onGranted === "function" ? onGranted : null;
+  showPasscodeLockScreen(true);
+  return false;
+}
+window.requireSensitiveTabUnlock = requireSensitiveTabUnlock;
+
 async function updatePinLockUI() {
   const sw = document.getElementById("pinLockToggleSwitch");
   const changeBtn = document.getElementById("changePinBtn");
@@ -408,6 +443,7 @@ async function updatePinLockUI() {
   const bioStatus = document.getElementById("biometricStatusText");
   const autoLockSel = document.getElementById("autoLockTimeoutSelect");
   const curtainSw = document.getElementById("privacyCurtainSwitch");
+  const sensitiveTabSw = document.getElementById("sensitiveTabLockSwitch");
 
   const isEnabled = Boolean(State.settings?.passcode_enabled && hasPinConfigured());
   if (sw) sw.checked = isEnabled;
@@ -422,6 +458,9 @@ async function updatePinLockUI() {
   }
   if (curtainSw) {
     curtainSw.checked = State.settings?.privacy_curtain !== false;
+  }
+  if (sensitiveTabSw) {
+    sensitiveTabSw.checked = Boolean(State.settings?.sensitive_tab_lock);
   }
 
   const bioSupport = await checkBiometricSupport();
@@ -458,7 +497,7 @@ window.lockAppNow = lockAppNow;
 
 function checkPasscodeOnLaunch() {
   migratePlaintextPinIfNeeded();
-  if (State.settings?.passcode_enabled && hasPinConfigured()) {
+  if (State.settings?.passcode_enabled && hasPinConfigured() && !State.settings?.sensitive_tab_lock) {
     showPasscodeLockScreen(true);
   }
 }
@@ -486,7 +525,10 @@ document.addEventListener("visibilitychange", () => {
       const autoSec = Number(State.settings?.passcode_auto_lock_sec ?? 0);
       const awaySec = lastBackgroundTimestamp ? (Date.now() - lastBackgroundTimestamp) / 1000 : autoSec;
       if (awaySec >= autoSec) {
-        showPasscodeLockScreen(true);
+        sensitiveTabsUnlockedUntil = 0;
+        if (!State.settings?.sensitive_tab_lock) {
+          showPasscodeLockScreen(true);
+        }
       }
     }
   }
@@ -525,6 +567,7 @@ function dismissPasscodeOverlayUnlocked() {
   const overlay = document.getElementById("passcodeLockOverlay");
   failedPinAttempts = 0;
   lockoutUntilMs = 0;
+  sensitiveTabsUnlockedUntil = Date.now() + 5 * 60 * 1000;
   if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
   if (typeof triggerHaptic === "function") triggerHaptic("success");
   if (overlay) {
@@ -538,6 +581,11 @@ function dismissPasscodeOverlayUnlocked() {
     }, 300);
   }
   currentEnteredPin = "";
+  const cb = pendingSensitiveTabCallback;
+  pendingSensitiveTabCallback = null;
+  if (typeof cb === "function") {
+    setTimeout(() => cb(), 120);
+  }
 }
 
 function updatePasscodeDotsDisplay() {

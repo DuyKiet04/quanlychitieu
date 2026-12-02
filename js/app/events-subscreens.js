@@ -83,14 +83,20 @@ function initWizardAndSubscreenListeners() {
             stopLiveCamera();
             goToWizardStep(2);
           });
-        document
-          .getElementById("step1NextBtn")
-          ?.addEventListener("click", () => {
-            stopLiveCamera();
-            goToWizardStep(2);
+        if (typeof attachSlideToConfirm === "function") {
+          attachSlideToConfirm("step1PreviewSwipe", {
+            text: "Trượt sang phải · Chọn loại",
+            confirmText: "Thả để chọn loại...",
+            doneText: "Đang chuyển bước 2...",
+            thumbIcon: "arrow-right",
+            onConfirm: () => {
+              stopLiveCamera();
+              goToWizardStep(2);
+            },
           });
+        }
 
-        // Bước 2: Chọn Loại giao dịch (Tự động chuyển thẳng sang Bước 3 khi chạm)
+        // Bước 2: Chọn Loại giao dịch (Tự động chuyển thẳng sang Bước 3 khi chạm, hoặc kéo 2 chiều)
         let step2AutoAdvanceTimer = null;
         function handleStep2Select(type) {
           State.wizardType = type;
@@ -108,9 +114,18 @@ function initWizardAndSubscreenListeners() {
         document
           .getElementById("step2CardIncome")
           ?.addEventListener("click", () => handleStep2Select("income"));
-        document
-          .getElementById("step2BackBtn")
-          ?.addEventListener("click", () => goToWizardStep(1));
+        if (typeof attachDualSlideAction === "function") {
+          attachDualSlideAction("wizardStep2DualSwipe", {
+            leftLabel: "Camera",
+            leftConfirmText: "Quay lại chụp hóa đơn...",
+            rightLabel: "Nhập thông tin",
+            rightConfirmText: "Chuyển sang nhập thông tin...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => goToWizardStep(1),
+            onRight: () => goToWizardStep(3),
+          });
+        }
 
         // Bước 3: Nhập thông tin
         const wizBodyElem = document.getElementById("wizardMainBody");
@@ -127,10 +142,12 @@ function initWizardAndSubscreenListeners() {
         }
 
         [
+          "wizardAmountInput",
           "wizardWalletSelect",
           "wizardDateInput",
           "wizardLocationInput",
           "wizardNoteInput",
+          "wizardBorrowerInput",
         ].forEach((id) => {
           const el = document.getElementById(id);
           if (el) {
@@ -138,6 +155,11 @@ function initWizardAndSubscreenListeners() {
               "focus",
               () => {
                 if (wizBodyElem) wizBodyElem.scrollLeft = 0;
+                setTimeout(() => {
+                  if (el.isConnected && typeof el.scrollIntoView === "function") {
+                    el.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }
+                }, 180);
               },
               { passive: true },
             );
@@ -165,44 +187,80 @@ function initWizardAndSubscreenListeners() {
             updateWizardTypeCards();
           });
         document
+          .getElementById("wizardIsDebtToggle")
+          ?.addEventListener("change", (e) => {
+            triggerHaptic("selection");
+            const bRow = document.getElementById("wizardBorrowerRow");
+            if (bRow) bRow.style.display = e.target.checked ? "block" : "none";
+            if (e.target.checked) {
+              setTimeout(() => document.getElementById("wizardBorrowerInput")?.focus?.(), 100);
+            }
+          });
+        const syncWizardSplitPreview = () => {
+          const isSplit = Boolean(document.getElementById("wizardSplitToggle")?.checked);
+          const pnl = document.getElementById("wizardSplitPanel");
+          if (pnl) pnl.style.display = isSplit ? "flex" : "none";
+          const pv = document.getElementById("wizardSplitPreviewText");
+          if (!pv || !isSplit || typeof computeSplitBillShares !== "function") return;
+          const total = parseInt(State.wizardAmountRaw, 10) || 0;
+          const cnt = parseInt(document.getElementById("wizardSplitCountInput")?.value, 10) || 2;
+          const names = document.getElementById("wizardSplitNamesInput")?.value || "";
+          const s = computeSplitBillShares(total, cnt, names);
+          pv.textContent = total > 0
+            ? `Phần bạn chi: ${formatVND(s.myShare)} · Tự tạo ${s.othersCount} phiếu cho mượn (${formatVND(s.totalOwed)})`
+            : "Nhập tổng bill để tính phần chia";
+        };
+        document.getElementById("wizardSplitToggle")?.addEventListener("change", () => {
+          triggerHaptic("selection");
+          syncWizardSplitPreview();
+        });
+        document.getElementById("wizardSplitCountInput")?.addEventListener("input", syncWizardSplitPreview);
+        document.getElementById("wizardSplitNamesInput")?.addEventListener("input", syncWizardSplitPreview);
+        window.syncWizardSplitPreview = syncWizardSplitPreview;
+        document
+          .getElementById("wizardAmountInput")
+          ?.addEventListener("input", (e) => {
+            const digits = String(e.target.value || "").replace(/[^0-9]/g, "");
+            const val = digits ? parseInt(digits.slice(0, 12), 10) : 0;
+            State.wizardAmountRaw = String(val);
+            e.target.value = val > 0 ? formatNumberOnly(val) : "";
+            const display = document.getElementById("wizardAmountDisplay");
+            if (display) display.textContent = formatNumberOnly(val);
+          });
+        document
           .getElementById("toggleWizardNumpadBtn")
           ?.addEventListener("click", () => {
             const numpad = document.querySelector(".step3-numpad");
             if (!numpad) return;
             const collapsed = numpad.classList.toggle("collapsed");
             const span = document.querySelector("#toggleWizardNumpadBtn span");
-            if (span) span.textContent = collapsed ? "Hiện phím" : "Phím số";
+            if (span) span.textContent = collapsed ? "Hiện phím" : "Ẩn phím";
           });
-        document
-          .getElementById("step3QuickSaveBtn")
-          ?.addEventListener("click", () => executeSaveTransaction(true));
-        document
-          .getElementById("step3BackBtn")
-          ?.addEventListener("click", () => goToWizardStep(2));
-        document
-          .getElementById("step3NextBtn")
-          ?.addEventListener("click", () => {
-            const amt = parseInt(State.wizardAmountRaw, 10) || 0;
-            if (amt <= 0) {
-              if (typeof shakeFormInput === "function") {
-                shakeFormInput("wizardAmountDisplayBox", "Vui lòng nhập số tiền lớn hơn 0!");
-              } else {
-                showToast("Vui lòng nhập số tiền lớn hơn 0!", true);
+        if (typeof attachDualSlideAction === "function") {
+          attachDualSlideAction("wizardStep3DualSwipe", {
+            leftLabel: "Chọn lại loại",
+            leftConfirmText: "Quay lại chọn loại...",
+            rightLabel: "Xem lại phiếu",
+            rightConfirmText: "Thả để xem lại...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => goToWizardStep(2),
+            onRight: () => {
+              const amt = parseInt(State.wizardAmountRaw, 10) || 0;
+              if (amt <= 0) {
+                if (typeof shakeFormInput === "function") {
+                  shakeFormInput("wizardAmountDisplayBox", "Vui lòng nhập số tiền lớn hơn 0!");
+                } else {
+                  showToast("Vui lòng nhập số tiền lớn hơn 0!", true);
+                }
+                return;
               }
-              return;
-            }
-            if (!State.wizardCategoryId) {
-              showToast("Vui lòng chọn một danh mục!", true);
-              return;
-            }
-            goToWizardStep(4);
-          });
-
-        const clearAmtChip = document.getElementById("chipClearAmount");
-        if (clearAmtChip) {
-          clearAmtChip.addEventListener("click", () => {
-            State.wizardAmountRaw = "0";
-            updateWizardAmountDisplay();
+              if (!State.wizardCategoryId) {
+                showToast("Vui lòng chọn một danh mục!", true);
+                return;
+              }
+              goToWizardStep(4);
+            },
           });
         }
 
@@ -280,24 +338,32 @@ function initWizardAndSubscreenListeners() {
           });
         });
 
-        // Quick Amount Chips
-        document.querySelectorAll(".chip-btn[data-add]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            triggerHaptic("light");
-            const add = parseInt(btn.dataset.add, 10) || 0;
-            const cur = parseInt(State.wizardAmountRaw, 10) || 0;
-            State.wizardAmountRaw = String(cur + add);
+        // Quick Amount Chips (supports dynamic habit data-set & additive data-add via delegation)
+        const wizardChipBar = document.getElementById("wizardStep3ChipBar");
+        if (wizardChipBar) {
+          wizardChipBar.addEventListener("click", (e) => {
+            const clearBtn = e.target.closest("#chipClearAmount");
+            if (clearBtn) {
+              triggerHaptic("light");
+              State.wizardAmountRaw = "0";
+              updateWizardAmountDisplay();
+              return;
+            }
+            const btn = e.target.closest(".chip-btn[data-set], .chip-btn[data-add]");
+            if (!btn) return;
+            triggerHaptic("selection");
+            if (btn.dataset.set) {
+              State.wizardAmountRaw = String(parseInt(btn.dataset.set, 10) || 0);
+            } else {
+              const add = parseInt(btn.dataset.add, 10) || 0;
+              const cur = parseInt(State.wizardAmountRaw, 10) || 0;
+              State.wizardAmountRaw = String(cur + add);
+            }
             updateWizardAmountDisplay();
           });
-        });
+        }
 
-        // Transfer Modal Buttons
-        document
-          .getElementById("cancelTransferBtn")
-          ?.addEventListener("click", () => closeModalSmooth("transferModal"));
-        document
-          .getElementById("saveTransferBtn")
-          ?.addEventListener("click", executeWalletTransfer);
+        // Transfer Modal Controls (Dual Slide)
         document
           .getElementById("swapTransferWalletsBtn")
           ?.addEventListener("click", () => {
@@ -310,14 +376,20 @@ function initWizardAndSubscreenListeners() {
             triggerHaptic("light");
           });
 
-        attachSlideToConfirm("swipeSaveTransfer", {
-          text: "Trượt để chuyển ví",
-          confirmText: "Thả để chuyển ví...",
-          doneText: "Đang chuyển ví...",
-          onConfirm: () => {
-            if (typeof executeWalletTransfer === "function") executeWalletTransfer();
-          },
-        });
+        if (typeof attachDualSlideAction === "function") {
+          attachDualSlideAction("swipeTransferDual", {
+            leftLabel: "Hủy",
+            leftConfirmText: "Thả để hủy",
+            rightLabel: "Chuyển ví",
+            rightConfirmText: "Thả để chuyển ví...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => closeModalSmooth("transferModal"),
+            onRight: () => {
+              if (typeof executeWalletTransfer === "function") return executeWalletTransfer();
+            },
+          });
+        }
 
         // Category Budget Modal & Screen Navigation
         document
@@ -359,12 +431,22 @@ function initWizardAndSubscreenListeners() {
         document
           .getElementById("closeRecurringFormBtn")
           ?.addEventListener("click", closeRecurringFormModal);
-        document
-          .getElementById("cancelRecurringFormBtn")
-          ?.addEventListener("click", closeRecurringFormModal);
-        document
-          .getElementById("saveRecurringFormBtn")
-          ?.addEventListener("click", saveRecurringFromForm);
+        if (typeof attachDualSlideAction === "function") {
+          attachDualSlideAction("swipeRecurringDual", {
+            leftLabel: "Hủy",
+            leftConfirmText: "Thả để hủy",
+            rightLabel: "Lưu định kỳ",
+            rightConfirmText: "Thả để lưu...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof closeRecurringFormModal === "function") closeRecurringFormModal();
+            },
+            onRight: () => {
+              if (typeof saveRecurringFromForm === "function") return saveRecurringFromForm();
+            },
+          });
+        }
         document
           .getElementById("recurringFormModal")
           ?.addEventListener("click", (e) => {
@@ -562,11 +644,18 @@ function initWizardAndSubscreenListeners() {
               .getElementById("createCategoryModal")
               .classList.remove("active"),
           );
-        document
-          .getElementById("saveCatBtn")
-          ?.addEventListener("click", saveNewCategory);
 
-        // Initial Balance Modal Buttons
+        if (typeof attachSlideToConfirm === "function") {
+          attachSlideToConfirm("swipeCategoryFormConfirm", {
+            text: "Trượt sang phải để lưu danh mục",
+            confirmText: "Thả để lưu danh mục...",
+            doneText: "Đang lưu danh mục...",
+            thumbIcon: "arrow-right",
+            onConfirm: () => saveNewCategory(),
+          });
+        }
+
+        // Initial Balance Modal Controls
         document
           .getElementById("settingInitialBalanceRow")
           ?.addEventListener("click", () => {
@@ -577,35 +666,41 @@ function initWizardAndSubscreenListeners() {
             if (typeof openModalSmooth === "function") openModalSmooth("initialBalanceModal");
             else document.getElementById("initialBalanceModal").classList.add("active");
           });
-        document
-          .getElementById("cancelInitialBalanceBtn")
-          ?.addEventListener("click", () => {
-            if (typeof closeModalSmooth === "function") closeModalSmooth("initialBalanceModal");
-            else document.getElementById("initialBalanceModal").classList.remove("active");
+        if (typeof attachDualSlideAction === "function") {
+          attachDualSlideAction("swipeInitialBalanceDual", {
+            leftLabel: "Hủy",
+            leftConfirmText: "Thả để hủy",
+            rightLabel: "Lưu số dư",
+            rightConfirmText: "Thả để lưu...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof closeModalSmooth === "function") closeModalSmooth("initialBalanceModal");
+              else document.getElementById("initialBalanceModal")?.classList.remove("active");
+            },
+            onRight: async () => {
+              const val = parseVNDInput(
+                document.getElementById("initialBalanceInput").value,
+              );
+              const dateVal =
+                document.getElementById("initialBalanceDateInput").value ||
+                getTodayString();
+              await DB.put("settings", { key: "initial_balance", value: val });
+              await DB.put("settings", {
+                key: "initial_balance_date",
+                value: dateVal,
+              });
+              State.settings.initial_balance = val;
+              State.settings.initial_balance_date = dateVal;
+              if (typeof closeModalSmooth === "function") closeModalSmooth("initialBalanceModal");
+              else document.getElementById("initialBalanceModal").classList.remove("active");
+              showToast("Đã lưu số dư ban đầu!");
+              renderAllScreens();
+            },
           });
-        document
-          .getElementById("saveInitialBalanceBtn")
-          ?.addEventListener("click", async () => {
-            const val = parseVNDInput(
-              document.getElementById("initialBalanceInput").value,
-            );
-            const dateVal =
-              document.getElementById("initialBalanceDateInput").value ||
-              getTodayString();
-            await DB.put("settings", { key: "initial_balance", value: val });
-            await DB.put("settings", {
-              key: "initial_balance_date",
-              value: dateVal,
-            });
-            State.settings.initial_balance = val;
-            State.settings.initial_balance_date = dateVal;
-            if (typeof closeModalSmooth === "function") closeModalSmooth("initialBalanceModal");
-            else document.getElementById("initialBalanceModal").classList.remove("active");
-            showToast("Đã lưu số dư ban đầu!");
-            renderAllScreens();
-          });
+        }
 
-        // Budget Modal Buttons
+        // Budget Modal Controls
         document
           .getElementById("settingBudgetRow")
           ?.addEventListener("click", () => {
@@ -615,25 +710,160 @@ function initWizardAndSubscreenListeners() {
             if (typeof openModalSmooth === "function") openModalSmooth("budgetModal");
             else document.getElementById("budgetModal").classList.add("active");
           });
-        document
-          .getElementById("cancelBudgetBtn")
-          ?.addEventListener("click", () => {
-            if (typeof closeModalSmooth === "function") closeModalSmooth("budgetModal");
-            else document.getElementById("budgetModal").classList.remove("active");
+        if (typeof attachDualSlideAction === "function") {
+          attachDualSlideAction("swipeBudgetDual", {
+            leftLabel: "Hủy",
+            leftConfirmText: "Thả để hủy",
+            rightLabel: "Lưu hạn mức",
+            rightConfirmText: "Thả để lưu...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof closeModalSmooth === "function") closeModalSmooth("budgetModal");
+              else document.getElementById("budgetModal")?.classList.remove("active");
+            },
+            onRight: async () => {
+              const val = parseVNDInput(
+                document.getElementById("budgetInput").value,
+              );
+              await DB.put("settings", { key: "monthly_budget", value: val });
+              State.settings.monthly_budget = val;
+              if (typeof closeModalSmooth === "function") closeModalSmooth("budgetModal");
+              else document.getElementById("budgetModal").classList.remove("active");
+              showToast("Đã lưu hạn mức ngân sách tháng!");
+              renderAllScreens();
+            },
           });
-        document
-          .getElementById("saveBudgetBtn")
-          ?.addEventListener("click", async () => {
-            const val = parseVNDInput(
-              document.getElementById("budgetInput").value,
-            );
-            await DB.put("settings", { key: "monthly_budget", value: val });
-            State.settings.monthly_budget = val;
-            if (typeof closeModalSmooth === "function") closeModalSmooth("budgetModal");
-            else document.getElementById("budgetModal").classList.remove("active");
-            showToast("Đã lưu hạn mức ngân sách tháng!");
-            renderAllScreens();
+
+          // Date filter modals & backup password dual sliders
+          attachDualSlideAction("swipeOverviewDateDual", {
+            leftLabel: "Mặc định",
+            leftConfirmText: "Đặt về mặc định...",
+            rightLabel: "Áp dụng",
+            rightConfirmText: "Thả để áp dụng...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof resetOverviewDateFilterToDefault === "function") resetOverviewDateFilterToDefault();
+            },
+            onRight: () => {
+              if (typeof applyOverviewDateFilter === "function") applyOverviewDateFilter();
+            },
           });
+
+          attachDualSlideAction("swipeAnalyticsDateDual", {
+            leftLabel: "Mặc định",
+            leftConfirmText: "Đặt về mặc định...",
+            rightLabel: "Áp dụng",
+            rightConfirmText: "Thả để áp dụng...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof resetAnalyticsDateModal === "function") resetAnalyticsDateModal();
+            },
+            onRight: () => {
+              if (typeof applyAnalyticsDateModal === "function") applyAnalyticsDateModal();
+            },
+          });
+
+          attachDualSlideAction("swipeWorkDateDual", {
+            leftLabel: "Mặc định",
+            leftConfirmText: "Đặt về mặc định...",
+            rightLabel: "Áp dụng",
+            rightConfirmText: "Thả để áp dụng...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof resetWorkDateModal === "function") resetWorkDateModal();
+            },
+            onRight: () => {
+              if (typeof applyWorkDateModal === "function") applyWorkDateModal();
+            },
+          });
+
+          attachDualSlideAction("swipeTxFilterDual", {
+            leftLabel: "Đặt lại",
+            leftConfirmText: "Đặt lại bộ lọc...",
+            rightLabel: "Áp dụng lọc",
+            rightConfirmText: "Thả để lọc...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof resetTxFilterForm === "function") resetTxFilterForm();
+            },
+            onRight: () => {
+              if (typeof applyTxFilterForm === "function") applyTxFilterForm();
+            },
+          });
+
+          attachDualSlideAction("swipeBackupPwdDual", {
+            leftLabel: "Hủy",
+            leftConfirmText: "Thả để hủy",
+            rightLabel: "Xác nhận",
+            rightConfirmText: "Thả để xác nhận...",
+            leftTone: "neutral",
+            rightTone: "primary",
+            onLeft: () => {
+              if (typeof resolveBackupPasswordModal === "function") resolveBackupPasswordModal(false);
+            },
+            onRight: () => {
+              if (typeof resolveBackupPasswordModal === "function") resolveBackupPasswordModal(true);
+            },
+          });
+        }
+
+        if (typeof attachSlideToConfirm === "function") {
+          attachSlideToConfirm("swipeWalletFormConfirm", {
+            formId: "walletFormMain",
+            text: "Trượt sang phải để lưu ví",
+            confirmText: "Thả để lưu ví...",
+            doneText: "Đang lưu ví...",
+            thumbIcon: "arrow-right",
+            onConfirm: () => {
+              if (typeof saveWalletFromForm === "function") return saveWalletFromForm();
+            },
+          });
+          attachSlideToConfirm("swipeUserProfileConfirm", {
+            formId: "userProfileForm",
+            text: "Trượt sang phải để lưu hồ sơ",
+            confirmText: "Thả để lưu hồ sơ...",
+            doneText: "Đang lưu hồ sơ...",
+            thumbIcon: "arrow-right",
+            onConfirm: () => {
+              if (typeof saveUserProfile === "function") return saveUserProfile();
+            },
+          });
+          attachSlideToConfirm("swipeJournalFormConfirm", {
+            formId: "journalEntryForm",
+            text: "Trượt sang phải để lưu nhật ký",
+            confirmText: "Thả để lưu nhật ký...",
+            doneText: "Đang lưu nhật ký...",
+            thumbIcon: "arrow-right",
+            onConfirm: () => {
+              if (typeof saveJournalEntry === "function") return saveJournalEntry();
+            },
+          });
+          attachSlideToConfirm("swipeSavingsGoalConfirm", {
+            formId: "savingsGoalForm",
+            text: "Trượt sang phải để lưu mục tiêu",
+            confirmText: "Thả để lưu mục tiêu...",
+            doneText: "Đang lưu mục tiêu...",
+            thumbIcon: "arrow-right",
+            onConfirm: () => {
+              if (typeof saveSavingsGoal === "function") return saveSavingsGoal();
+            },
+          });
+          attachSlideToConfirm("swipeDepositSavingsConfirm", {
+            formId: "depositSavingsForm",
+            text: "Trượt sang phải để nạp tiết kiệm",
+            confirmText: "Thả để nạp tiền...",
+            doneText: "Đang nạp tiền...",
+            thumbIcon: "arrow-right",
+            onConfirm: () => {
+              if (typeof submitDepositSavings === "function") return submitDepositSavings();
+            },
+          });
+        }
 
         // Backup, Restore & CSV Buttons
         document

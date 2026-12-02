@@ -157,6 +157,7 @@
           ${showCatTag ? `<span class="tx-badge" style="background: ${cat.color}20; color: ${cat.color}; font-weight: 700;">${cat.name}</span>` : ""}
           <span class="tx-wallet-tag" title="${rawWallet}">${shortWallet}</span>
           ${tx.isWork ? '<span class="tx-badge work"><i data-lucide="briefcase" style="width: 8px; height: 8px;"></i> Đi làm</span>' : ""}
+          ${tx.isDebt ? (tx.debtSettled ? '<span class="tx-badge debt-settled"><i data-lucide="check-circle-2" style="width: 8px; height: 8px;"></i> Đã thu hồi</span>' : `<span class="tx-badge debt-open"><i data-lucide="hand-coins" style="width: 8px; height: 8px;"></i> ${tx.debtorName ? `Cho ${tx.debtorName} mượn` : "Cho mượn"}</span>`) : ""}
           ${shortLoc ? `<span class="tx-badge location" title="${tx.location.address}"><i data-lucide="map-pin" style="width: 8px; height: 8px; flex-shrink: 0;"></i> <span>${shortLoc}</span></span>` : ""}
           ${isFuture ? '<span class="tx-badge future"><i data-lucide="clock" style="width: 8px; height: 8px;"></i> Dự kiến</span>' : ""}
           ${tx.receipt ? '<i data-lucide="paperclip" style="width: 11px; height: 11px; color: var(--text-muted); flex-shrink: 0;" title="Có hóa đơn"></i>' : ""}
@@ -209,8 +210,14 @@
         let isSwiping = false;
         let hasDragged = false;
         let isFullSwipeReady = false;
+        let longPressTimer = null;
+        let triggeredLongPress = false;
         const snapWidth = -116; // Chiều rộng vừa khớp 2 nút tròn
         const longSwipeThreshold = -165; // Ngưỡng lướt dài xóa kiểu Gmail
+
+        if (window.selectedTxIds?.has(tx.id)) {
+          wrapper.classList.add("is-bulk-selected");
+        }
 
         const updateScale = (progress) => {
           // Phóng to dần 2 nút từ 0 lên 1 khi kéo từ phải sang trái
@@ -234,17 +241,31 @@
           hasDragged = false;
           isSwiping = false;
           isFullSwipeReady = false;
+          triggeredLongPress = false;
           startX = e.clientX;
           startY = e.clientY;
           currentOffsetX = wrapper.classList.contains("swiped-open")
             ? snapWidth
             : 0;
+          clearTimeout(longPressTimer);
+          if (!window.txBulkMode && typeof toggleTxBulkMode === "function") {
+            longPressTimer = setTimeout(() => {
+              if (isPointerDown && !isSwiping && !hasDragged) {
+                triggeredLongPress = true;
+                toggleTxBulkMode(true);
+                if (typeof toggleTxBulkSelect === "function") toggleTxBulkSelect(tx.id);
+              }
+            }, 430);
+          }
         });
 
         card.addEventListener("pointermove", (e) => {
           if (!isPointerDown) return;
           const deltaX = e.clientX - startX;
           const deltaY = e.clientY - startY;
+          if (Math.abs(deltaX) > 6 || Math.abs(deltaY) > 6) {
+            clearTimeout(longPressTimer);
+          }
 
           if (!isSwiping) {
             if (Math.abs(deltaX) > 7 && Math.abs(deltaX) > Math.abs(deltaY)) {
@@ -401,6 +422,7 @@
         };
 
         card.addEventListener("pointerup", (e) => {
+          clearTimeout(longPressTimer);
           try {
             card.releasePointerCapture(e.pointerId);
           } catch {}
@@ -408,12 +430,18 @@
         });
 
         card.addEventListener("pointercancel", () => {
+          clearTimeout(longPressTimer);
           finishSwipe();
         });
 
         // Nhấp vào thẻ
         card.addEventListener("click", (e) => {
-          if (hasDragged) return;
+          if (hasDragged || triggeredLongPress) return;
+
+          if (window.txBulkMode && typeof toggleTxBulkSelect === "function") {
+            toggleTxBulkSelect(tx.id);
+            return;
+          }
 
           // Nếu thẻ đang ở trạng thái mở vuốt thì click vào sẽ đóng thẻ
           if (wrapper.classList.contains("swiped-open")) {

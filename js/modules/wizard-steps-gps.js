@@ -11,7 +11,11 @@
         State.wizardStep = 0; // Đặt về 0 để tránh resetReceiptPreview gọi đúp startLiveCamera
 
         const overlay = document.getElementById("txWizardOverlay");
-        overlay.classList.add("active");
+        if (typeof openModalSmooth === "function") {
+          openModalSmooth(overlay);
+        } else if (overlay) {
+          overlay.classList.add("active");
+        }
 
         populateWalletOptions();
 
@@ -34,6 +38,16 @@
             document.getElementById("wizardNoteInput").value = tx.note || "";
             document.getElementById("wizardIsWorkToggle").checked =
               tx.isWork || false;
+            const debtToggle = document.getElementById("wizardIsDebtToggle");
+            const borrowerRow = document.getElementById("wizardBorrowerRow");
+            const borrowerInput = document.getElementById("wizardBorrowerInput");
+            if (debtToggle) debtToggle.checked = Boolean(tx.isDebt);
+            if (borrowerRow) borrowerRow.style.display = tx.isDebt ? "block" : "none";
+            if (borrowerInput) borrowerInput.value = tx.debtorName || "";
+            const splitTgl = document.getElementById("wizardSplitToggle");
+            const splitPnl = document.getElementById("wizardSplitPanel");
+            if (splitTgl) splitTgl.checked = false;
+            if (splitPnl) splitPnl.style.display = "none";
 
             // Vị trí
             if (tx.location) {
@@ -97,6 +111,16 @@
             defaults.isWork !== undefined
               ? defaults.isWork
               : State.activeTab === "work";
+          const debtToggleNew = document.getElementById("wizardIsDebtToggle");
+          const borrowerRowNew = document.getElementById("wizardBorrowerRow");
+          const borrowerInputNew = document.getElementById("wizardBorrowerInput");
+          if (debtToggleNew) debtToggleNew.checked = Boolean(defaults.isDebt);
+          if (borrowerRowNew) borrowerRowNew.style.display = defaults.isDebt ? "block" : "none";
+          if (borrowerInputNew) borrowerInputNew.value = defaults.debtorName || "";
+          const splitTglNew = document.getElementById("wizardSplitToggle");
+          const splitPnlNew = document.getElementById("wizardSplitPanel");
+          if (splitTglNew) splitTglNew.checked = false;
+          if (splitPnlNew) splitPnlNew.style.display = "none";
           if (defaults.walletId) {
             const wSel = document.getElementById("wizardWalletSelect");
             if (wSel) wSel.value = defaults.walletId;
@@ -110,13 +134,16 @@
 
           updateWizardTypeCards();
           updateWizardAmountDisplay();
+          if (typeof renderWizardQuickAmountChips === "function") {
+            renderWizardQuickAmountChips();
+          }
           renderWizardCategoryGrid();
 
           // Kích hoạt định vị GPS ngầm để chuẩn bị sẵn địa chỉ
           detectCurrentLocation();
 
-          // Mở thẳng Composer Bước 3 (hoặc Bước 1 Camera nếu chọn Quét hóa đơn)
-          goToWizardStep(defaults.step || 3);
+          // Bắt đầu từ Bước 1 (Mở camera -> Chọn loại -> Nhập thông tin -> Xem lại)
+          goToWizardStep(defaults.step || 1);
         }
 
         resetSwipeSlider();
@@ -126,15 +153,23 @@
       function closeTransactionWizard() {
         stopLiveCamera();
         const overlay = document.getElementById("txWizardOverlay");
-        if (overlay) overlay.classList.remove("active");
+        if (overlay) {
+          if (typeof closeModalSmooth === "function") {
+            closeModalSmooth(overlay);
+          } else {
+            overlay.classList.remove("active");
+          }
+        }
         resetSwipeSlider();
       }
 
       function goToWizardStep(stepNum) {
+        const prevStep = Number(State.wizardStep) || 1;
         State.wizardStep = stepNum;
 
         // Update Header Title Badge & Progress Dots
         const titleBadge = document.getElementById("wizardStepTitleBadge");
+        const navBackBtn = document.getElementById("wizardNavBackBtn");
         const dots = [
           document.getElementById("dotStep1"),
           document.getElementById("dotStep2"),
@@ -149,34 +184,38 @@
           }
         });
 
-        const standardHeader = document.getElementById("standardWizardHeader");
         const wizardBody = document.getElementById("wizardMainBody");
-
         if (wizardBody) {
           wizardBody.scrollLeft = 0;
           wizardBody.scrollTop = 0;
         }
+        if (navBackBtn) {
+          navBackBtn.style.visibility = stepNum === 1 ? "hidden" : "visible";
+          navBackBtn.style.pointerEvents = stepNum === 1 ? "none" : "auto";
+        }
 
-        // Bước 1 toàn màn hình camera (ẩn standard header, xóa padding)
+        // Bước 1..4 đều hiển thị trong cùng System Bottom-Sheet Modal
         if (stepNum === 1) {
-          if (standardHeader) standardHeader.style.display = "none";
-          if (wizardBody) wizardBody.className = "wizard-body step1-body";
+          if (titleBadge) titleBadge.textContent = "BƯỚC 1 / 4 · QUÉT HÓA ĐƠN";
+          document.getElementById("step1PreviewSwipe")?._slideController?.reset();
           if (!State.wizardReceiptDataUrl) {
             startLiveCamera();
           }
         } else {
           stopLiveCamera();
-          if (standardHeader) standardHeader.style.display = "flex";
-          if (wizardBody) wizardBody.className = "wizard-body";
         }
 
         if (stepNum === 2) {
-          if (titleBadge) titleBadge.textContent = "BƯỚC 2 / 4 · PHÂN LOẠI";
+          if (titleBadge) titleBadge.textContent = "BƯỚC 2 / 4 · CHỌN LOẠI";
           updateWizardTypeCards();
+          document.getElementById("wizardStep2DualSwipe")?._dualSlideController?.reset();
         } else if (stepNum === 3) {
-          if (titleBadge) titleBadge.textContent = "BƯỚC 3 / 4 · CHI TIẾT";
+          if (titleBadge) titleBadge.textContent = "BƯỚC 3 / 4 · NHẬP THÔNG TIN";
           updateWizardTypeCards();
           updateWizardAmountDisplay();
+          if (typeof renderWizardQuickAmountChips === "function") {
+            renderWizardQuickAmountChips();
+          }
           renderWizardCategoryGrid();
           const step3Status = document.getElementById("step3ReceiptStatusText");
           if (step3Status) {
@@ -184,13 +223,15 @@
               ? "Đã đính kèm ảnh"
               : "Chưa có ảnh";
           }
+          document.getElementById("wizardStep3DualSwipe")?._dualSlideController?.reset();
         } else if (stepNum === 4) {
-          if (titleBadge) titleBadge.textContent = "BƯỚC 4 / 4 · XÁC NHẬN";
+          if (titleBadge) titleBadge.textContent = "BƯỚC 4 / 4 · XEM LẠI";
           populateWizardReviewCard();
           resetSwipeSlider();
         }
 
-        // Smooth step view transition using Anime.js
+        // Horizontal slide step transition using Anime.js
+        const slideDir = stepNum >= prevStep ? 1 : -1;
         const views = [
           document.getElementById("wizardStep1"),
           document.getElementById("wizardStep2"),
@@ -209,9 +250,10 @@
               anime({
                 targets: v,
                 opacity: [0, 1],
-                translateY: [8, 0],
-                duration: 220,
-                easing: "easeOutQuad",
+                translateX: stepNum === prevStep ? [0, 0] : [slideDir * 28, 0],
+                translateY: [4, 0],
+                duration: 210,
+                easing: "easeOutCubic",
               });
             }
           } else {
@@ -219,6 +261,19 @@
             v.style.display = "none";
           }
         });
+
+        const wizOv = document.getElementById("txWizardOverlay");
+        const sheetBox = document.getElementById("wizardSheetBox");
+        if (
+          wizOv?.classList.contains("active") &&
+          sheetBox &&
+          sheetBox.dataset.sheetDetent !== "full" &&
+          typeof window.FinMasterMotion?.snapBack === "function"
+        ) {
+          requestAnimationFrame(() => {
+            window.FinMasterMotion.snapBack(wizOv, sheetBox, "mid");
+          });
+        }
 
         lucide.createIcons();
       }
@@ -399,23 +454,41 @@
 
             try {
               const locResult = await reverseGeocodeVietnamese(lat, lng);
+              const matchedPlace =
+                typeof findMatchingSavedPlace === "function"
+                  ? findMatchingSavedPlace(lat, lng)
+                  : null;
+              const displayAddr = matchedPlace
+                ? `⭐ ${matchedPlace.name} (${locResult.address})`
+                : locResult.address;
               State.wizardLocation = {
-                address: locResult.address,
+                address: displayAddr,
                 road: locResult.road,
                 ward: locResult.ward,
                 district: locResult.district,
                 city: locResult.city,
                 lat: lat,
                 lng: lng,
+                savedPlaceId: matchedPlace?.id || null,
               };
 
-              if (locInput) locInput.value = locResult.address;
+              if (locInput) locInput.value = displayAddr;
               if (clearBtn) clearBtn.style.display = "block";
+              if (matchedPlace && !State.editingTxId) {
+                if (matchedPlace.defaultCategoryId) {
+                  State.wizardCategoryId = matchedPlace.defaultCategoryId;
+                  if (typeof renderWizardCategoryGrid === "function") renderWizardCategoryGrid();
+                }
+                const workCb = document.getElementById("wizardIsWorkToggle");
+                if (workCb && matchedPlace.isWork) workCb.checked = true;
+              }
               if (locStatus) {
-                locStatus.innerHTML = `<span style="color: var(--income); font-weight: 700; display: inline-flex; align-items: center; gap: 4px;"><i data-lucide="check-circle" style="width: 12px; height: 12px;"></i> Đã định vị: ${locResult.address}</span>`;
+                locStatus.innerHTML = matchedPlace
+                  ? `<span style="color: #d97706; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;"><i data-lucide="star" style="width: 12px; height: 12px;"></i> Đã nhận diện điểm quen: ${matchedPlace.name}</span>`
+                  : `<span style="color: var(--income); font-weight: 700; display: inline-flex; align-items: center; gap: 4px;"><i data-lucide="check-circle" style="width: 12px; height: 12px;"></i> Đã định vị: ${locResult.address}</span>`;
               }
 
-              showToast(`Đã định vị: ${locResult.address}`);
+              showToast(matchedPlace ? `⭐ Nhận diện địa điểm: ${matchedPlace.name}` : `Đã định vị: ${locResult.address}`);
             } catch (err) {
               console.error("Geocoding error:", err);
               const fallbackAddr = `Tọa độ: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;

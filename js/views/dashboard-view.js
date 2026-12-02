@@ -23,6 +23,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
                 <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px;">
                   <span id="budgetProgressSubtext" style="font-size:0.58rem;color:var(--text-secondary);line-height:1.2;">Còn lại</span>
                   <span id="budgetSafeDailyPill" class="safe-spend-pill" style="display:none;font-size:0.54rem;padding:1px 5px;"></span>
+                  <span id="budgetRunwayForecastBadge" class="safe-spend-pill" style="display:none;font-size:0.54rem;padding:1px 5px;"></span>
                 </div>
               </div>
               <div style="margin-top:8px;">
@@ -60,6 +61,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
                   <span class="num">0</span>
                   <span class="currency" style="font-size:0.8em;font-weight:700;color:var(--mint)">₫</span>
                 </div>
+                <div id="overviewSpendableSub" class="bento-spendable-sub privacy-sensitive" style="display:none;"></div>
               </div>
               <div class="bento-balance-actions hero-quick-actions">
                 <button class="bento-mini-action" id="heroTransferBtn" title="Chuyển ví">
@@ -167,6 +169,15 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
                   placeholder="Nhập nhanh: Cafe 35k, Đổ xăng 50k..."
                   autocomplete="off"
                 />
+                <button
+                  type="button"
+                  class="smart-voice-btn"
+                  id="smartVoiceInputBtn"
+                  onclick="startVoiceInputForTarget('smartQuickAddInput', { mode: 'smart' })"
+                  title="Nhập bằng giọng nói (Tiếng Việt)"
+                >
+                  <i data-lucide="mic" style="width: 14px; height: 14px"></i>
+                </button>
                 <button type="submit" class="smart-quick-submit-btn" id="smartQuickAddSubmitBtn" title="Ghi ngay">
                   <i data-lucide="corner-down-left" style="width: 13px; height: 13px"></i>
                   <span>Ghi</span>
@@ -174,7 +185,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
               </div>
               <div id="smartLivePreview" class="smart-live-preview hidden"></div>
             </form>
-            <div class="smart-quick-chips">
+            <div class="smart-quick-chips" id="overviewSmartQuickChips">
               <button type="button" class="quick-preset-chip" onclick="applyQuickPreset('Cà phê 35k')">☕ 35k</button>
               <button type="button" class="quick-preset-chip" onclick="applyQuickPreset('Ăn trưa 45k')">🍜 45k</button>
               <button type="button" class="quick-preset-chip" onclick="applyQuickPreset('Đổ xăng 50k')">⛽ 50k</button>

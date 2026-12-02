@@ -612,7 +612,6 @@
 .btn-primary:active,
 .btn-secondary:active,
 .hero-action-btn:active,
-.sidebar-nav-item:active,
 .bento-widget-card:active {
   transform: scale(0.975);
 }

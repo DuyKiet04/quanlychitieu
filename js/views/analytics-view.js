@@ -32,6 +32,20 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                 <button
                   type="button"
                   class="analytics-filter-btn"
+                  id="openWrappedModalBtn"
+                  onclick="openMonthlyWrappedModal()"
+                  title="Tóm tắt tháng kiểu Wrapped + Chuỗi Streak"
+                  style="padding: 4px 10px; font-size: 0.72rem"
+                >
+                  <i
+                    data-lucide="sparkles"
+                    style="width: 12px; height: 12px; color: #f59e0b"
+                  ></i>
+                  <span>Wrapped</span>
+                </button>
+                <button
+                  type="button"
+                  class="analytics-filter-btn"
                   id="exportAnalyticsPngBtn"
                   onclick="exportAnalyticsSummaryImage()"
                   title="Xuất ảnh PNG báo cáo tài chính"
@@ -346,6 +360,28 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                     >Chưa có</span
                   >
                 </div>
+              </div>
+
+              <!-- Forecast & Spendable Runway Line -->
+              <div
+                id="kpiRunwayForecastBar"
+                style="
+                  margin-top: 8px;
+                  padding: 7px 10px;
+                  border-radius: 9px;
+                  background: rgba(255, 255, 255, 0.11);
+                  border: 1px solid rgba(255, 255, 255, 0.14);
+                  font-size: 0.67rem;
+                  font-weight: 700;
+                  color: rgba(255, 255, 255, 0.92);
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                "
+              >
+                <span>⏳ Đường băng tài chính: đang tính...</span>
               </div>
 
               <!-- Hidden placeholders for initial/end balances -->

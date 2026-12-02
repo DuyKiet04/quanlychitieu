@@ -58,6 +58,15 @@
       window.navigateBackScreen = navigateBackScreen;
 
       function switchActiveScreen(tabName, opts = {}) {
+        if (
+          !opts.bypassTabLock &&
+          typeof requireSensitiveTabUnlock === "function" &&
+          !requireSensitiveTabUnlock(tabName, () =>
+            switchActiveScreen(tabName, { ...opts, bypassTabLock: true }),
+          )
+        ) {
+          return;
+        }
         if (typeof triggerHaptic === "function") triggerHaptic("light");
         if (typeof closeCurrentSwipe === "function") closeCurrentSwipe();
         if (typeof closeCurrentWalletSwipe === "function")

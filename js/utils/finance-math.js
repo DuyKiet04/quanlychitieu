@@ -310,10 +310,23 @@ function parseSmartExpenseText(inputStr, existingCategories = [], existingWallet
   dObj.setDate(dObj.getDate() + dateOffsetDays);
   const parsedDate = `${dObj.getFullYear()}-${String(dObj.getMonth() + 1).padStart(2, "0")}-${String(dObj.getDate()).padStart(2, "0")}`;
 
-  // 1. Detect Work
+  // 1. Detect Work & IOU Debt ("cho mượn", "ứng cho", ...)
   const workRegex = /(?:^|\s+)(đi làm|di lam|công việc|cong viec|công ty|cong ty|cty|work|job)(?:\s+|$)/i;
   const isWork = workRegex.test(cleanText);
   if (isWork) cleanText = cleanText.replace(workRegex, " ");
+
+  let isDebt = false;
+  let debtorName = "";
+  const isRepayment = /(thu nợ|thu no|trả nợ|tra no|hoàn nợ|hoan no)/i.test(cleanText);
+  if (!isRepayment) {
+    const debtMatch = cleanText.match(/(?:^|\s+)(?:cho\s+([^\d\s][^0-9,.;]{1,18}?)\s+(?:mượn|muon|vay)|(?:cho mượn|cho muon|ứng cho|ung cho|cho vay)\s+([^\d\s][^0-9,.;]{1,18}?))(?=\s+\d|\s*$)/i)
+      || cleanText.match(/(?:^|\s+)(cho mượn|cho muon|ứng cho|ung cho|tạm ứng|tam ung|cho vay)(?:\s+|$)/i);
+    if (debtMatch) {
+      isDebt = true;
+      debtorName = String(debtMatch[1] || debtMatch[2] || "").replace(/\b(tiền|tien|mượn|muon|nợ|no)\b/gi, "").trim();
+      if (/^(cho mượn|cho muon|ứng cho|ung cho|tạm ứng|tam ung|cho vay)$/i.test(debtorName)) debtorName = "";
+    }
+  }
 
   // 2. Detect Wallet
   let walletId = wallets.find(w => w.isDefault)?.id || wallets[0]?.id || "w_cash";
@@ -478,6 +491,8 @@ function parseSmartExpenseText(inputStr, existingCategories = [], existingWallet
     amount,
     type,
     isWork,
+    isDebt,
+    debtorName,
     walletId,
     date: parsedDate,
     dateLabel,
@@ -626,5 +641,170 @@ function calculateFinancialHealth() {
     expense: exp
   };
 }
+
+/**
+ * Computes top recurring habit presets & quick amounts from recent transactions.
+ * Reused across Overview Quick-Add and Wizard Step 3 amount chips.
+ */
+function getSmartHabitPresets(transactions = State?.transactions, categories = State?.categories) {
+  const defaults = [
+    { label: "☕ 35k", cmd: "Cà phê 35k", amount: 35000, isHabit: false },
+    { label: "🍜 45k", cmd: "Ăn trưa 45k", amount: 45000, isHabit: false },
+    { label: "⛽ 50k", cmd: "Đổ xăng 50k", amount: 50000, isHabit: false },
+    { label: "🛒 120k", cmd: "Siêu thị 120k", amount: 120000, isHabit: false },
+  ];
+  const txs = Array.isArray(transactions) ? transactions : [];
+  const catMap = {};
+  (Array.isArray(categories) ? categories : []).forEach((c) => {
+    catMap[c.id] = c;
+  });
+
+  const bucket = new Map();
+  const cutoff = Date.now() - 60 * 86400000;
+  txs
+    .filter((t) => t && t.type === "expense" && (Number(t.amount) || 0) >= 5000)
+    .slice(0, 90)
+    .forEach((t) => {
+      const amt = Math.round(Number(t.amount) || 0);
+      if (!amt) return;
+      const tMs = t.createdAt || (t.date ? Date.parse(t.date) : 0) || 0;
+      if (tMs && tMs < cutoff && bucket.size >= 8) return;
+      const cur = bucket.get(amt) || { amount: amt, count: 0, latest: 0, notes: {} };
+      cur.count += 1;
+      cur.latest = Math.max(cur.latest, tMs);
+      const rawNote = String(t.note || "").trim() || catMap[t.categoryId]?.name || "Chi tiêu";
+      const shortNote = rawNote.split(/[,.;-]/)[0].trim().slice(0, 18);
+      if (shortNote) cur.notes[shortNote] = (cur.notes[shortNote] || 0) + 1;
+      bucket.set(amt, cur);
+    });
+
+  const sorted = [...bucket.values()].sort(
+    (a, b) => b.count - a.count || b.latest - a.latest
+  );
+
+  const fmtCompact = (v) =>
+    v >= 1000000
+      ? (v % 1000000 === 0 ? `${v / 1000000}Tr` : `${(v / 1000000).toFixed(1)}Tr`)
+      : `${Math.round(v / 1000)}k`;
+
+  const habitPresets = sorted
+    .filter((x) => x.count >= 2)
+    .slice(0, 4)
+    .map((x) => {
+      const bestNote = Object.entries(x.notes).sort((a, b) => b[1] - a[1])[0]?.[0] || "Chi tiêu";
+      const amtLabel = fmtCompact(x.amount);
+      return {
+        label: `⚡ ${bestNote.slice(0, 10)} ${amtLabel}`,
+        cmd: `${bestNote} ${amtLabel}`,
+        amount: x.amount,
+        isHabit: true,
+        count: x.count,
+      };
+    });
+
+  const mergedPresets = [...habitPresets];
+  for (const def of defaults) {
+    if (mergedPresets.length >= 4) break;
+    if (!mergedPresets.some((p) => p.amount === def.amount)) mergedPresets.push(def);
+  }
+
+  const habitAmounts = sorted.slice(0, 3).map((x) => ({
+    amount: x.amount,
+    label: fmtCompact(x.amount),
+    isHabit: x.count >= 2,
+  }));
+
+  return { presets: mergedPresets.slice(0, 4), habitAmounts };
+}
+window.getSmartHabitPresets = getSmartHabitPresets;
+
+/**
+ * Computes spendable balance after remaining monthly recurring expenses
+ * plus burn-rate runway and end-of-month budget projection.
+ */
+function calculateSpendableAndRunway() {
+  const balances = typeof calculateFinancialBalances === "function"
+    ? calculateFinancialBalances()
+    : { currentAvailableBalance: 0 };
+  const currentAvailableBalance = Number(balances.currentAvailableBalance) || 0;
+
+  const now = new Date();
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const y = now.getFullYear();
+  const m = now.getMonth() + 1;
+  const monthPrefix = `${y}-${pad2(m)}`;
+  const lastDay = new Date(y, m, 0).getDate();
+  const todayStr = `${monthPrefix}-${pad2(now.getDate())}`;
+  const monthEndStr = `${monthPrefix}-${pad2(lastDay)}`;
+
+  let upcomingRecurringExpense = 0;
+  let upcomingRecurringCount = 0;
+  if (Array.isArray(State?.recurring)) {
+    State.recurring.forEach((r) => {
+      if (!r || r.active === false || r.type !== "expense") return;
+      const dayOfMonth =
+        Number(r.dayOfMonth) ||
+        (r.startDate ? parseInt(String(r.startDate).split("-")[2], 10) : 1) ||
+        1;
+      const baseDate = r.lastExecutedDate || r.startDate || todayStr;
+      const nextDue =
+        typeof calculateNextMonthlyDate === "function"
+          ? calculateNextMonthlyDate(baseDate, dayOfMonth)
+          : baseDate;
+      if (nextDue >= todayStr && nextDue <= monthEndStr && r.lastExecutedDate !== todayStr) {
+        upcomingRecurringExpense += Number(r.amount) || 0;
+        upcomingRecurringCount += 1;
+      }
+    });
+  }
+
+  const spendableBalance = currentAvailableBalance - upcomingRecurringExpense;
+  const monthlyBudget =
+    Number(State?.settings?.monthly_budget) || Number(State?.monthlyBudgetLimit) || 15000000;
+  const monthSpent = (State?.transactions || [])
+    .filter((t) => t.type === "expense" && t.date && t.date.startsWith(monthPrefix))
+    .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+
+  const elapsedDays = Math.max(1, now.getDate());
+  const daysLeftInMonth = Math.max(0, lastDay - now.getDate());
+  const monthDailyRate = monthSpent / elapsedDays;
+
+  // Blend trailing 30d rate early in the month (day <= 4) for realistic velocity
+  const d30Ago = new Date(now);
+  d30Ago.setDate(d30Ago.getDate() - 29);
+  const d30Str = d30Ago.toISOString().split("T")[0];
+  const trailing30Spent = (State?.transactions || [])
+    .filter((t) => t.type === "expense" && t.date && t.date >= d30Str && t.date <= todayStr)
+    .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+  const trailingDailyRate = trailing30Spent / 30;
+  const burnDailyRate = Math.round(
+    elapsedDays <= 4 && trailingDailyRate > 0
+      ? monthDailyRate * 0.4 + trailingDailyRate * 0.6
+      : monthDailyRate
+  );
+
+  const projectedMonthEndExpense = Math.round(monthSpent + burnDailyRate * daysLeftInMonth + upcomingRecurringExpense);
+  const remainingBudget = monthlyBudget - monthSpent;
+  const projectedBudgetDelta = monthlyBudget - projectedMonthEndExpense;
+  const budgetRunwayDays = burnDailyRate > 0 ? Math.max(0, Math.floor(Math.max(0, remainingBudget) / burnDailyRate)) : null;
+  const balanceRunwayDays = burnDailyRate > 0 ? Math.max(0, Math.floor(Math.max(0, spendableBalance) / burnDailyRate)) : null;
+
+  return {
+    currentAvailableBalance,
+    upcomingRecurringExpense,
+    upcomingRecurringCount,
+    spendableBalance,
+    monthlyBudget,
+    monthSpent,
+    remainingBudget,
+    burnDailyRate,
+    daysLeftInMonth,
+    projectedMonthEndExpense,
+    projectedBudgetDelta,
+    budgetRunwayDays,
+    balanceRunwayDays,
+  };
+}
+window.calculateSpendableAndRunway = calculateSpendableAndRunway;
 
 

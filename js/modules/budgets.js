@@ -506,22 +506,30 @@
         deltaOrSet,
         isClear = false,
       ) => {
-        let newAmt = 0;
-        if (isClear) {
-          newAmt = 0;
-        } else {
-          const cur = State.categoryBudgets[categoryId] || 0;
-          newAmt = cur + deltaOrSet;
-        }
+        const cur = State.categoryBudgets[categoryId] || 0;
+        const newAmt = isClear ? 0 : cur + deltaOrSet;
         State.categoryBudgets[categoryId] = newAmt;
         await DB.put("category_budgets", {
           categoryId: categoryId,
           amount: newAmt,
         });
+        const undoClear =
+          isClear && cur > 0
+            ? async () => {
+                State.categoryBudgets[categoryId] = cur;
+                await DB.put("category_budgets", { categoryId, amount: cur });
+                renderBudgetsScreen();
+                renderCategoryBudgetsList();
+                renderOverviewScreen();
+                showToast("Đã khôi phục hạn mức danh mục!");
+              }
+            : null;
         showToast(
           newAmt > 0
             ? `Hạn mức: ${formatVND(newAmt)}`
             : "Đã xóa hạn mức danh mục",
+          false,
+          undoClear,
         );
         renderBudgetsScreen();
         renderCategoryBudgetsList();

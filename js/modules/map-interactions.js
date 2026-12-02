@@ -10,22 +10,35 @@ function selectClusterOnMap(cluster) {
   );
   if (pinEl) pinEl.classList.add("active");
 
-  // Pan smoothly with vertical offset so pin is placed comfortably in upper map area above bottom card
+  // Pan smoothly with vertical offset so pin is placed comfortably above both Explore sheet & Place card
+  const exploreSheet = document.getElementById("mapExploreSheet");
+  const curDetent = exploreSheet?.dataset?.sheetDetent || "peek";
+  const targetDetent = curDetent === "full" ? "mid" : curDetent;
+
   if (spendingMap) {
     const curZoom = spendingMap.getZoom();
     const targetZoom = Math.max(curZoom, 15);
     const bounds = spendingMap.getBounds();
     const latSpan = bounds ? (bounds.getNorth() - bounds.getSouth()) : 0.01;
-    const offsetLat = cluster.lat - (latSpan * 0.12);
+    const panRatio = targetDetent === "mid" ? 0.25 : 0.18;
+    const offsetLat = cluster.lat - (latSpan * panRatio);
     spendingMap.flyTo([offsetLat, cluster.lng], targetZoom, { duration: 0.5 });
   }
 
   renderSelectedTxCard(cluster);
 
-  const exploreSheet = document.getElementById("mapExploreSheet");
-  if (exploreSheet && exploreSheet.dataset.sheetDetent !== "peek") {
-    exploreSheet.dataset.sheetDetent = "peek";
-    exploreSheet.style.height = "158px";
+  if (exploreSheet) {
+    if (curDetent === "full" && typeof exploreSheet._snapToDetent === "function") {
+      exploreSheet._snapToDetent("mid");
+    } else {
+      const sheetH =
+        targetDetent === "mid"
+          ? Math.round((window.innerHeight || 844) * 0.48)
+          : Math.round(exploreSheet.offsetHeight || 158);
+      if (typeof window.syncMapFloatingWithSheet === "function") {
+        window.syncMapFloatingWithSheet(sheetH, null, false);
+      }
+    }
   }
 }
 
@@ -45,18 +58,26 @@ function renderSelectedTxCard(cluster) {
   const content = document.getElementById("mapSelectedTxCardContent");
   if (!card || !content) return;
 
+  const dock = document.getElementById("mapBottomDock");
   if (!cluster || !cluster.txs || cluster.txs.length === 0) {
     card.classList.add("hidden");
+    card.classList.remove("is-expanded", "is-dragging");
+    dock?.classList.remove("is-card-expanded");
     card.style.display = "none";
     card.style.transform = "";
     card.style.opacity = "";
+    card.style.maxHeight = "";
     return;
   }
 
-  card.classList.remove("hidden");
+  card.classList.remove("hidden", "is-expanded", "is-dragging");
+  dock?.classList.remove("is-card-expanded");
   card.style.display = "block";
-  card.style.transform = "";
-  card.style.opacity = "";
+  card.style.transform = "translate3d(0, 0, 0)";
+  card.style.opacity = "1";
+  card.style.maxHeight = "";
+  card.style.transition = "";
+  card.scrollTop = 0;
 
   const isCluster = cluster.txs.length > 1;
   const firstTx = cluster.txs[0];
@@ -122,6 +143,9 @@ function renderSelectedTxCard(cluster) {
         <button class="map-card-subtle-btn" onclick="openTxDetailModal(State.transactions.find(t => t.id === '${firstTx.id}'))">
           <i data-lucide="file-text" style="width: 12px; height: 12px;"></i>
           <span>Chi tiết</span>
+        </button>
+        <button class="map-card-subtle-btn" style="flex:0.45;" onclick="openSavePlaceModal(${cluster.lat}, ${cluster.lng}, '${(cluster.address || "").replace(/'/g, "\\'")}', '${firstTx.categoryId || ""}')" title="Lưu địa điểm quen thuộc">
+          <i data-lucide="bookmark-plus" style="width: 12px; height: 12px; color: #d97706;"></i>
         </button>
         <button class="map-card-subtle-btn" style="flex:0.45;" onclick="shareMapTx('${firstTx.id}', ${cluster.lat}, ${cluster.lng})" title="Chia sẻ">
           <i data-lucide="share-2" style="width: 12px; height: 12px;"></i>
@@ -246,6 +270,12 @@ function renderSelectedTxCard(cluster) {
         </div>
         <div class="map-card-amount-box">
           <div class="map-card-amt expense">-${formatVND(totalExp)}</div>
+          <button type="button" class="btn-icon-subtle" onclick="openSavePlaceModal(${cluster.lat}, ${cluster.lng}, '${(cluster.address || "").replace(/'/g, "\\'")}', '${cluster.txs[0]?.categoryId || ""}')" title="Lưu điểm quen thuộc" style="width:26px;height:26px;flex-shrink:0;color:#d97706;">
+            <i data-lucide="bookmark-plus" style="width:14px;height:14px;"></i>
+          </button>
+          <button type="button" class="btn-icon-subtle" onclick="closeMapSelectedTxCard()" title="Đóng" style="width:26px;height:26px;flex-shrink:0;">
+            <i data-lucide="x" style="width:14px;height:14px;"></i>
+          </button>
         </div>
       </div>
 
@@ -331,6 +361,9 @@ window.shareMapTx = function (txId, lat, lng) {
  * Render Hotspots Ranking in Bottom Sheet
  */
 function renderMapExploreSheet(clusters, locatedTxs, unlocatedCount = 0) {
+  if (typeof renderMapSavedPlacesStrip === "function") {
+    renderMapSavedPlacesStrip();
+  }
   const quickStrip = document.getElementById("mapExploreQuickStrip");
   const txListEl = document.getElementById("mapExploreTxList");
   const unlocatedWrap = document.getElementById("mapExploreUnlocatedWrap");
@@ -413,6 +446,151 @@ function renderMapExploreSheet(clusters, locatedTxs, unlocatedCount = 0) {
 }
 window.renderMapExploreSheet = renderMapExploreSheet;
 window.autoAssignSampleCoordinates = autoAssignSampleCoordinates;
+
+/* =========================================================================
+   SAVED FAVORITE PLACES (GPS <= 120m Auto-Tagging & Map Quick Chips)
+   ========================================================================= */
+function findMatchingSavedPlace(lat, lng) {
+  if (lat == null || lng == null) return null;
+  const places = State.settings?.saved_places || [];
+  if (!Array.isArray(places) || places.length === 0) return null;
+  if (typeof getDistanceKm !== "function") return null;
+  let best = null;
+  let bestDistM = Infinity;
+  places.forEach((p) => {
+    if (!p || p.lat == null || p.lng == null) return;
+    const distM = getDistanceKm(lat, lng, p.lat, p.lng) * 1000;
+    const maxR = Number(p.radiusM) || 120;
+    if (distM <= maxR && distM < bestDistM) {
+      bestDistM = distM;
+      best = p;
+    }
+  });
+  return best;
+}
+window.findMatchingSavedPlace = findMatchingSavedPlace;
+
+function renderMapSavedPlacesStrip() {
+  const strip = document.getElementById("mapSavedPlacesStrip");
+  if (!strip) return;
+  const places = State.settings?.saved_places || [];
+  if (!Array.isArray(places) || places.length === 0) {
+    strip.style.display = "none";
+    strip.innerHTML = "";
+    return;
+  }
+  strip.style.display = "flex";
+  strip.innerHTML = places
+    .map(
+      (p) => `
+        <div class="gmap-saved-place-chip">
+          <button type="button" class="gmap-saved-place-fly" onclick="flyToSavedPlace('${p.id}')">
+            <span>⭐ ${p.name}</span>
+          </button>
+          <button type="button" class="gmap-saved-place-del" onclick="removeSavedPlace('${p.id}')" title="Xóa">×</button>
+        </div>
+      `
+    )
+    .join("");
+}
+window.renderMapSavedPlacesStrip = renderMapSavedPlacesStrip;
+
+window.flyToSavedPlace = (placeId) => {
+  const p = (State.settings?.saved_places || []).find((x) => x.id === placeId);
+  if (!p) return;
+  if (spendingMap) spendingMap.flyTo([p.lat, p.lng], 16, { duration: 0.7 });
+  if (typeof triggerHaptic === "function") triggerHaptic("light");
+  showToast(`⭐ ${p.name}${p.address ? " · " + p.address : ""}`);
+};
+
+window.removeSavedPlace = async (placeId) => {
+  const list = [...(State.settings?.saved_places || [])];
+  const target = list.find((x) => x.id === placeId);
+  const next = list.filter((x) => x.id !== placeId);
+  State.settings.saved_places = next;
+  await DB.put("settings", { key: "saved_places", value: next });
+  renderMapSavedPlacesStrip();
+  showToast(`Đã xóa địa điểm "${target?.name || ""}"`, false, async () => {
+    State.settings.saved_places = list;
+    await DB.put("settings", { key: "saved_places", value: list });
+    renderMapSavedPlacesStrip();
+    showToast("Đã khôi phục địa điểm!");
+  });
+};
+
+window.openSavePlaceModal = (lat, lng, address = "", suggestedCatId = "") => {
+  const modal = document.getElementById("savedPlaceModal");
+  if (!modal) return;
+  document.getElementById("savedPlaceLat").value = String(lat || "");
+  document.getElementById("savedPlaceLng").value = String(lng || "");
+  document.getElementById("savedPlaceAddress").value = address || "";
+  document.getElementById("savedPlaceNameInput").value = (address || "").split(",")[0] || "";
+  document.getElementById("savedPlaceIsWorkToggle").checked = false;
+  const coordsLbl = document.getElementById("savedPlaceCoordsLabel");
+  if (coordsLbl) coordsLbl.textContent = `📍 ${address || "Tọa độ"} (${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)})`;
+
+  const sel = document.getElementById("savedPlaceCatSelect");
+  if (sel) {
+    const expCats = (State.categories || []).filter((c) => c.type === "expense");
+    sel.innerHTML = expCats
+      .map((c) => `<option value="${c.id}" ${c.id === suggestedCatId ? "selected" : ""}>${c.name}</option>`)
+      .join("");
+  }
+
+  if (typeof openModalSmooth === "function") openModalSmooth(modal);
+  else modal.classList.add("active");
+  if (typeof attachDualSlideAction === "function") {
+    attachDualSlideAction("swipeSavedPlaceDual", {
+      leftLabel: "Hủy",
+      leftConfirmText: "Thả để đóng...",
+      rightLabel: "Lưu địa điểm",
+      rightConfirmText: "Thả để lưu...",
+      leftTone: "neutral",
+      rightTone: "primary",
+      onLeft: closeSavedPlaceModal,
+      onRight: saveFavoritePlace,
+    });
+  }
+  if (typeof refreshIcons === "function") refreshIcons(modal);
+};
+
+function closeSavedPlaceModal() {
+  const modal = document.getElementById("savedPlaceModal");
+  if (typeof closeModalSmooth === "function") closeModalSmooth(modal);
+  else if (modal) modal.classList.remove("active");
+}
+window.closeSavedPlaceModal = closeSavedPlaceModal;
+
+async function saveFavoritePlace() {
+  const name = document.getElementById("savedPlaceNameInput")?.value.trim();
+  const lat = parseFloat(document.getElementById("savedPlaceLat")?.value);
+  const lng = parseFloat(document.getElementById("savedPlaceLng")?.value);
+  const address = document.getElementById("savedPlaceAddress")?.value.trim() || "";
+  const defaultCategoryId = document.getElementById("savedPlaceCatSelect")?.value || null;
+  const isWork = Boolean(document.getElementById("savedPlaceIsWorkToggle")?.checked);
+  if (!name || Number.isNaN(lat) || Number.isNaN(lng)) {
+    showToast("Vui lòng nhập tên địa điểm!", true);
+    return;
+  }
+  const existing = Array.isArray(State.settings?.saved_places) ? [...State.settings.saved_places] : [];
+  existing.unshift({
+    id: "place_" + Date.now(),
+    name,
+    address,
+    lat,
+    lng,
+    radiusM: 120,
+    defaultCategoryId,
+    isWork,
+  });
+  State.settings.saved_places = existing;
+  await DB.put("settings", { key: "saved_places", value: existing });
+  closeSavedPlaceModal();
+  renderMapSavedPlacesStrip();
+  if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
+  showToast(`⭐ Đã lưu điểm quen thuộc "${name}" (tự nhận diện 120m)!`);
+}
+window.saveFavoritePlace = saveFavoritePlace;
 
 function renderMapHotspots(locatedTxs) {
   renderMapHotspotsListInto(document.getElementById("mapHotspotsList"), locatedTxs);
@@ -714,16 +892,49 @@ window.renderSpendingMapScreen = renderSpendingMapScreen;
 // =========================================================================
 function closeMapSelectedTxCard() {
   const card = document.getElementById("mapSelectedTxCard");
+  const dock = document.getElementById("mapBottomDock");
+  dock?.classList.remove("is-card-expanded");
   if (card) {
     card.classList.add("hidden");
+    card.classList.remove("is-expanded", "is-dragging");
     card.style.display = "none";
     card.style.transform = "";
     card.style.opacity = "";
+    card.style.maxHeight = "";
+    card.style.transition = "";
   }
   State.mapSelectedTxId = null;
   document.querySelectorAll(".luxury-map-pin").forEach((p) => p.classList.remove("active"));
 }
 window.closeMapSelectedTxCard = closeMapSelectedTxCard;
+
+function setMapCardExpanded(expanded) {
+  const card = document.getElementById("mapSelectedTxCard");
+  const dock = document.getElementById("mapBottomDock");
+  if (!card) return;
+  const shouldExpand = Boolean(expanded);
+  card.classList.toggle("is-expanded", shouldExpand);
+  dock?.classList.toggle("is-card-expanded", shouldExpand);
+
+  // For multi-transaction clusters, pulling up reveals the full scrollable transaction list automatically
+  const carouselWrap = document.getElementById("mapCarouselWrap");
+  const listWrap = document.getElementById("mapListWrap");
+  const toggleBtn = document.getElementById("mapViewToggleBtn");
+  if (carouselWrap && listWrap && toggleBtn) {
+    if (shouldExpand && listWrap.style.display === "none") {
+      carouselWrap.style.display = "none";
+      listWrap.style.display = "flex";
+      toggleBtn.innerHTML = '<i data-lucide="layout-grid" style="width: 12px; height: 12px;"></i> <span>Thẻ lướt</span>';
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    } else if (!shouldExpand && listWrap.style.display !== "none") {
+      listWrap.style.display = "none";
+      carouselWrap.style.display = "block";
+      toggleBtn.innerHTML = '<i data-lucide="list" style="width: 12px; height: 12px;"></i> <span>Danh sách</span>';
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    }
+  }
+}
+window.setMapCardExpanded = setMapCardExpanded;
 
 function scrollMapCarousel(direction) {
   const carousel = document.getElementById("mapTxCarousel");
@@ -783,8 +994,8 @@ window.closeMapReceiptLightbox = closeMapReceiptLightbox;
 
 
 /**
- * Attach Native Drag to Dismiss Engine to the Map Bottom Card
- * Pull down smoothly to dismiss with physics, pull up with rubber-band
+ * Attach Native Drag to Expand / Dismiss Engine to the Map Bottom Card
+ * Pull up to expand details & cluster list, pull down to collapse or dismiss
  */
 function attachMapCardDragEngine() {
   const card = document.getElementById("mapSelectedTxCard");
@@ -797,26 +1008,47 @@ function attachMapCardDragEngine() {
   let lastY = 0;
   let lastTime = 0;
   let velocityY = 0;
+  let compactBaseHeight = 0;
   let isDragging = false;
   let dragDirectionDecided = false;
-  let isHorizontalGesture = false;
+  let gestureIgnored = false;
+  let startedInGrip = false;
+  let justDraggedAt = 0;
+  let activeScroller = null;
+
+  const handleEl = document.getElementById("mapCardHandle");
+  if (handleEl && !handleEl._hasExpandClick) {
+    handleEl._hasExpandClick = true;
+    handleEl.addEventListener("click", (e) => {
+      if (Date.now() - justDraggedAt < 250) return;
+      e.stopPropagation();
+      setMapCardExpanded(!card.classList.contains("is-expanded"));
+    });
+  }
+
+  function beginDragSession(x, y, target) {
+    startY = y;
+    startX = x;
+    currentY = y;
+    lastY = y;
+    lastTime = Date.now();
+    velocityY = 0;
+    compactBaseHeight = card.offsetHeight || 260;
+    isDragging = false;
+    dragDirectionDecided = false;
+    gestureIgnored = false;
+    startedInGrip = Boolean(target && target.closest(".map-card-handle, .map-card-header"));
+    activeScroller = target ? target.closest(".map-tx-full-list") || card : card;
+  }
 
   function onTouchStart(e) {
     if (e.touches.length !== 1) return;
     const touch = e.touches[0];
-    startY = touch.clientY;
-    startX = touch.clientX;
-    currentY = startY;
-    lastY = startY;
-    lastTime = Date.now();
-    velocityY = 0;
-    isDragging = false;
-    dragDirectionDecided = false;
-    isHorizontalGesture = false;
+    beginDragSession(touch.clientX, touch.clientY, e.target);
   }
 
   function onTouchMove(e) {
-    if (e.touches.length !== 1) return;
+    if (e.touches.length !== 1 || gestureIgnored) return;
     const touch = e.touches[0];
     currentY = touch.clientY;
     const deltaY = currentY - startY;
@@ -831,19 +1063,30 @@ function attachMapCardDragEngine() {
     }
 
     if (!dragDirectionDecided) {
-      if (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8) {
+      if (Math.abs(deltaX) > 7 || Math.abs(deltaY) > 7) {
         dragDirectionDecided = true;
-        // If swiping horizontally inside the carousel, do NOT initiate vertical drag
-        if (Math.abs(deltaX) > Math.abs(deltaY) && e.target.closest(".map-tx-carousel")) {
-          isHorizontalGesture = true;
+        // Let horizontal swipes in carousel or any horizontal strip scroll natively
+        if (Math.abs(deltaX) > Math.abs(deltaY) && (e.target.closest(".map-tx-carousel, .gmap-quick-strip, [data-no-sheet-drag]") || !startedInGrip)) {
+          gestureIgnored = true;
           return;
+        }
+        // Inside scrollable card body or full list (not handle/header), yield to native scroll when content scrolls
+        if (!startedInGrip && activeScroller && activeScroller.scrollHeight > activeScroller.clientHeight + 2) {
+          if (deltaY > 0 && activeScroller.scrollTop > 2) {
+            gestureIgnored = true;
+            return;
+          }
+          if (deltaY < 0 && card.classList.contains("is-expanded")) {
+            gestureIgnored = true;
+            return;
+          }
         }
       } else {
         return;
       }
     }
 
-    if (isHorizontalGesture) return;
+    if (gestureIgnored) return;
 
     if (deltaY > 5 || deltaY < -5) {
       if (!isDragging) {
@@ -854,11 +1097,18 @@ function attachMapCardDragEngine() {
 
       if (deltaY > 0) {
         // Drag down: 1:1 finger tracking
-        card.style.transform = `translateY(${deltaY}px)`;
+        card.style.maxHeight = "";
+        card.style.transform = `translate3d(0, ${deltaY}px, 0)`;
+      } else if (!card.classList.contains("is-expanded")) {
+        // Drag up from compact state: grow height smoothly + slight upward follow
+        const pullUp = Math.min(240, Math.abs(deltaY));
+        const maxExpandPx = Math.round(window.innerHeight * 0.58);
+        const liveHeight = Math.min(maxExpandPx, compactBaseHeight + pullUp * 1.15);
+        card.style.maxHeight = `${liveHeight}px`;
+        card.style.transform = `translate3d(0, ${-Math.min(18, pullUp * 0.14)}px, 0)`;
       } else {
-        // Drag up: rubber-band elastic resistance
-        const resisted = deltaY * 0.22;
-        card.style.transform = `translateY(${resisted}px)`;
+        // Already expanded: subtle rubber-band upward
+        card.style.transform = `translate3d(0, ${deltaY * 0.14}px, 0)`;
       }
 
       if (e.cancelable) e.preventDefault();
@@ -870,14 +1120,32 @@ function attachMapCardDragEngine() {
       return;
     }
 
+    justDraggedAt = Date.now();
     card.classList.remove("is-dragging");
     const deltaY = currentY - startY;
+    const isExpanded = card.classList.contains("is-expanded");
+    const isFlickUp = velocityY < -0.32 && deltaY < -18;
+    const isPullUpExpand = !isExpanded && (deltaY < -36 || isFlickUp);
     const isFlickDown = velocityY > 0.38 && deltaY > 30;
-    const isOverThreshold = deltaY > 75;
+    const isStrongFlickDismiss = velocityY > 0.72 && deltaY > 70;
+    const isOverCollapseThreshold = deltaY > 50 || isFlickDown;
+    const isOverDismissThreshold = deltaY > (isExpanded ? 175 : 75) || (isExpanded ? isStrongFlickDismiss : isFlickDown);
 
-    if (isFlickDown || isOverThreshold) {
+    if (isPullUpExpand) {
+      card.style.transition = "transform 0.28s var(--ease-sheet-spring), max-height 0.32s var(--ease-sheet-spring)";
+      card.style.maxHeight = "";
+      card.style.transform = "translate3d(0, 0, 0)";
+      setMapCardExpanded(true);
+      try {
+        if (navigator.vibrate) navigator.vibrate(8);
+      } catch (_) {}
+      setTimeout(() => {
+        card.style.transition = "";
+      }, 330);
+    } else if (isOverDismissThreshold) {
       card.style.transition = "transform 0.24s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease";
-      card.style.transform = "translateY(110%)";
+      card.style.maxHeight = "";
+      card.style.transform = "translate3d(0, 110%, 0)";
       card.style.opacity = "0";
 
       try {
@@ -887,12 +1155,20 @@ function attachMapCardDragEngine() {
       setTimeout(() => {
         closeMapSelectedTxCard();
       }, 240);
+    } else if (isExpanded && isOverCollapseThreshold) {
+      card.style.transition = "transform 0.28s var(--ease-sheet-spring), max-height 0.32s var(--ease-sheet-spring)";
+      card.style.maxHeight = "";
+      card.style.transform = "translate3d(0, 0, 0)";
+      setMapCardExpanded(false);
+      setTimeout(() => {
+        card.style.transition = "";
+      }, 330);
     } else {
-      card.style.transition = "transform 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.2)";
-      card.style.transform = "translateY(0)";
+      card.style.transition = "transform 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.2), max-height 0.28s var(--ease-sheet-spring)";
+      card.style.maxHeight = "";
+      card.style.transform = "translate3d(0, 0, 0)";
 
       setTimeout(() => {
-        card.style.transform = "";
         card.style.transition = "";
       }, 340);
     }
@@ -911,15 +1187,7 @@ function attachMapCardDragEngine() {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
     if (e.target.closest("button, a, input")) return;
     mouseDown = true;
-    startY = e.clientY;
-    startX = e.clientX;
-    currentY = startY;
-    lastY = startY;
-    lastTime = Date.now();
-    velocityY = 0;
-    isDragging = false;
-    dragDirectionDecided = false;
-    isHorizontalGesture = false;
+    beginDragSession(e.clientX, e.clientY, e.target);
   });
   window.addEventListener("pointermove", (e) => {
     if (!mouseDown || e.pointerType !== "mouse") return;

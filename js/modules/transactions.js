@@ -78,6 +78,7 @@
                 income: "Thu nhập",
                 transfer: "Chuyển ví",
                 work: "Đi làm",
+                debt: "Cho mượn",
                 future: "Dự kiến",
               };
               tagsBar.innerHTML += `<div class="active-filter-tag" onclick="removeTxFilterCriterion('type')">Loại: ${typeLabels[cfg.type] || cfg.type} <i data-lucide="x" style="width: 12px; height: 12px;"></i></div>`;
@@ -257,6 +258,217 @@
           }
         }
 
+        renderDebtSummaryBanner();
         renderNextChunk();
       }
+
+      function renderDebtSummaryBanner() {
+        const banner = document.getElementById("txDebtSummaryBanner");
+        if (!banner) return;
+        const openDebts = (State.transactions || []).filter(
+          (t) => t.isDebt && !t.debtSettled && t.type === "expense",
+        );
+        if (openDebts.length === 0) {
+          banner.style.display = "none";
+          banner.innerHTML = "";
+          return;
+        }
+        const totalOpen = openDebts.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const topItems = openDebts.slice(0, 3);
+        banner.style.display = "block";
+        banner.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:800;color:#b45309">
+              <i data-lucide="hand-coins" style="width:14px;height:14px;color:#d97706"></i>
+              <span>Đang cho mượn (${openDebts.length})</span>
+            </div>
+            <span class="privacy-sensitive" style="font-size:0.82rem;font-weight:800;color:#d97706">${formatVND(totalOpen)}</span>
+          </div>
+          <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+            ${topItems
+              .map((t) => {
+                const who = t.debtorName || t.note || "Bạn bè";
+                return `<button type="button" class="tx-debt-settle-chip" onclick="settleDebtTransaction('${t.id}')" title="Chạm để xác nhận đã thu hồi khoản này">
+                  <span>✓ ${who} (${typeof formatShortVND === "function" ? formatShortVND(t.amount) : formatVND(t.amount)})</span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+        `;
+        if (typeof refreshIcons === "function") refreshIcons(banner);
+      }
+      window.renderDebtSummaryBanner = renderDebtSummaryBanner;
+
+      async function settleDebtTransaction(txId) {
+        const orig = (State.transactions || []).find((t) => t.id === txId);
+        if (!orig || orig.debtSettled) return;
+        const prevOrig = { ...orig };
+        const incCat =
+          (State.categories || []).find((c) => c.type === "income" && /hoàn|thu|khác/i.test(c.name)) ||
+          (State.categories || []).find((c) => c.type === "income") ||
+          { id: "c_other_inc" };
+        const label = orig.debtorName ? `Thu hồi tiền cho ${orig.debtorName} mượn` : `Thu hồi: ${orig.note || "Khoản cho mượn"}`;
+        const settleTx = {
+          id: "tx_settle_" + Date.now(),
+          amount: Number(orig.amount) || 0,
+          type: "income",
+          categoryId: incCat.id,
+          walletId: orig.walletId || "w_cash",
+          date: getTodayString(),
+          note: label,
+          isWork: Boolean(orig.isWork),
+          settledFromDebtId: orig.id,
+          createdAt: Date.now(),
+        };
+        orig.debtSettled = true;
+        orig.debtSettledAt = Date.now();
+        orig.debtSettlementTxId = settleTx.id;
+        await DB.put("transactions", orig);
+        await DB.put("transactions", settleTx);
+        State.transactions.unshift(settleTx);
+
+        if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
+        if (typeof triggerHaptic === "function") triggerHaptic("success");
+        if (typeof launchConfetti === "function") launchConfetti();
+
+        showToast(`✓ Đã thu hồi ${formatVND(settleTx.amount)}!`, false, async () => {
+          await DB.delete("transactions", settleTx.id);
+          State.transactions = State.transactions.filter((t) => t.id !== settleTx.id);
+          const idx = State.transactions.findIndex((t) => t.id === prevOrig.id);
+          if (idx !== -1) State.transactions[idx] = prevOrig;
+          await DB.put("transactions", prevOrig);
+          renderAllScreens();
+          showToast("Đã hoàn tác thu hồi nợ!");
+        });
+        renderAllScreens();
+      }
+      window.settleDebtTransaction = settleDebtTransaction;
+
+      /* ---------- Bulk Multi-Select Actions on Transactions Timeline ---------- */
+      window.txBulkMode = false;
+      window.selectedTxIds = new Set();
+
+      function syncTxBulkToolbarUI() {
+        const bar = document.getElementById("txBulkToolbar");
+        const btn = document.getElementById("txBulkModeBtn");
+        const countEl = document.getElementById("txBulkCountText");
+        const container = document.getElementById("transactionsTimelineContainer");
+        if (btn) btn.classList.toggle("active", Boolean(window.txBulkMode));
+        if (container) container.classList.toggle("is-bulk-mode", Boolean(window.txBulkMode));
+        if (bar) bar.style.display = window.txBulkMode ? "block" : "none";
+        if (countEl) countEl.textContent = `Đã chọn ${window.selectedTxIds.size} GD`;
+        if (window.txBulkMode) {
+          const wSel = document.getElementById("txBulkWalletSelect");
+          const cSel = document.getElementById("txBulkCategorySelect");
+          if (wSel && wSel.options.length === 0) {
+            wSel.innerHTML = (State.wallets || []).map((w) => `<option value="${w.id}">${w.name}</option>`).join("");
+          }
+          if (cSel && cSel.options.length === 0) {
+            cSel.innerHTML = (State.categories || []).map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
+          }
+        }
+      }
+
+      window.toggleTxBulkMode = (forceState = null) => {
+        const next = forceState !== null ? Boolean(forceState) : !window.txBulkMode;
+        window.txBulkMode = next;
+        if (!next) {
+          window.selectedTxIds.clear();
+          document.querySelectorAll(".tx-swipe-wrapper.is-bulk-selected").forEach((el) => el.classList.remove("is-bulk-selected"));
+        }
+        if (typeof triggerHaptic === "function") triggerHaptic("medium");
+        syncTxBulkToolbarUI();
+      };
+
+      window.toggleTxBulkSelect = (txId) => {
+        if (!txId) return;
+        if (window.selectedTxIds.has(txId)) window.selectedTxIds.delete(txId);
+        else window.selectedTxIds.add(txId);
+        const cardWrap = document.getElementById(`txSwipe_${txId}`);
+        if (cardWrap) cardWrap.classList.toggle("is-bulk-selected", window.selectedTxIds.has(txId));
+        if (typeof triggerHaptic === "function") triggerHaptic("selection");
+        syncTxBulkToolbarUI();
+      };
+
+      window.selectAllVisibleTxs = () => {
+        const list = typeof getFilteredTxMatches === "function" ? getFilteredTxMatches(State.txFilterConfig || {}) : State.transactions;
+        list.slice(0, 120).forEach((t) => {
+          window.selectedTxIds.add(t.id);
+          const el = document.getElementById(`txSwipe_${t.id}`);
+          if (el) el.classList.add("is-bulk-selected");
+        });
+        syncTxBulkToolbarUI();
+      };
+
+      window.bulkDeleteSelectedTxs = () => {
+        const ids = [...window.selectedTxIds];
+        if (ids.length === 0) { showToast("Chưa chọn giao dịch nào!", true); return; }
+        const snapshots = State.transactions.filter((t) => ids.includes(t.id)).map((t) => ({ ...t }));
+        showConfirmDialog(
+          `Xóa ${ids.length} giao dịch`,
+          `Bạn có chắc chắn muốn xóa ${ids.length} giao dịch đã chọn không? (Có thể hoàn tác trong 5 giây).`,
+          async () => {
+            for (const id of ids) await DB.delete("transactions", id);
+            State.transactions = State.transactions.filter((t) => !ids.includes(t.id));
+            window.toggleTxBulkMode(false);
+            renderAllScreens();
+            showToast(`Đã xóa ${snapshots.length} giao dịch!`, false, async () => {
+              for (const snap of snapshots) {
+                await DB.put("transactions", snap);
+                State.transactions.unshift(snap);
+              }
+              renderAllScreens();
+              showToast(`Đã khôi phục ${snapshots.length} giao dịch!`);
+            });
+          },
+        );
+      };
+
+      window.bulkMoveWalletSelectedTxs = async () => {
+        const ids = [...window.selectedTxIds];
+        const walletId = document.getElementById("txBulkWalletSelect")?.value;
+        if (!ids.length || !walletId) return;
+        let updated = 0;
+        for (const tx of State.transactions) {
+          if (ids.includes(tx.id) && tx.type !== "transfer") {
+            tx.walletId = walletId;
+            await DB.put("transactions", tx);
+            updated++;
+          }
+        }
+        window.toggleTxBulkMode(false);
+        renderAllScreens();
+        showToast(`✓ Đã chuyển ví cho ${updated} giao dịch!`);
+      };
+
+      window.bulkMoveCategorySelectedTxs = async () => {
+        const ids = [...window.selectedTxIds];
+        const catId = document.getElementById("txBulkCategorySelect")?.value;
+        if (!ids.length || !catId) return;
+        let updated = 0;
+        for (const tx of State.transactions) {
+          if (ids.includes(tx.id) && tx.type !== "transfer") {
+            tx.categoryId = catId;
+            await DB.put("transactions", tx);
+            updated++;
+          }
+        }
+        window.toggleTxBulkMode(false);
+        renderAllScreens();
+        showToast(`✓ Đã đổi danh mục cho ${updated} giao dịch!`);
+      };
+
+      window.bulkToggleWorkSelectedTxs = async () => {
+        const ids = [...window.selectedTxIds];
+        if (!ids.length) return;
+        const targets = State.transactions.filter((t) => ids.includes(t.id) && t.type !== "transfer");
+        const nextVal = !targets.every((t) => t.isWork);
+        for (const tx of targets) {
+          tx.isWork = nextVal;
+          await DB.put("transactions", tx);
+        }
+        window.toggleTxBulkMode(false);
+        renderAllScreens();
+        showToast(`✓ Đã ${nextVal ? "gắn" : "bỏ"} nhãn Đi làm cho ${targets.length} GD!`);
+      };
 

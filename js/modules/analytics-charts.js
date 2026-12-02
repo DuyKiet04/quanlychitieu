@@ -218,6 +218,22 @@
         if (startBalEl) startBalEl.textContent = formatVND(initBal);
         if (endBalEl) endBalEl.textContent = formatVND(initBal + net);
 
+        // Burn-Rate & Runway Forecast Strip
+        const runwayBar = document.getElementById("kpiRunwayForecastBar");
+        if (runwayBar && typeof calculateSpendableAndRunway === "function") {
+          const rw = calculateSpendableAndRunway();
+          const projStr = formatVND(rw.projectedMonthEndExpense);
+          const delta = rw.projectedBudgetDelta;
+          const runwayText =
+            rw.balanceRunwayDays !== null
+              ? `${rw.balanceRunwayDays} ngày`
+              : "Ổn định";
+          runwayBar.innerHTML = `
+            <span>⏳ Trụ ví: <strong style="color:#6ee7b7">${runwayText}</strong> · Sau định kỳ: <strong>${formatVND(rw.spendableBalance)}</strong></span>
+            <span style="color:${delta >= 0 ? "#6ee7b7" : "#fca5a5"}">${delta >= 0 ? `Dự kiến dư ${formatVND(delta)}` : `Dự vượt ${formatVND(Math.abs(delta))} (${projStr})`}</span>
+          `;
+        }
+
         // 3. So Sánh Với Kỳ Liền Kề Trước
         renderPeriodComparison(startStr, endStr, diffDays, totalExp);
 

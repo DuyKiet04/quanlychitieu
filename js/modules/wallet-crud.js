@@ -83,6 +83,25 @@
         lucide.createIcons();
       }
 
+      function syncWalletTypeExtraFields() {
+        const type = document.getElementById("walletFormType")?.value;
+        const creditGrp = document.getElementById("walletCreditGroup");
+        const assetGrp = document.getElementById("walletAssetGroup");
+        if (creditGrp) creditGrp.style.display = type === "credit" ? "block" : "none";
+        if (assetGrp) assetGrp.style.display = type === "asset" ? "block" : "none";
+      }
+      window.syncWalletTypeExtraFields = syncWalletTypeExtraFields;
+
+      function recalcWalletAssetValue() {
+        const qty = parseFloat(document.getElementById("walletAssetQtyInput")?.value) || 0;
+        const rate = parseVNDInput(document.getElementById("walletAssetRateInput")?.value || "0") || 0;
+        if (qty > 0 && rate > 0) {
+          const initEl = document.getElementById("walletFormInitialBalance");
+          if (initEl) initEl.value = formatNumberOnly(Math.round(qty * rate));
+        }
+      }
+      window.recalcWalletAssetValue = recalcWalletAssetValue;
+
       function openAddWalletModal() {
         const modal = document.getElementById("walletFormModal");
         if (!modal) return;
@@ -95,6 +114,12 @@
         document.getElementById("walletFormInitialBalance").value = "0";
         document.getElementById("walletFormIsDefault").checked =
           State.wallets.length === 0;
+        if (document.getElementById("walletCreditLimitInput")) document.getElementById("walletCreditLimitInput").value = "";
+        if (document.getElementById("walletStatementDayInput")) document.getElementById("walletStatementDayInput").value = "20";
+        if (document.getElementById("walletAssetUnitInput")) document.getElementById("walletAssetUnitInput").value = "chỉ";
+        if (document.getElementById("walletAssetQtyInput")) document.getElementById("walletAssetQtyInput").value = "";
+        if (document.getElementById("walletAssetRateInput")) document.getElementById("walletAssetRateInput").value = "";
+        syncWalletTypeExtraFields();
 
         initWalletModalControls("#34D399", "landmark");
         modal.classList.add("active");
@@ -116,6 +141,22 @@
         document.getElementById("walletFormInitialBalance").value =
           formatNumberOnly(w.initialBalance || 0);
         document.getElementById("walletFormIsDefault").checked = !!w.isDefault;
+        if (document.getElementById("walletCreditLimitInput")) {
+          document.getElementById("walletCreditLimitInput").value = w.creditLimit ? formatNumberOnly(w.creditLimit) : "";
+        }
+        if (document.getElementById("walletStatementDayInput")) {
+          document.getElementById("walletStatementDayInput").value = w.statementDay || "20";
+        }
+        if (document.getElementById("walletAssetUnitInput")) {
+          document.getElementById("walletAssetUnitInput").value = w.assetUnitName || "chỉ";
+        }
+        if (document.getElementById("walletAssetQtyInput")) {
+          document.getElementById("walletAssetQtyInput").value = w.assetQty || "";
+        }
+        if (document.getElementById("walletAssetRateInput")) {
+          document.getElementById("walletAssetRateInput").value = w.assetUnitRate ? formatNumberOnly(w.assetUnitRate) : "";
+        }
+        syncWalletTypeExtraFields();
 
         initWalletModalControls(w.color || "#34D399", w.icon || "landmark");
         modal.classList.add("active");
@@ -131,13 +172,22 @@
 
         const editId = document.getElementById("walletFormEditId").value;
         const type = document.getElementById("walletFormType").value;
-        const initBal =
+        let initBal =
           parseVNDInput(
             document.getElementById("walletFormInitialBalance").value,
           ) || 0;
         const isDefault = document.getElementById(
           "walletFormIsDefault",
         ).checked;
+
+        const creditLimit = type === "credit" ? parseVNDInput(document.getElementById("walletCreditLimitInput")?.value || "0") || 0 : 0;
+        const statementDay = type === "credit" ? Math.min(31, Math.max(1, parseInt(document.getElementById("walletStatementDayInput")?.value, 10) || 20)) : null;
+        const assetUnitName = type === "asset" ? (document.getElementById("walletAssetUnitInput")?.value.trim() || "chỉ") : "";
+        const assetQty = type === "asset" ? parseFloat(document.getElementById("walletAssetQtyInput")?.value) || 0 : 0;
+        const assetUnitRate = type === "asset" ? parseVNDInput(document.getElementById("walletAssetRateInput")?.value || "0") || 0 : 0;
+        if (type === "asset" && assetQty > 0 && assetUnitRate > 0 && initBal === 0) {
+          initBal = Math.round(assetQty * assetUnitRate);
+        }
 
         // Nếu ví này được đặt làm mặc định -> Bỏ mặc định các ví khác
         if (isDefault) {
@@ -159,6 +209,11 @@
             State.wallets[idx].color = selectedWalletColor;
             State.wallets[idx].icon = selectedWalletIcon;
             State.wallets[idx].isDefault = isDefault;
+            State.wallets[idx].creditLimit = creditLimit;
+            State.wallets[idx].statementDay = statementDay;
+            State.wallets[idx].assetUnitName = assetUnitName;
+            State.wallets[idx].assetQty = assetQty;
+            State.wallets[idx].assetUnitRate = assetUnitRate;
 
             await DB.put("wallets", State.wallets[idx]);
             showToast("Đã cập nhật thông tin ví!");
@@ -173,6 +228,11 @@
             icon: selectedWalletIcon,
             color: selectedWalletColor,
             isDefault: isDefault || State.wallets.length === 0,
+            creditLimit,
+            statementDay,
+            assetUnitName,
+            assetQty,
+            assetUnitRate,
           };
           await DB.put("wallets", newWallet);
           State.wallets.push(newWallet);
@@ -211,11 +271,27 @@
           State.wallets.find((x) => x.isDefault && x.id !== walletId) ||
           State.wallets.find((x) => x.id !== walletId);
 
+        const walletBackup = { ...w };
+        const restoreWallet = async (txSnapshots = []) => {
+          await DB.put("wallets", walletBackup);
+          State.wallets.push(walletBackup);
+          for (const snap of txSnapshots) {
+            const idx = State.transactions.findIndex((t) => t.id === snap.id);
+            if (idx !== -1) State.transactions[idx] = snap;
+            await DB.put("transactions", snap);
+          }
+          populateWalletOptions();
+          renderAllScreens();
+          renderWalletList();
+          showToast(`Đã khôi phục ví "${walletBackup.name}"!`);
+        };
+
         if (usedTxs.length > 0) {
           showConfirmDialog(
             "Xóa ví: " + w.name,
             `Ví này đang liên kết với ${usedTxs.length} giao dịch. Nếu xóa, các giao dịch này sẽ tự động chuyển sang ví "${defaultWallet.name}". Bạn có chắc chắn muốn xóa không?`,
             async () => {
+              const txSnapshots = usedTxs.map((t) => ({ ...t }));
               // Chuyển giao dịch sang ví mặc định
               for (const tx of usedTxs) {
                 let changed = false;
@@ -240,7 +316,11 @@
               populateWalletOptions();
               renderAllScreens();
               renderWalletList();
-              showToast(`Đã xóa ví "${w.name}" và chuyển giao dịch an toàn!`);
+              showToast(
+                `Đã xóa ví "${w.name}" và chuyển giao dịch an toàn!`,
+                false,
+                () => restoreWallet(txSnapshots),
+              );
             },
           );
         } else {
@@ -254,7 +334,7 @@
               populateWalletOptions();
               renderAllScreens();
               renderWalletList();
-              showToast(`Đã xóa ví "${w.name}" thành công!`);
+              showToast(`Đã xóa ví "${w.name}" thành công!`, false, () => restoreWallet([]));
             },
           );
         }

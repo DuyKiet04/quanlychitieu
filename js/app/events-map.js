@@ -118,6 +118,54 @@ function initMapEventListeners() {
         // Google Maps 3-Detent Explore Bottom Sheet (Peek <-> Mid <-> Full by hand)
         const exploreSheet = document.getElementById("mapExploreSheet");
         const bottomFabs = document.getElementById("gmapBottomFabs");
+        const syncMapFloatingWithSheet = (sheetH, stops, isLiveDrag) => {
+          const dock = document.getElementById("mapBottomDock");
+          const card = document.getElementById("mapSelectedTxCard");
+          const s = stops || {
+            peek: 158,
+            mid: Math.round((window.innerHeight || 844) * 0.48),
+            full: Math.round((window.innerHeight || 844) * 0.88),
+          };
+          const clampedH = Math.max(120, Number(sheetH) || s.peek);
+          const fadeStart = s.mid + 12;
+          const fadeEnd = Math.max(fadeStart + 60, Math.min(s.full - 18, s.mid + 155));
+          const progress = Math.max(0, Math.min(1, (clampedH - fadeStart) / (fadeEnd - fadeStart)));
+          const opacity = Math.max(0, 1 - progress);
+          const tucked = opacity <= 0.12;
+          const fadeOffsetPx = Math.round(progress * 14);
+          const smoothTrans = isLiveDrag
+            ? "none"
+            : "bottom 340ms cubic-bezier(0.22, 1.24, 0.36, 1), opacity 240ms ease, transform 240ms ease, right 240ms ease, max-width 240ms ease";
+
+          if (card && !card.classList.contains("is-dragging")) {
+            if (clampedH > s.peek + 36) {
+              if (card.classList.contains("is-expanded") && typeof window.setMapCardExpanded === "function") {
+                window.setMapCardExpanded(false);
+              }
+              const availH = Math.max(150, Math.round((window.innerHeight || 844) - 114 - (clampedH + 14)));
+              card.style.maxHeight = `${availH}px`;
+            } else if (!card.classList.contains("is-expanded")) {
+              card.style.maxHeight = "";
+            }
+          }
+
+          if (dock) {
+            dock.style.transition = smoothTrans;
+            dock.style.bottom = `${Math.round(clampedH + 10)}px`;
+            dock.style.opacity = opacity.toFixed(3);
+            dock.style.transform = `translate3d(0, ${-fadeOffsetPx}px, 0)`;
+            dock.classList.toggle("is-dock-tucked", tucked);
+          }
+          if (bottomFabs) {
+            bottomFabs.style.transition = smoothTrans;
+            bottomFabs.style.bottom = `${Math.round(clampedH + 12)}px`;
+            bottomFabs.style.opacity = opacity.toFixed(3);
+            bottomFabs.style.transform = `translate3d(0, ${-fadeOffsetPx}px, 0)`;
+            bottomFabs.style.pointerEvents = tucked ? "none" : "auto";
+          }
+        };
+        window.syncMapFloatingWithSheet = syncMapFloatingWithSheet;
+
         if (exploreSheet && window.FinMasterMotion?.createDetentSheet) {
           window.FinMasterMotion.createDetentSheet(exploreSheet, {
             supportsPeek: true,
@@ -128,19 +176,17 @@ function initMapEventListeners() {
               mid: Math.round(vh * 0.48),
               full: Math.round(vh * 0.88),
             }),
-            onDetentChange: (detent) => {
-              if (!bottomFabs) return;
-              if (detent === "peek") {
-                bottomFabs.style.bottom = "calc(var(--safe-bottom) + 174px)";
-                bottomFabs.style.opacity = "1";
-                bottomFabs.style.pointerEvents = "auto";
-              } else {
-                bottomFabs.style.bottom = "calc(var(--safe-bottom) + 174px)";
-                bottomFabs.style.opacity = "0";
-                bottomFabs.style.pointerEvents = "none";
-              }
+            onHeightChange: syncMapFloatingWithSheet,
+            onDetentChange: (detent, targetH) => {
+              const vh = window.innerHeight || 800;
+              syncMapFloatingWithSheet(
+                targetH || (detent === "full" ? Math.round(vh * 0.88) : detent === "mid" ? Math.round(vh * 0.48) : 158),
+                { peek: 158, mid: Math.round(vh * 0.48), full: Math.round(vh * 0.88) },
+                false
+              );
             },
           });
+          syncMapFloatingWithSheet(158, null, false);
         }
 
         // Heatmap Toggle Button

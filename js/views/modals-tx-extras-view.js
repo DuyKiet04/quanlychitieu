@@ -253,42 +253,33 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
       </div>
     </div>
 
-    <!-- Sheet Footer: Live Match Counter & Apply Button -->
+    <!-- Sheet Footer: Live Match Counter & Dual Filter Slider -->
     <div style="
-            padding: 12px 16px;
+            padding: 10px 16px 16px;
             border-top: 1px solid var(--border-subtle);
             background: var(--bg-card);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            flex-direction: column;
+            gap: 8px;
             flex-shrink: 0;
           ">
-      <div style="font-size: 0.78rem; color: var(--text-secondary)">
-        Kết quả:
+      <div style="font-size: 0.78rem; color: var(--text-secondary); text-align: center">
+        Kết quả phù hợp:
         <b id="modalTxLiveMatchCount" style="color: var(--primary); font-size: 1rem">0</b>
         giao dịch
       </div>
-      <button type="button" onclick="applyTxFilterForm()" style="
-              flex: 1;
-              max-width: 200px;
-              height: 44px;
-              border-radius: var(--radius-full);
-              background: var(--primary);
-              color: #fff;
-              border: none;
-              font-weight: 800;
-              font-size: 0.88rem;
-              cursor: pointer;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              gap: 6px;
-              box-shadow: 0 4px 14px rgba(14, 56, 52, 0.25);
-            ">
-        <i data-lucide="check" style="width: 16px; height: 16px"></i>
-        <span>Áp dụng lọc</span>
-      </button>
+      <div class="swipe-container compact dual-swipe-container" id="swipeTxFilterDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+        <div class="dual-swipe-fill-left"></div>
+        <div class="dual-swipe-fill-right"></div>
+        <div class="dual-swipe-labels">
+          <span class="dual-swipe-lbl left"><i data-lucide="rotate-ccw" style="width:13px;height:13px"></i><span data-dual-text>Đặt lại</span></span>
+          <span class="dual-swipe-lbl right"><span data-dual-text>Áp dụng lọc</span><i data-lucide="check" style="width:13px;height:13px"></i></span>
+        </div>
+        <div class="dual-swipe-status"></div>
+        <div class="swipe-thumb dual-swipe-thumb">
+          <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -463,10 +454,13 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
             placeholder="#TiếtKiệm, #ĂnUống, #ĐầuTư, #HọcTập" />
         </div>
 
-        <button type="submit" class="btn-cta-primary btn-journal-accent"
-          style="width: 100%; height: 44px; font-size: 0.88rem; margin-top: 6px">
-          Lưu nhật ký
-        </button>
+        <div class="swipe-container compact journal-swipe" id="swipeJournalFormConfirm" data-no-sheet-drag="true" style="margin-top: 8px">
+          <div class="swipe-track-fill"></div>
+          <div class="swipe-text">Trượt sang phải để lưu nhật ký</div>
+          <div class="swipe-thumb">
+            <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+          </div>
+        </div>
       </form>
     </div>
   </div>
@@ -532,10 +526,13 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
           </div>
         </div>
 
-        <button type="submit" class="btn-cta-primary btn-savings-accent"
-          style="width: 100%; height: 44px; font-size: 0.88rem; margin-top: 8px">
-          Lưu mục tiêu
-        </button>
+        <div class="swipe-container compact savings-swipe" id="swipeSavingsGoalConfirm" data-no-sheet-drag="true" style="margin-top: 10px">
+          <div class="swipe-track-fill"></div>
+          <div class="swipe-text">Trượt sang phải để lưu mục tiêu</div>
+          <div class="swipe-thumb">
+            <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+          </div>
+        </div>
       </form>
     </div>
   </div>
@@ -605,10 +602,13 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
           <select class="form-input" id="depositWalletSelect" style="font-weight: 700"></select>
         </div>
 
-        <button type="submit" class="btn-cta-income" style="width: 100%; height: 44px; margin-top: 8px">
-          <i data-lucide="piggy-bank" style="width: 16px; height: 16px"></i>
-          <span>Xác nhận nạp tiền</span>
-        </button>
+        <div class="swipe-container compact" id="swipeDepositSavingsConfirm" data-no-sheet-drag="true" style="margin-top: 10px">
+          <div class="swipe-track-fill"></div>
+          <div class="swipe-text">Trượt sang phải để nạp tiết kiệm</div>
+          <div class="swipe-thumb">
+            <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+          </div>
+        </div>
       </form>
     </div>
   </div>
@@ -884,15 +884,254 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
       <input type="password" class="form-input" id="backupPasswordInput"
         placeholder="Nhập mật khẩu bảo mật..." autocomplete="off" />
     </div>
-    <div style="display: flex; gap: 8px; justify-content: flex-end">
-      <button type="button" class="btn-cta-secondary btn-cta-sm" onclick="resolveBackupPasswordModal(false)"
-        style="height: 38px; padding: 0 16px">
-        Hủy
+    <div class="swipe-container compact dual-swipe-container" id="swipeBackupPwdDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+      <div class="dual-swipe-fill-left"></div>
+      <div class="dual-swipe-fill-right"></div>
+      <div class="dual-swipe-labels">
+        <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+        <span class="dual-swipe-lbl right"><span data-dual-text>Xác nhận</span><i data-lucide="check" style="width:13px;height:13px"></i></span>
+      </div>
+      <div class="dual-swipe-status"></div>
+      <div class="swipe-thumb dual-swipe-thumb">
+        <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NHẬP HÀNG LOẠT TỪ SMS NGÂN HÀNG / CSV -->
+<div class="modal-overlay" id="bankImportModal">
+  <div class="bottom-sheet" data-sheet-detent="mid">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div
+          style="
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <i data-lucide="file-down" style="width: 17px; height: 17px"></i>
+        </div>
+        <div>
+          <h2 class="sheet-title">Nhập SMS Ngân hàng & CSV</h2>
+          <p style="font-size: 0.7rem; color: var(--text-secondary)">
+            Nhận diện offline VCB, TCB, MB, ACB, MoMo hoặc bảng sao kê CSV
+          </p>
+        </div>
+      </div>
+      <button type="button" class="sheet-close-btn" onclick="closeBankImportModal()">
+        <i data-lucide="x" style="width: 16px; height: 16px"></i>
       </button>
-      <button type="button" class="btn-cta-primary btn-cta-sm" id="backupPasswordConfirmBtn"
-        onclick="resolveBackupPasswordModal(true)" style="height: 38px; padding: 0 18px">
-        Xác nhận
+    </div>
+    <div class="sheet-body" style="padding: 12px 16px 20px">
+      <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap">
+        <select class="form-input" id="bankImportWalletSelect" style="flex: 1; min-width: 140px; height: 36px; font-size: 0.76rem; padding: 0 10px"></select>
+        <label class="btn-cta-secondary" style="height: 36px; padding: 0 12px; font-size: 0.74rem; cursor: pointer">
+          <i data-lucide="file-spreadsheet" style="width: 14px; height: 14px"></i>
+          <span>Chọn CSV</span>
+          <input type="file" id="bankImportCsvFileInput" accept=".csv,.txt" style="display: none" onchange="handleBankCsvFileSelected(this.files[0])" />
+        </label>
+        <button type="button" class="btn-cta-secondary" style="height: 36px; padding: 0 10px; font-size: 0.72rem" onclick="loadSampleBankSmsDemo()">
+          Thử mẫu
+        </button>
+      </div>
+      <textarea
+        id="bankImportRawInput"
+        class="form-input"
+        rows="4"
+        oninput="previewBankImportLines()"
+        placeholder="Dán tin nhắn SMS hoặc mỗi dòng 1 giao dịch&#10;VD: VCB: TK 0123 -45,000 VND ND: Highlands Coffee&#10;Hoặc CSV: Ngày,Nội dung,Số tiền"
+        style="width: 100%; font-size: 0.74rem; padding: 9px 11px; resize: vertical; line-height: 1.4; margin-bottom: 10px"
+      ></textarea>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+        <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-primary)">Xem trước giao dịch</span>
+        <span id="bankImportCountBadge" style="font-size: 0.68rem; font-weight: 700; color: var(--primary)">Chưa có dòng</span>
+      </div>
+      <div id="bankImportPreviewList" style="max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px"></div>
+      <div class="swipe-container compact dual-swipe-container" id="swipeBankImportDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+        <div class="dual-swipe-fill-left"></div>
+        <div class="dual-swipe-fill-right"></div>
+        <div class="dual-swipe-labels">
+          <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+          <span class="dual-swipe-lbl right"><span data-dual-text>Nhập giao dịch</span><i data-lucide="check" style="width:13px;height:13px"></i></span>
+        </div>
+        <div class="dual-swipe-status"></div>
+        <div class="swipe-thumb dual-swipe-thumb">
+          <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: LƯU ĐỊA ĐIỂM QUEN THUỘC TRÊN BẢN ĐỒ -->
+<div class="modal-overlay" id="savedPlaceModal">
+  <div class="bottom-sheet" data-sheet-detent="mid">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div
+          style="
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(245, 158, 11, 0.14);
+            color: #d97706;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <i data-lucide="bookmark-plus" style="width: 17px; height: 17px"></i>
+        </div>
+        <div>
+          <h2 class="sheet-title">Lưu địa điểm quen thuộc</h2>
+          <p style="font-size: 0.7rem; color: var(--text-secondary)">
+            Tự gợi ý danh mục khi bạn đứng trong bán kính 120m
+          </p>
+        </div>
+      </div>
+      <button type="button" class="sheet-close-btn" onclick="closeSavedPlaceModal()">
+        <i data-lucide="x" style="width: 16px; height: 16px"></i>
       </button>
+    </div>
+    <div class="sheet-body" style="padding: 12px 16px 20px">
+      <input type="hidden" id="savedPlaceLat" />
+      <input type="hidden" id="savedPlaceLng" />
+      <input type="hidden" id="savedPlaceAddress" />
+      <div class="form-group">
+        <label class="form-label">Tên gợi nhớ (VD: Nhà, Công ty, Quán quen)</label>
+        <input type="text" class="form-input" id="savedPlaceNameInput" placeholder="VD: Công ty, Cafe Sáng..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Danh mục tự động chọn khi đến đây</label>
+        <select class="form-input" id="savedPlaceCatSelect"></select>
+      </div>
+      <div class="surface-inset-box" style="padding: 8px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 0.76rem; font-weight: 700; color: var(--work)">Thuộc chi phí Đi làm (Work)</span>
+        <label class="switch" style="transform: scale(0.85)">
+          <input type="checkbox" id="savedPlaceIsWorkToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div id="savedPlaceCoordsLabel" style="font-size: 0.68rem; color: var(--text-secondary); margin-bottom: 12px"></div>
+      <div class="swipe-container compact dual-swipe-container" id="swipeSavedPlaceDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+        <div class="dual-swipe-fill-left"></div>
+        <div class="dual-swipe-fill-right"></div>
+        <div class="dual-swipe-labels">
+          <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Hủy</span></span>
+          <span class="dual-swipe-lbl right"><span data-dual-text>Lưu địa điểm</span><i data-lucide="bookmark-check" style="width:13px;height:13px"></i></span>
+        </div>
+        <div class="dual-swipe-status"></div>
+        <div class="swipe-thumb dual-swipe-thumb">
+          <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FINMASTER WRAPPED & SPENDING STREAK -->
+<div class="modal-overlay" id="monthlyWrappedModal">
+  <div class="bottom-sheet" data-sheet-detent="mid">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 34px; height: 34px; border-radius: 10px; background: rgba(245, 158, 11, 0.16); color: #f59e0b; display: flex; align-items: center; justify-content: center">
+          <i data-lucide="sparkles" style="width: 17px; height: 17px"></i>
+        </div>
+        <div>
+          <h2 class="sheet-title" id="wrappedMonthTitle">FinMaster Wrapped</h2>
+          <p style="font-size: 0.7rem; color: var(--text-secondary)">Tổng kết tài chính cá nhân &amp; chuỗi ghi chép</p>
+        </div>
+      </div>
+      <button type="button" class="sheet-close-btn" onclick="closeModalSmooth('monthlyWrappedModal')">
+        <i data-lucide="x" style="width: 16px; height: 16px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding: 12px 16px 20px">
+      <div class="wrapped-hero-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+          <span style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; opacity: 0.8; text-transform: uppercase">Dòng tiền ròng tháng</span>
+          <span id="wrappedSaveRatePill" class="tx-badge" style="background: rgba(255,255,255,0.18); color: #fff; font-weight: 800">0%</span>
+        </div>
+        <div id="wrappedNetValue" style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em">+0 ₫</div>
+        <div id="wrappedInOutVal" style="font-size: 0.72rem; opacity: 0.85; margin-top: 3px">+0 ₫ / -0 ₫</div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0 14px">
+        <div class="wrapped-stat-row">
+          <span style="color: var(--text-secondary)">🔥 Chuỗi ngày ghi chép</span>
+          <strong id="wrappedStreakVal" style="color: var(--primary)">0 ngày liên tiếp</strong>
+        </div>
+        <div class="wrapped-stat-row">
+          <span style="color: var(--text-secondary)">🏆 Nhóm chi nhiều nhất</span>
+          <strong id="wrappedTopCatVal">Chưa có</strong>
+        </div>
+        <div class="wrapped-stat-row">
+          <span style="color: var(--text-secondary)">📍 Địa điểm ghé nhiều nhất</span>
+          <strong id="wrappedTopPlaceVal">Chưa ghi GPS</strong>
+        </div>
+      </div>
+
+      <div class="swipe-container compact dual-swipe-container" id="swipeWrappedCardDual" data-left-tone="neutral" data-right-tone="primary" data-no-sheet-drag="true">
+        <div class="dual-swipe-fill-left"></div>
+        <div class="dual-swipe-fill-right"></div>
+        <div class="dual-swipe-labels">
+          <span class="dual-swipe-lbl left"><i data-lucide="x" style="width:13px;height:13px"></i><span data-dual-text>Đóng</span></span>
+          <span class="dual-swipe-lbl right"><span data-dual-text>Lưu ảnh PNG</span><i data-lucide="image-down" style="width:13px;height:13px"></i></span>
+        </div>
+        <div class="dual-swipe-status"></div>
+        <div class="swipe-thumb dual-swipe-thumb">
+          <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CHẾ ĐỘ KHÔI PHỤC SAO LƯU (GỘP THÔNG MINH HOẶC GHI ĐÈ TOÀN BỘ) -->
+<div class="modal-overlay" id="backupRestoreModeModal">
+  <div class="bottom-sheet" data-sheet-detent="mid">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 34px; height: 34px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center">
+          <i data-lucide="git-merge" style="width: 17px; height: 17px"></i>
+        </div>
+        <div>
+          <h2 class="sheet-title">Khôi phục dữ liệu sao lưu</h2>
+          <p id="restoreModeSummaryText" style="font-size: 0.7rem; color: var(--text-secondary)">Chọn Gộp dữ liệu thiếu hoặc Ghi đè toàn bộ</p>
+        </div>
+      </div>
+      <button type="button" class="sheet-close-btn" onclick="closeModalSmooth('backupRestoreModeModal')">
+        <i data-lucide="x" style="width: 16px; height: 16px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding: 12px 16px 20px">
+      <div class="surface-inset-box" style="padding: 10px 12px; margin-bottom: 14px; font-size: 0.75rem; line-height: 1.45; color: var(--text-secondary)">
+        <div>• <strong style="color: var(--primary)">Kéo sang trái (Gộp):</strong> Giữ nguyên giao dịch hiện tại trên máy và chỉ bổ sung giao dịch/mục còn thiếu từ tệp sao lưu.</div>
+        <div style="margin-top: 6px">• <strong style="color: var(--expense)">Kéo sang phải (Ghi đè):</strong> Xóa trắng và thay thế 100% bằng bản sao lưu.</div>
+      </div>
+      <div class="swipe-container compact dual-swipe-container" id="swipeRestoreModeDual" data-left-tone="primary" data-right-tone="danger" data-no-sheet-drag="true">
+        <div class="dual-swipe-fill-left"></div>
+        <div class="dual-swipe-fill-right"></div>
+        <div class="dual-swipe-labels">
+          <span class="dual-swipe-lbl left"><i data-lucide="git-merge" style="width:13px;height:13px"></i><span data-dual-text>Gộp thông minh</span></span>
+          <span class="dual-swipe-lbl right"><span data-dual-text>Ghi đè tất cả</span><i data-lucide="refresh-ccw" style="width:13px;height:13px"></i></span>
+        </div>
+        <div class="dual-swipe-status"></div>
+        <div class="swipe-thumb dual-swipe-thumb">
+          <i data-lucide="chevrons-left-right" style="width: 18px; height: 18px"></i>
+        </div>
+      </div>
     </div>
   </div>
 </div>`;

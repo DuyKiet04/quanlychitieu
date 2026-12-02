@@ -117,27 +117,31 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
 
           <!-- Google Maps Place Detail Card (Shown when clicking a marker/place) -->
           <div class="map-bottom-dock gmap-place-dock" id="mapBottomDock">
-            <div class="map-bottom-sheet-card gmap-place-sheet bottom-sheet hidden" id="mapSelectedTxCard">
-              <div class="sheet-handle-bar map-card-handle" id="mapCardHandle"></div>
+            <div class="map-bottom-sheet-card gmap-place-sheet hidden" id="mapSelectedTxCard">
+              <div class="sheet-handle-bar map-card-handle" id="mapCardHandle" title="Kéo lên mở rộng hoặc kéo xuống để đóng"></div>
               <div id="mapSelectedTxCardContent"></div>
             </div>
           </div>
 
           <!-- Google Maps 3-Detent Explore Bottom Sheet (Peek <-> Mid <-> Full by Hand) -->
           <div class="gmap-explore-sheet" id="mapExploreSheet" data-sheet-detent="peek">
-            <div class="gmap-explore-header sheet-drag-zone">
-              <div class="sheet-handle-bar" title="Kéo lên hoặc xuống"></div>
-              <div class="gmap-explore-title-row">
-                <div style="min-width:0;">
-                  <div class="gmap-explore-title">Khám phá chi tiêu khu vực</div>
-                  <div class="gmap-explore-sub">Kéo lên xem điểm nóng & danh sách địa điểm</div>
-                </div>
-                <div class="gmap-explore-area-pill" id="mapAreaSummaryPill">
-                  <span id="mapAreaSummaryTotal">0 ₫</span>
+            <div class="gmap-explore-header">
+              <div class="gmap-explore-drag-head sheet-drag-zone">
+                <div class="sheet-handle-bar" title="Kéo lên hoặc xuống"></div>
+                <div class="gmap-explore-title-row">
+                  <div style="min-width:0;">
+                    <div class="gmap-explore-title">Khám phá chi tiêu khu vực</div>
+                    <div class="gmap-explore-sub">Kéo lên xem điểm nóng & danh sách địa điểm</div>
+                  </div>
+                  <div class="gmap-explore-area-pill" id="mapAreaSummaryPill">
+                    <span id="mapAreaSummaryTotal">0 ₫</span>
+                  </div>
                 </div>
               </div>
+              <!-- Saved Favorite Places Strip (1-tap FlyTo / Filter / Auto-tag <=120m) -->
+              <div class="gmap-saved-places-strip" id="mapSavedPlacesStrip" data-no-sheet-drag="true" style="display:none;"></div>
               <!-- Nearby Horizontal Places Strip (Visible in Peek state) -->
-              <div class="gmap-quick-strip" id="mapExploreQuickStrip"></div>
+              <div class="gmap-quick-strip" id="mapExploreQuickStrip" data-no-sheet-drag="true"></div>
             </div>
 
             <div class="gmap-explore-body">
