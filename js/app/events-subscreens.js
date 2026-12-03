@@ -232,9 +232,38 @@ function initWizardAndSubscreenListeners() {
           ?.addEventListener("click", () => {
             const numpad = document.querySelector(".step3-numpad");
             if (!numpad) return;
-            const collapsed = numpad.classList.toggle("collapsed");
-            const span = document.querySelector("#toggleWizardNumpadBtn span");
-            if (span) span.textContent = collapsed ? "Hiện phím" : "Ẩn phím";
+            const collapsed = !numpad.classList.contains("collapsed");
+            if (typeof setWizardNumpadCollapsed === "function") {
+              setWizardNumpadCollapsed(collapsed);
+            } else {
+              numpad.classList.toggle("collapsed", collapsed);
+            }
+          });
+        document
+          .getElementById("wizardStickyAmountPill")
+          ?.addEventListener("click", () => {
+            if (typeof setWizardNumpadCollapsed === "function") {
+              setWizardNumpadCollapsed(false);
+            }
+            document.getElementById("wizardAmountDisplayBox")?.scrollIntoView?.({
+              behavior: "smooth",
+              block: "nearest",
+            });
+          });
+        document.querySelectorAll(".wizard-calc-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (typeof handleWizardCalcAction === "function") {
+              handleWizardCalcAction(btn.dataset.calc);
+            }
+          });
+        });
+        document
+          .getElementById("wizardNoteInput")
+          ?.addEventListener("focus", () => {
+            const numpad = document.querySelector(".step3-numpad");
+            if (numpad && !numpad.classList.contains("collapsed") && typeof setWizardNumpadCollapsed === "function") {
+              setWizardNumpadCollapsed(true);
+            }
           });
         if (typeof attachDualSlideAction === "function") {
           attachDualSlideAction("wizardStep3DualSwipe", {
@@ -319,6 +348,10 @@ function initWizardAndSubscreenListeners() {
           btn.addEventListener("click", () => {
             triggerHaptic("light");
             const val = btn.dataset.val;
+            if (typeof consumeWizardCalcDigit === "function" && consumeWizardCalcDigit(val)) {
+              updateWizardAmountDisplay();
+              return;
+            }
             if (val === "backspace") {
               State.wizardAmountRaw = State.wizardAmountRaw.slice(0, -1);
               if (!State.wizardAmountRaw) State.wizardAmountRaw = "0";

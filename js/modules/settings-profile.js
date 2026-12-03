@@ -13,6 +13,12 @@
 
         updateStorageStatus();
         applyUserProfileSettings();
+        if (typeof applyCircadianAndOledUI === "function") {
+          applyCircadianAndOledUI();
+        }
+        if (typeof applySpatialGyroUI === "function") {
+          applySpatialGyroUI();
+        }
 
         // Đồng bộ hiển thị chất lượng ảnh đã lưu
         const currentImgQuality =

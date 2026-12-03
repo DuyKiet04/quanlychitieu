@@ -322,6 +322,16 @@ function applyPrivacyMaskState(masked) {
   const isMasked = Boolean(masked);
   document.body.classList.toggle("privacy-masked", isMasked);
   localStorage.setItem("finmaster_privacy_masked", isMasked ? "1" : "0");
+  document.body.classList.remove("privacy-gleam", "privacy-curtain-sweep");
+  void document.body.offsetWidth;
+  document.body.classList.add("privacy-gleam", "privacy-curtain-sweep");
+  clearTimeout(window._privacyGleamTimer);
+  window._privacyGleamTimer = setTimeout(() => {
+    document.body.classList.remove("privacy-gleam", "privacy-curtain-sweep");
+  }, 460);
+  if (typeof updateHeaderDynamicPill === "function") {
+    updateHeaderDynamicPill();
+  }
   const icon = document.getElementById("headerPrivacyIcon");
   if (icon) {
     icon.setAttribute("data-lucide", isMasked ? "eye-off" : "eye");

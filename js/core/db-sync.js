@@ -212,6 +212,12 @@
         if (typeof setUiStyleTheme === "function") {
           setUiStyleTheme(savedUiStyle || "bento", false);
         }
+        if (typeof applyCircadianAndOledUI === "function") {
+          applyCircadianAndOledUI();
+        }
+        if (typeof applySpatialGyroUI === "function") {
+          applySpatialGyroUI();
+        }
 
         // Apply Image Quality Setting
         const imgQuality = State.settings.image_quality || "high";

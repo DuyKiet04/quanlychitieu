@@ -1110,4 +1110,1059 @@
   color: var(--income);
 }
 
+/* ==========================================================================
+   V52 VISUAL CRAFT, GPU MICRO-PHYSICS & ADAPTIVE CIRCADIAN / OLED MODES
+   ========================================================================== */
+.wallet-hero-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.wallet-card-item.is-tilting:not(.dragging),
+.wallet-hero-card.is-tilting {
+  transform: perspective(860px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) translateZ(0);
+  transition: transform 0.08s ease-out;
+}
+
+.wallet-card-item::after,
+.wallet-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--holo-x, 50%) var(--holo-y, 50%),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(127, 224, 184, 0.14) 26%,
+    rgba(167, 139, 250, 0.1) 46%,
+    transparent 72%
+  );
+  mix-blend-mode: overlay;
+  transition: opacity 0.25s ease;
+}
+
+.wallet-card-item.is-tilting:not(.dragging)::after,
+.wallet-hero-card.is-tilting::after {
+  opacity: 0.92;
+}
+
+.budget-bar,
+.savings-progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.budget-bar::after,
+.savings-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.34) 48%, transparent 100%);
+  transform: translateX(-100%);
+  animation: liquidBarShimmer 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes liquidBarShimmer {
+  0% { transform: translateX(-100%); }
+  65%, 100% { transform: translateX(180%); }
+}
+
+.health-gauge-svg {
+  position: relative;
+  z-index: 1;
+}
+
+.health-gauge-box.is-breathing::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: healthHaloBreath 3.2s ease-in-out infinite;
+}
+
+.health-gauge-box.is-breathing.halo-good::before {
+  background: radial-gradient(circle, rgba(45, 168, 123, 0.28) 38%, transparent 72%);
+}
+
+.health-gauge-box.is-breathing.halo-warn::before {
+  background: radial-gradient(circle, rgba(217, 130, 43, 0.28) 38%, transparent 72%);
+}
+
+.health-gauge-box.is-breathing.halo-danger::before {
+  background: radial-gradient(circle, rgba(231, 90, 77, 0.3) 38%, transparent 72%);
+}
+
+@keyframes healthHaloBreath {
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 0.95; }
+}
+
+.empty-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 18px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  gap: 10px;
+}
+
+.empty-state-float {
+  animation: emptyStateFloat 3.4s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes emptyStateFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.025); }
+}
+
+@keyframes odometerRollUp {
+  0% { transform: translateY(8px); opacity: 0.45; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes odometerRollDown {
+  0% { transform: translateY(-8px); opacity: 0.45; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes odometerSettlePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
+.odometer-up {
+  display: inline-block;
+  animation: odometerRollUp 0.28s var(--ease-spring) both;
+}
+
+.odometer-down {
+  display: inline-block;
+  animation: odometerRollDown 0.28s var(--ease-spring) both;
+}
+
+.odometer-settle {
+  display: inline-block;
+  animation: odometerSettlePop 0.26s var(--ease-pop) both;
+}
+
+@keyframes privacyGleamFlash {
+  0% { filter: blur(4px); opacity: 0.45; transform: scale(0.985); }
+  100% { filter: blur(0); opacity: 1; transform: scale(1); }
+}
+
+.privacy-gleam {
+  animation: privacyGleamFlash 0.32s var(--ease-smooth) both;
+}
+
+@keyframes fullSwipeTrashPop {
+  0% { transform: scale(1) rotate(0deg); }
+  55% { transform: scale(1.42) rotate(-12deg); }
+  100% { transform: scale(1.22) rotate(0deg); }
+}
+
+.tx-swipe-wrapper.full-swipe-ready .tx-full-swipe-bg i,
+.tx-swipe-wrapper.full-swipe-ready .tx-full-swipe-bg svg {
+  animation: fullSwipeTrashPop 0.36s var(--ease-pop) forwards;
+}
+
+.is-tactile-lit {
+  position: relative;
+  box-shadow: 0 0 0 2px var(--primary), 0 6px 18px -4px var(--primary-glow) !important;
+  transform: scale(0.955) !important;
+  transition: transform 0.12s var(--ease-spring), box-shadow 0.24s ease !important;
+}
+
+html[data-circadian="morning"] {
+  --hero-subtle-glow: rgba(56, 189, 248, 0.38);
+}
+
+html[data-circadian="morning"]:not([data-theme="dark"]) {
+  --bg-body: #eef7f6;
+}
+
+html[data-circadian="day"] {
+  --hero-subtle-glow: rgba(45, 168, 123, 0.36);
+}
+
+html[data-circadian="evening"] {
+  --hero-subtle-glow: rgba(245, 158, 11, 0.42);
+}
+
+html[data-circadian="evening"]:not([data-theme="dark"]) {
+  --bg-body: #f8f2ec;
+}
+
+html[data-circadian="night"][data-theme="dark"] {
+  --hero-subtle-glow: rgba(99, 102, 241, 0.42);
+}
+
+html[data-theme="dark"][data-oled="1"] {
+  --bg-body: #000000;
+  --bg-card: #080a0d;
+  --bg-card-subtle: #0f1318;
+  --bg-card-hover: #161b22;
+  --deep-teal: #000000;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(255, 255, 255, 0.11);
+  --surface-glass: rgba(6, 8, 10, 0.88);
+  --fm-card-bg: #080a0d;
+  --fm-sheet-bg: #080a0d;
+  --fm-wizard-bg: #000000;
+  --fm-inset-bg: #0f1318;
+  --fm-input-bg: #0f1318;
+  --fm-ctrl-bg: #0f1318;
+}
+
+html[data-theme="dark"][data-oled="1"] body {
+  background-color: #000000;
+}
+
+/* ==========================================================================
+   V53 FLAGSHIP LAYOUTS, INTERACTIVE CHARTS, WALLET DECK & MICRO-CRAFTS
+   ========================================================================== */
+
+/* 1. Contextual Subscreen Header + Scrolled Dynamic Island Pill */
+.header-context-back-btn {
+  display: none !important;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+body.is-subscreen #headerSidebarToggleBtn {
+  display: none !important;
+}
+
+body.is-subscreen .header-context-back-btn {
+  display: inline-flex !important;
+}
+
+body.is-subscreen .subpage-bar .subpage-back-btn,
+body.is-subscreen .subpage-bar .subpage-title {
+  opacity: 0;
+  width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.is-subscreen .subpage-bar {
+  margin-top: -4px;
+  margin-bottom: 6px;
+  min-height: 28px;
+}
+
+.header-meta {
+  position: relative;
+}
+
+.header-dynamic-pill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 196px;
+  transition: opacity 0.22s ease, transform 0.24s var(--ease-spring);
+}
+
+.hdp-balance {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+.hdp-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 99px;
+  background: var(--income-bg);
+  color: var(--income);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-header.show-dynamic-pill .header-meta h1,
+.app-header.show-dynamic-pill .header-meta p {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.app-header.show-dynamic-pill .header-dynamic-pill {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+
+/* 2. Overview Bento Deck Reordering */
+.overview-bento-deck {
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-reorder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.62rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overview-reorder-btn:active {
+  transform: scale(0.94);
+}
+
+.overview-reorder-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.reorder-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.reorder-reset-btn {
+  border: 1px solid var(--border-card);
+  background: var(--bg-card-subtle);
+  color: var(--primary);
+  border-radius: 99px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+
+.reorder-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reorder-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.reorder-row-label {
+  color: var(--text-primary);
+}
+
+.reorder-row-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.reorder-step-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reorder-step-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* 3. Wizard Step 3 Inline Calculator & Sticky Amount Pill */
+.wizard-sticky-amount-pill {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.wizard-sticky-amount-pill.is-collapsed-numpad {
+  display: flex;
+}
+
+.wsap-lbl {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.wsap-val {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+.wsap-tap-hint {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.wizard-calc-expr {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.wizard-calc-expr.visible {
+  opacity: 1;
+}
+
+.wizard-calc-row {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.wizard-calc-btn {
+  height: 32px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-card);
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wizard-calc-btn.eq {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.wizard-calc-btn.done {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  font-size: 0.72rem;
+}
+
+/* 4. Interactive Apple Wallet Deck + Focused Panel */
+.wallet-deck-tab {
+  cursor: pointer;
+  transition: transform 0.24s var(--ease-spring), margin-bottom 0.22s var(--ease-spring), filter 0.2s ease;
+}
+
+.wallet-deck-tab.is-deck-focused {
+  transform: translateY(-6px) scale(1.02);
+  filter: brightness(1.06);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.wallets-stacked-deck .wallet-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, var(--wallet-accent, transparent) 0%, transparent 56%);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.wallet-focused-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.wfp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.wfp-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.wfp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.wfp-bal {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.wfp-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.wfp-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.wfp-chip-btn {
+  padding: 4px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wfp-tx-list {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wfp-mini-tx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* 5. Transactions Sticky Day Header, Timeline Scrubber & Inline Expand */
+.tx-timeline-stage {
+  position: relative;
+}
+
+.tx-group-header {
+  position: sticky;
+  top: 52px;
+  z-index: 8;
+  background: color-mix(in srgb, var(--bg-body) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 8px;
+}
+
+.tx-month-scrubber {
+  position: fixed;
+  right: 4px;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 3px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--bg-card) 84%, transparent);
+  border: 1px solid var(--border-card);
+  backdrop-filter: blur(10px);
+  touch-action: none;
+  user-select: none;
+}
+
+body:not([data-active-tab]) .tx-month-scrubber {
+  right: 4px;
+}
+
+#screen-transactions:not(.active) .tx-month-scrubber {
+  display: none !important;
+}
+
+.tx-scrub-tick {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.tx-scrub-tick.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.tx-scrubber-bubble {
+  position: fixed;
+  right: 42px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
+  z-index: 30;
+  transition: opacity 0.16s ease, transform 0.16s var(--ease-spring);
+}
+
+.tx-scrubber-bubble.visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.tx-quick-expand-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.tx-swipe-wrapper.is-expanded .tx-quick-expand-btn {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.tx-inline-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s var(--ease-spring);
+  background: var(--bg-card-subtle);
+  border-top: 0 solid var(--border-subtle);
+}
+
+.tx-swipe-wrapper.is-expanded .tx-inline-drawer {
+  grid-template-rows: 1fr;
+  border-top-width: 1px;
+}
+
+.tx-inline-drawer-inner {
+  overflow: hidden;
+  padding: 0 12px;
+}
+
+.tx-swipe-wrapper.is-expanded .tx-inline-drawer-inner {
+  padding: 8px 12px 10px;
+}
+
+.tx-drawer-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+}
+
+.tx-drawer-note {
+  flex-basis: 100%;
+  color: var(--text-primary);
+}
+
+.tx-drawer-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tx-drawer-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 99px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tx-drawer-btn.primary {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: transparent;
+}
+
+/* 6. Calendar 5-Tier Intensity Heatmap & Multi-Day Drag Range */
+.cal-day-cell.cal-heat-1:not(.active-selected) {
+  background: rgba(45, 168, 123, 0.08);
+}
+
+.cal-day-cell.cal-heat-2:not(.active-selected) {
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.cal-day-cell.cal-heat-3:not(.active-selected) {
+  background: rgba(249, 115, 22, 0.17);
+  border-color: rgba(249, 115, 22, 0.28);
+}
+
+.cal-day-cell.cal-heat-4:not(.active-selected) {
+  background: rgba(231, 90, 77, 0.22);
+  border-color: rgba(231, 90, 77, 0.42);
+}
+
+.cal-day-cell.cal-range-start,
+.cal-day-cell.cal-range-end {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 3px 10px var(--primary-glow);
+}
+
+.cal-day-cell.cal-range-start .cal-day-num,
+.cal-day-cell.cal-range-end .cal-day-num {
+  color: #ffffff !important;
+}
+
+.cal-day-cell.cal-range-mid:not(.active-selected) {
+  background: var(--primary-light) !important;
+  border-color: var(--primary) !important;
+}
+
+.cal-range-compare-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.crcb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.crcb-close {
+  border: none;
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+  border-radius: 99px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.crcb-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+/* 7. Chart Finger Scrubbing Overlay + Sankey + Donut Drill-down */
+.chart-scrub-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.chart-scrub-overlay.active {
+  opacity: 1;
+}
+
+.chart-scrub-line {
+  position: absolute;
+  top: 4px;
+  bottom: 18px;
+  left: 0;
+  width: 1.5px;
+  background: linear-gradient(180deg, rgba(127, 224, 184, 0.9), rgba(255, 255, 255, 0.2));
+}
+
+.chart-scrub-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.chart-scrub-dot.inc {
+  background: #34d399;
+}
+
+.chart-scrub-dot.exp {
+  background: #fb7185;
+}
+
+.chart-scrub-tooltip {
+  position: absolute;
+  top: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(8, 20, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.sankey-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.sankey-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.sankey-hint {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sankey-flow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sankey-node {
+  cursor: pointer;
+}
+
+.cat-rank-item {
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.18s var(--ease-spring);
+}
+
+.cat-rank-item.is-focused {
+  transform: scale(1.01);
+}
+
+.cat-rank-item.is-dimmed {
+  opacity: 0.42;
+}
+
+.cat-drilldown-drawer {
+  margin-top: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-card);
+}
+
+.cdd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  margin-bottom: 6px;
+}
+
+.cdd-close {
+  border: none;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: 99px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.cdd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cdd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.7rem;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+.cdd-note {
+  color: var(--text-primary);
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cdd-amt {
+  font-weight: 800;
+  color: var(--expense);
+  flex-shrink: 0;
+}
+
+/* 8. Save Flight Orb, Balance Ripple, Privacy Wipe & Gyro Parallax */
+.save-flight-orb {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--orb-color, var(--mint));
+  box-shadow: 0 0 18px var(--orb-color, var(--mint));
+  z-index: 250;
+  pointer-events: none;
+}
+
+@keyframes balanceHeroRipple {
+  0% { box-shadow: 0 0 0 0 var(--primary-glow); }
+  55% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: none; }
+}
+
+.bento-balance-hero.is-balance-rippling {
+  animation: balanceHeroRipple 0.68s ease-out;
+}
+
+@keyframes privacyCurtainWipe {
+  0% { filter: blur(6px); opacity: 0.35; letter-spacing: 0.04em; }
+  100% { filter: blur(0); opacity: 1; letter-spacing: normal; }
+}
+
+body.privacy-curtain-sweep .privacy-sensitive {
+  animation: privacyCurtainWipe 0.38s var(--ease-smooth) both;
+}
+
+html[data-gyro="1"] .wave-aurora-mesh {
+  transform: translate3d(
+    calc(var(--gyro-x, 0px) + var(--wave-scroll-x, 0px)),
+    calc(var(--gyro-y, 0px) + var(--wave-scroll-y, 0px)),
+    0
+  );
+}
+
+html[data-gyro="1"] .mini-map-radar-beacon {
+  transform: translate3d(var(--gyro-x, 0px), var(--gyro-y, 0px), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odometer-up,
+  .odometer-down,
+  .odometer-settle,
+  .privacy-gleam,
+  .health-gauge-box.is-breathing::before,
+  .tx-swipe-wrapper.full-swipe-ready .tx-full-swipe-bg i,
+  .tx-swipe-wrapper.full-swipe-ready .tx-full-swipe-bg svg,
+  .save-flight-orb,
+  .bento-balance-hero.is-balance-rippling,
+  body.privacy-curtain-sweep .privacy-sensitive {
+    animation: none !important;
+  }
+}
+
 

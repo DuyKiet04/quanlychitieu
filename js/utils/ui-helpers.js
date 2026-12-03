@@ -276,7 +276,7 @@
         }
       }
 
-      /* Anime.js Smooth Count-Up */
+      /* Anime.js Smooth Odometer Rolling Count-Up */
       function animateCountUp(element, endVal, prefix = "", suffix = " ₫") {
         if (!element) return;
         const numSpan = element.querySelector ? element.querySelector(".num") : null;
@@ -291,19 +291,27 @@
           }
           return;
         }
+        const dirClass = targetVal >= startVal ? "odometer-up" : "odometer-down";
+        targetEl.classList.remove("odometer-up", "odometer-down", "odometer-settle");
+        targetEl.classList.add(dirClass);
         const obj = { val: startVal };
         anime({
           targets: obj,
           val: targetVal,
           round: 1,
           easing: "easeOutExpo",
-          duration: 480,
+          duration: 540,
           update: () => {
             if (numSpan) {
               numSpan.textContent = formatNumberOnly(obj.val);
             } else {
               targetEl.textContent = prefix + formatNumberOnly(obj.val) + suffix;
             }
+          },
+          complete: () => {
+            targetEl.classList.remove(dirClass);
+            targetEl.classList.add("odometer-settle");
+            setTimeout(() => targetEl.classList.remove("odometer-settle"), 260);
           },
         });
       }
@@ -780,13 +788,14 @@
       function getKitbitzEmptySvg(type = "tx") {
         if (type === "tx") {
           return `
-          <div style="text-align: center; padding: 40px 20px;">
-            <svg width="120" height="90" viewBox="0 0 120 90" fill="none" style="margin: 0 auto 12px; display: block;">
+          <div class="empty-state-box" style="text-align: center; padding: 38px 20px;">
+            <svg class="empty-state-float" width="124" height="94" viewBox="0 0 124 94" fill="none" style="margin: 0 auto 12px; display: block;">
+              <ellipse cx="62" cy="84" rx="34" ry="4" fill="var(--primary)" opacity="0.12"/>
               <rect x="25" y="20" width="70" height="50" rx="14" fill="#E8F7F0" stroke="#2DA87B" stroke-width="2"/>
               <rect x="35" y="30" width="50" height="30" rx="8" fill="#FFFFFF" stroke="#2DA87B" stroke-width="1.5" stroke-dasharray="3 3"/>
               <circle cx="60" cy="45" r="7" fill="#2DA87B"/>
-              <circle cx="85" cy="20" r="12" fill="#7FE0B8" opacity="0.6"/>
-              <path d="M85 14L85 26M79 20L91 20" stroke="#0E3834" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="88" cy="20" r="12" fill="#7FE0B8" opacity="0.7"/>
+              <path d="M88 14L88 26M82 20L94 20" stroke="#0E3834" stroke-width="2" stroke-linecap="round"/>
             </svg>
             <div style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">Chưa có giao dịch nào</div>
             <div style="font-size: 0.78rem; color: var(--text-secondary); max-width: 260px; margin: 0 auto;">Nhấn nút + bên dưới để tạo khoản thu/chi đầu tiên của bạn.</div>

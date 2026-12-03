@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="css/ui-styles-extra.css" />
     <link rel="stylesheet" href="css/ui-tokens-sync.css" />
     <link rel="stylesheet" href="css/ui-nav-styles.css" />
-    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style");if(s)document.documentElement.setAttribute("data-ui-style",s);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
+    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style");if(s)document.documentElement.setAttribute("data-ui-style",s);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("finmaster_oled")==="1")document.documentElement.setAttribute("data-oled","1");if(localStorage.getItem("finmaster_circadian")==="1"){var h=new Date().getHours();document.documentElement.setAttribute("data-circadian",h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<21?"evening":"night");}if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
   </head>
 
     <body>
@@ -250,6 +250,19 @@
               style="width: 17px; height: 17px; color: var(--text-primary)"
             ></i>
           </button>
+          <button
+            type="button"
+            class="btn-icon-subtle header-context-back-btn"
+            id="headerContextBackBtn"
+            onclick="switchActiveScreen('overview', { isBack: true })"
+            title="Quay lại"
+            aria-label="Quay lại"
+          >
+            <i
+              data-lucide="chevron-left"
+              style="width: 18px; height: 18px; color: var(--text-primary)"
+            ></i>
+          </button>
           <div
             class="header-avatar"
             id="userAvatar"
@@ -273,6 +286,15 @@
             <p id="headerCurrentDate" style="font-size: 0.65rem">
               Thứ ..., ...
             </p>
+            <div
+              class="header-dynamic-pill privacy-sensitive"
+              id="headerDynamicPill"
+              onclick="document.querySelector('.main-scroll-view')?.scrollTo({ top: 0, behavior: 'smooth' })"
+              title="Chạm để cuộn lên đầu"
+            >
+              <span class="hdp-balance" id="headerDynamicBal">0 ₫</span>
+              <span class="hdp-badge" id="headerDynamicBadge">Tổng quan</span>
+            </div>
           </div>
         </div>
         <div class="header-actions" style="display: flex; align-items: center; gap: 5px;">
@@ -317,6 +339,7 @@
       <main class="main-scroll-view" id="mainScrollView">
         <!-- Layered Wave Header Backdrop (Translucent CSS-Masked Waves, Zero Hard Seam) -->
         <div class="wave-header-hero" id="appWaveHeader" aria-hidden="true">
+          <div class="wave-aurora-mesh"></div>
           <div class="wave-layer wave-layer-back"></div>
           <div class="wave-layer wave-layer-front"></div>
         </div>
@@ -612,6 +635,8 @@
     <!-- 4. Motion & Liquid Glass Navigation -->
     <script src="js/ui/sheets-gestures.js"></script>
     <script src="js/ui/liquid-nav.js"></script>
+    <script src="js/ui/visual-effects-v52.js"></script>
+    <script src="js/ui/experience-v53.js"></script>
 
     <!-- 5. SPA UI Views (Presentation Templates separated cleanly from logic) -->
     <script src="js/views/sidebar-view.js"></script>

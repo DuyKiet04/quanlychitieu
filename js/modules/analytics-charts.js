@@ -237,10 +237,11 @@
         // 3. So Sánh Với Kỳ Liền Kề Trước
         renderPeriodComparison(startStr, endStr, diffDays, totalExp);
 
-        // 4. Vẽ biểu đồ các tab
+        // 4. Vẽ biểu đồ các tab + Sankey Flow
         renderAnalyticsCategoryDonutChart(startStr, endStr, totalExp);
         renderAnalyticsTrendChart(startStr, endStr, diffDays);
         renderAdaptiveCalendarHeatmap(startStr, endStr);
+        renderAnalyticsSankeyFlow(startStr, endStr);
 
         lucide.createIcons();
       }
@@ -513,6 +514,12 @@
 
           const item = document.createElement("div");
           item.className = "cat-rank-item";
+          item.dataset.catId = id;
+          if (State.selectedAnalyticsCatId) {
+            if (State.selectedAnalyticsCatId === id) item.classList.add("is-focused");
+            else item.classList.add("is-dimmed");
+          }
+          item.onclick = () => toggleAnalyticsCategoryDrilldown(id, startStr, endStr, cat, pct, deltaBadge);
           item.innerHTML = `
           <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
             <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
@@ -553,6 +560,14 @@
             responsive: true,
             maintainAspectRatio: false,
             cutout: "72%",
+            onClick: (_, elements) => {
+              if (!elements || !elements.length) return;
+              const sliceIdx = elements[0].index;
+              const targetId = catIds[sliceIdx];
+              const targetCat = State.categories.find((c) => c.id === targetId) || { name: "Khác", color: "#2DA87B" };
+              const slicePct = totalExp > 0 ? ((catTotals[targetId] / totalExp) * 100).toFixed(1) : "0.0";
+              toggleAnalyticsCategoryDrilldown(targetId, startStr, endStr, targetCat, slicePct, "");
+            },
             plugins: {
               legend: { display: false },
               tooltip: {
@@ -569,7 +584,58 @@
           },
         });
 
+        renderAnalyticsCategoryDrilldownBox(startStr, endStr);
         lucide.createIcons();
+      }
+
+      function toggleAnalyticsCategoryDrilldown(catId, startStr, endStr) {
+        State.selectedAnalyticsCatId = State.selectedAnalyticsCatId === catId ? null : catId;
+        if (typeof triggerHaptic === "function") triggerHaptic("selection");
+        document.querySelectorAll("#analyticsCategoryRankList .cat-rank-item").forEach((el) => {
+          const cid = el.dataset.catId;
+          el.classList.toggle("is-focused", State.selectedAnalyticsCatId === cid);
+          el.classList.toggle("is-dimmed", Boolean(State.selectedAnalyticsCatId) && State.selectedAnalyticsCatId !== cid);
+        });
+        renderAnalyticsCategoryDrilldownBox(startStr, endStr);
+      }
+
+      function renderAnalyticsCategoryDrilldownBox(startStr, endStr) {
+        const box = document.getElementById("analyticsCategoryDrilldown");
+        if (!box) return;
+        const catId = State.selectedAnalyticsCatId;
+        if (!catId) {
+          box.style.display = "none";
+          box.innerHTML = "";
+          return;
+        }
+        const cat = State.categories.find((c) => c.id === catId) || { name: "Khác", color: "#2DA87B" };
+        const txs = (State.transactions || [])
+          .filter((t) => t.type === "expense" && t.categoryId === catId && t.date >= startStr && t.date <= endStr)
+          .sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
+        if (txs.length === 0) {
+          box.style.display = "none";
+          box.innerHTML = "";
+          return;
+        }
+        const catSum = txs.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        box.style.display = "block";
+        box.innerHTML = `
+          <div class="cdd-head">
+            <span><strong style="color:${cat.color || "var(--primary)"}">${cat.name}</strong> · ${txs.length} GD · ${formatVND(catSum)}</span>
+            <button type="button" class="cdd-close" onclick="State.selectedAnalyticsCatId = null; document.getElementById('analyticsCategoryDrilldown').style.display='none'; document.querySelectorAll('#analyticsCategoryRankList .cat-rank-item').forEach(x=>x.classList.remove('is-focused','is-dimmed'));">Đóng</button>
+          </div>
+          <div class="cdd-list">
+            ${txs
+              .slice(0, 4)
+              .map(
+                (t) => `<div class="cdd-row" onclick="openTxDetailModalById('${t.id}')">
+                  <span class="cdd-note">${t.note || cat.name} <small style="opacity:0.65">${formatDateDisplay(t.date)}</small></span>
+                  <span class="cdd-amt privacy-sensitive">-${formatVND(t.amount)}</span>
+                </div>`,
+              )
+              .join("")}
+          </div>
+        `;
       }
 
       /* Auto-Grouping Trend Line Chart (<45d day, 45-180d week, >180d month) */
@@ -722,6 +788,89 @@
             },
           },
         });
+
+        if (typeof attachChartScrubber === "function") {
+          attachChartScrubber("analyticsTrendChart", () => analyticsTrendChartInstance);
+        }
+      }
+
+      /* Sankey Money Flow SVG Diagram (Pure String SVG for Offline + Test Parity) */
+      function computeSankeyFlowSummary(startStr, endStr) {
+        const txs = (State.transactions || []).filter(
+          (t) => t.date >= startStr && t.date <= endStr && t.type !== "transfer",
+        );
+        let inc = 0;
+        let exp = 0;
+        let debt = 0;
+        txs.forEach((t) => {
+          const v = Number(t.amount) || 0;
+          if (t.type === "income") inc += v;
+          else if (t.type === "expense") {
+            if (t.isDebt && !t.debtSettled) debt += v;
+            else exp += v;
+          }
+        });
+        const saved = Math.max(0, inc - exp - debt);
+        const topWallet = (State.wallets || [])[0]?.name || "Ví chính";
+        return { income: inc, expense: exp, debt, saved, topWallet };
+      }
+      window.computeSankeyFlowSummary = computeSankeyFlowSummary;
+
+      function renderAnalyticsSankeyFlow(startStr, endStr) {
+        const wrap = document.getElementById("analyticsSankeySvgWrap");
+        const hint = document.getElementById("analyticsSankeyHint");
+        if (!wrap) return;
+        const s = computeSankeyFlowSummary(startStr, endStr);
+        const totalOut = Math.max(1, s.expense + s.saved + s.debt);
+        const wExp = Math.max(4, Math.min(34, (s.expense / totalOut) * 38));
+        const wSav = Math.max(3, Math.min(26, (s.saved / totalOut) * 32));
+        const wDeb = Math.max(2, Math.min(18, (s.debt / totalOut) * 24));
+        const fmt = (v) =>
+          State.isBalanceHidden
+            ? "••••"
+            : typeof formatShortVND === "function"
+              ? formatShortVND(v)
+              : formatVND(v);
+
+        wrap.innerHTML = `
+          <svg viewBox="0 0 340 148" class="sankey-flow-svg" role="img" aria-label="Biểu đồ dòng chảy tiền">
+            <path class="sankey-ribbon inc" data-sankey="inc" d="M 84 74 C 122 74, 122 74, 154 74" stroke="rgba(40,167,107,0.45)" stroke-width="26" fill="none" stroke-linecap="round"/>
+            <path class="sankey-ribbon exp" data-sankey="exp" d="M 186 68 C 220 68, 224 30, 256 30" stroke="rgba(231,90,77,0.42)" stroke-width="${wExp.toFixed(1)}" fill="none" stroke-linecap="round"/>
+            <path class="sankey-ribbon sav" data-sankey="sav" d="M 186 76 C 222 76, 224 76, 256 76" stroke="rgba(45,168,123,0.42)" stroke-width="${wSav.toFixed(1)}" fill="none" stroke-linecap="round"/>
+            <path class="sankey-ribbon deb" data-sankey="deb" d="M 186 84 C 220 84, 224 120, 256 120" stroke="rgba(217,119,6,0.42)" stroke-width="${wDeb.toFixed(1)}" fill="none" stroke-linecap="round"/>
+
+            <g class="sankey-node" onclick="document.getElementById('analyticsSankeyHint').textContent='Tổng thu: ${fmt(s.income)}'">
+              <rect x="6" y="48" width="78" height="52" rx="12" fill="rgba(40,167,107,0.16)" stroke="#28a76b" stroke-width="1.5"/>
+              <text x="45" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-secondary)">Nguồn Thu</text>
+              <text x="45" y="87" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">${fmt(s.income)}</text>
+            </g>
+
+            <g class="sankey-node" onclick="document.getElementById('analyticsSankeyHint').textContent='Quỹ trung tâm: ${(s.topWallet || "Các ví").replace(/'/g, "")}'">
+              <rect x="148" y="46" width="44" height="56" rx="12" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="170" y="71" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--primary)">Ví</text>
+              <text x="170" y="85" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-secondary)">${State.wallets?.length || 1} ví</text>
+            </g>
+
+            <g class="sankey-node" onclick="document.getElementById('analyticsSankeyHint').textContent='Chi tiêu: ${fmt(s.expense)}'">
+              <rect x="252" y="10" width="82" height="38" rx="11" fill="rgba(231,90,77,0.14)" stroke="#e75a4d" stroke-width="1.4"/>
+              <text x="293" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-secondary)">Chi tiêu</text>
+              <text x="293" y="41" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e75a4d">-${fmt(s.expense)}</text>
+            </g>
+
+            <g class="sankey-node" onclick="document.getElementById('analyticsSankeyHint').textContent='Giữ lại / Tiết kiệm: ${fmt(s.saved)}'">
+              <rect x="252" y="56" width="82" height="38" rx="11" fill="rgba(45,168,123,0.14)" stroke="#2da87b" stroke-width="1.4"/>
+              <text x="293" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-secondary)">Giữ lại</text>
+              <text x="293" y="87" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2da87b">+${fmt(s.saved)}</text>
+            </g>
+
+            <g class="sankey-node" onclick="document.getElementById('analyticsSankeyHint').textContent='Cho mượn chưa thu: ${fmt(s.debt)}'">
+              <rect x="252" y="102" width="82" height="38" rx="11" fill="rgba(217,119,6,0.14)" stroke="#d97706" stroke-width="1.4"/>
+              <text x="293" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-secondary)">Cho mượn</text>
+              <text x="293" y="133" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">${fmt(s.debt)}</text>
+            </g>
+          </svg>
+        `;
+        if (hint && !hint.textContent) hint.textContent = "Chạm từng khối để soi";
       }
 
       /* Adaptive Calendar Heatmap for Selected Date Range */

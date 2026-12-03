@@ -107,6 +107,9 @@ window.FinMasterViews["wallets"] = () => `        <!-- =========================
           </div>
           </div>
 
+          <!-- Focused Deck Wallet Insights Panel -->
+          <div id="walletFocusedInsightsPanel" class="wallet-focused-panel" style="display: none"></div>
+
           <!-- Wallets List Header -->
           <div class="section-header">
             <div class="section-title">

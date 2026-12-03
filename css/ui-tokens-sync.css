@@ -2600,3 +2600,89 @@ html[data-ui-style] :is(.v51-dup-badge, .savings-pace-pill) {
   border-radius: var(--fm-badge-radius) !important;
 }
 
+/* --- V52 Visual Effects, Adaptive Mood & OLED Sync across all 20 UI Styles --- */
+html[data-ui-style] .wave-aurora-mesh {
+  mix-blend-mode: soft-light;
+}
+
+html[data-ui-style] :is(.empty-state-box, .empty-state-float) {
+  color: var(--text-muted);
+}
+
+html[data-ui-style] .is-tactile-lit {
+  box-shadow: 0 0 0 2px var(--primary), 0 6px 18px -4px var(--primary-glow) !important;
+}
+
+html[data-ui-style][data-theme="dark"][data-oled="1"] {
+  --bg-body: #000000;
+  --bg-card: #080a0d;
+  --bg-card-subtle: #0f1318;
+  --bg-card-hover: #161b22;
+  --fm-card-bg: #080a0d;
+  --fm-card-border: 1px solid rgba(255, 255, 255, 0.11);
+  --fm-sheet-bg: #080a0d;
+  --fm-sheet-border: 1px solid rgba(255, 255, 255, 0.11);
+  --fm-wizard-bg: #000000;
+  --fm-inset-bg: #0f1318;
+  --fm-input-bg: #0f1318;
+  --fm-ctrl-bg: #0f1318;
+}
+
+/* --- V53 VisionOS 45deg Specular Edge & All New Layout/Viz Component Tokens --- */
+html[data-ui-style]:is(
+  [data-ui-style="liquid-glass"],
+  [data-ui-style="spatial"],
+  [data-ui-style="glassmorphism"]
+) :is(.editorial-card, .bento-balance-hero, .wallet-focused-panel, .sankey-flow-card, .overview-reorder-bar, .cal-range-compare-banner) {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.42), var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style][data-theme="dark"] :is(.editorial-card, .bento-balance-hero, .wallet-focused-panel, .sankey-flow-card, .overview-reorder-bar, .cal-range-compare-banner) {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14), var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style] :is(
+  .overview-reorder-bar,
+  .wallet-focused-panel,
+  .cal-range-compare-banner,
+  .sankey-flow-card
+) {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+}
+
+html[data-ui-style] :is(
+  .header-dynamic-pill,
+  .wizard-sticky-amount-pill,
+  .tx-month-scrubber
+) {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-pill-radius, 999px) !important;
+}
+
+html[data-ui-style] :is(
+  .overview-reorder-btn,
+  .reorder-reset-btn,
+  .reorder-step-btn,
+  .wizard-calc-btn,
+  .wfp-chip-btn,
+  .tx-drawer-btn,
+  .tx-quick-expand-btn,
+  .header-context-back-btn,
+  .cdd-close,
+  .crcb-close
+) {
+  border-radius: var(--fm-btn-radius) !important;
+}
+
+html[data-ui-style] :is(
+  .tx-inline-drawer,
+  .cat-drilldown-drawer,
+  .reorder-row-item,
+  .cdd-row
+) {
+  background: var(--fm-inset-bg) !important;
+}
+

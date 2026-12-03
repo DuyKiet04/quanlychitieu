@@ -9,6 +9,8 @@
         State.wizardReceiptDataUrl = null;
         State.wizardLocation = null;
         State.wizardStep = 0; // Đặt về 0 để tránh resetReceiptPreview gọi đúp startLiveCamera
+        if (typeof resetWizardCalculator === "function") resetWizardCalculator();
+        if (typeof setWizardNumpadCollapsed === "function") setWizardNumpadCollapsed(true);
 
         const overlay = document.getElementById("txWizardOverlay");
         if (typeof openModalSmooth === "function") {

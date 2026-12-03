@@ -99,11 +99,29 @@
           });
         }
 
+        // Tính trung bình chi mỗi ngày phát sinh trong tháng cho Heatmap intensity
+        const dayExpMap = {};
+        let totalExpSum = 0;
+        let activeExpDays = 0;
+        monthTxs.forEach((t) => {
+          if (t.type === "expense" && t.date) {
+            dayExpMap[t.date] = (dayExpMap[t.date] || 0) + (Number(t.amount) || 0);
+          }
+        });
+        Object.values(dayExpMap).forEach((v) => {
+          if (v > 0) {
+            totalExpSum += v;
+            activeExpDays++;
+          }
+        });
+        const avgDailyExp = activeExpDays > 0 ? totalExpSum / activeExpDays : 0;
+
         // Vẽ các ngày chính thức của tháng
         for (let d = 1; d <= totalDays; d++) {
           const curDateStr = `${monthPrefix}-${String(d).padStart(2, "0")}`;
           const cell = document.createElement("div");
           cell.className = "cal-day-cell";
+          cell.dataset.date = curDateStr;
           if (curDateStr === todayStr) cell.classList.add("is-today");
           if (curDateStr === selectedDayStr)
             cell.classList.add("active-selected");
@@ -125,9 +143,15 @@
           const dueRecs = recurringDueMap[curDateStr] || [];
           const recTotalAmt = dueRecs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
 
-          // Hiệu ứng nhiệt nếu chi tiêu nhiều (>= 500k)
-          if (dayExp >= 500000) {
-            cell.classList.add("high-spending");
+          // 5-tier Spending Intensity Heatmap (tương ứng GitHub / Apple Fitness rings)
+          if (dayExp > 0 && avgDailyExp > 0) {
+            const ratio = dayExp / avgDailyExp;
+            if (ratio >= 1.8) cell.classList.add("cal-heat-4", "high-spending");
+            else if (ratio >= 1.2) cell.classList.add("cal-heat-3");
+            else if (ratio >= 0.7) cell.classList.add("cal-heat-2");
+            else cell.classList.add("cal-heat-1");
+          } else if (dayExp >= 500000) {
+            cell.classList.add("cal-heat-4", "high-spending");
           }
 
           let chipsHtml = "";
@@ -160,6 +184,8 @@
           `;
 
           cell.onclick = () => {
+            if (grid._suppressNextCellClick) return;
+            clearCalendarRangeCompare(false);
             State.selectedCalDay = curDateStr;
             document
               .querySelectorAll(".cal-day-cell")
@@ -172,8 +198,117 @@
           grid.appendChild(cell);
         }
 
+        bindCalendarRangeGestures(grid);
+        clearCalendarRangeCompare(false);
         lucide.createIcons();
         renderSelectedDayDetail(selectedDayStr);
+      }
+
+      function computeCalendarRangeSummary(startStr, endStr) {
+        const a = startStr <= endStr ? startStr : endStr;
+        const b = startStr <= endStr ? endStr : startStr;
+        const txs = (State.transactions || []).filter(
+          (t) => t.date >= a && t.date <= b && t.type !== "transfer",
+        );
+        let inc = 0;
+        let exp = 0;
+        txs.forEach((t) => {
+          const v = Number(t.amount) || 0;
+          if (t.type === "income") inc += v;
+          else if (t.type === "expense") exp += v;
+        });
+        const dA = new Date(`${a}T00:00:00`);
+        const dB = new Date(`${b}T00:00:00`);
+        const daysCount = Math.max(1, Math.round((dB - dA) / 86400000) + 1);
+        return { startStr: a, endStr: b, daysCount, txCount: txs.length, income: inc, expense: exp, net: inc - exp };
+      }
+      window.computeCalendarRangeSummary = computeCalendarRangeSummary;
+
+      function applyCalendarRangeHighlight(startStr, endStr) {
+        const a = startStr <= endStr ? startStr : endStr;
+        const b = startStr <= endStr ? endStr : startStr;
+        document.querySelectorAll("#financialCalendarGrid .cal-day-cell[data-date]").forEach((c) => {
+          const ds = c.dataset.date;
+          c.classList.remove("cal-range-start", "cal-range-mid", "cal-range-end");
+          if (ds === a) c.classList.add("cal-range-start");
+          if (ds === b) c.classList.add("cal-range-end");
+          if (ds > a && ds < b) c.classList.add("cal-range-mid");
+        });
+        const banner = document.getElementById("calRangeCompareBanner");
+        if (!banner) return;
+        const sum = computeCalendarRangeSummary(a, b);
+        const fmtD = (s) => `${s.slice(8, 10)}/${s.slice(5, 7)}`;
+        banner.style.display = "block";
+        banner.innerHTML = `
+          <div class="crcb-head">
+            <span>📅 ${fmtD(sum.startStr)} → ${fmtD(sum.endStr)} (${sum.daysCount} ngày · ${sum.txCount} GD)</span>
+            <button type="button" class="crcb-close" onclick="clearCalendarRangeCompare(true)">✕ Đóng</button>
+          </div>
+          <div class="crcb-metrics privacy-sensitive">
+            <span style="color:var(--income)">Thu +${typeof formatShortVND === "function" ? formatShortVND(sum.income) : formatVND(sum.income)}</span>
+            <span style="color:var(--expense)">Chi -${typeof formatShortVND === "function" ? formatShortVND(sum.expense) : formatVND(sum.expense)}</span>
+            <span style="color:var(--text-primary)">Ròng ${sum.net >= 0 ? "+" : ""}${typeof formatShortVND === "function" ? formatShortVND(sum.net) : formatVND(sum.net)}</span>
+          </div>
+        `;
+      }
+
+      window.clearCalendarRangeCompare = (haptic = false) => {
+        document.querySelectorAll("#financialCalendarGrid .cal-day-cell[data-date]").forEach((c) => {
+          c.classList.remove("cal-range-start", "cal-range-mid", "cal-range-end");
+        });
+        const banner = document.getElementById("calRangeCompareBanner");
+        if (banner) {
+          banner.style.display = "none";
+          banner.innerHTML = "";
+        }
+        if (haptic && typeof triggerHaptic === "function") triggerHaptic("light");
+      };
+
+      function bindCalendarRangeGestures(grid) {
+        if (!grid || grid._rangeBound) return;
+        grid._rangeBound = true;
+        let anchorDate = null;
+        let lastHoverDate = null;
+        let draggedRange = false;
+
+        const pickDateFromPoint = (x, y) => {
+          if (typeof document.elementFromPoint !== "function") return null;
+          const el = document.elementFromPoint(x, y)?.closest?.(".cal-day-cell[data-date]");
+          return el?.dataset?.date || null;
+        };
+
+        grid.addEventListener("pointerdown", (e) => {
+          const cell = e.target?.closest?.(".cal-day-cell[data-date]");
+          if (!cell) return;
+          anchorDate = cell.dataset.date;
+          lastHoverDate = anchorDate;
+          draggedRange = false;
+        });
+
+        grid.addEventListener("pointermove", (e) => {
+          if (!anchorDate || (e.buttons === 0 && e.pointerType === "mouse")) return;
+          const hoverDate = pickDateFromPoint(e.clientX, e.clientY);
+          if (hoverDate && hoverDate !== lastHoverDate) {
+            lastHoverDate = hoverDate;
+            draggedRange = hoverDate !== anchorDate || draggedRange;
+            if (draggedRange) {
+              applyCalendarRangeHighlight(anchorDate, hoverDate);
+              if (typeof triggerHaptic === "function") triggerHaptic("selection");
+            }
+          }
+        });
+
+        const endDrag = () => {
+          if (draggedRange) {
+            grid._suppressNextCellClick = true;
+            setTimeout(() => { grid._suppressNextCellClick = false; }, 120);
+          }
+          anchorDate = null;
+          lastHoverDate = null;
+          draggedRange = false;
+        };
+        grid.addEventListener("pointerup", endDrag);
+        grid.addEventListener("pointercancel", endDrag);
       }
 
       function renderSelectedDayDetail(dateStr) {

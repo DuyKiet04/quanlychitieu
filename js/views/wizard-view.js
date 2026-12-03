@@ -504,6 +504,11 @@ window.FinMasterViews["wizard"] = () => `    <!-- ==============================
            ================================================================ -->
         <div class="wizard-step-view" id="wizardStep3">
           <div class="wizard-form-scroll">
+            <div class="wizard-sticky-amount-pill is-collapsed-numpad" id="wizardStickyAmountPill" title="Chạm để mở bàn phím số">
+              <span class="wsap-lbl">Số tiền</span>
+              <span class="wsap-val" id="wizardStickyAmountVal">0 ₫</span>
+              <span class="wsap-tap-hint">Chạm sửa</span>
+            </div>
             <!-- Inline Chi/Thu Switcher + Receipt Scanner Trigger -->
             <div class="wizard-composer-top-bar" style="margin-bottom: 0">
               <div class="segmented-control has-glider">
@@ -534,6 +539,7 @@ window.FinMasterViews["wizard"] = () => `    <!-- ==============================
               >
                 <label class="form-label" style="margin-bottom: 0" id="wizardAmountLabel">Số tiền (₫)</label>
                 <div style="display: flex; align-items: center; gap: 6px;">
+                  <span id="wizardCalcExprHint" class="wizard-calc-expr"></span>
                   <button type="button" class="wizard-numpad-toggle-btn" id="toggleWizardNumpadBtn" title="Ẩn/Hiện bàn phím số">
                     <i data-lucide="calculator" style="width: 11px; height: 11px"></i>
                     <span>Hiện phím</span>
@@ -575,8 +581,16 @@ window.FinMasterViews["wizard"] = () => `    <!-- ==============================
                 <button type="button" class="chip-btn quick-chip-btn wizard-quick-chip wizard-quick-chip-danger" id="chipClearAmount">Xóa</button>
               </div>
 
-              <!-- Collapsible Compact Numeric Keypad (Hidden by default to match system sheet forms) -->
+              <!-- Collapsible Compact Numeric Keypad + Inline Calculator Operators -->
               <div class="step3-numpad collapsed" style="margin-top: 8px; margin-bottom: 0">
+                <div class="wizard-calc-row" id="wizardNumpadCalcRow">
+                  <button type="button" class="wizard-calc-btn" data-calc="+">+</button>
+                  <button type="button" class="wizard-calc-btn" data-calc="-">−</button>
+                  <button type="button" class="wizard-calc-btn" data-calc="*">×</button>
+                  <button type="button" class="wizard-calc-btn" data-calc="/">÷</button>
+                  <button type="button" class="wizard-calc-btn eq" data-calc="=">=</button>
+                  <button type="button" class="wizard-calc-btn done" data-calc="done">Xong</button>
+                </div>
                 <button type="button" class="step3-numpad-btn numpad-btn" data-val="1">1</button>
                 <button type="button" class="step3-numpad-btn numpad-btn" data-val="2">2</button>
                 <button type="button" class="step3-numpad-btn numpad-btn" data-val="3">3</button>

@@ -434,10 +434,13 @@
       }
 
       /* Wallet Transfer Modal Handler */
-      function openTransferModal() {
+      function openTransferModal(defaultFromWalletId = null) {
         populateWalletOptions();
         const fromSel = document.getElementById("transferFromWalletSelect");
         const toSel = document.getElementById("transferToWalletSelect");
+        if (fromSel && defaultFromWalletId && typeof defaultFromWalletId === "string") {
+          fromSel.value = defaultFromWalletId;
+        }
         if (fromSel && toSel && toSel.options.length > 1 && fromSel.value === toSel.value) {
           toSel.selectedIndex = (fromSel.selectedIndex + 1) % toSel.options.length;
         }

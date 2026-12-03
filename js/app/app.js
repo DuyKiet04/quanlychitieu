@@ -14,6 +14,12 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (window.FinMasterMotion && typeof window.FinMasterMotion.init === "function") {
     window.FinMasterMotion.init();
   }
+  if (typeof initVisualEffectsV52 === "function") {
+    initVisualEffectsV52();
+  }
+  if (typeof initExperienceV53 === "function") {
+    initExperienceV53();
+  }
   initSwipeToApply();
   initEventListeners();
   await seedDefaultData();

@@ -175,6 +175,8 @@
 
         if (list.length === 0) {
           container.innerHTML = getKitbitzEmptySvg("tx");
+          const rail = document.getElementById("txMonthScrubberRail");
+          if (rail) { rail.innerHTML = ""; rail.style.display = "none"; }
           refreshIcons(container);
           return;
         }
@@ -203,6 +205,10 @@
             if (!entry) {
               const groupDiv = document.createElement("div");
               groupDiv.className = "tx-timeline-group";
+              if (tx.date) {
+                groupDiv.dataset.date = tx.date;
+                groupDiv.dataset.month = String(tx.date).slice(0, 7);
+              }
               const headerDiv = document.createElement("div");
               headerDiv.className = "tx-group-header";
               groupDiv.appendChild(headerDiv);
@@ -260,7 +266,120 @@
 
         renderDebtSummaryBanner();
         renderNextChunk();
+        renderTxMonthScrubberRail(list, () => cursor < list.length && renderNextChunk());
       }
+
+      function renderTxMonthScrubberRail(list, loadMoreFn) {
+        const rail = document.getElementById("txMonthScrubberRail");
+        const bubble = document.getElementById("txScrubberBubble");
+        if (!rail) return;
+
+        const months = [];
+        const seen = new Set();
+        for (let i = 0; i < list.length; i++) {
+          const mKey = String(list[i]?.date || "").slice(0, 7);
+          if (mKey && !seen.has(mKey)) {
+            seen.add(mKey);
+            months.push(mKey);
+          }
+          if (months.length >= 12) break;
+        }
+
+        if (months.length < 2) {
+          rail.innerHTML = "";
+          rail.style.display = "none";
+          return;
+        }
+
+        rail.style.display = "flex";
+        rail.innerHTML = months
+          .map((m) => `<button type="button" class="tx-scrub-tick" data-month="${m}" aria-label="Tháng ${m}">T${Number(m.split("-")[1]) || m.slice(5)}</button>`)
+          .join("");
+
+        const jumpToMonth = (mKey, showBubble = true) => {
+          if (!mKey) return;
+          let target = document.querySelector(`.tx-timeline-group[data-month="${mKey}"]`);
+          let safety = 0;
+          while (!target && typeof loadMoreFn === "function" && safety < 24) {
+            loadMoreFn();
+            target = document.querySelector(`.tx-timeline-group[data-month="${mKey}"]`);
+            safety++;
+          }
+          if (target) {
+            target.scrollIntoView?.({ behavior: "smooth", block: "start" });
+          }
+          rail.querySelectorAll(".tx-scrub-tick").forEach((el) => {
+            el.classList.toggle("active", el.dataset.month === mKey);
+          });
+          if (bubble && showBubble) {
+            const [yr, mo] = mKey.split("-");
+            bubble.textContent = `Thg ${Number(mo)}/${yr}`;
+            bubble.classList.add("visible");
+            clearTimeout(bubble._hideTimer);
+            bubble._hideTimer = setTimeout(() => bubble.classList.remove("visible"), 900);
+          }
+        };
+
+        let lastScrubMonth = "";
+        const scrubByClientY = (clientY) => {
+          const rect = rail.getBoundingClientRect?.();
+          if (!rect || rect.height <= 0) return;
+          const ratio = Math.max(0, Math.min(0.999, (clientY - rect.top) / rect.height));
+          const idx = Math.floor(ratio * months.length);
+          const mKey = months[idx];
+          if (mKey && mKey !== lastScrubMonth) {
+            lastScrubMonth = mKey;
+            if (typeof triggerHaptic === "function") triggerHaptic("light");
+            jumpToMonth(mKey, true);
+          }
+        };
+
+        if (!rail._scrubBound) {
+          rail._scrubBound = true;
+          rail.addEventListener("pointerdown", (e) => {
+            rail.classList.add("is-scrubbing");
+            try { rail.setPointerCapture?.(e.pointerId); } catch {}
+            scrubByClientY(e.clientY);
+          });
+          rail.addEventListener("pointermove", (e) => {
+            if (rail.classList.contains("is-scrubbing")) scrubByClientY(e.clientY);
+          });
+          const endScrub = () => {
+            rail.classList.remove("is-scrubbing");
+            lastScrubMonth = "";
+          };
+          rail.addEventListener("pointerup", endScrub);
+          rail.addEventListener("pointercancel", endScrub);
+        }
+      }
+
+      window.duplicateTransactionById = async (txId) => {
+        const src = (State.transactions || []).find((t) => t.id === txId);
+        if (!src || src.type === "transfer") {
+          showToast("Không thể nhân bản giao dịch chuyển ví!", true);
+          return;
+        }
+        const now = Date.now();
+        const copyTx = {
+          ...src,
+          id: `tx_dup_${now}_${Math.floor(Math.random() * 999)}`,
+          date: getTodayString(),
+          debtSettled: false,
+          createdAt: now,
+          updatedAt: now,
+        };
+        await DB.put("transactions", copyTx);
+        State.transactions.unshift(copyTx);
+        if (typeof triggerHaptic === "function") triggerHaptic("success");
+        if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
+        showToast(`✓ Đã nhân bản: ${copyTx.note || "Giao dịch"} (${formatVND(copyTx.amount)})`, false, async () => {
+          await DB.delete("transactions", copyTx.id);
+          State.transactions = State.transactions.filter((t) => t.id !== copyTx.id);
+          renderAllScreens();
+          showToast("Đã hoàn tác nhân bản!");
+        });
+        renderAllScreens();
+      };
 
       function renderDebtSummaryBanner() {
         const banner = document.getElementById("txDebtSummaryBanner");

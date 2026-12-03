@@ -143,6 +143,12 @@
         if (typeof renderSmartQuickChips === "function") {
           renderSmartQuickChips();
         }
+        if (typeof applyOverviewBentoOrder === "function") {
+          applyOverviewBentoOrder();
+        }
+        if (typeof updateHeaderDynamicPill === "function") {
+          updateHeaderDynamicPill();
+        }
       }
 
       function renderOverviewBudgetBanner() {
@@ -401,6 +407,46 @@
             },
           },
         });
+
+        if (typeof attachChartScrubber === "function") {
+          attachChartScrubber("overviewCashflowChart", () => overviewCashflowChartInstance, {
+            onStart: () => {
+              const iEl = document.getElementById("overviewTotalIncome");
+              const eEl = document.getElementById("overviewTotalExpense");
+              const nEl = document.getElementById("overviewNetIncome");
+              return {
+                inc: iEl ? iEl.textContent : "",
+                exp: eEl ? eEl.textContent : "",
+                net: nEl ? nEl.textContent : "",
+                netColor: nEl ? nEl.style.color : "",
+              };
+            },
+            onIndex: ({ income, expense }) => {
+              if (State.isBalanceHidden) return;
+              const iEl = document.getElementById("overviewTotalIncome");
+              const eEl = document.getElementById("overviewTotalExpense");
+              const nEl = document.getElementById("overviewNetIncome");
+              const netVal = income - expense;
+              if (iEl) iEl.textContent = `+${formatVND(income)}`;
+              if (eEl) eEl.textContent = `-${formatVND(expense)}`;
+              if (nEl) {
+                nEl.textContent = `${netVal >= 0 ? "+" : ""}${formatVND(netVal)}`;
+                nEl.style.color = netVal >= 0 ? "var(--mint-accent)" : "#FEB2B2";
+              }
+            },
+            onEnd: (snap) => {
+              const iEl = document.getElementById("overviewTotalIncome");
+              const eEl = document.getElementById("overviewTotalExpense");
+              const nEl = document.getElementById("overviewNetIncome");
+              if (iEl && snap.inc !== undefined) iEl.textContent = snap.inc;
+              if (eEl && snap.exp !== undefined) eEl.textContent = snap.exp;
+              if (nEl && snap.net !== undefined) {
+                nEl.textContent = snap.net;
+                nEl.style.color = snap.netColor || "";
+              }
+            },
+          });
+        }
       }
 
       function renderOverviewCategoryChart() {

@@ -96,7 +96,11 @@
         State.activeTab = tabName;
         document.body.classList.toggle("is-map-screen", tabName === "map");
         document.body.classList.toggle("is-overview-screen", tabName === "overview");
-        document.querySelector(".app-header")?.classList.remove("is-scrolled");
+        const appHdr = document.querySelector(".app-header");
+        appHdr?.classList.remove("is-scrolled", "show-dynamic-pill");
+        if (typeof syncContextualHeaderTitle === "function") {
+          syncContextualHeaderTitle(tabName);
+        }
 
         const navSlots = State.settings.bottom_nav_slots || [
           "overview",
@@ -136,7 +140,7 @@
           btn.classList.toggle("active", isActive);
         });
 
-        // Smooth directional screen reveal
+        // Smooth directional screen reveal + OS depth slide
         document.querySelectorAll(".screen-view").forEach((screen) => {
           if (screen.id === `screen-${tabName}`) {
             screen.classList.add("active");
@@ -145,7 +149,8 @@
                 targets: screen,
                 opacity: [0, 1],
                 translateX: [isGoingBack ? -22 : 22, 0],
-                duration: 210,
+                scale: [0.985, 1],
+                duration: 220,
                 easing: "easeOutCubic",
               });
             }
@@ -154,7 +159,7 @@
           }
         });
 
-        // Tự động cuộn lên đầu màn hình
+        // Tự động cuộn lên đầu màn hình + Wave Header Scroll Parallax
         const scrollContainer = document.querySelector(".main-scroll-view");
         if (scrollContainer && !scrollContainer._waveScrollBound) {
           scrollContainer._waveScrollBound = true;
@@ -162,13 +167,21 @@
             "scroll",
             () => {
               const hdr = document.querySelector(".app-header");
-              if (hdr) hdr.classList.toggle("is-scrolled", scrollContainer.scrollTop > 18);
+              if (hdr) {
+                hdr.classList.toggle("is-scrolled", scrollContainer.scrollTop > 18);
+                hdr.classList.toggle("show-dynamic-pill", scrollContainer.scrollTop > 96 && State.activeTab === "overview");
+              }
+              if (typeof syncWaveHeaderParallax === "function") {
+                syncWaveHeaderParallax(scrollContainer.scrollTop);
+              }
             },
             { passive: true },
           );
         }
-        if (scrollContainer && tabName !== "map")
+        if (scrollContainer && tabName !== "map") {
           scrollContainer.scrollTo({ top: 0, behavior: "instant" });
+          if (typeof syncWaveHeaderParallax === "function") syncWaveHeaderParallax(0);
+        }
 
         if (tabName === "overview") {
           renderOverviewScreen();
@@ -206,9 +219,10 @@
               anime({
                 targets: cards,
                 opacity: [0, 1],
-                translateY: [10, 0],
-                delay: anime.stagger(24),
-                duration: 240,
+                translateY: [14, 0],
+                scale: [0.985, 1],
+                delay: anime.stagger(36),
+                duration: 260,
                 easing: "easeOutCubic",
               });
             }

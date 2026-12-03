@@ -7,8 +7,10 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
            TAB 1: TỔNG QUAN (MODERN REFERENCE EDITORIAL LAYOUT)
            ====================================================================== -->
         <section class="screen-view active" id="screen-overview">
+          <div id="overviewReorderBar" class="overview-reorder-bar" style="display: none"></div>
+          <div id="overviewBentoDeck" class="overview-bento-deck">
           <!-- 1. Asymmetric 2-Column Top Bento (Left: Budget Folder, Right: Balance & Quick Actions) -->
-          <div class="modern-top-bento">
+          <div class="modern-top-bento" data-bento-key="bento-top">
             <!-- Left Folder Tile: Hạn mức ngân sách -->
             <div class="bento-budget-folder" id="overviewBudgetBanner" onclick="switchActiveScreen('budgets')">
               <div>
@@ -85,7 +87,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
           </div>
 
           <!-- 2. Signature Dark Theme Accent Insight & Flow Card (matching middle dark card in reference) -->
-          <div class="dark-chart-hero">
+          <div class="dark-chart-hero" data-bento-key="bento-chart">
             <div class="dark-hero-topbar">
               <div class="insights-switcher has-glider" id="overviewInsightsSwitcher">
                 <button class="insights-tab-btn active" id="overviewTabCashflowBtn" data-view="cashflow">
@@ -151,7 +153,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
           </div>
 
           <!-- 3. Smart Natural Language Quick Add Pill -->
-          <div class="smart-quick-add-card">
+          <div class="smart-quick-add-card" data-bento-key="bento-smart">
             <div class="smart-quick-add-header">
               <div class="smart-quick-add-title">
                 <i data-lucide="sparkles" style="width: 13px; height: 13px; color: var(--mint)"></i>
@@ -209,7 +211,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
           <div id="overviewUpcomingStrip" class="upcoming-bills-strip" style="display: none"></div>
 
           <!-- 4. Mid 2-Col Bento: Health + Today Pulse & Radar Map -->
-          <div class="mid-bento-row">
+          <div class="mid-bento-row" data-bento-key="bento-mid">
             <!-- Left: Health + Today Compact -->
             <div class="editorial-card health-pulse-combo" id="financialHealthCard">
               <div class="health-pulse-top" style="flex-direction:column;align-items:stretch;gap:7px;">
@@ -296,6 +298,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
           </div>
 
           <!-- 5. Giao dịch gần đây (Ưu tiên vị trí thuận tiện, không bị che khuất) -->
+          <div class="bento-recent-block" data-bento-key="bento-recent">
           <div class="section-header" style="margin-top: 2px">
             <div class="section-title">
               <i
@@ -304,15 +307,23 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
               ></i>
               <span>Gần đây</span>
             </div>
-            <span class="section-link" id="viewAllTxBtn">
-              Tất cả
-              <i
-                data-lucide="chevron-right"
-                style="width: 13px; height: 13px"
-              ></i>
-            </span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="overview-reorder-btn" id="overviewLayoutToggleBtn" onclick="toggleOverviewReorderDrawer()" title="Đổi thứ tự thẻ Trang chủ">
+                <i data-lucide="arrow-up-down" style="width:12px;height:12px"></i>
+                <span>Sắp xếp</span>
+              </button>
+              <span class="section-link" id="viewAllTxBtn">
+                Tất cả
+                <i
+                  data-lucide="chevron-right"
+                  style="width: 13px; height: 13px"
+                ></i>
+              </span>
+            </div>
           </div>
           <div id="overviewRecentList"></div>
+          </div>
+          </div><!-- /#overviewBentoDeck -->
         </section>
 
 `;

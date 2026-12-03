@@ -200,6 +200,9 @@ async function handleSmartQuickAddSubmit(e) {
         const rect = input.getBoundingClientRect();
         window.FinMasterMotion.burst(rect.left + rect.width * 0.75, rect.top, parsed.type === "income" ? ["💚", "✨"] : ["⚡", "✨"]);
       }
+      if (typeof launchSaveFlightParticle === "function") {
+        launchSaveFlightParticle(parsed.type, parsed.matchedCategory);
+      }
 
       renderAllScreens();
     } catch (err) {
@@ -750,6 +753,11 @@ function renderFinancialHealthCard() {
   if (gaugeBar) {
     gaugeBar.setAttribute("stroke-dasharray", `${health.score}, 100`);
     gaugeBar.style.stroke = health.badgeColor;
+    const gaugeBox = gaugeBar.closest(".health-gauge-box") || document.querySelector("#financialHealthCard .health-gauge-box");
+    if (gaugeBox) {
+      gaugeBox.classList.remove("halo-good", "halo-warn", "halo-danger");
+      gaugeBox.classList.add("is-breathing", health.score >= 70 ? "halo-good" : health.score >= 50 ? "halo-warn" : "halo-danger");
+    }
   }
 
   const savingsRateEl = document.getElementById("healthSavingsRate");

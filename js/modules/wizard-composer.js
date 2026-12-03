@@ -157,8 +157,10 @@
       function updateWizardAmountDisplay() {
         const display = document.getElementById("wizardAmountDisplay");
         const amtInput = document.getElementById("wizardAmountInput");
+        const stickyVal = document.getElementById("wizardStickyAmountVal");
         const val = parseInt(State.wizardAmountRaw, 10) || 0;
         if (display) display.textContent = formatNumberOnly(val);
+        if (stickyVal) stickyVal.textContent = `${formatNumberOnly(val)} ₫`;
         if (amtInput && document.activeElement !== amtInput) {
           amtInput.value = val > 0 ? formatNumberOnly(val) : "";
         }
@@ -207,6 +209,10 @@
           item.onclick = () => {
             State.wizardCategoryId = cat.id;
             renderWizardCategoryGrid();
+            const numpad = document.querySelector(".step3-numpad");
+            if (numpad && !numpad.classList.contains("collapsed") && typeof setWizardNumpadCollapsed === "function") {
+              setWizardNumpadCollapsed(true);
+            }
           };
 
           item.innerHTML = `
@@ -522,6 +528,9 @@
             (c) => c.id === txRecord.categoryId,
           );
           triggerMoneyFlyAnimation(txRecord.type, catObj);
+          if (typeof launchSaveFlightParticle === "function") {
+            launchSaveFlightParticle(txRecord.type, catObj);
+          }
 
           // Update in-memory state
           if (State.editingTxId) {

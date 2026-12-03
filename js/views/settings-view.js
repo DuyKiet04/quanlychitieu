@@ -1269,6 +1269,91 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
               </label>
             </div>
 
+            <!-- Adaptive Circadian Theme + Midnight OLED -->
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Thích ứng màu theo giờ (Circadian)
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Sáng dịu · Trưa trong trẻo · Tối tự chuyển ban đêm
+                </div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="circadianThemeSwitch"
+                  onchange="toggleCircadianThemeSetting(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Chế độ OLED Đen sâu (#000)
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Tiết kiệm pin màn hình OLED iPhone &amp; tăng độ tương phản
+                </div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="oledMidnightSwitch"
+                  onchange="toggleOledMidnightSetting(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Hiệu ứng nghiêng không gian 3D
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Chuyển động thị sai nhẹ theo cảm biến nghiêng &amp; con trỏ
+                </div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="spatialGyroSwitch"
+                  onchange="toggleSpatialGyroSetting(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
             <div
               style="
                 padding: 12px 14px;

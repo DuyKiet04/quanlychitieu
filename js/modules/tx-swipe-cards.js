@@ -193,7 +193,27 @@
           </div>
           <div class="tx-right">
             <div class="tx-amount ${amountClass} privacy-sensitive">${amountPrefix}${formatVND(tx.amount)}</div>
-            <div class="tx-time">${formatDateDisplay(tx.date)}</div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:4px;">
+              <div class="tx-time">${formatDateDisplay(tx.date)}</div>
+              <button type="button" class="tx-quick-expand-btn" title="Mở nhanh chi tiết" aria-label="Mở nhanh">
+                <i data-lucide="chevron-down" style="width:11px;height:11px"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="tx-inline-drawer">
+          <div class="tx-inline-drawer-inner">
+            <div class="tx-drawer-meta-grid">
+              <span><strong>Ví:</strong> ${isTransfer ? `${fromWallet} → ${toWallet}` : (wallet.name || "Tiền mặt")}</span>
+              <span><strong>Ngày:</strong> ${formatDateWithWeekday(tx.date)}</span>
+              ${tx.note ? `<span class="tx-drawer-note"><strong>Ghi chú:</strong> ${tx.note}</span>` : ""}
+              ${tx.location?.address ? `<span class="tx-drawer-note"><strong>Vị trí:</strong> ${tx.location.address}</span>` : ""}
+            </div>
+            <div class="tx-drawer-actions">
+              ${!isTransfer ? `<button type="button" class="tx-drawer-btn" onclick="event.stopPropagation(); duplicateTransactionById('${tx.id}')">⚡ Nhân bản hôm nay</button>` : ""}
+              ${!isTransfer ? `<button type="button" class="tx-drawer-btn" onclick="event.stopPropagation(); openTransactionWizard('${tx.id}', false)">✏️ Sửa</button>` : ""}
+              <button type="button" class="tx-drawer-btn primary" onclick="event.stopPropagation(); openTxDetailModalById('${tx.id}')">Chi tiết →</button>
+            </div>
           </div>
         </div>
       `;
@@ -201,6 +221,15 @@
         const card = wrapper.querySelector(".tx-card-item");
         const editBtn = wrapper.querySelector(".tx-action-btn.edit-btn");
         const deleteBtn = wrapper.querySelector(".tx-action-btn.delete-btn");
+        const expandBtn = wrapper.querySelector(".tx-quick-expand-btn");
+        if (expandBtn) {
+          expandBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+          expandBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            wrapper.classList.toggle("is-expanded");
+            if (typeof triggerHaptic === "function") triggerHaptic("light");
+          });
+        }
 
         // Cài đặt cử chỉ Pointer Drag (Hỗ trợ lướt nhẹ hiện 2 nút & lướt dài xóa luôn kiểu Gmail)
         let isPointerDown = false;
@@ -301,7 +330,7 @@
                 isFullSwipeReady = true;
                 wrapper.classList.add("full-swipe-ready");
                 if (typeof triggerHaptic === "function") {
-                  triggerHaptic("medium");
+                  triggerHaptic("heavy");
                 }
               }
             } else {

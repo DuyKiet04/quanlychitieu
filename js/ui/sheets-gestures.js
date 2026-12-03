@@ -53,11 +53,12 @@
    * Dismiss modal overlay with velocity-aware spring physics.
    */
   function resetBackgroundDepthInline() {
-    const bgSheet = document.querySelector(".main-body-sheet");
+    const bgSheet = document.querySelector(".main-scroll-view");
     if (bgSheet) {
       bgSheet.style.transition = "";
       bgSheet.style.transform = "";
       bgSheet.style.borderRadius = "";
+      bgSheet.style.filter = "";
     }
   }
 
@@ -371,10 +372,12 @@
           if (opts.overlay) {
             const ratio = Math.min(1, damped / 360);
             opts.overlay.style.opacity = String(Math.max(0.22, 1 - ratio * 0.68));
-            const bgSheet = document.querySelector(".main-body-sheet");
+            const bgSheet = document.querySelector(".main-scroll-view");
             if (bgSheet && !document.body.classList.contains("is-map-screen")) {
               bgSheet.style.transition = "none";
               bgSheet.style.transform = `scale(${(0.968 + 0.032 * ratio).toFixed(4)})`;
+              bgSheet.style.borderRadius = `${(24 * (1 - ratio)).toFixed(1)}px`;
+              bgSheet.style.filter = `brightness(${(0.92 + 0.08 * ratio).toFixed(3)})`;
             }
           }
         }

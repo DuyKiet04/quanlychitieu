@@ -642,6 +642,7 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                       id="analyticsCategoryRankList"
                       style="display: flex; flex-direction: column; gap: 6px"
                     ></div>
+                    <div id="analyticsCategoryDrilldown" class="cat-drilldown-drawer" style="display: none"></div>
                   </div>
                 </div>
               </div>
@@ -775,6 +776,18 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                   ></div>
                 </div>
               </div>
+            </div>
+
+            <!-- Sơ đồ Dòng Chảy Tiền (Sankey Money Flow SVG) -->
+            <div class="editorial-card sankey-flow-card" id="analyticsSankeyCard" style="margin-top: 10px; margin-bottom: 10px">
+              <div class="sankey-head">
+                <span class="sankey-title">
+                  <i data-lucide="git-fork" style="width: 14px; height: 14px; color: var(--primary)"></i>
+                  Dòng chảy tiền
+                </span>
+                <span class="sankey-hint" id="analyticsSankeyHint">Chạm từng khối để soi</span>
+              </div>
+              <div id="analyticsSankeySvgWrap"></div>
             </div>
           </div>
         </section>

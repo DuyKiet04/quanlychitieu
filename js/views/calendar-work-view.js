@@ -117,6 +117,9 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
             </div>
           </div>
 
+          <!-- Multi-Day Range Drag Compare Banner -->
+          <div id="calRangeCompareBanner" class="cal-range-compare-banner" style="display: none"></div>
+
           <!-- 4. Khối Soi Chi Tiết Ngày Được Chọn (Selected Day Inspector) -->
           <div class="cal-selected-day-card" id="calSelectedDayBox">
             <div class="cal-day-header">

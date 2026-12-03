@@ -208,8 +208,12 @@ window.FinMasterViews["transactions"] = () => `        <!-- ====================
             </div>
           </div>
 
-          <!-- Timeline Transactions List Container (Swipeable Cards) -->
-          <div id="transactionsTimelineContainer"></div>
+          <!-- Timeline Transactions List Container (Swipeable Cards + Sticky Date + Scrubber Rail) -->
+          <div class="tx-timeline-stage">
+            <div id="transactionsTimelineContainer"></div>
+            <div id="txMonthScrubberRail" class="tx-month-scrubber" aria-hidden="true"></div>
+            <div id="txScrubberBubble" class="tx-scrubber-bubble"></div>
+          </div>
         </section>
 
 `;
