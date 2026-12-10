@@ -1,5 +1,5 @@
 // FinMaster Service Worker - True 100% Offline-First PWA + Map Tile Cache
-const CACHE_NAME = 'finmaster-v53';
+const CACHE_NAME = 'finmaster-v64';
 const MAP_TILE_CACHE = 'finmaster-map-tiles-v1';
 const MAX_MAP_TILES = 240;
 
@@ -29,6 +29,9 @@ const ASSETS_TO_CACHE = [
   './js/views/nav-customizer-view.js',
   './js/views/budgets-categories-view.js',
   './js/views/recurring-journal-savings-view.js',
+  './js/views/loans-view.js',
+  './js/views/driver-view.js',
+  './js/views/installments-view.js',
   './js/views/map-view.js',
   './js/views/wizard-view.js',
   './js/views/modals-core-view.js',
@@ -40,6 +43,7 @@ const ASSETS_TO_CACHE = [
   './css/components/navigation.css',
   './css/components/forms-modals.css',
   './css/components/widgets.css',
+  './css/components/pixel-pal.css',
   './css/calendar.css',
   './css/screens/overview-wallets.css',
   './css/screens/wizard-swipe.css',
@@ -86,6 +90,11 @@ const ASSETS_TO_CACHE = [
   './js/modules/tx-detail-modal.js',
   './js/modules/bank-import.js',
   './js/modules/smart-automation-v51.js',
+  './js/modules/loans.js',
+  './js/modules/driver.js',
+  './js/modules/installments.js',
+  './js/modules/system-upgrades-v54.js',
+  './js/modules/pixel-pal.js',
   './js/modules/categories.js',
   './js/modules/map-core.js',
   './js/modules/map-interactions.js',
@@ -246,13 +255,35 @@ self.addEventListener('fetch', (event) => {
 });
 
 self.addEventListener('notificationclick', (event) => {
+  const notifData = (event.notification && event.notification.data) || {};
+  const targetTab = notifData.tab || 'overview';
   event.notification.close();
+  if (event.action === 'dismiss') return;
+
+  const targetUrl = `./index.html?tab=${encodeURIComponent(targetTab)}`;
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
-        if ('focus' in client) return client.focus();
+        if ('focus' in client) {
+          try {
+            client.postMessage({ type: 'FM_OPEN_TAB', tab: targetTab });
+          } catch {}
+          return client.focus();
+        }
       }
-      if (clients.openWindow) return clients.openWindow('./index.html');
+      if (clients.openWindow) return clients.openWindow(targetUrl);
     })
   );
+});
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'finmaster-daily-check') {
+    event.waitUntil(
+      clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+        for (const client of clientList) {
+          try { client.postMessage({ type: 'FM_RUN_NOTIF_CHECK' }); } catch {}
+        }
+      })
+    );
+  }
 });

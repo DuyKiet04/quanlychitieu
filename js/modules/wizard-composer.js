@@ -11,9 +11,11 @@
         const liveSection = document.getElementById("cameraLiveSection");
         if (liveSection) liveSection.style.display = "block";
         const camBar = document.getElementById("step1CameraBar");
-        if (camBar) camBar.style.display = "flex";
-        const swipeTxt = document.getElementById("step1SwipeText");
-        if (swipeTxt) swipeTxt.textContent = "Trượt sang phải · Chọn loại";
+        if (camBar) camBar.style.display = "grid";
+        const shutterLbl = document.getElementById("cameraShutterLbl");
+        if (shutterLbl) shutterLbl.textContent = "Chụp ảnh";
+        const skipLbl = document.getElementById("step1SkipBtnLabel");
+        if (skipLbl) skipLbl.textContent = "Bỏ qua";
         const cam = document.getElementById("cameraFileInput");
         if (cam) cam.value = "";
         const gal = document.getElementById("galleryFileInput");
@@ -48,9 +50,11 @@
             prevFull.style.display = "block";
           }
           const camBar = document.getElementById("step1CameraBar");
-          if (camBar) camBar.style.display = "none";
-          const swipeTxt = document.getElementById("step1SwipeText");
-          if (swipeTxt) swipeTxt.textContent = "Trượt sang phải · Tiếp tục với ảnh này";
+          if (camBar) camBar.style.display = "grid";
+          const shutterLbl = document.getElementById("cameraShutterLbl");
+          if (shutterLbl) shutterLbl.textContent = "Chụp lại";
+          const skipLbl = document.getElementById("step1SkipBtnLabel");
+          if (skipLbl) skipLbl.textContent = "Tiếp tục";
           if (previewBox) previewBox.style.display = "flex";
           if (sizeBadge)
             sizeBadge.textContent = `${(compressed.sizeBytes / 1024).toFixed(0)} KB (Đạt chuẩn <200KB)`;
@@ -164,6 +168,9 @@
         if (amtInput && document.activeElement !== amtInput) {
           amtInput.value = val > 0 ? formatNumberOnly(val) : "";
         }
+        if (typeof window.syncWizardQuickPresetPreview === "function") {
+          window.syncWizardQuickPresetPreview();
+        }
       }
 
       function renderWizardCategoryGrid() {
@@ -209,6 +216,9 @@
           item.onclick = () => {
             State.wizardCategoryId = cat.id;
             renderWizardCategoryGrid();
+            if (typeof window.syncWizardQuickPresetPreview === "function") {
+              window.syncWizardQuickPresetPreview();
+            }
             const numpad = document.querySelector(".step3-numpad");
             if (numpad && !numpad.classList.contains("collapsed") && typeof setWizardNumpadCollapsed === "function") {
               setWizardNumpadCollapsed(true);
@@ -315,6 +325,21 @@
             locText.textContent = locVal;
           } else {
             locRow.style.display = "none";
+          }
+        }
+
+        const qpRow = document.getElementById("reviewQuickPresetRow");
+        const qpText = document.getElementById("reviewQuickPresetText");
+        const saveQp = Boolean(document.getElementById("wizardSaveQuickPresetToggle")?.checked);
+        if (qpRow && qpText) {
+          if (saveQp) {
+            const qpLabel = typeof buildQuickPresetLabel === "function"
+              ? buildQuickPresetLabel({ note: noteVal, categoryId: State.wizardCategoryId, amount: amt })
+              : (noteVal || cat.name || "Ghi nhanh");
+            qpRow.style.display = "flex";
+            qpText.textContent = qpLabel;
+          } else {
+            qpRow.style.display = "none";
           }
         }
 
@@ -552,6 +577,10 @@
             } else {
               showToast("Đã lưu giao dịch!");
             }
+          }
+
+          if (document.getElementById("wizardSaveQuickPresetToggle")?.checked && typeof saveCustomQuickPresetFromTx === "function") {
+            await saveCustomQuickPresetFromTx(txRecord);
           }
 
           setTimeout(

@@ -153,14 +153,14 @@
           card.innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="tx-badge" style="background: rgba(147, 51, 234, 0.12); color: #9333EA; font-weight: 800; font-size: 0.72rem;">
+              <span class="tx-badge adaptive-badge-tint" style="--item-color: #9333EA; font-weight: 800; font-size: 0.72rem;">
                 ${moodLabels[entry.mood] || "🌟 Tự tin"}
               </span>
               <span style="font-size: 0.72rem; color: var(--text-secondary); font-weight: 600;">
                 ${formatDateWithWeekday(entry.date)}
               </span>
             </div>
-            <div style="color: #F59E0B; font-size: 0.85rem; font-weight: 800; letter-spacing: 1px;">
+            <div style="color: var(--warning); font-size: 0.85rem; font-weight: 800; letter-spacing: 1px;">
               ${starsStr}
             </div>
           </div>

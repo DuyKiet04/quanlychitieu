@@ -798,6 +798,18 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
           <i data-lucide="map-pin" style="width: 16px; height: 16px; color: var(--expense)"></i>
           <span>Bản đồ</span>
         </button>
+        <button type="button" class="spotlight-hub-tile" data-jump="loans">
+          <i data-lucide="hand-coins" style="width: 16px; height: 16px; color: #d97706"></i>
+          <span>Cho vay</span>
+        </button>
+        <button type="button" class="spotlight-hub-tile" data-jump="driver">
+          <i data-lucide="bike" style="width: 16px; height: 16px; color: #16a34a"></i>
+          <span>Chạy xe</span>
+        </button>
+        <button type="button" class="spotlight-hub-tile" data-jump="installments">
+          <i data-lucide="credit-card" style="width: 16px; height: 16px; color: #7c3aed"></i>
+          <span>Trả góp</span>
+        </button>
       </div>
       <div class="form-label" style="margin-bottom: 7px; margin-top: 4px" id="spotlightResultsHeading">Giao dịch gần đây
       </div>
@@ -836,14 +848,22 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
               margin-bottom: 12px;
             ">
         <span style="font-size: 0.72rem; color: var(--text-secondary)">
-          Cảnh báo hạn mức, định kỳ &amp; thói quen 100% offline
+          Nhắc Trả góp, Cho vay, Định kỳ &amp; Ngân sách
         </span>
-        <button type="button" class="btn-cta-secondary btn-cta-sm" onclick="exportRecurringIcsCalendar()"
-          style="height: 28px; padding: 0 10px; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;">
-          <i data-lucide="calendar-plus" style="width: 13px; height: 13px; color: var(--primary)"></i>
-          Xuất .ics
-        </button>
+        <div style="display: flex; gap: 6px; flex-shrink: 0;">
+          <button type="button" class="btn-cta-secondary btn-cta-sm" onclick="sendTestSystemNotification()"
+            style="height: 28px; padding: 0 9px; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 4px;">
+            <i data-lucide="bell-ring" style="width: 12px; height: 12px; color: var(--primary)"></i>
+            Thử báo
+          </button>
+          <button type="button" class="btn-cta-secondary btn-cta-sm" onclick="exportRecurringIcsCalendar()"
+            style="height: 28px; padding: 0 9px; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 4px;">
+            <i data-lucide="calendar-plus" style="width: 12px; height: 12px; color: var(--primary)"></i>
+            Xuất .ics
+          </button>
+        </div>
       </div>
+      <div id="notifBillsTimelineWrap" class="notif-bills-timeline-wrap" style="display: none"></div>
       <div id="notificationCenterList"></div>
     </div>
   </div>
@@ -1133,5 +1153,119 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- MODAL: THÙNG RÁC KHÔI PHỤC 30 NGÀY -->
+<div class="modal-overlay" id="trashBinModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height: 85vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" style="display:flex;align-items:center;gap:6px;">
+        <i data-lucide="trash-2" style="width:16px;height:16px;color:var(--expense)"></i>
+        <span>Thùng rác (Lưu 30 ngày)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="btn-cta-secondary btn-cta-sm" onclick="clearAllTrashItems()" style="height:28px;padding:0 10px;font-size:0.7rem;">Dọn sạch</button>
+        <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('trashBinModal')">
+          <i data-lucide="x" style="width:17px;height:17px"></i>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body" id="trashBinListContainer" style="padding-bottom:24px;display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+
+<!-- MODAL: CHIA LƯƠNG 50/30/20 HOẶC 6 HŨ JARS -->
+<div class="modal-overlay" id="salaryAllocatorModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height: 85vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Phân bổ Lương &amp; Ngân sách tự động</div>
+      <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('salaryAllocatorModal')">
+        <i data-lucide="x" style="width:17px;height:17px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding-bottom:24px;">
+      <div class="form-group">
+        <label class="form-label">Tổng thu nhập / Ngân sách tháng (VNĐ)</label>
+        <input type="text" inputmode="numeric" class="form-input amount-hero-input" id="salaryAllocAmountInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value)); updateSalaryAllocPreview()" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mô hình chia quỹ</label>
+        <select class="form-input" id="salaryAllocModeSelect" onchange="updateSalaryAllocPreview()">
+          <option value="50_30_20">Quy tắc 50 / 30 / 20 (Phổ biến)</option>
+          <option value="6_jars">6 Hũ Tài Chính (JARS)</option>
+        </select>
+      </div>
+      <div class="surface-inset-box" id="salaryAllocPreviewBox" style="margin-bottom:14px;"></div>
+      <button type="button" class="btn-cta-primary" style="width:100%;height:44px;border-radius:14px;" onclick="applySalaryAllocationToBudget()">Áp dụng hạn mức tháng này</button>
+    </div>
+  </div>
+</div>
+
+<!-- THANH SỬA BỐ CỤC TOÀN CỤC KIỂU IOS 18 (SỬA · XONG + POPOVER + VÒNG TRÒN 3S) -->
+<div id="overviewIosEditBanner" class="ios-edit-banner" style="display: none">
+  <button type="button" class="ios-corner-glass-pill" id="iosBannerEditMenuBtn" onclick="toggleIosEditPopover()">
+    <span>Sửa</span>
+  </button>
+  <button type="button" class="ios-corner-glass-pill primary" id="iosBannerDoneBtn" onclick="setIosScreenEditMode(false)">
+    <span>Xong</span>
+  </button>
+</div>
+
+<div id="iosEditPopoverMenu" class="ios-edit-popover" style="display: none">
+  <button type="button" class="ios-popover-item" onclick="closeIosEditPopover(); openScreenCustomizeModal();">
+    <i data-lucide="plus-circle" style="width:16px;height:16px"></i>
+    <span>Thêm tiện ích · Ẩn/Hiện</span>
+  </button>
+  <button type="button" class="ios-popover-item" onclick="closeIosEditPopover(); autoArrangeActiveScreenLayout('smart');">
+    <i data-lucide="wand-sparkles" style="width:16px;height:16px"></i>
+    <span>Tự xếp gọn bố cục</span>
+  </button>
+  <button type="button" class="ios-popover-item" onclick="closeIosEditPopover(); autoArrangeActiveScreenLayout('iphone-mix');">
+    <i data-lucide="layout-grid" style="width:16px;height:16px"></i>
+    <span>Sửa · Vuông &amp; Chữ nhật</span>
+  </button>
+  <button type="button" class="ios-popover-item danger" onclick="closeIosEditPopover(); resetActiveScreenCustomization();">
+    <i data-lucide="rotate-ccw" style="width:16px;height:16px"></i>
+    <span>Khôi phục trang mặc định</span>
+  </button>
+</div>
+
+<div id="overviewHoldRing" class="overview-hold-ring" aria-hidden="true">
+  <div class="overview-hold-ring-pill">
+    <svg viewBox="0 0 36 36" class="overview-hold-svg">
+      <circle class="hold-track" cx="18" cy="18" r="15"></circle>
+      <circle class="hold-fill" id="overviewHoldRingCircle" cx="18" cy="18" r="15"></circle>
+    </svg>
+    <span id="overviewHoldRingText">Giữ im ~3s để Tùy chỉnh...</span>
+  </div>
+</div>
+
+<div id="pixelPalSpeechBubble" class="pixel-pal-speech-bubble" role="dialog" aria-label="Lời nhắn từ linh thú"></div>
+
+<!-- MODAL: TÙY CHỈNH BỐ CỤC KIỂU IPHONE (ÁP DỤNG MỌI TRANG) -->
+<div class="modal-overlay" id="overviewCustomizeModal">
+  <div class="bottom-sheet" data-sheet-detent="tall" style="max-height: 86vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header ios-sheet-header">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <div class="ios-sheet-hdr-icon">
+          <i data-lucide="sliders-horizontal" style="width:15px;height:15px"></i>
+        </div>
+        <div style="min-width:0;">
+          <h2 class="sheet-title" id="overviewCustomizeModalTitle" style="font-size:0.92rem;margin:0;">Tùy chỉnh Trang chủ</h2>
+          <p id="overviewCustomizeModalSub" style="font-size:0.65rem;color:var(--text-muted);margin:1px 0 0;">Giữ im ~3s ở bất kỳ trang nào · Kéo ⋮⋮ đổi vị trí</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button type="button" class="ios-hdr-reset-btn" id="customizeModalResetBtn" onclick="resetActiveScreenCustomization()">Mặc định</button>
+        <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('overviewCustomizeModal')">
+          <i data-lucide="x" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body" id="overviewCustomizeModalBody" style="padding:10px 14px 22px;"></div>
   </div>
 </div>`;

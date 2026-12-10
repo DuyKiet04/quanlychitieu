@@ -162,6 +162,18 @@
                 openCreateSavingsGoalModal();
                 return;
               }
+              if (State.activeTab === "loans" && typeof openLoanFormModal === "function") {
+                openLoanFormModal();
+                return;
+              }
+              if (State.activeTab === "driver" && typeof openDriverTripModal === "function") {
+                openDriverTripModal();
+                return;
+              }
+              if (State.activeTab === "installments" && typeof openInstallmentFormModal === "function") {
+                openInstallmentFormModal();
+                return;
+              }
               const isFromWork = State.activeTab === "work";
               openTransactionWizard(null, true, { step: 1, isWork: isFromWork });
             });
@@ -499,6 +511,9 @@
             renderOverviewCategoryChart();
           } else if (State.activeTab === "analytics" && typeof renderAnalyticsScreen === "function") {
             renderAnalyticsScreen();
+          }
+          if (window.FinMasterMotion?.refreshGliders) {
+            window.FinMasterMotion.refreshGliders();
           }
           if (typeof refreshIcons === "function") refreshIcons(document.body);
           else lucide.createIcons();

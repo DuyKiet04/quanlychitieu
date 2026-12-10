@@ -255,6 +255,152 @@ function computeSmartNotifications() {
     }
   }
 
+  // 5. Sổ Cho Vay quá hạn / đến hạn hôm nay
+  (State.loans || []).forEach((l) => {
+    if (!l || l.settled || typeof computeLoanMath !== "function") return;
+    const m = computeLoanMath(l, todayStr);
+    if (!m.isSettled && (m.isOverdue || m.daysUntilDue === 0)) {
+      const id = `loan_due_${l.id}_${todayStr}`;
+      if (!dismissed[id]) {
+        items.push({
+          id,
+          category: "loan",
+          severity: m.isOverdue ? "critical" : "warning",
+          icon: "hand-coins",
+          title: m.isOverdue
+            ? `Quá hạn ${m.overdueDays}ng: ${l.personName}`
+            : `Đến hạn hôm nay: ${l.personName}`,
+          message: `${l.direction === "borrow" ? "Cần trả" : "Cần thu"} ${formatVND(m.remaining)}.`,
+          actionLabel: "Mở Sổ Nợ",
+          actionType: "screen",
+          actionPayload: "loans",
+        });
+      }
+    }
+  });
+
+  // 5b. Kỳ đóng Mua Trả Góp quá hạn / sắp đến hạn (0–3 ngày)
+  (State.installments || []).forEach((inst) => {
+    if (!inst || inst.settled || typeof computeInstallmentMath !== "function") return;
+    const m = computeInstallmentMath(inst, todayStr);
+    if (!m.isSettled && (m.isOverdue || (m.daysUntilDue !== null && m.daysUntilDue <= 3))) {
+      const id = `inst_due_${inst.id}_${todayStr}`;
+      if (!dismissed[id]) {
+        const whenTxt = m.isOverdue
+          ? `Quá hạn ${m.overdueDays} ngày`
+          : m.daysUntilDue === 0
+            ? "Đóng hôm nay"
+            : `Còn ${m.daysUntilDue} ngày`;
+        items.push({
+          id,
+          category: "installment",
+          severity: m.isOverdue ? "critical" : "warning",
+          icon: "credit-card",
+          title: `Trả góp ${inst.itemName}: ${whenTxt}`,
+          message: `Kỳ ${m.paidMonths + 1}/${m.totalMonths} · Cần đóng ${formatVND(m.monthlyPayment)}.`,
+          actionLabel: "Đóng kỳ ngay",
+          actionType: "screen",
+          actionPayload: "installments",
+        });
+      }
+    }
+  });
+
+  // 6. Nhắc Bảo Dưỡng Xe & Ví Hãng Thấp (Tài xế)
+  if (typeof getDriverCurrentOdoKm === "function" && typeof computeMaintenanceStatus === "function") {
+    const odo = getDriverCurrentOdoKm();
+    (State.driverMaintenance || []).forEach((dm) => {
+      const st = computeMaintenanceStatus(dm, odo);
+      if (st.isDue || st.isWarn) {
+        const id = `driver_maint_${dm.id}_${Math.floor(odo / 500)}`;
+        if (!dismissed[id]) {
+          items.push({
+            id,
+            category: "driver",
+            severity: st.isDue ? "warning" : "info",
+            icon: "wrench",
+            title: st.isDue ? `Đến hạn ${dm.title}!` : `Sắp đến hạn ${dm.title}`,
+            message: `Xe đã chạy ${formatNumberOnly(st.driven)} / ${formatNumberOnly(dm.intervalKm)} km.`,
+            actionLabel: "Trang Chạy xe",
+            actionType: "screen",
+            actionPayload: "driver",
+          });
+        }
+      }
+    });
+  }
+
+  // 7. Chi tiêu hôm nay vượt mức an toàn & Tài xế gần mốc thưởng
+  if (typeof calculateSpendableAndRunway === "function" && allowBudgetAlerts) {
+    const rw = calculateSpendableAndRunway();
+    const todaySpent = (State.transactions || [])
+      .filter((t) => t && t.type === "expense" && t.date === todayStr)
+      .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+    if (rw.safeDailySpend > 0 && todaySpent > rw.safeDailySpend * 2.2) {
+      const id = `overspend_daily_${todayStr}`;
+      if (!dismissed[id]) {
+        items.push({
+          id,
+          category: "budget",
+          severity: "warning",
+          icon: "flame",
+          title: "Chi hôm nay vượt ngưỡng an toàn",
+          message: `Đã chi ${formatVND(todaySpent)} (mức an toàn ~${formatShortVND(rw.safeDailySpend)}/ngày).`,
+          actionLabel: "Xem Sổ GD",
+          actionType: "screen",
+          actionPayload: "transactions",
+        });
+      }
+    }
+  }
+
+  if (State.activeDriverShift) {
+    const goal = Math.max(1, Number(State.activeDriverShift.rewardGoalCount) || 20);
+    const done = Array.isArray(State.activeDriverShift.trips) ? State.activeDriverShift.trips.length : 0;
+    const left = goal - done;
+    if (left > 0 && left <= 3) {
+      const id = `driver_goal_${State.activeDriverShift.id}_${left}`;
+      if (!dismissed[id]) {
+        items.push({
+          id,
+          category: "driver",
+          severity: "info",
+          icon: "award",
+          title: `Chỉ còn ${left} cuốc đạt mốc thưởng ${goal} cuốc!`,
+          message: `Ca hiện tại đã chạy ${done}/${goal} cuốc. Cố lên nhé bác tài!`,
+          actionLabel: "Mở Tài Xế",
+          actionType: "screen",
+          actionPayload: "driver",
+        });
+      }
+    }
+  }
+
+  // 8. Duyệt khoản định kỳ thủ công (nếu user bật chế độ thủ công)
+  if (State.settings?.recurring_manual_approve) {
+    const curDom = parseInt(todayStr.split("-")[2], 10) || 1;
+    (State.recurring || []).forEach((r) => {
+      if (!r || r.active === false) return;
+      const rDom = Number(r.dayOfMonth) || 1;
+      if (rDom <= curDom && r.lastExecutedDate !== todayStr) {
+        const id = `rec_manual_${r.id}_${todayStr.slice(0, 7)}`;
+        if (!dismissed[id]) {
+          items.push({
+            id,
+            category: "recurring",
+            severity: "info",
+            icon: "repeat",
+            title: `Chờ duyệt định kỳ: ${r.title}`,
+            message: `Số tiền ${formatVND(r.amount)} đã đến kỳ tháng này.`,
+            actionLabel: "✓ Duyệt ghi ngay",
+            actionType: "record_recurring",
+            actionPayload: { recId: r.id, dueDate: todayStr },
+          });
+        }
+      }
+    });
+  }
+
   const severityOrder = { critical: 0, warning: 1, success: 2, info: 3 };
   items.sort((a, b) => (severityOrder[a.severity] ?? 9) - (severityOrder[b.severity] ?? 9));
   return items;
@@ -290,45 +436,154 @@ function updateNotificationBadges(count) {
   } catch {}
 }
 
-function maybeDispatchSystemNotification(items) {
-  if (!State.settings?.notif_system) return;
+function _resolveNotifTargetTab(item) {
+  if (!item) return "overview";
+  if (item.actionType === "screen" && item.actionPayload) return String(item.actionPayload);
+  if (item.category === "installment") return "installments";
+  if (item.category === "loan") return "loans";
+  if (item.category === "driver") return "driver";
+  if (item.category === "budget") return "budgets";
+  if (item.category === "recurring") return "recurring";
+  return "overview";
+}
+
+function maybeDispatchSystemNotification(items, options = {}) {
+  const forcePush = Boolean(options.force);
+  if (!forcePush && !State.settings?.notif_system) return;
   if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
 
   const urgent = (items || []).filter(
-    (n) => n.severity === "critical" || n.severity === "warning",
+    (n) => n.severity === "critical" || n.severity === "warning" || (forcePush && n.severity === "info"),
   );
   if (urgent.length === 0) return;
 
   const pushed = getNotifPushedMap();
-  const unpushed = urgent.filter((n) => !pushed[n.id]);
+  const unpushed = forcePush ? urgent : urgent.filter((n) => !pushed[n.id]);
   if (unpushed.length === 0) return;
 
   const top = unpushed[0];
   pushed[top.id] = Date.now();
   saveNotifPushedMap(pushed);
 
+  const targetTab = _resolveNotifTargetTab(top);
   const body =
     unpushed.length > 1
       ? `${top.message} (+${unpushed.length - 1} nhắc nhở khác)`
       : top.message;
 
+  const notifOptions = {
+    body,
+    icon: "./favicon.svg",
+    badge: "./favicon.svg",
+    tag: top.id,
+    renotify: true,
+    requireInteraction: top.severity === "critical",
+    data: {
+      tab: targetTab,
+      url: `./index.html?tab=${encodeURIComponent(targetTab)}`,
+      notifId: top.id,
+    },
+    actions: [
+      { action: "open", title: top.actionLabel || "Mở ngay" },
+      { action: "dismiss", title: "Đã xem" },
+    ],
+  };
+
   try {
     if (navigator.serviceWorker?.controller) {
       navigator.serviceWorker.ready
-        .then((reg) =>
-          reg.showNotification(top.title, {
-            body,
-            icon: "./icons/icon-192.png",
-            badge: "./icons/icon-192.png",
-            tag: top.id,
-          }),
-        )
-        .catch(() => new Notification(top.title, { body }));
+        .then((reg) => reg.showNotification(top.title, notifOptions))
+        .catch(() => new Notification(top.title, { body, icon: "./favicon.svg", tag: top.id }));
     } else {
-      new Notification(top.title, { body });
+      new Notification(top.title, { body, icon: "./favicon.svg", tag: top.id });
     }
   } catch {}
 }
+
+let _smartNotifSchedulerTimer = null;
+let _smartNotifVisibilityBound = false;
+
+function getConfiguredNotifHour() {
+  const h = parseInt(State.settings?.notif_remind_hour, 10);
+  return Number.isFinite(h) && h >= 0 && h <= 23 ? h : 8;
+}
+
+function runScheduledNotifWindowCheck() {
+  if (!State.settings?.notif_system) return;
+  const now = new Date();
+  const curHour = now.getHours();
+  const remindHour = getConfiguredNotifHour();
+  const todayStr = typeof getTodayString === "function" ? getTodayString() : now.toISOString().slice(0, 10);
+  const slotKey = curHour >= 19 ? `${todayStr}_eve` : curHour >= remindHour ? `${todayStr}_day` : null;
+  if (!slotKey) return;
+
+  try {
+    const lastSlot = localStorage.getItem("finmaster_last_daily_notif_slot");
+    if (lastSlot === slotKey) {
+      refreshNotificationsCenter(true);
+      return;
+    }
+    localStorage.setItem("finmaster_last_daily_notif_slot", slotKey);
+  } catch {}
+  refreshNotificationsCenter(true);
+}
+
+function startSmartNotificationScheduler() {
+  if (_smartNotifSchedulerTimer) clearInterval(_smartNotifSchedulerTimer);
+  _smartNotifSchedulerTimer = setInterval(runScheduledNotifWindowCheck, 60000);
+  if (!_smartNotifVisibilityBound && typeof document !== "undefined") {
+    _smartNotifVisibilityBound = true;
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        refreshNotificationsCenter(true);
+      }
+    });
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("focus", () => refreshNotificationsCenter(true));
+    }
+  }
+  runScheduledNotifWindowCheck();
+}
+window.startSmartNotificationScheduler = startSmartNotificationScheduler;
+
+async function sendTestSystemNotification() {
+  if (typeof Notification === "undefined") {
+    showToast("Trình duyệt này chưa hỗ trợ Notification API — hãy dùng tính năng Xuất lịch .ics!", true);
+    return;
+  }
+  let perm = Notification.permission;
+  if (perm === "default") {
+    try { perm = await Notification.requestPermission(); } catch { perm = "denied"; }
+  }
+  if (perm !== "granted") {
+    showToast("Hãy cho phép quyền Thông báo cho trang web rồi bấm thử lại!", true);
+    updateNotificationSettingsUI();
+    return;
+  }
+  if (!State.settings?.notif_system) {
+    State.settings.notif_system = true;
+    await DB.put("settings", { key: "notif_system", value: true });
+    updateNotificationSettingsUI();
+  }
+
+  const items = computeSmartNotifications();
+  const urgent = items.find((n) => n.severity === "critical" || n.severity === "warning");
+  const sampleItem = urgent || {
+    id: `fm_test_${Date.now()}`,
+    category: (State.installments || []).length > 0 ? "installment" : "overview",
+    severity: "warning",
+    title: "🔔 FinMaster Pro: Nhắc lịch thông minh",
+    message: (State.installments || []).length > 0
+      ? "Thông báo hệ thống đã sẵn sàng! Chạm để mở trang Mua Trả Góp."
+      : "Thông báo hệ thống hoạt động chuẩn — sẽ tự báo khi tới kỳ Trả góp, Nợ & Định kỳ.",
+    actionLabel: (State.installments || []).length > 0 ? "Mở Trả góp" : "Mở FinMaster",
+    actionType: "screen",
+    actionPayload: (State.installments || []).length > 0 ? "installments" : "overview",
+  };
+  maybeDispatchSystemNotification([sampleItem], { force: true });
+  showToast("✓ Đã gửi thông báo thử ra hệ điều hành!");
+}
+window.sendTestSystemNotification = sendTestSystemNotification;
 
 function refreshNotificationsCenter(allowPush = true) {
   _computedNotifications = computeSmartNotifications();
@@ -350,6 +605,33 @@ function getNotifColorVar(severity) {
 
 function renderNotificationCenterList() {
   const container = document.getElementById("notificationCenterList");
+  const timelineWrap = document.getElementById("notifBillsTimelineWrap");
+  if (timelineWrap && typeof compute30DayCashflowProjection === "function") {
+    const proj = compute30DayCashflowProjection(30);
+    if (proj.timeline.length > 0) {
+      timelineWrap.style.display = "block";
+      timelineWrap.innerHTML = `
+        <div class="nbt-head">
+          <span>📅 Dự báo dòng tiền 30 ngày tới</span>
+          <strong style="color:${proj.riskNegative ? "var(--expense)" : "var(--income)"}">${proj.riskNegative ? "⚠️ Nguy cơ âm ví" : `Cuối kỳ ~${formatShortVND(proj.endBalance)}`}</strong>
+        </div>
+        <div class="nbt-rows">
+          ${proj.timeline
+            .slice(0, 4)
+            .map(
+              (ev) => `<div class="nbt-row">
+                <span>${formatDateDisplay(ev.date)} · ${escapeNotifHtml(ev.title)}</span>
+                <strong style="color:${ev.delta >= 0 ? "var(--income)" : "var(--expense)"}">${ev.delta >= 0 ? "+" : "-"}${formatShortVND(Math.abs(ev.delta))}</strong>
+              </div>`,
+            )
+            .join("")}
+        </div>
+      `;
+    } else {
+      timelineWrap.style.display = "none";
+      timelineWrap.innerHTML = "";
+    }
+  }
   if (!container) return;
 
   const items = _computedNotifications || [];
@@ -461,6 +743,15 @@ async function handleNotificationAction(notifId) {
     return;
   }
 
+  if (item.actionType === "record_recurring" && item.actionPayload?.recId) {
+    await recordRecurringFromNotification(
+      item.actionPayload.recId,
+      item.actionPayload.dueDate,
+      item.id,
+    );
+    return;
+  }
+
   closeNotificationCenterModal();
 
   if (item.actionType === "quick_add") {
@@ -534,6 +825,10 @@ function updateNotificationSettingsUI() {
   if (budgetSw) budgetSw.checked = State.settings?.notif_budget_alert !== false;
   if (recSw) recSw.checked = State.settings?.notif_recurring_remind !== false;
   if (encryptSw) encryptSw.checked = Boolean(State.settings?.encrypt_backup);
+  const manRecSw = document.getElementById("recurringManualApproveSwitch");
+  if (manRecSw) manRecSw.checked = Boolean(State.settings?.recurring_manual_approve);
+  const hourSel = document.getElementById("notifRemindHourSelect");
+  if (hourSel) hourSel.value = String(getConfiguredNotifHour());
 
   if (statusEl) {
     if (typeof Notification === "undefined") {
@@ -590,6 +885,12 @@ window.toggleSystemNotificationsSetting = toggleSystemNotificationsSetting;
 async function saveNotificationSettings() {
   const budgetAlert = document.getElementById("notifBudgetAlertSwitch")?.checked !== false;
   const recurringRemind = document.getElementById("notifRecurringRemindSwitch")?.checked !== false;
+  const remindHourRaw = document.getElementById("notifRemindHourSelect")?.value;
+  if (remindHourRaw !== undefined) {
+    const h = Math.min(23, Math.max(0, parseInt(remindHourRaw, 10) || 8));
+    State.settings.notif_remind_hour = h;
+    await DB.put("settings", { key: "notif_remind_hour", value: h });
+  }
   State.settings.notif_budget_alert = budgetAlert;
   State.settings.notif_recurring_remind = recurringRemind;
   await DB.put("settings", { key: "notif_budget_alert", value: budgetAlert });
@@ -609,26 +910,91 @@ async function toggleEncryptBackupSetting(enabled) {
 }
 window.toggleEncryptBackupSetting = toggleEncryptBackupSetting;
 
-/* ---------- Export Offline iPhone Calendar (.ics) ---------- */
+/* ---------- Export Offline Calendar (.ics: Trả góp + Cho vay/Nợ + Định kỳ) ---------- */
 function exportRecurringIcsCalendar() {
   const activeRecurring = (State.recurring || []).filter((r) => r && r.active !== false);
-  if (activeRecurring.length === 0) {
-    showToast("Chưa có khoản định kỳ nào đang hoạt động để xuất lịch");
+  const activeInstallments = (State.installments || []).filter((x) => {
+    if (!x || x.settled) return false;
+    return typeof computeInstallmentMath !== "function" || !computeInstallmentMath(x).isSettled;
+  });
+  const activeLoans = (State.loans || []).filter((l) => {
+    if (!l || l.settled || !l.dueDate) return false;
+    return typeof computeLoanMath !== "function" || !computeLoanMath(l).isSettled;
+  });
+
+  const totalEvents = activeRecurring.length + activeInstallments.length + activeLoans.length;
+  if (totalEvents === 0) {
+    showToast("Chưa có khoản Trả góp, Nợ có hạn hoặc Định kỳ nào để xuất lịch!", true);
     return;
   }
 
   const pad2 = (n) => String(n).padStart(2, "0");
   const now = new Date();
   const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+  const remindHour = pad2(getConfiguredNotifHour());
 
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//FinMaster Pro//Recurring Bills//VI",
+    "PRODID:-//FinMaster Pro//Smart Reminders//VI",
     "CALSCALE:GREGORIAN",
-    "X-WR-CALNAME:FinMaster Định kỳ",
+    "X-WR-CALNAME:FinMaster Nhắc Lịch Tài Chính",
   ];
 
+  // 1. Mua Trả Góp (tự lặp theo số kỳ còn lại + báo trước 1 ngày & 1 giờ)
+  activeInstallments.forEach((inst) => {
+    const m = typeof computeInstallmentMath === "function"
+      ? computeInstallmentMath(inst)
+      : { nextDueDate: getTodayString(), remainMonths: Math.max(1, Number(inst.totalMonths) || 1), monthlyPayment: 0, paidMonths: 0, totalMonths: 12 };
+    const ymd = String(m.nextDueDate || getTodayString()).replace(/-/g, "");
+    const safeTitle = String(inst.itemName || "Mua trả góp").replace(/[\r\n,;]/g, " ");
+    const safeProvider = String(inst.provider || "Trả góp").replace(/[\r\n,;]/g, " ");
+    const amountLabel = formatVND(m.monthlyPayment || 0);
+    const dueDay = Math.min(28, Math.max(1, parseInt(inst.dueDay, 10) || 10));
+
+    lines.push("BEGIN:VEVENT");
+    lines.push(`UID:finmaster-inst-${inst.id}@finmaster.local`);
+    lines.push(`DTSTAMP:${dtStamp}`);
+    lines.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${ymd}T${remindHour}0000`);
+    lines.push(`SUMMARY:[Trả góp] Đóng ${safeTitle} (${amountLabel})`);
+    lines.push(`DESCRIPTION:Đơn vị: ${safeProvider} · Đã đóng ${m.paidMonths}/${m.totalMonths} kỳ · Còn ${m.remainMonths} kỳ (${amountLabel}/tháng)`);
+    lines.push(`RRULE:FREQ=MONTHLY;BYMONTHDAY=${dueDay};COUNT=${Math.max(1, m.remainMonths)}`);
+    lines.push("BEGIN:VALARM");
+    lines.push("ACTION:DISPLAY");
+    lines.push(`DESCRIPTION:Ngày mai tới kỳ trả góp ${safeTitle} (${amountLabel})`);
+    lines.push("TRIGGER:-P1D");
+    lines.push("END:VALARM");
+    lines.push("BEGIN:VALARM");
+    lines.push("ACTION:DISPLAY");
+    lines.push(`DESCRIPTION:Hôm nay đóng trả góp ${safeTitle} (${amountLabel})`);
+    lines.push("TRIGGER:-PT30M");
+    lines.push("END:VALARM");
+    lines.push("END:VEVENT");
+  });
+
+  // 2. Sổ Cho Vay & Đi Vay có ngày hẹn
+  activeLoans.forEach((l) => {
+    const m = typeof computeLoanMath === "function" ? computeLoanMath(l) : { remaining: Number(l.principal) || 0 };
+    const ymd = String(l.dueDate).replace(/-/g, "");
+    const safePerson = String(l.personName || "Khách").replace(/[\r\n,;]/g, " ");
+    const amtLabel = formatVND(m.remaining || 0);
+    const kind = l.direction === "borrow" ? "Trả nợ" : "Thu nợ";
+
+    lines.push("BEGIN:VEVENT");
+    lines.push(`UID:finmaster-loan-${l.id}@finmaster.local`);
+    lines.push(`DTSTAMP:${dtStamp}`);
+    lines.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${ymd}T${remindHour}0000`);
+    lines.push(`SUMMARY:[Sổ Nợ] ${kind} ${safePerson} (${amtLabel})`);
+    lines.push(`DESCRIPTION:${String(l.note || kind).replace(/[\r\n,;]/g, " ")} · Còn lại: ${amtLabel}`);
+    lines.push("BEGIN:VALARM");
+    lines.push("ACTION:DISPLAY");
+    lines.push(`DESCRIPTION:Đến hạn ${kind} ${safePerson} (${amtLabel})`);
+    lines.push("TRIGGER:-P1D");
+    lines.push("END:VALARM");
+    lines.push("END:VEVENT");
+  });
+
+  // 3. Giao dịch Định kỳ
   activeRecurring.forEach((item) => {
     const dayOfMonth =
       Number(item.dayOfMonth) ||
@@ -647,7 +1013,7 @@ function exportRecurringIcsCalendar() {
     lines.push("BEGIN:VEVENT");
     lines.push(`UID:finmaster-rec-${item.id}@finmaster.local`);
     lines.push(`DTSTAMP:${dtStamp}`);
-    lines.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${ymd}T090000`);
+    lines.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${ymd}T${remindHour}0000`);
     lines.push(`SUMMARY:[FinMaster] ${safeTitle} (${amountLabel})`);
     lines.push(`DESCRIPTION:${kindLabel} · Số tiền: ${amountLabel}`);
     lines.push(`RRULE:FREQ=MONTHLY;BYMONTHDAY=${Math.min(Math.max(dayOfMonth, 1), 28)}`);
@@ -674,7 +1040,7 @@ function exportRecurringIcsCalendar() {
   }, 500);
 
   if (typeof triggerHaptic === "function") triggerHaptic("success");
-  showToast(`Đã xuất ${activeRecurring.length} lịch nhắc vào Tệp/Calendar (.ics)`);
+  showToast(`✓ Đã xuất ${totalEvents} lịch nhắc (Trả góp, Nợ & Định kỳ) vào .ics!`);
 }
 window.exportRecurringIcsCalendar = exportRecurringIcsCalendar;
 

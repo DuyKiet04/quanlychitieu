@@ -66,7 +66,7 @@
         <div class="screen-budget-card" id="budgetCardItem_${cat.id}">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
-              <div style="width: 38px; height: 38px; border-radius: 11px; background: ${cat.color}20; color: ${cat.color}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <div class="adaptive-icon-tint" style="--item-color: ${cat.color}; width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                 <i data-lucide="${cat.icon || "tag"}" style="width: 19px; height: 19px;"></i>
               </div>
               <div style="min-width: 0; flex: 1;">
@@ -406,8 +406,21 @@
             totalSpentMonth += amt;
           });
 
-        // Update Monthly Total Budget Card
-        const monthlyBudget = State.settings.monthly_budget || 15000000;
+        // Update Monthly Total Budget Card (with optional Rollover surplus from previous month)
+        const baseMonthlyBudget = State.settings.monthly_budget || 15000000;
+        const rolloverEnabled = Boolean(State.settings.budget_rollover);
+        const rolloverSw = document.getElementById("budgetRolloverSwitch");
+        if (rolloverSw) rolloverSw.checked = rolloverEnabled;
+        const rolloverCarry =
+          rolloverEnabled && typeof computeBudgetRolloverCarryover === "function"
+            ? computeBudgetRolloverCarryover()
+            : 0;
+        const rolloverPill = document.getElementById("budgetRolloverPill");
+        if (rolloverPill) {
+          rolloverPill.style.display = rolloverCarry > 0 ? "inline-flex" : "none";
+          rolloverPill.textContent = `+${typeof formatShortVND === "function" ? formatShortVND(rolloverCarry) : formatVND(rolloverCarry)}`;
+        }
+        const monthlyBudget = baseMonthlyBudget + rolloverCarry;
         const totalRemaining = monthlyBudget - totalSpentMonth;
         const totalPct =
           monthlyBudget > 0

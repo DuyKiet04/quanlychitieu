@@ -116,8 +116,8 @@ body.is-map-screen .app-viewport::after {
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--primary-solid, var(--primary));
+  color: var(--primary-ink, #ffffff);
   display: none;
   align-items: center;
   justify-content: center;
@@ -481,7 +481,7 @@ html[data-ui-style="liquid-glass"][data-theme="dark"] .upcoming-bill-chip {
    Giao diện phân lớp, chiều sâu, thẻ nổi, không gian trực quan
    ========================================================================== */
 html[data-ui-style="spatial"] body {
-  background: radial-gradient(circle at 50% 0%, #64748b 0%, #334155 55%, #1e293b 100%) !important;
+  background: linear-gradient(180deg, #e7eef7 0%, #dbe4f1 55%, #d4dfec 100%) !important;
 }
 html[data-ui-style="spatial"][data-theme="dark"] body {
   background: radial-gradient(circle at 50% 0%, #1e293b 0%, #090d16 65%, #04060b 100%) !important;
@@ -489,13 +489,13 @@ html[data-ui-style="spatial"][data-theme="dark"] body {
 
 html[data-ui-style="spatial"] .app-viewport {
   background:
-    radial-gradient(ellipse at 50% -12%, rgba(var(--primary-rgb), 0.35), transparent 58%),
-    linear-gradient(180deg, #bcc8dc 0%, #90a1bc 52%, #687994 100%) !important;
+    radial-gradient(ellipse at 50% -12%, rgba(var(--primary-rgb), 0.16), transparent 58%),
+    linear-gradient(180deg, #eaf0f8 0%, #dfe7f2 52%, #d5dfed 100%) !important;
 }
 html[data-ui-style="spatial"][data-theme="dark"] .app-viewport {
   background:
-    radial-gradient(ellipse at 50% -12%, rgba(var(--primary-rgb), 0.32), transparent 58%),
-    linear-gradient(180deg, #162032 0%, #0c121e 60%, #070a12 100%) !important;
+    radial-gradient(ellipse at 50% -12%, rgba(var(--primary-rgb), 0.18), transparent 58%),
+    linear-gradient(180deg, #101827 0%, #090e18 60%, #050810 100%) !important;
 }
 
 html[data-ui-style="spatial"] .app-header {
@@ -688,7 +688,8 @@ html[data-ui-style="material3"] .profile-hero-card,
 html[data-ui-style="material3"] .dark-chart-hero,
 html[data-ui-style="material3"] .wallet-hero-card,
 html[data-ui-style="material3"] .theme-hero-sync {
-  background: var(--primary) !important;
+  background: var(--fm-rich-hero-bg, var(--hero-gradient)) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
   border-radius: 28px !important;
   box-shadow: 0 4px 12px 2px rgba(var(--primary-rgb), 0.22) !important;
 }
@@ -958,27 +959,28 @@ html[data-ui-style="neu"][data-theme="dark"] .modal-box {
   box-shadow: 7px 7px 14px #161a22, -7px -7px 14px #303644 !important;
 }
 
-/* Signature Soft Neumorphic Profile & Settings Look */
+/* Signature Soft Neumorphic Profile & Settings Look — Keep High Contrast Over Gradient Hero */
 html[data-ui-style="neu"] .profile-hero-card {
-  background: #e2e7ef !important;
-  color: var(--text-primary) !important;
-  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  background: var(--fm-rich-hero-bg, var(--hero-gradient)) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
   box-shadow: 8px 8px 16px #c1c8d4, -8px -8px 16px #ffffff !important;
 }
 html[data-ui-style="neu"] .profile-hero-card h2,
 html[data-ui-style="neu"] .profile-hero-card p,
 html[data-ui-style="neu"] .profile-hero-card .btn-icon-subtle {
-  color: var(--text-primary) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
 }
 html[data-ui-style="neu"][data-theme="dark"] .profile-hero-card {
-  background: #232833 !important;
-  color: #eef4f2 !important;
-  border-color: rgba(255, 255, 255, 0.05) !important;
+  background: var(--fm-rich-hero-bg, var(--hero-gradient)) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
   box-shadow: 8px 8px 16px #161a22, -8px -8px 16px #303644 !important;
 }
 html[data-ui-style="neu"][data-theme="dark"] .profile-hero-card h2,
-html[data-ui-style="neu"][data-theme="dark"] .profile-hero-card p {
-  color: #eef4f2 !important;
+html[data-ui-style="neu"][data-theme="dark"] .profile-hero-card p,
+html[data-ui-style="neu"][data-theme="dark"] .profile-hero-card .btn-icon-subtle {
+  color: var(--fm-rich-hero-color, #ffffff) !important;
 }
 
 /* Concave (Nút lõm / Inset) on active items, inputs, tracks, switches */
@@ -1163,7 +1165,7 @@ html[data-ui-style="bento"] .wallet-card-item {
    8. GLASSMORPHISM (Kính mờ, nền xuyên thấu, blur — Vibrant Aurora Mesh)
    ========================================================================== */
 html[data-ui-style="glassmorphism"] body {
-  background: linear-gradient(135deg, #6ee7b7 0%, #60a5fa 50%, #f472b6 100%) !important;
+  background: linear-gradient(135deg, #d8f5ea 0%, #dbeafe 50%, #fce7f3 100%) !important;
 }
 html[data-ui-style="glassmorphism"][data-theme="dark"] body {
   background: linear-gradient(135deg, #062c22 0%, #0d1c3d 50%, #2d0e2f 100%) !important;
@@ -1171,18 +1173,18 @@ html[data-ui-style="glassmorphism"][data-theme="dark"] body {
 
 html[data-ui-style="glassmorphism"] .app-viewport {
   background:
-    radial-gradient(circle at 12% 14%, #34d399 0%, transparent 48%),
-    radial-gradient(circle at 88% 24%, #60a5fa 0%, transparent 50%),
-    radial-gradient(circle at 20% 72%, #f472b6 0%, transparent 50%),
-    radial-gradient(circle at 86% 88%, #fbbf24 0%, transparent 46%),
-    #dbeafe !important;
+    radial-gradient(circle at 12% 14%, rgba(52, 211, 153, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 88% 24%, rgba(96, 165, 250, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 20% 72%, rgba(244, 114, 182, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 86% 88%, rgba(251, 191, 36, 0.2) 0%, transparent 46%),
+    #edf4fc !important;
 }
 html[data-ui-style="glassmorphism"][data-theme="dark"] .app-viewport {
   background:
-    radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.52) 0%, transparent 48%),
-    radial-gradient(circle at 88% 24%, rgba(59, 130, 246, 0.5) 0%, transparent 50%),
-    radial-gradient(circle at 20% 72%, rgba(236, 72, 153, 0.45) 0%, transparent 50%),
-    radial-gradient(circle at 86% 88%, rgba(168, 85, 247, 0.45) 0%, transparent 46%),
+    radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 88% 24%, rgba(59, 130, 246, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 20% 72%, rgba(236, 72, 153, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 86% 88%, rgba(168, 85, 247, 0.22) 0%, transparent 46%),
     #081020 !important;
 }
 
@@ -1471,9 +1473,9 @@ html[data-ui-style="flat"] .wallet-hero-card,
 html[data-ui-style="flat"] .theme-hero-sync,
 html[data-ui-style="flat"] .journal-hero-sync,
 html[data-ui-style="flat"] .savings-hero-sync {
-  background: var(--primary) !important;
-  background-image: none !important;
-  border: 2px solid var(--primary) !important;
+  background: var(--fm-rich-hero-bg, var(--hero-gradient)) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+  border: 2px solid var(--primary-solid, var(--primary)) !important;
   border-radius: 8px !important;
   box-shadow: none !important;
 }
@@ -1504,7 +1506,8 @@ html[data-ui-style="flat"] .theme-color-dot {
 
 html[data-ui-style="flat"] .btn-cta-primary,
 html[data-ui-style="flat"] .smart-quick-submit-btn {
-  background: var(--primary) !important;
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
   background-image: none !important;
 }
 
@@ -1543,8 +1546,8 @@ html[data-ui-style="flat"] .ui-style-card.active { border-radius: 6px !important
 
 html[data-ui-style="neu"] .sidebar-body-sheet { background: #e2e7ef !important; }
 html[data-ui-style="neu"][data-theme="dark"] .sidebar-body-sheet { background: #232833 !important; }
-html[data-ui-style="minimalist"] .sidebar-body-sheet { background: #ffffff !important; }
-html[data-ui-style="minimalist"][data-theme="dark"] .sidebar-body-sheet { background: #09090b !important; }
+html[data-ui-style="minimalist"] .sidebar-body-sheet { background: transparent !important; }
+html[data-ui-style="minimalist"][data-theme="dark"] .sidebar-body-sheet { background: transparent !important; }
 html[data-ui-style="flat"] .sidebar-body-sheet { background: #e6ecf2 !important; }
 html[data-ui-style="flat"][data-theme="dark"] .sidebar-body-sheet { background: #101720 !important; }
 html[data-ui-style="clay"] .sidebar-body-sheet { background: linear-gradient(155deg, #ede9fe 0%, #fce7f3 100%) !important; }

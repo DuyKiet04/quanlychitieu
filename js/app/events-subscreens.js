@@ -26,7 +26,13 @@ function initWizardAndSubscreenListeners() {
           ?.addEventListener("click", closeTransactionWizard);
         document
           .getElementById("cameraShutterBtn")
-          ?.addEventListener("click", takeLiveCameraSnapshot);
+          ?.addEventListener("click", () => {
+            if (State.wizardReceiptDataUrl) {
+              resetReceiptPreview();
+            } else {
+              takeLiveCameraSnapshot();
+            }
+          });
         document
           .getElementById("cameraFlipBtn")
           ?.addEventListener("click", flipCameraFacingMode);
@@ -83,18 +89,6 @@ function initWizardAndSubscreenListeners() {
             stopLiveCamera();
             goToWizardStep(2);
           });
-        if (typeof attachSlideToConfirm === "function") {
-          attachSlideToConfirm("step1PreviewSwipe", {
-            text: "Trượt sang phải · Chọn loại",
-            confirmText: "Thả để chọn loại...",
-            doneText: "Đang chuyển bước 2...",
-            thumbIcon: "arrow-right",
-            onConfirm: () => {
-              stopLiveCamera();
-              goToWizardStep(2);
-            },
-          });
-        }
 
         // Bước 2: Chọn Loại giao dịch (Tự động chuyển thẳng sang Bước 3 khi chạm, hoặc kéo 2 chiều)
         let step2AutoAdvanceTimer = null;
@@ -169,23 +163,30 @@ function initWizardAndSubscreenListeners() {
         document
           .getElementById("step3EditReceiptBtn")
           ?.addEventListener("click", () => goToWizardStep(1));
-        document
-          .getElementById("wizardStep3CamBtn")
-          ?.addEventListener("click", () => goToWizardStep(1));
-        document
-          .getElementById("wizardTypeExpensePill")
-          ?.addEventListener("click", () => {
-            triggerHaptic("light");
-            State.wizardType = "expense";
-            updateWizardTypeCards();
-          });
-        document
-          .getElementById("wizardTypeIncomePill")
-          ?.addEventListener("click", () => {
-            triggerHaptic("light");
-            State.wizardType = "income";
-            updateWizardTypeCards();
-          });
+        const syncQuickPresetPreview = () => {
+          const chk = document.getElementById("wizardSaveQuickPresetToggle");
+          const row = document.getElementById("wizardQuickPresetPreviewRow");
+          const txt = document.getElementById("wizardQuickPresetPreviewText");
+          if (!chk || !row || !txt) return;
+          row.style.display = chk.checked ? "block" : "none";
+          if (chk.checked && typeof buildQuickPresetLabel === "function") {
+            const amt = parseInt(State.wizardAmountRaw, 10) || 0;
+            const note = document.getElementById("wizardNoteInput")?.value?.trim() || "";
+            txt.textContent = buildQuickPresetLabel({
+              note,
+              categoryId: State.wizardCategoryId,
+              amount: amt,
+              type: State.wizardType,
+            });
+          }
+        };
+        document.getElementById("wizardSaveQuickPresetToggle")?.addEventListener("change", () => {
+          if (typeof triggerHaptic === "function") triggerHaptic("selection");
+          syncQuickPresetPreview();
+        });
+        document.getElementById("wizardNoteInput")?.addEventListener("input", syncQuickPresetPreview);
+        document.getElementById("wizardAmountInput")?.addEventListener("input", syncQuickPresetPreview);
+        window.syncWizardQuickPresetPreview = syncQuickPresetPreview;
         document
           .getElementById("wizardIsDebtToggle")
           ?.addEventListener("change", (e) => {

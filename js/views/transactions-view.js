@@ -13,9 +13,6 @@ window.FinMasterViews["transactions"] = () => `        <!-- ====================
               <span>Trang chủ</span>
             </button>
             <div class="subpage-title">Sổ giao dịch</div>
-            <button type="button" class="subpage-action-btn" onclick="openTransactionWizard?.()" title="Thêm giao dịch">
-              <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-            </button>
           </div>
           <!-- Search & Control Toolbar -->
           <div style="display: flex; gap: 8px; margin-bottom: 6px">

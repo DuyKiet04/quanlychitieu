@@ -196,12 +196,12 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
             <div class="work-metrics-trio">
               <div class="work-metric-item">
                 <span class="lbl">Lương nhận</span>
-                <span class="val" id="workSalaryReceived" style="color: #6ee7b7">+0 ₫</span>
+                <span class="val" id="workSalaryReceived" style="color: #ecfdf5">+0 ₫</span>
               </div>
               <div class="work-metric-div"></div>
               <div class="work-metric-item">
                 <span class="lbl">Tiêu đi làm</span>
-                <span class="val" id="workTotalExpense" style="color: #fca5a5">-0 ₫</span>
+                <span class="val" id="workTotalExpense" style="color: #ffe4e6">-0 ₫</span>
               </div>
               <div class="work-metric-div"></div>
               <div class="work-metric-item">

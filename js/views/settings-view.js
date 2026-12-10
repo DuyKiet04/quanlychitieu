@@ -38,8 +38,9 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                     style="
                       font-size: 0.65rem;
                       font-weight: 800;
-                      background: rgba(52, 211, 153, 0.2);
-                      color: #6ee7b7;
+                      background: rgba(6, 40, 30, 0.62);
+                      color: #ecfdf5;
+                      border: 1px solid rgba(255, 255, 255, 0.28);
                       padding: 2px 8px;
                       border-radius: 99px;
                       letter-spacing: 0.04em;
@@ -1073,6 +1074,32 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
               </label>
             </div>
 
+            <!-- Guest / Decoy PIN Mode -->
+            <div
+              class="settings-row"
+              id="setupDecoyPinRow"
+              onclick="promptConfigureDecoyPin()"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  PIN Khách (Ẩn Sổ Cho Vay &amp; Nợ)
+                </div>
+                <div id="decoyPinStatusText" style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Chưa cài — nhập PIN phụ này khi mở khóa để giữ riêng tư
+                </div>
+              </div>
+              <i data-lucide="shield-alert" style="width:16px;height:16px;color:var(--primary)"></i>
+            </div>
+
             <!-- Âm thanh hệ thống (Web Audio API) -->
             <div
               style="
@@ -1402,6 +1429,127 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
 
           <h3 class="section-title" style="margin-bottom: 8px">
             <i
+              data-lucide="cat"
+              style="width: 14px; height: 14px; color: var(--primary)"
+            ></i>
+            Linh Thú Đồng Hành (Pixel Pal)
+          </h3>
+          <div class="editorial-card settings-pet-card" id="settingsPetCard" style="padding: 0; margin-bottom: 12px">
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>Bật Linh Thú đồng hành</span>
+                  <span id="settingsPetSummaryBadge" class="ppsb-mood-pill">Mèo Mochi · Lv.1</span>
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Phản ánh sức khỏe ví tiền theo thời gian thực &amp; bám mép giao diện
+                </div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="pixelPalEnabledSwitch"
+                  checked
+                  onchange="togglePixelPalSetting('enabled', this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="settings-pet-stage-banner" id="settingsPetStageBanner" style="margin-top: 10px;"></div>
+            <div class="settings-pet-grid" id="settingsPetPickerGrid"></div>
+
+            <div id="pixelPalSubOptionsRows">
+              <div
+                style="
+                  padding: 11px 14px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 10px;
+                  border-top: 1px solid var(--border-subtle);
+                "
+              >
+                <div>
+                  <div style="font-size: 0.82rem; font-weight: 700">Ngồi trên Đầu trang &amp; Dynamic Pill</div>
+                  <div style="font-size: 0.64rem; color: var(--text-secondary)">Nhảy vào Dynamic Pill khi bạn cuộn trang xuống</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pixelPalHeaderSwitch" checked onchange="togglePixelPalSetting('showHeader', this.checked)" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div
+                style="
+                  padding: 11px 14px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 10px;
+                  border-top: 1px solid var(--border-subtle);
+                "
+              >
+                <div>
+                  <div style="font-size: 0.82rem; font-weight: 700">Ngồi vắt vẻo mép Thẻ Số dư</div>
+                  <div style="font-size: 0.64rem; color: var(--text-secondary)">Đi lại &amp; biểu cảm ngay trên thẻ Số dư Trang chủ</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pixelPalCardPerchSwitch" checked onchange="togglePixelPalSetting('showCardPerch', this.checked)" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div
+                style="
+                  padding: 11px 14px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 10px;
+                  border-top: 1px solid var(--border-subtle);
+                "
+              >
+                <div>
+                  <div style="font-size: 0.82rem; font-weight: 700">Widget Linh Thú trên Trang chủ</div>
+                  <div style="font-size: 0.64rem; color: var(--text-secondary)">Kéo thả vị trí &amp; chỉnh cỡ Vuông / Chữ nhật / Lớn</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pixelPalWidgetSwitch" checked onchange="togglePixelPalSetting('showWidget', this.checked)" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div
+                style="
+                  padding: 11px 14px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 10px;
+                  border-top: 1px solid var(--border-subtle);
+                "
+              >
+                <div>
+                  <div style="font-size: 0.82rem; font-weight: 700">Hoạt ảnh đi lại &amp; ngủ khuya (23h–5h)</div>
+                  <div style="font-size: 0.64rem; color: var(--text-secondary)">Chớp mắt, nhún nhảy và ngủ khò Zzz vào ban đêm</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pixelPalAnimateSwitch" checked onchange="togglePixelPalSetting('animate', this.checked)" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-title" style="margin-bottom: 8px">
+            <i
               data-lucide="bell-ring"
               style="width: 14px; height: 14px; color: var(--primary)"
             ></i>
@@ -1498,6 +1646,65 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
             </div>
 
             <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Khung giờ nhắc mỗi ngày
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Nhắc kỳ Trả góp, Nợ &amp; Định kỳ theo giờ chọn
+                </div>
+              </div>
+              <select
+                class="form-input"
+                id="notifRemindHourSelect"
+                onchange="saveNotificationSettings()"
+                style="width: auto; height: 34px; font-size: 0.76rem; padding: 0 10px; border-radius: 10px"
+              >
+                <option value="8">08:00 Sáng</option>
+                <option value="9">09:00 Sáng</option>
+                <option value="12">12:00 Trưa</option>
+                <option value="19">19:00 Tối</option>
+                <option value="20">20:00 Tối</option>
+              </select>
+            </div>
+
+            <div
+              class="settings-row"
+              id="testSystemNotifBtn"
+              onclick="sendTestSystemNotification()"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700; color: var(--primary)">
+                  Gửi thông báo thử ngay
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Kiểm tra thông báo nổi &amp; quyền đẩy trên thiết bị
+                </div>
+              </div>
+              <i
+                data-lucide="send"
+                style="width: 16px; height: 16px; color: var(--primary)"
+              ></i>
+            </div>
+
+            <div
               class="settings-row"
               id="exportRecurringIcsBtn"
               onclick="exportRecurringIcsCalendar()"
@@ -1511,10 +1718,10 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
             >
               <div>
                 <div style="font-size: 0.84rem; font-weight: 700">
-                  Xuất lịch nhắc iPhone Calendar (.ics)
+                  Xuất lịch nhắc Trả góp, Nợ &amp; Định kỳ (.ics)
                 </div>
                 <div style="font-size: 0.65rem; color: var(--text-secondary)">
-                  Báo đúng giờ 100% offline không cần mạng
+                  Báo chuông điện thoại 100% đúng ngày dù đã tắt hẳn app
                 </div>
               </div>
               <i
@@ -1649,10 +1856,40 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
               style="display: none"
             />
 
-            <!-- Export CSV -->
+            <!-- Export CSV (Multi-Scope) -->
             <div
               class="settings-row"
-              id="exportCsvBtn"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div id="exportCsvBtn" style="flex:1;cursor:pointer;">
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Xuất báo cáo Excel CSV
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Chọn phạm vi dữ liệu xuất chuẩn UTF-8
+                </div>
+              </div>
+              <select id="exportCsvScopeSelect" class="form-input" style="width:105px;height:30px;font-size:0.7rem;padding:0 6px;">
+                <option value="all">Tất cả</option>
+                <option value="loans">Cho vay</option>
+                <option value="driver">Chạy xe</option>
+                <option value="work">Đi làm</option>
+              </select>
+              <button type="button" class="btn-cta-secondary btn-cta-sm" id="exportCsvScopedBtn" onclick="exportScopedCsvFile()" style="height:30px;padding:0 10px;font-size:0.7rem;">Xuất</button>
+            </div>
+
+            <!-- 30-Day Soft Delete Trash Bin -->
+            <div
+              class="settings-row"
+              id="openTrashBinBtn"
+              onclick="openTrashBinModal()"
               style="
                 padding: 12px 14px;
                 display: flex;
@@ -1664,16 +1901,42 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
             >
               <div>
                 <div style="font-size: 0.84rem; font-weight: 700">
-                  Xuất CSV (Excel)
+                  Thùng rác khôi phục (30 ngày)
                 </div>
                 <div style="font-size: 0.65rem; color: var(--text-secondary)">
-                  Bảng tính Excel
+                  Xem &amp; phục hồi giao dịch hoặc sổ nợ vừa xóa nhầm
                 </div>
               </div>
-              <i
-                data-lucide="file-spreadsheet"
-                style="width: 16px; height: 16px; color: #b7791f"
-              ></i>
+              <i data-lucide="trash-2" style="width: 16px; height: 16px; color: var(--expense)"></i>
+            </div>
+
+            <!-- Manual Recurring Approval Toggle -->
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">
+                  Duyệt định kỳ thủ công (1 chạm)
+                </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                  Chờ bạn bấm Duyệt trong Thông báo thay vì tự ghi
+                </div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="recurringManualApproveSwitch"
+                  onchange="toggleRecurringManualApproveSetting(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
             </div>
 
             <!-- Bank SMS / CSV Bulk Import -->
@@ -1814,8 +2077,8 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                 style="
                   padding: 6px 12px;
                   border-radius: var(--radius-full);
-                  background: var(--primary);
-                  color: #fff;
+                  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary)));
+                  color: var(--fm-btn-pri-color, var(--primary-ink, #fff));
                   border: none;
                   font-size: 0.72rem;
                   font-weight: 700;

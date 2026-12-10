@@ -200,6 +200,9 @@
         else if (tabName === "recurring") renderRecurringScreen();
         else if (tabName === "journal") renderJournalScreen();
         else if (tabName === "savings") renderSavingsGoalsScreen();
+        else if (tabName === "loans" && typeof renderLoansScreen === "function") renderLoansScreen();
+        else if (tabName === "driver" && typeof renderDriverScreen === "function") renderDriverScreen();
+        else if (tabName === "installments" && typeof renderInstallmentsScreen === "function") renderInstallmentsScreen();
         else if (tabName === "map") {
           renderSpendingMapScreen();
           setTimeout(() => {
@@ -231,6 +234,12 @@
 
         window.FinMasterMotion?.refreshGliders?.();
         window.FinMasterMotion?.syncLiquidNavPill?.(false);
+        if (typeof window.setIosScreenEditMode === "function") {
+          window.setIosScreenEditMode(false);
+        }
+        if (typeof window.applyUniversalScreenCustomizations === "function") {
+          window.applyUniversalScreenCustomizations(tabName);
+        }
         if (typeof refreshIcons === "function") {
           refreshIcons(activeScreenEl || document.body);
         } else {

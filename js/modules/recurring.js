@@ -49,6 +49,7 @@
       // Tự động kiểm tra và ghi nhận các giao dịch định kỳ khi đến hạn
       async function checkAndProcessRecurringTransactions() {
         if (!State.recurring || State.recurring.length === 0) return;
+        if (State.settings?.recurring_manual_approve) return; // Chế độ chờ duyệt 1 chạm trong Thông báo
         const todayStr = getTodayString();
         let autoRecordedCount = 0;
 

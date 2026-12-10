@@ -498,7 +498,7 @@ function renderSpendingMapScreen() {
             📍 ${cluster.address}
           </div>
           <div style="display: flex; gap: 6px;">
-            <button onclick="openTxDetailModal(State.transactions.find(t => t.id === '${firstTx.id}'))" style="flex: 1; padding: 5px 10px; border-radius: 99px; background: var(--primary); color: #fff; border: none; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+            <button onclick="openTxDetailModal(State.transactions.find(t => t.id === '${firstTx.id}'))" style="flex: 1; padding: 5px 10px; border-radius: 99px; background: var(--primary-solid, var(--primary)); color: var(--primary-ink, #fff); border: none; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
               Chi tiết
             </button>
             <a href="https://www.google.com/maps/dir/?api=1&destination=${cluster.lat},${cluster.lng}" target="_blank" rel="noopener noreferrer" style="padding: 5px 10px; border-radius: 99px; background: var(--bg-card-subtle); color: var(--mint); border: 1px solid var(--border-card); font-size: 0.72rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 4px;">
@@ -512,12 +512,12 @@ function renderSpendingMapScreen() {
         <div style="font-family: inherit; padding: 4px; min-width: 210px; max-width: 250px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px;">
             <span style="font-size: 0.76rem; font-weight: 800; color: var(--text-primary); max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">📍 ${cluster.address}</span>
-            <span style="font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 99px; background: var(--primary); color: #fff;">${cluster.txs.length} GD</span>
+            <span style="font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 99px; background: var(--primary-solid, var(--primary)); color: var(--primary-ink, #fff);">${cluster.txs.length} GD</span>
           </div>
           <div style="font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 6px;">
             Tổng chi: <b style="color: var(--expense);">-${formatVND(totalExp)}</b>
           </div>
-          <button onclick="selectMapClusterById('${firstTx.id}')" style="width: 100%; padding: 5px 10px; border-radius: 99px; background: var(--primary); color: #fff; border: none; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+          <button onclick="selectMapClusterById('${firstTx.id}')" style="width: 100%; padding: 5px 10px; border-radius: 99px; background: var(--primary-solid, var(--primary)); color: var(--primary-ink, #fff); border: none; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
             Xem chi tiết điểm này
           </button>
         </div>

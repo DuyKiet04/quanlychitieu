@@ -144,7 +144,7 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                     display: flex;
                     justify-content: space-between;
                     font-size: 0.65rem;
-                    color: rgba(255, 255, 255, 0.8);
+                    color: rgba(255, 255, 255, 0.92);
                     margin-bottom: 3px;
                     font-weight: 600;
                   "
@@ -193,10 +193,10 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
               >
                 <div
                   style="
-                    background: rgba(255, 255, 255, 0.1);
+                    background: rgba(8, 16, 28, 0.28);
                     border-radius: 10px;
                     padding: 8px 10px;
-                    border: 1px solid rgba(255, 255, 255, 0.12);
+                    border: 1px solid rgba(255, 255, 255, 0.22);
                     min-width: 0;
                     overflow: hidden;
                   "
@@ -207,7 +207,7 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                       align-items: center;
                       gap: 4px;
                       font-size: 0.68rem;
-                      color: #6ee7b7;
+                      color: #ecfdf5;
                       font-weight: 700;
                       white-space: nowrap;
                     "
@@ -235,10 +235,10 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                 </div>
                 <div
                   style="
-                    background: rgba(255, 255, 255, 0.1);
+                    background: rgba(8, 16, 28, 0.28);
                     border-radius: 10px;
                     padding: 8px 10px;
-                    border: 1px solid rgba(255, 255, 255, 0.12);
+                    border: 1px solid rgba(255, 255, 255, 0.22);
                     min-width: 0;
                     overflow: hidden;
                   "
@@ -249,7 +249,7 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                       align-items: center;
                       gap: 4px;
                       font-size: 0.68rem;
-                      color: #fca5a5;
+                      color: #ffe4e6;
                       font-weight: 700;
                       white-space: nowrap;
                     "
@@ -349,7 +349,7 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                   <span
                     style="
                       font-weight: 800;
-                      color: #fca5a5;
+                      color: #ffe4e6;
                       font-size: 0.74rem;
                       white-space: nowrap;
                       overflow: hidden;
@@ -369,8 +369,8 @@ window.FinMasterViews["analytics"] = () => `        <!-- =======================
                   margin-top: 8px;
                   padding: 7px 10px;
                   border-radius: 9px;
-                  background: rgba(255, 255, 255, 0.11);
-                  border: 1px solid rgba(255, 255, 255, 0.14);
+                  background: rgba(10, 22, 34, 0.34);
+                  border: 1px solid rgba(255, 255, 255, 0.22);
                   font-size: 0.67rem;
                   font-weight: 700;
                   color: rgba(255, 255, 255, 0.92);

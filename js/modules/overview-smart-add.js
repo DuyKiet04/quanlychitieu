@@ -105,9 +105,74 @@ async function getAutoLocationForSmartExpense(timeoutMs = 2800) {
 }
 window.getAutoLocationForSmartExpense = getAutoLocationForSmartExpense;
 
+window.toggleSmartBatchMode = () => {
+  State._smartBatchMode = !State._smartBatchMode;
+  const inp = document.getElementById("smartQuickAddInput");
+  const area = document.getElementById("smartBatchTextarea");
+  const btn = document.getElementById("smartBatchModeBtn");
+  if (inp) inp.style.display = State._smartBatchMode ? "none" : "block";
+  if (area) {
+    area.style.display = State._smartBatchMode ? "block" : "none";
+    if (State._smartBatchMode) area.focus();
+  }
+  if (btn) {
+    btn.classList.toggle("active", Boolean(State._smartBatchMode));
+    btn.textContent = State._smartBatchMode ? "1 dòng" : "Nhiều dòng";
+  }
+};
+
 async function handleSmartQuickAddSubmit(e) {
   if (e && e.preventDefault) e.preventDefault();
   const input = document.getElementById("smartQuickAddInput");
+  const area = document.getElementById("smartBatchTextarea");
+
+  if (State._smartBatchMode && area && area.value.trim()) {
+    const batch = typeof parseBatchSmartExpenses === "function"
+      ? parseBatchSmartExpenses(area.value, State.categories, State.wallets)
+      : [];
+    if (!batch.length) {
+      showToast("Không nhận diện được dòng hợp lệ nào (vd: Cafe 35k)!", true);
+      return;
+    }
+    const createdIds = [];
+    const baseTs = Date.now();
+    for (let i = 0; i < batch.length; i++) {
+      const p = batch[i];
+      const cat = p.matchedCategory || State.categories?.find((c) => c.type === p.type) || { id: "c_other_exp" };
+      const txObj = {
+        id: `tx_batch_${baseTs}_${i}`,
+        amount: p.amount,
+        type: p.type,
+        categoryId: cat.id,
+        walletId: p.walletId || "w_cash",
+        note: p.note,
+        isWork: Boolean(p.isWork),
+        isDebt: Boolean(p.isDebt && p.type === "expense"),
+        debtorName: p.debtorName || "",
+        debtSettled: false,
+        date: p.date || getTodayString(),
+        createdAt: baseTs + i,
+      };
+      if (typeof DB !== "undefined" && DB.put) await DB.put("transactions", txObj);
+      State.transactions.unshift(txObj);
+      createdIds.push(txObj.id);
+    }
+    area.value = "";
+    toggleSmartBatchMode();
+    if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
+    if (typeof launchConfetti === "function") launchConfetti();
+    renderAllScreens();
+    showToast(`✓ Đã ghi nhanh hàng loạt ${createdIds.length} giao dịch!`, false, async () => {
+      for (const cid of createdIds) {
+        if (typeof DB !== "undefined" && DB.delete) await DB.delete("transactions", cid);
+      }
+      State.transactions = State.transactions.filter((t) => !createdIds.includes(t.id));
+      renderAllScreens();
+      showToast("Đã hoàn tác lô giao dịch!");
+    });
+    return;
+  }
+
   if (!input) return;
 
   const val = input.value.trim();
@@ -217,16 +282,189 @@ async function handleSmartQuickAddSubmit(e) {
   openSmartCategoryPromptModal(parsed);
 }
 
+function _formatCompactPresetAmt(v) {
+  const n = Number(v) || 0;
+  if (n >= 1000000) {
+    return n % 1000000 === 0 ? `${n / 1000000}Tr` : `${(n / 1000000).toFixed(1)}Tr`;
+  }
+  return `${Math.round(n / 1000)}k`;
+}
+
+function buildQuickPresetLabel(info = {}) {
+  const cat = (State.categories || []).find((c) => c.id === info.categoryId);
+  const baseTitle = String(info.note || "").trim() || (cat ? cat.name : (info.type === "income" ? "Thu nhập" : "Chi tiêu"));
+  const shortTitle = baseTitle.split(/[,.;-]/)[0].trim().slice(0, 14) || "Ghi nhanh";
+  const amtTxt = _formatCompactPresetAmt(info.amount || 0);
+  const prefix = info.type === "income" ? "💚 +" : "★ ";
+  return `${prefix}${shortTitle} ${amtTxt}`;
+}
+window.buildQuickPresetLabel = buildQuickPresetLabel;
+
+function getCustomQuickPresets() {
+  if (Array.isArray(State.settings?.custom_quick_presets)) {
+    return State.settings.custom_quick_presets;
+  }
+  try {
+    const raw = typeof localStorage !== "undefined" ? localStorage.getItem("finmaster_custom_quick_presets") : null;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        if (!State.settings) State.settings = {};
+        State.settings.custom_quick_presets = parsed;
+        return parsed;
+      }
+    }
+  } catch {}
+  return [];
+}
+window.getCustomQuickPresets = getCustomQuickPresets;
+
+async function persistCustomQuickPresets(list) {
+  const safeList = Array.isArray(list) ? list.slice(0, 16) : [];
+  if (!State.settings) State.settings = {};
+  State.settings.custom_quick_presets = safeList;
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem("finmaster_custom_quick_presets", JSON.stringify(safeList));
+    }
+  } catch {}
+  if (typeof DB !== "undefined" && DB.put) {
+    try {
+      await DB.put("settings", { key: "custom_quick_presets", value: safeList });
+    } catch {}
+  }
+  return safeList;
+}
+
+async function saveCustomQuickPresetFromTx(tx) {
+  if (!tx || !(Number(tx.amount) > 0)) return null;
+  const cat = (State.categories || []).find((c) => c.id === tx.categoryId);
+  const title = String(tx.note || "").trim() || (cat ? cat.name : "Giao dịch");
+  const item = {
+    id: `qp_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+    type: tx.type || "expense",
+    amount: Math.round(Number(tx.amount) || 0),
+    categoryId: tx.categoryId || null,
+    walletId: tx.walletId || "w_cash",
+    isWork: Boolean(tx.isWork),
+    note: title,
+    label: buildQuickPresetLabel({
+      type: tx.type,
+      amount: tx.amount,
+      categoryId: tx.categoryId,
+      note: title,
+    }),
+    createdAt: Date.now(),
+  };
+  const current = getCustomQuickPresets().filter(
+    (p) =>
+      !(
+        p &&
+        p.type === item.type &&
+        Number(p.amount) === item.amount &&
+        p.categoryId === item.categoryId &&
+        String(p.note || "").toLowerCase() === item.note.toLowerCase()
+      ),
+  );
+  await persistCustomQuickPresets([item, ...current]);
+  renderSmartQuickChips();
+  return item;
+}
+window.saveCustomQuickPresetFromTx = saveCustomQuickPresetFromTx;
+
+async function removeCustomQuickPreset(presetId, ev) {
+  if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+  const next = getCustomQuickPresets().filter((p) => p && p.id !== presetId);
+  await persistCustomQuickPresets(next);
+  renderSmartQuickChips();
+  if (typeof triggerHaptic === "function") triggerHaptic("light");
+  showToast("Đã xóa mẫu Ghi nhanh!");
+}
+window.removeCustomQuickPreset = removeCustomQuickPreset;
+
+async function applyCustomQuickPreset(presetId) {
+  const preset = getCustomQuickPresets().find((p) => p && p.id === presetId);
+  if (!preset) return;
+  if (typeof triggerHaptic === "function") triggerHaptic("medium");
+  const todayStr = typeof getTodayString === "function" ? getTodayString() : new Date().toISOString().slice(0, 10);
+  const validCat = (State.categories || []).find((c) => c.id === preset.categoryId && c.type === preset.type)
+    || (State.categories || []).find((c) => c.type === preset.type);
+  const validWallet = (State.wallets || []).find((w) => w.id === preset.walletId) || State.wallets?.[0];
+
+  const tx = {
+    id: `tx_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+    amount: Math.round(Number(preset.amount) || 0),
+    type: preset.type === "income" ? "income" : "expense",
+    categoryId: validCat ? validCat.id : preset.categoryId,
+    walletId: validWallet ? validWallet.id : "w_cash",
+    date: todayStr,
+    note: preset.note || validCat?.name || "Ghi nhanh",
+    isWork: Boolean(preset.isWork),
+    isDebt: false,
+    debtorName: "",
+    debtSettled: false,
+    location: cachedCurrentLocation && Date.now() - cachedCurrentLocation.timestamp < 300000 ? cachedCurrentLocation : null,
+    receipt: null,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  };
+
+  try {
+    await DB.put("transactions", tx);
+    State.transactions.unshift(tx);
+    if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
+    if (typeof triggerMoneyFlyAnimation === "function") triggerMoneyFlyAnimation(tx.type, validCat);
+    showToast(
+      `⚡ Đã ghi ${tx.type === "income" ? "+" : "-"}${formatVND(tx.amount)} (${tx.note})`,
+      false,
+      async () => {
+        await DB.delete("transactions", tx.id);
+        State.transactions = State.transactions.filter((t) => t.id !== tx.id);
+        renderAllScreens();
+        showToast("Đã hoàn tác giao dịch vừa ghi!");
+      },
+    );
+    renderAllScreens();
+  } catch (err) {
+    console.error("Quick preset save failed:", err);
+    showToast("Không thể ghi giao dịch mẫu này!", true);
+  }
+}
+window.applyCustomQuickPreset = applyCustomQuickPreset;
+
 function renderSmartQuickChips() {
   const container = document.getElementById("overviewSmartQuickChips");
-  if (!container || typeof getSmartHabitPresets !== "function") return;
-  const { presets } = getSmartHabitPresets();
-  container.innerHTML = presets
+  if (!container) return;
+
+  const esc = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const customs = getCustomQuickPresets();
+  const customHtml = customs
     .map((p) => {
-      const safeCmd = String(p.cmd || "").replace(/'/g, "\\'");
-      return `<button type="button" class="quick-preset-chip ${p.isHabit ? "is-habit" : ""}" onclick="applyQuickPreset('${safeCmd}')">${p.label}</button>`;
+      const safeId = esc(p.id);
+      const cat = (State.categories || []).find((c) => c.id === p.categoryId);
+      const w = (State.wallets || []).find((x) => x.id === p.walletId);
+      const tip = `${p.note || cat?.name || ""} · ${formatVND(p.amount)}${w ? " · " + w.name : ""}`;
+      return `<div class="quick-preset-chip is-custom" role="button" tabindex="0" onclick="applyCustomQuickPreset('${safeId}')" title="${esc(tip)}"><span>${esc(p.label)}</span><button type="button" class="quick-preset-del-btn" onclick="removeCustomQuickPreset('${safeId}', event)" title="Xóa mẫu" aria-label="Xóa mẫu">×</button></div>`;
     })
     .join("");
+
+  const { presets } = typeof getSmartHabitPresets === "function" ? getSmartHabitPresets() : { presets: [] };
+  const autoHtml = (presets || [])
+    .filter((p) => !customs.some((c) => Number(c.amount) === Number(p.amount) && String(c.note || "").toLowerCase() === String(p.cmd || "").split(" ")[0].toLowerCase()))
+    .map((p) => {
+      const safeCmd = String(p.cmd || "").replace(/'/g, "\\'");
+      return `<button type="button" class="quick-preset-chip ${p.isHabit ? "is-habit" : ""}" onclick="applyQuickPreset('${safeCmd}')">${esc(p.label)}</button>`;
+    })
+    .join("");
+
+  container.innerHTML = `${customHtml}${autoHtml}`;
 }
 window.renderSmartQuickChips = renderSmartQuickChips;
 
@@ -265,75 +503,200 @@ function updateSmartLivePreview(rawText) {
   `;
 }
 
-function startVoiceInputForTarget(inputId, opts = {}) {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRec) {
-    showToast("Thiết bị hoặc trình duyệt này chưa hỗ trợ nhận diện giọng nói!", true);
-    return;
+let _activeVoiceSession = null;
+function stopActiveVoiceInput() {
+  if (!_activeVoiceSession) return;
+  const sess = _activeVoiceSession;
+  _activeVoiceSession = null;
+  if (sess.startWatchdog) clearTimeout(sess.startWatchdog);
+  if (sess.btnEl) sess.btnEl.classList.remove("is-listening");
+  try {
+    sess.rec.onresult = null;
+    sess.rec.onerror = null;
+    sess.rec.onend = null;
+    sess.rec.stop();
+  } catch {}
+}
+
+async function requestMicHardwarePermissionQuick() {
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+    return false;
   }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((t) => {
+      try { t.stop(); } catch {}
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function startVoiceInputForTarget(inputId, opts = {}) {
   const inputEl = document.getElementById(inputId);
   const btnEl = document.getElementById(opts.buttonId || (opts.mode === "wizard" ? "wizardVoiceNoteBtn" : "smartVoiceInputBtn"));
   if (!inputEl) return;
 
-  try {
-    const rec = new SpeechRec();
-    rec.lang = "vi-VN";
-    rec.interimResults = true;
-    rec.maxAlternatives = 1;
-    if (btnEl) btnEl.classList.add("is-listening");
-    if (typeof triggerHaptic === "function") triggerHaptic("medium");
-    showToast("🎙️ Đang nghe (nói ví dụ: 'Cà phê 35k')...");
+  // Nhấn lần 2 khi đang nghe -> Tắt Micro ngay lập tức (tránh InvalidStateError)
+  if (_activeVoiceSession) {
+    const sameBtn = _activeVoiceSession.inputId === inputId;
+    stopActiveVoiceInput();
+    if (sameBtn) {
+      showToast("Đã tắt Micro");
+      return;
+    }
+  }
 
-    let finalTranscript = "";
-    rec.onresult = (ev) => {
-      let text = "";
-      for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        text += ev.results[i][0].transcript;
-        if (ev.results[i].isFinal) finalTranscript = text;
-      }
-      const spoken = (finalTranscript || text).trim();
-      if (!spoken) return;
-      if (opts.mode === "wizard" && typeof parseSmartExpenseText === "function") {
-        const parsed = parseSmartExpenseText(spoken, State.categories, State.wallets);
-        if (parsed && parsed.amount > 0) {
-          State.wizardAmountRaw = String(parsed.amount);
-          if (typeof updateWizardAmountDisplay === "function") updateWizardAmountDisplay();
-          if (parsed.matchedCategory) {
-            State.wizardCategoryId = parsed.matchedCategory.id;
-            if (typeof renderWizardCategoryGrid === "function") renderWizardCategoryGrid();
+  // Kiểm tra ngữ cảnh bảo mật (file:// hoặc http://192.168.x.x bị trình duyệt chặn Micro)
+  if (typeof window !== "undefined" && window.isSecureContext === false) {
+    inputEl.focus();
+    showToast("Micro web cần mở qua localhost hoặc HTTPS (bạn có thể nhấn phím Micro trên bàn phím điện thoại).", true);
+    return;
+  }
+
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    inputEl.focus();
+    showToast("Trình duyệt chưa hỗ trợ Speech API — hãy nhấn phím Micro 🎙️ ngay trên bàn phím để nói!", true);
+    return;
+  }
+
+  const launchRecognition = (isRetryAfterGrant = false) => {
+    try {
+      const rec = new SpeechRec();
+      rec.lang = "vi-VN";
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      let finalTranscript = "";
+      let hasStarted = false;
+      const sess = { rec, btnEl, inputId, startWatchdog: null };
+      _activeVoiceSession = sess;
+
+      if (btnEl) btnEl.classList.add("is-listening");
+      if (typeof triggerHaptic === "function") triggerHaptic("medium");
+
+      sess.startWatchdog = setTimeout(() => {
+        if (!hasStarted && _activeVoiceSession === sess) {
+          stopActiveVoiceInput();
+          inputEl.focus();
+          showToast("Micro không phản hồi — hãy kiểm tra quyền Micro trình duyệt hoặc dùng Micro trên bàn phím!", true);
+        }
+      }, 3200);
+
+      rec.onstart = () => {
+        hasStarted = true;
+        if (sess.startWatchdog) {
+          clearTimeout(sess.startWatchdog);
+          sess.startWatchdog = null;
+        }
+        showToast("🎙️ Đang nghe... (nói ví dụ: 'Cà phê 35k')");
+      };
+
+      rec.onresult = (ev) => {
+        let text = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          text += ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalTranscript = text;
+        }
+        const spoken = (finalTranscript || text).trim();
+        if (!spoken) return;
+        if (opts.mode === "wizard" && typeof parseSmartExpenseText === "function") {
+          const parsed = parseSmartExpenseText(spoken, State.categories, State.wallets);
+          if (parsed && parsed.amount > 0) {
+            State.wizardAmountRaw = String(parsed.amount);
+            if (typeof updateWizardAmountDisplay === "function") updateWizardAmountDisplay();
+            if (parsed.matchedCategory) {
+              State.wizardCategoryId = parsed.matchedCategory.id;
+              if (typeof renderWizardCategoryGrid === "function") renderWizardCategoryGrid();
+            }
+            if (parsed.isDebt) {
+              const dt = document.getElementById("wizardIsDebtToggle");
+              const bRow = document.getElementById("wizardBorrowerRow");
+              const bInp = document.getElementById("wizardBorrowerInput");
+              if (dt) dt.checked = true;
+              if (bRow) bRow.style.display = "block";
+              if (bInp && parsed.debtorName) bInp.value = parsed.debtorName;
+            }
+            inputEl.value = parsed.note || spoken;
+          } else {
+            inputEl.value = spoken;
           }
-          if (parsed.isDebt) {
-            const dt = document.getElementById("wizardIsDebtToggle");
-            const bRow = document.getElementById("wizardBorrowerRow");
-            const bInp = document.getElementById("wizardBorrowerInput");
-            if (dt) dt.checked = true;
-            if (bRow) bRow.style.display = "block";
-            if (bInp && parsed.debtorName) bInp.value = parsed.debtorName;
+          if (typeof window.syncWizardQuickPresetPreview === "function") {
+            window.syncWizardQuickPresetPreview();
           }
-          inputEl.value = parsed.note || spoken;
         } else {
           inputEl.value = spoken;
+          updateSmartLivePreview(spoken);
         }
+      };
+
+      rec.onend = () => {
+        if (_activeVoiceSession === sess) _activeVoiceSession = null;
+        if (sess.startWatchdog) clearTimeout(sess.startWatchdog);
+        if (btnEl) btnEl.classList.remove("is-listening");
+        if (opts.mode === "smart" && finalTranscript.trim()) {
+          updateSmartLivePreview(finalTranscript.trim());
+        }
+      };
+
+      rec.onerror = async (ev) => {
+        const errCode = ev?.error || "";
+        if (_activeVoiceSession === sess) _activeVoiceSession = null;
+        if (sess.startWatchdog) clearTimeout(sess.startWatchdog);
+        if (btnEl) btnEl.classList.remove("is-listening");
+
+        if (errCode === "aborted") return;
+
+        if ((errCode === "not-allowed" || errCode === "service-not-allowed") && !isRetryAfterGrant) {
+          const granted = await requestMicHardwarePermissionQuick();
+          if (granted) {
+            launchRecognition(true);
+            return;
+          }
+          inputEl.focus();
+          showToast("Micro đang bị trình duyệt chặn! Hãy mở Cài đặt trang web (biểu tượng 🔒) → Cho phép Micro.", true);
+          return;
+        }
+        if (errCode === "audio-capture") {
+          inputEl.focus();
+          showToast("Không tìm thấy Micro hoặc thiết bị ghi âm đang bị app khác sử dụng!", true);
+          return;
+        }
+        if (errCode === "network") {
+          inputEl.focus();
+          showToast("Nhận diện giọng nói cần kết nối mạng (hoặc bấm phím Micro trên bàn phím điện thoại).", true);
+          return;
+        }
+        if (errCode === "no-speech") {
+          showToast("Chưa nghe rõ giọng nói, hãy bấm lại Micro và nói gần hơn!", true);
+          return;
+        }
+        inputEl.focus();
+        showToast("Không thể bật nhận diện giọng nói trên trình duyệt này, hãy dùng Micro bàn phím!", true);
+      };
+
+      rec.start();
+    } catch (err) {
+      stopActiveVoiceInput();
+      if (!isRetryAfterGrant) {
+        requestMicHardwarePermissionQuick().then((granted) => {
+          if (granted) launchRecognition(true);
+          else {
+            inputEl.focus();
+            showToast("Không thể bật Micro — hãy cấp quyền Micro cho trình duyệt!", true);
+          }
+        });
       } else {
-        inputEl.value = spoken;
-        updateSmartLivePreview(spoken);
+        inputEl.focus();
+        showToast("Không thể bật Micro trên thiết bị này!", true);
       }
-    };
-    rec.onend = () => {
-      if (btnEl) btnEl.classList.remove("is-listening");
-      if (opts.mode === "smart" && finalTranscript.trim()) {
-        updateSmartLivePreview(finalTranscript.trim());
-      }
-    };
-    rec.onerror = () => {
-      if (btnEl) btnEl.classList.remove("is-listening");
-      showToast("Không nhận được giọng nói, hãy thử lại!", true);
-    };
-    rec.start();
-  } catch (err) {
-    if (btnEl) btnEl.classList.remove("is-listening");
-    showToast("Không thể bật Micro!", true);
-  }
+    }
+  };
+
+  launchRecognition(false);
 }
 window.startVoiceInputForTarget = startVoiceInputForTarget;
 

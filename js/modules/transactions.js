@@ -397,11 +397,11 @@
         banner.style.display = "block";
         banner.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-            <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:800;color:#b45309">
-              <i data-lucide="hand-coins" style="width:14px;height:14px;color:#d97706"></i>
+            <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:800;color:var(--warning)">
+              <i data-lucide="hand-coins" style="width:14px;height:14px;color:var(--warning)"></i>
               <span>Đang cho mượn (${openDebts.length})</span>
             </div>
-            <span class="privacy-sensitive" style="font-size:0.82rem;font-weight:800;color:#d97706">${formatVND(totalOpen)}</span>
+            <span class="privacy-sensitive" style="font-size:0.82rem;font-weight:800;color:var(--warning)">${formatVND(totalOpen)}</span>
           </div>
           <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
             ${topItems

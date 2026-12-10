@@ -183,8 +183,8 @@ window.FinMasterViews["modals-date-filters"] = () => `    <!-- MODAL: TÙY CHỌ
                     width: 24px;
                     height: 24px;
                     border-radius: 6px;
-                    background: var(--primary);
-                    color: #fff;
+                    background: var(--primary-solid, var(--primary));
+                    color: var(--primary-ink, #fff);
                   "
                 >
                   <i
@@ -607,8 +607,8 @@ window.FinMasterViews["modals-date-filters"] = () => `    <!-- MODAL: TÙY CHỌ
                     width: 24px;
                     height: 24px;
                     border-radius: 6px;
-                    background: var(--primary);
-                    color: #fff;
+                    background: var(--primary-solid, var(--primary));
+                    color: var(--primary-ink, #fff);
                   "
                 >
                   <i

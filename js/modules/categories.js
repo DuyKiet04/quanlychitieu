@@ -48,7 +48,7 @@
 
         <div class="screen-category-card" id="categoryCardItem_${cat.id}">
           <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;">
-            <div style="width: 40px; height: 40px; border-radius: 12px; background: ${cat.color}25; color: ${cat.color}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px ${cat.color}20;">
+            <div class="adaptive-icon-tint" style="--item-color: ${cat.color}; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px ${cat.color}20;">
               <i data-lucide="${cat.icon || "tag"}" style="width: 20px; height: 20px;"></i>
             </div>
             <div style="min-width: 0; flex: 1;">
@@ -621,6 +621,10 @@
           categoryBudgets: State.categoryBudgets,
           journals: State.journals || [],
           savingsGoals: State.savingsGoals || [],
+          loans: State.loans || [],
+          driverShifts: State.driverShifts || [],
+          driverMaintenance: State.driverMaintenance || [],
+          installments: State.installments || [],
         };
 
         let outputPayload = backupData;
@@ -739,6 +743,12 @@
               await DB.clear("category_budgets");
               await DB.clear("journals");
               await DB.clear("savings_goals");
+              try {
+                await DB.clear("loans");
+                await DB.clear("driver_shifts");
+                await DB.clear("driver_maintenance");
+                await DB.clear("installments");
+              } catch {}
 
               for (const tx of data.transactions)
                 await DB.put("transactions", tx);
@@ -760,6 +770,12 @@
                 await DB.put("journals", j);
               for (const g of data.savingsGoals || [])
                 await DB.put("savings_goals", g);
+              try {
+                for (const l of data.loans || []) await DB.put("loans", l);
+                for (const s of data.driverShifts || []) await DB.put("driver_shifts", s);
+                for (const m of data.driverMaintenance || []) await DB.put("driver_maintenance", m);
+                for (const inst of data.installments || []) await DB.put("installments", inst);
+              } catch {}
               if (data.settings) {
                 for (const [k, v] of Object.entries(data.settings)) {
                   await DB.put("settings", { key: k, value: v });
@@ -931,6 +947,18 @@
             await DB.clear("settings");
             await DB.clear("recurring");
             await DB.clear("category_budgets");
+            try {
+              await DB.clear("journals");
+              await DB.clear("savings_goals");
+              await DB.clear("loans");
+              await DB.clear("driver_shifts");
+              await DB.clear("driver_maintenance");
+              await DB.clear("installments");
+              await DB.clear("trash_items");
+              if (typeof localStorage !== "undefined") {
+                localStorage.removeItem("finmaster_custom_quick_presets");
+              }
+            } catch {}
 
             await seedDefaultData();
             await loadAllDataFromIndexedDB();

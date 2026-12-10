@@ -123,6 +123,10 @@
           const splitPnlNew = document.getElementById("wizardSplitPanel");
           if (splitTglNew) splitTglNew.checked = false;
           if (splitPnlNew) splitPnlNew.style.display = "none";
+          const qpTgl = document.getElementById("wizardSaveQuickPresetToggle");
+          const qpPrevRow = document.getElementById("wizardQuickPresetPreviewRow");
+          if (qpTgl) qpTgl.checked = false;
+          if (qpPrevRow) qpPrevRow.style.display = "none";
           if (defaults.walletId) {
             const wSel = document.getElementById("wizardWalletSelect");
             if (wSel) wSel.value = defaults.walletId;
@@ -199,7 +203,10 @@
         // Bước 1..4 đều hiển thị trong cùng System Bottom-Sheet Modal
         if (stepNum === 1) {
           if (titleBadge) titleBadge.textContent = "BƯỚC 1 / 4 · QUÉT HÓA ĐƠN";
-          document.getElementById("step1PreviewSwipe")?._slideController?.reset();
+          const shutterLbl = document.getElementById("cameraShutterLbl");
+          const skipLbl = document.getElementById("step1SkipBtnLabel");
+          if (shutterLbl) shutterLbl.textContent = State.wizardReceiptDataUrl ? "Chụp lại" : "Chụp ảnh";
+          if (skipLbl) skipLbl.textContent = State.wizardReceiptDataUrl ? "Tiếp tục" : "Bỏ qua";
           if (!State.wizardReceiptDataUrl) {
             startLiveCamera();
           }

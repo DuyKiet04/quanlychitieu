@@ -19,6 +19,9 @@
         if (typeof applySpatialGyroUI === "function") {
           applySpatialGyroUI();
         }
+        if (typeof renderPixelPalSettingsUI === "function") {
+          renderPixelPalSettingsUI();
+        }
 
         // Đồng bộ hiển thị chất lượng ảnh đã lưu
         const currentImgQuality =
@@ -74,7 +77,7 @@
                 : "FM";
           const bg = preset
             ? preset.bg
-            : "linear-gradient(135deg, #0E3834 0%, #2DA87B 100%)";
+            : "var(--fm-rich-hero-bg, var(--hero-gradient))";
           const color = preset ? preset.color : "#FFFFFF";
 
           el.innerHTML = displayText;

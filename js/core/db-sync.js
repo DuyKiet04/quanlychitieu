@@ -143,6 +143,20 @@
         State.recurring = await DB.getAll("recurring");
         State.journals = (await DB.getAll("journals")) || [];
         State.savingsGoals = (await DB.getAll("savings_goals")) || [];
+        try { State.loans = (await DB.getAll("loans")) || []; } catch { State.loans = []; }
+        try { State.driverShifts = (await DB.getAll("driver_shifts")) || []; } catch { State.driverShifts = []; }
+        try { State.driverMaintenance = (await DB.getAll("driver_maintenance")) || []; } catch { State.driverMaintenance = []; }
+        try { State.trashItems = (await DB.getAll("trash_items")) || []; } catch { State.trashItems = []; }
+        try { State.installments = (await DB.getAll("installments")) || []; } catch { State.installments = []; }
+        if (typeof seedDefaultDriverMaintenance === "function") {
+          await seedDefaultDriverMaintenance();
+        }
+        if (typeof hydrateDriverRuntimeState === "function") {
+          hydrateDriverRuntimeState();
+        }
+        if (typeof purgeExpiredTrashItems === "function") {
+          await purgeExpiredTrashItems();
+        }
 
         const settingsArr = await DB.getAll("settings");
         State.settings = {};
@@ -218,6 +232,9 @@
         if (typeof applySpatialGyroUI === "function") {
           applySpatialGyroUI();
         }
+        if (typeof refreshAllPixelPals === "function") {
+          refreshAllPixelPals();
+        }
 
         // Apply Image Quality Setting
         const imgQuality = State.settings.image_quality || "high";
@@ -279,6 +296,8 @@
         await checkAndProcessRecurringTransactions();
         renderAllScreens();
         if (typeof refreshNotificationsCenter === "function") refreshNotificationsCenter(false);
+        if (typeof refreshSidebarLiveBadges === "function") refreshSidebarLiveBadges();
+        if (typeof updateDecoyPinUI === "function") updateDecoyPinUI();
         saveLocalAutoSnapshot();
         if (typeof refreshIcons === "function") refreshIcons(document.body);
         else lucide.createIcons();

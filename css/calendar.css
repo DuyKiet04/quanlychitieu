@@ -210,21 +210,21 @@
 }
 
 .cal-day-cell.active-selected {
-  background: var(--primary) !important;
-  border-color: var(--primary) !important;
-  color: #ffffff !important;
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  border-color: var(--fm-chip-active-border, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
   box-shadow: 0 4px 14px rgba(14, 56, 52, 0.25);
   transform: translateY(-1px);
 }
 
 .cal-day-cell.active-selected .cal-day-num {
-  color: #ffffff !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
   font-weight: 800;
 }
 
 .cal-day-cell.active-selected .cal-amt-chip {
-  background: rgba(255, 255, 255, 0.24) !important;
-  color: #ffffff !important;
+  background: color-mix(in srgb, var(--fm-chip-active-color, #ffffff) 18%, transparent) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
 }
 
 .cal-day-cell.high-spending:not(.active-selected) {
@@ -371,7 +371,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: var(--primary);
+  background: var(--primary-solid, var(--primary));
   color: #ffffff;
   border: none;
   border-radius: var(--radius-full);

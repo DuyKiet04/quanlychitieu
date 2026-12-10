@@ -13,9 +13,6 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
               <span>Cài đặt</span>
             </button>
             <div class="subpage-title">Định kỳ</div>
-            <button type="button" class="subpage-action-btn" onclick="openRecurringFormModal?.()" title="Thêm định kỳ">
-              <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-            </button>
           </div>
 
           <!-- 2 Bento Summary Cards -->
@@ -141,7 +138,7 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
                 Chi tiêu
               </button>
             </div>
-            <div style="position: relative; width: 110px; flex-shrink: 0">
+            <div style="position: relative; width: 100px; flex-shrink: 0">
               <input
                 type="text"
                 id="recurringScreenSearchInput"
@@ -160,6 +157,10 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
                 "
               ></i>
             </div>
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openRecurringFormModal?.()" style="height:34px;padding:0 10px;border-radius:12px;flex-shrink:0;">
+              <i data-lucide="plus" style="width:14px;height:14px"></i>
+              <span>Tạo</span>
+            </button>
           </div>
 
           <!-- Recurring Items List Container -->
@@ -184,9 +185,6 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
               <span>Trang chủ</span>
             </button>
             <div class="subpage-title">Nhật ký</div>
-            <button type="button" class="subpage-action-btn" onclick="openNewJournalModal()" title="Viết nhật ký">
-              <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-            </button>
           </div>
 
           <!-- Theme-Synced Journal Hero Card -->
@@ -230,7 +228,7 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
               <div>•</div>
               <div>
                 Tự kiểm soát:
-                <b style="color: #fde047" id="journalAvgRatingScore"
+                <b style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:rgba(10,22,34,0.34);color:#fde047;border:1px solid rgba(255,255,255,0.22);" id="journalAvgRatingScore"
                   >★ 5.0 / 5</b
                 >
               </div>
@@ -244,14 +242,27 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
           >
             <div
               style="
-                font-size: 0.7rem;
-                font-weight: 800;
-                color: var(--text-secondary);
-                text-transform: uppercase;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
                 margin-bottom: 8px;
               "
             >
-              Tâm trạng hôm nay của bạn:
+              <div
+                style="
+                  font-size: 0.7rem;
+                  font-weight: 800;
+                  color: var(--text-secondary);
+                  text-transform: uppercase;
+                "
+              >
+                Tâm trạng hôm nay của bạn:
+              </div>
+              <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openNewJournalModal()" style="height:30px;padding:0 10px;border-radius:99px;font-size:0.7rem;">
+                <i data-lucide="plus" style="width:13px;height:13px"></i>
+                <span>Viết mới</span>
+              </button>
             </div>
             <div
               style="
@@ -336,9 +347,6 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
               <span>Trang chủ</span>
             </button>
             <div class="subpage-title">Tiết kiệm</div>
-            <button type="button" class="subpage-action-btn" onclick="openCreateSavingsGoalModal()" title="Thêm mục tiêu">
-              <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-            </button>
           </div>
 
           <!-- Theme-Synced Savings Hero Card -->
@@ -388,6 +396,14 @@ window.FinMasterViews["recurring-journal-savings"] = () => `        <!-- =======
               <span id="savingsHeroOverallTargetText">Mục tiêu: 0 ₫</span>
               <span id="savingsHeroOverallPctText">0%</span>
             </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:0.78rem;font-weight:800;color:var(--text-primary)">Quỹ mục tiêu của bạn</span>
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openCreateSavingsGoalModal()" style="height:32px;padding:0 12px;border-radius:12px;">
+              <i data-lucide="plus" style="width:14px;height:14px"></i>
+              <span>Thêm mục tiêu</span>
+            </button>
           </div>
 
           <!-- Savings Goals List Container -->

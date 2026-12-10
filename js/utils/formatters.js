@@ -91,6 +91,11 @@
         ];
         if (!validThemes.includes(themeName)) themeName = "emerald";
         document.documentElement.setAttribute("data-color-theme", themeName);
+        try {
+          if (typeof localStorage !== "undefined") {
+            localStorage.setItem("finmaster_color_theme", themeName);
+          }
+        } catch {}
         if (save) {
           State.settings.color_theme = themeName;
           DB.put("settings", { key: "color_theme", value: themeName });
@@ -112,8 +117,21 @@
         document.querySelectorAll(".theme-preset-chip").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.colortheme === themeName);
         });
-        if (overviewCashflowChartInstance) renderOverviewCashflowChart();
-        lucide.createIcons();
+        try {
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          const primaryVal = getComputedStyle(document.documentElement).getPropertyValue("--primary-solid").trim()
+            || getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
+          if (metaTheme && primaryVal) metaTheme.setAttribute("content", primaryVal);
+        } catch {}
+        if (typeof renderOverviewCashflowChart === "function" && overviewCashflowChartInstance) renderOverviewCashflowChart();
+        if (typeof renderOverviewCategoryChart === "function" && typeof overviewCategoryChartInstance !== "undefined" && overviewCategoryChartInstance) renderOverviewCategoryChart();
+        if (typeof renderAnalyticsScreen === "function" && document.getElementById("screen-analytics")?.classList.contains("active")) {
+          renderAnalyticsScreen();
+        }
+        if (window.FinMasterMotion?.refreshGliders) {
+          window.FinMasterMotion.refreshGliders();
+        }
+        if (typeof lucide !== "undefined" && lucide.createIcons) lucide.createIcons();
       }
       window.setColorTheme = setColorTheme;
 
@@ -179,6 +197,17 @@
         }
         if (window.FinMasterMotion?.refreshGliders) {
           window.FinMasterMotion.refreshGliders();
+        }
+        try {
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          const primaryVal = getComputedStyle(document.documentElement).getPropertyValue("--primary-solid").trim()
+            || getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
+          if (metaTheme && primaryVal) metaTheme.setAttribute("content", primaryVal);
+        } catch {}
+        if (typeof renderOverviewCashflowChart === "function" && overviewCashflowChartInstance) renderOverviewCashflowChart();
+        if (typeof renderOverviewCategoryChart === "function" && typeof overviewCategoryChartInstance !== "undefined" && overviewCategoryChartInstance) renderOverviewCategoryChart();
+        if (typeof renderAnalyticsScreen === "function" && document.getElementById("screen-analytics")?.classList.contains("active")) {
+          renderAnalyticsScreen();
         }
       }
       window.UI_STYLE_THEMES = UI_STYLE_THEMES;
@@ -331,6 +360,9 @@ function applyPrivacyMaskState(masked) {
   }, 460);
   if (typeof updateHeaderDynamicPill === "function") {
     updateHeaderDynamicPill();
+  }
+  if (typeof refreshAllPixelPals === "function") {
+    refreshAllPixelPals({ keepBubble: true });
   }
   const icon = document.getElementById("headerPrivacyIcon");
   if (icon) {

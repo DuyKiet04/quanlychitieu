@@ -688,7 +688,7 @@
       (e) => {
         if (refreshing) return;
         if (document.body.classList.contains("is-map-screen")) return;
-        if (document.querySelector(".modal-overlay.active, .wizard-overlay.active"))
+        if (document.querySelector(".modal-overlay.active, .wizard-overlay.active, .screen-view.ios-edit-mode, .ios-floating-drag-clone, .ios-resize-preview-ghost"))
           return;
         if (scroller.scrollTop <= 2 && e.touches.length === 1) {
           startY = e.touches[0].clientY;
@@ -703,6 +703,10 @@
       "touchmove",
       (e) => {
         if (!activePull || refreshing) return;
+        if (document.querySelector(".screen-view.ios-edit-mode, .ios-floating-drag-clone, .ios-resize-preview-ghost")) {
+          activePull = false;
+          return;
+        }
         const dy = e.touches[0].clientY - startY;
         if (dy <= 0) {
           indicator.style.transform = "";
@@ -791,7 +795,7 @@
         if (
           e.touches.length !== 1 ||
           document.body.classList.contains("is-map-screen") ||
-          document.querySelector(".modal-overlay.active, .wizard-overlay.active")
+          document.querySelector(".modal-overlay.active, .wizard-overlay.active, .screen-view.ios-edit-mode, .ios-floating-drag-clone, .ios-resize-preview-ghost")
         )
           return;
         const sidebar = document.getElementById("appSidebarOverlay");

@@ -40,11 +40,12 @@
     <link rel="stylesheet" href="css/screens/map-screen.css" />
     <link rel="stylesheet" href="css/screens/subscreens.css" />
     <link rel="stylesheet" href="css/screens/modern-fintech-v27.css" />
+    <link rel="stylesheet" href="css/components/pixel-pal.css" />
     <link rel="stylesheet" href="css/ui-styles.css" />
     <link rel="stylesheet" href="css/ui-styles-extra.css" />
     <link rel="stylesheet" href="css/ui-tokens-sync.css" />
     <link rel="stylesheet" href="css/ui-nav-styles.css" />
-    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style");if(s)document.documentElement.setAttribute("data-ui-style",s);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("finmaster_oled")==="1")document.documentElement.setAttribute("data-oled","1");if(localStorage.getItem("finmaster_circadian")==="1"){var h=new Date().getHours();document.documentElement.setAttribute("data-circadian",h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<21?"evening":"night");}if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
+    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style")||"bento";document.documentElement.setAttribute("data-ui-style",s);var ct=localStorage.getItem("finmaster_color_theme")||"emerald";document.documentElement.setAttribute("data-color-theme",ct);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("finmaster_oled")==="1")document.documentElement.setAttribute("data-oled","1");if(localStorage.getItem("finmaster_circadian")==="1"){var h=new Date().getHours();document.documentElement.setAttribute("data-circadian",h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<21?"evening":"night");}if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
   </head>
 
     <body>
@@ -292,10 +293,12 @@
               onclick="document.querySelector('.main-scroll-view')?.scrollTo({ top: 0, behavior: 'smooth' })"
               title="Chạm để cuộn lên đầu"
             >
+              <span class="hdp-pet-slot" id="hdpPetSlot" role="button" tabindex="0" aria-label="Linh thú trên Dynamic Pill" title="Chạm trò chuyện với linh thú"></span>
               <span class="hdp-balance" id="headerDynamicBal">0 ₫</span>
               <span class="hdp-badge" id="headerDynamicBadge">Tổng quan</span>
             </div>
           </div>
+          <button type="button" class="header-pet-chip" id="headerPetChipBtn" title="Chạm vuốt ve linh thú" aria-label="Linh thú đồng hành"></button>
         </div>
         <div class="header-actions" style="display: flex; align-items: center; gap: 5px;">
           <button
@@ -417,6 +420,9 @@
           <div data-spa-view="nav-customizer" hidden></div>
           <div data-spa-view="budgets-categories" hidden></div>
           <div data-spa-view="recurring-journal-savings" hidden></div>
+          <div data-spa-view="loans" hidden></div>
+          <div data-spa-view="driver" hidden></div>
+          <div data-spa-view="installments" hidden></div>
         </div><!-- /.main-body-sheet -->
 
         <div data-spa-view="map" hidden></div>
@@ -628,6 +634,11 @@
     <script src="js/modules/tx-detail-modal.js"></script>
     <script src="js/modules/bank-import.js"></script>
     <script src="js/modules/smart-automation-v51.js"></script>
+    <script src="js/modules/loans.js"></script>
+    <script src="js/modules/driver.js"></script>
+    <script src="js/modules/installments.js"></script>
+    <script src="js/modules/system-upgrades-v54.js"></script>
+    <script src="js/modules/pixel-pal.js"></script>
     <script src="js/modules/categories.js"></script>
     <script src="js/modules/map-core.js"></script>
     <script src="js/modules/map-interactions.js"></script>
@@ -649,6 +660,9 @@
     <script src="js/views/nav-customizer-view.js"></script>
     <script src="js/views/budgets-categories-view.js"></script>
     <script src="js/views/recurring-journal-savings-view.js"></script>
+    <script src="js/views/loans-view.js"></script>
+    <script src="js/views/driver-view.js"></script>
+    <script src="js/views/installments-view.js"></script>
     <script src="js/views/map-view.js"></script>
     <script src="js/views/wizard-view.js"></script>
     <script src="js/views/modals-core-view.js"></script>

@@ -228,6 +228,7 @@ async function unlockWithBiometricFaceId() {
       const userPresent = (flags & 0x01) !== 0;
       const userVerified = (flags & 0x04) !== 0;
       if (userPresent && userVerified) {
+        if (typeof State !== "undefined") State.isGuestDecoyMode = false;
         dismissPasscodeOverlayUnlocked();
         return true;
       }
@@ -637,8 +638,21 @@ async function verifyPasscodeAttempt() {
 
   const matched = await verifyPinMatch(currentEnteredPin);
   if (matched) {
+    if (typeof State !== "undefined") State.isGuestDecoyMode = false;
     dismissPasscodeOverlayUnlocked();
+    if (typeof renderAllScreens === "function") renderAllScreens();
     return;
+  }
+
+  if (typeof verifyDecoyPinMatch === "function") {
+    const decoyMatch = await verifyDecoyPinMatch(currentEnteredPin);
+    if (decoyMatch) {
+      if (typeof State !== "undefined") State.isGuestDecoyMode = true;
+      dismissPasscodeOverlayUnlocked();
+      if (typeof renderAllScreens === "function") renderAllScreens();
+      if (typeof showToast === "function") showToast("Đã mở khóa chế độ Khách (riêng tư)!");
+      return;
+    }
   }
 
   failedPinAttempts++;

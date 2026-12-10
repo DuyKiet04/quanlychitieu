@@ -464,11 +464,11 @@
 }
 
 .dark-chart-hero .insights-tab-btn.active {
-  color: var(--primary) !important;
+  color: var(--fm-seg-active-color, var(--primary)) !important;
 }
 
 .dark-chart-hero .tab-glider {
-  background: #ffffff !important;
+  background: var(--fm-seg-active-bg, #ffffff) !important;
 }
 
 .dark-hero-period-pill {
@@ -659,6 +659,11 @@
   color: #ffffff;
 }
 
+html[data-ui-style="neo-futuristic"] .top-mover-pct {
+  background: rgba(34, 211, 238, 0.16);
+  color: #eef6ff;
+}
+
 @media (max-width: 360px) {
   .bento-balance-num {
     font-size: 1.24rem;
@@ -687,5 +692,1038 @@
 .dark-chart-hero .insights-tab-btn.active {
   background: transparent !important;
   box-shadow: none !important;
+}
+
+/* ==========================================================================
+   HOME CUSTOMIZER + SUBSCREEN LIVE WIDGETS
+   ========================================================================== */
+.overview-block-hidden {
+  display: none !important;
+}
+
+.bento-widgets-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.overview-widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-subwidget-card {
+  width: 100%;
+  text-align: left;
+  padding: 12px 12px 11px !important;
+  margin-bottom: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-subwidget-card:active {
+  transform: scale(0.97);
+}
+
+.hsw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hsw-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.hsw-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hsw-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hsw-badge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+  flex-shrink: 0;
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+}
+
+.hsw-badge.tone-primary {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.hsw-badge.tone-income {
+  background: var(--income-bg);
+  color: var(--income);
+}
+
+.hsw-badge.tone-warn {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.hsw-badge.tone-danger {
+  background: var(--expense-bg);
+  color: var(--expense);
+}
+
+.hsw-value {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hsw-sub {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 1.75em;
+}
+
+.hsw-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--bg-card-subtle);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.hsw-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.hsw-bar-fill.tone-income {
+  background: var(--income);
+}
+
+.hsw-bar-fill.tone-warn {
+  background: var(--warning);
+}
+
+.hsw-bar-fill.tone-danger {
+  background: var(--expense);
+}
+
+.overview-footer-customize {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 18px;
+}
+
+.overview-customize-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--fm-card-bg);
+  border: var(--fm-card-border);
+  box-shadow: var(--fm-card-shadow);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.overview-customize-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.overview-customize-pill-btn i {
+  color: var(--primary);
+}
+
+.overview-customize-count {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.overview-custom-group-title {
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.overview-custom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.overview-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.overview-custom-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.overview-custom-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.overview-custom-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.overview-custom-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  flex-wrap: wrap;
+}
+
+.overview-custom-pill {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.overview-custom-desc {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   IPHONE-STYLE HOME EDITING: 3S HOLD RING, SIZES (SQUARE/WIDE/LARGE), DRAG & JIGGLE
+   ========================================================================== */
+.overview-footer-customize {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.overview-customize-hint {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* 2-col dense grid supporting Square (1x1), Wide (2x1), Large (2x2) */
+.overview-widgets-grid {
+  grid-auto-flow: dense;
+}
+
+.home-subwidget-card {
+  position: relative;
+}
+
+.home-subwidget-card.size-square {
+  grid-column: span 1 !important;
+  min-height: 158px !important;
+}
+
+.home-subwidget-card.size-wide {
+  grid-column: span 2 !important;
+  min-height: 98px !important;
+}
+
+.home-subwidget-card.size-wide .hsw-value {
+  font-size: 1rem;
+}
+
+.home-subwidget-card.size-large {
+  grid-column: span 2 !important;
+  min-height: 204px !important;
+}
+
+.home-subwidget-card.size-large .hsw-value {
+  font-size: 1.06rem;
+}
+
+.hsw-extra-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 2px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.hsw-extra-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.65rem;
+}
+
+.hsw-extra-lbl {
+  color: var(--text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hsw-extra-val {
+  color: var(--text-primary);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.hsw-extra-val.tone-income { color: var(--income); }
+.hsw-extra-val.tone-danger { color: var(--expense); }
+.hsw-extra-val.tone-warn { color: var(--warning); }
+
+/* Core block real visual size modes (1x1 Square, Compact, 2x1 Wide, 2x2 Large) */
+[data-bento-key].bento-size-square {
+  min-height: 162px !important;
+}
+
+[data-bento-key].bento-size-square .dark-hero-stats-grid,
+[data-bento-key].bento-size-square .smart-quick-chips {
+  display: none;
+}
+
+[data-bento-key="bento-chart"].bento-size-square .chart-wrap,
+[data-bento-key="bento-chart"].bento-size-compact .chart-wrap {
+  height: 120px !important;
+}
+
+[data-bento-key="bento-chart"].bento-size-large .chart-wrap {
+  height: 230px !important;
+}
+
+[data-bento-key="bento-top"].bento-size-large .bento-budget-folder,
+[data-bento-key="bento-top"].bento-size-large .bento-balance-card {
+  min-height: 184px;
+}
+
+[data-bento-key="bento-top"].bento-size-compact .bento-budget-folder,
+[data-bento-key="bento-top"].bento-size-compact .bento-balance-card {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+[data-bento-key].bento-size-compact {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+[data-bento-key].bento-size-large {
+  min-height: 235px;
+}
+
+[data-bento-key="bento-smart"].bento-size-compact .smart-quick-chips,
+[data-bento-key="bento-smart"].bento-size-compact #overviewSmartChipZone {
+  display: none;
+}
+
+[data-bento-key="bento-mid"].bento-size-large {
+  grid-template-columns: 1fr !important;
+}
+
+[data-bento-key="bento-mid"].bento-size-large .health-pulse-combo,
+[data-bento-key="bento-mid"].bento-size-large .mini-map-widget-card {
+  min-height: 158px !important;
+}
+
+/* 3-second Stationary Finger Hold Ring */
+.overview-hold-ring {
+  position: fixed;
+  z-index: 9990;
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%) scale(0.86);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.overview-hold-ring.active {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+.overview-hold-ring-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: var(--fm-card-bg);
+  border: 1.5px solid var(--primary);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.overview-hold-svg {
+  width: 24px;
+  height: 24px;
+  transform: rotate(-90deg);
+}
+
+.overview-hold-svg .hold-track {
+  fill: none;
+  stroke: var(--bg-card-subtle);
+  stroke-width: 4;
+}
+
+.overview-hold-svg .hold-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;
+  stroke-dashoffset: 94.25;
+}
+
+/* iOS 18 Floating Dual-Corner Edit Pills (Sửa top-left · Xong top-right) */
+.ios-edit-banner {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 10px) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 446px);
+  z-index: 980;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.ios-corner-glass-pill {
+  pointer-events: auto;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--fm-card-bg);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.ios-corner-glass-pill:active {
+  transform: scale(0.94);
+}
+
+.ios-corner-glass-pill.primary {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary)));
+  border-color: transparent;
+  color: var(--fm-chip-active-color, #ffffff);
+}
+
+/* iOS 18 Frosted Menu Popover under "Sửa" */
+.ios-edit-popover {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 10px) + 48px);
+  left: max(14px, calc(50% - 218px));
+  width: 236px;
+  z-index: 985;
+  border-radius: 16px;
+  background: var(--fm-sheet-bg, var(--fm-card-bg));
+  border: 1px solid var(--border-card);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  overflow: hidden;
+  animation: iosPopoverIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes iosPopoverIn {
+  from { opacity: 0; transform: scale(0.9) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ios-popover-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ios-popover-item:last-child {
+  border-bottom: none;
+}
+
+.ios-popover-item:active {
+  background: var(--bg-card-subtle);
+}
+
+.ios-popover-item i {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.ios-popover-item.danger {
+  color: var(--expense);
+}
+
+.ios-popover-item.danger i {
+  color: var(--expense);
+}
+
+/* Overview Bento Deck 2-Column Grid for Core 1x1 / 2x1 Card Sizing */
+#overviewBentoDeck.overview-bento-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  column-gap: 12px;
+  align-items: start;
+}
+
+#overviewBentoDeck > [data-bento-key] {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+#overviewBentoDeck > [data-bento-key].bento-size-square {
+  grid-column: span 1 !important;
+}
+
+[data-bento-key].bento-size-square .modern-top-bento,
+[data-bento-key="bento-top"].bento-size-square,
+[data-bento-key="bento-mid"].bento-size-square {
+  grid-template-columns: 1fr !important;
+}
+
+/* iPhone Jiggle Animation across ANY active screen */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fmIosJiggleA {
+    0%, 100% { transform: rotate(-0.55deg) translate3d(0, 0, 0); }
+    50% { transform: rotate(0.55deg) translate3d(0, -1px, 0); }
+  }
+  @keyframes fmIosJiggleB {
+    0%, 100% { transform: rotate(0.55deg) translate3d(0, -1px, 0); }
+    50% { transform: rotate(-0.55deg) translate3d(0, 0, 0); }
+  }
+  .screen-view.ios-edit-mode [data-bento-key]:not(.ios-dragging-card),
+  .screen-view.ios-edit-mode [data-sb-key]:not(.ios-dragging-card) {
+    animation: fmIosJiggleA 0.32s ease-in-out infinite;
+  }
+  .screen-view.ios-edit-mode [data-bento-key]:nth-child(even):not(.ios-dragging-card),
+  .screen-view.ios-edit-mode [data-sb-key]:nth-child(even):not(.ios-dragging-card),
+  .screen-view.ios-edit-mode .home-subwidget-card:nth-child(even):not(.ios-dragging-card) {
+    animation-name: fmIosJiggleB;
+    animation-delay: 0.08s;
+  }
+  .screen-view.ios-edit-mode .home-subwidget-card:not(.ios-dragging-card) {
+    animation: fmIosJiggleA 0.28s ease-in-out infinite;
+  }
+}
+
+.screen-view.ios-edit-mode [data-bento-key],
+.screen-view.ios-edit-mode [data-sb-key],
+.screen-view.ios-edit-mode .home-subwidget-card {
+  position: relative;
+  cursor: grab;
+  touch-action: auto;
+}
+
+.ios-drag-slot-placeholder {
+  opacity: 0.28 !important;
+  outline: 2px dashed var(--primary) !important;
+  outline-offset: -2px;
+}
+
+.ios-floating-drag-clone {
+  position: fixed !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  flex: none !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34) !important;
+  outline: 2px solid var(--primary);
+  opacity: 0.96;
+  transform-origin: center center;
+}
+
+/* Top-Left iOS Circle Minus Button & Bottom-Right Curved Corner Resize Arc (Matches iOS 18 Video) */
+.ios-corner-minus-btn {
+  display: none;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 38;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  background: var(--fm-card-bg);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+.ios-corner-resize-handle {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: nwse-resize;
+  touch-action: none !important;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.ios-corner-resize-arc {
+  width: 19px;
+  height: 19px;
+  margin: 0 5px 5px 0;
+  border-right: 4.5px solid var(--primary);
+  border-bottom: 4.5px solid var(--primary);
+  border-bottom-right-radius: 14px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+  transition: transform 0.14s ease;
+}
+
+.ios-corner-resize-handle:active .ios-corner-resize-arc {
+  transform: scale(1.18);
+}
+
+.screen-view.ios-edit-mode .ios-corner-minus-btn,
+.screen-view.ios-edit-mode .ios-corner-resize-handle {
+  display: inline-flex;
+}
+
+/* Live Corner Drag Resize Ghost Overlay */
+.ios-resize-preview-ghost {
+  position: fixed !important;
+  z-index: 9998 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  flex: none !important;
+  border-radius: 20px;
+  border: 2px solid var(--primary);
+  background: rgba(var(--primary-rgb, 16, 185, 129), 0.14);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 8px;
+}
+
+.ios-resize-size-pill {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary)));
+  color: var(--fm-chip-active-color, #ffffff);
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+/* Legacy bar containers hidden cleanly now that iOS corners appear directly on cards */
+.ios-card-edit-hud,
+.ios-widget-edit-bar {
+  display: none !important;
+}
+
+/* Universal 2-Column Dense Grid for Any Customized Screen (Square 1x1 vs Wide 2x1) */
+.screen-view.active.fm-grid-host:not(#screen-map):not(#screen-overview),
+#analyticsChartsView.fm-grid-host {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  column-gap: 10px;
+  align-items: start;
+}
+
+.screen-view.active.fm-grid-host:not(#screen-map):not(#screen-overview) > *,
+#analyticsChartsView.fm-grid-host > * {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.screen-view.active.fm-grid-host:not(#screen-map):not(#screen-overview) > .subpage-bar {
+  order: 0 !important;
+  grid-column: span 2 !important;
+}
+
+.screen-view.active.fm-grid-host:not(#screen-map):not(#screen-overview) > .sb-size-square,
+#analyticsChartsView.fm-grid-host > .sb-size-square {
+  grid-column: span 1 !important;
+}
+
+.sb-size-compact {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  max-height: 112px;
+  overflow: hidden;
+  font-size: 0.94em;
+}
+
+.sb-size-large {
+  grid-column: span 2 !important;
+  min-height: 198px !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+.screen-view.ios-edit-mode .ios-widget-edit-bar {
+  display: flex;
+}
+
+/* ==========================================================================
+   SLEEK COMPACT IOS INSET GROUPED SHEET (#overviewCustomizeModal)
+   ========================================================================== */
+.ios-sheet-header {
+  padding-top: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ios-sheet-hdr-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-card-subtle);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-hdr-reset-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ios-quick-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ios-quick-pill-btn {
+  flex: 1;
+  height: 33px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ios-quick-pill-btn i {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.ios-quick-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.ios-quick-pill-btn.accent {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary)));
+  border-color: transparent;
+  color: var(--fm-chip-active-color, #ffffff);
+}
+
+.ios-quick-pill-btn.accent i {
+  color: var(--fm-chip-active-color, #ffffff);
+}
+
+.ios-sheet-section-hdr {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 8px 4px 5px;
+}
+
+.ios-sheet-group {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.ios-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  user-select: none;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.ios-sheet-row:last-child {
+  border-bottom: none;
+}
+
+.ios-sheet-row.is-dimmed {
+  opacity: 0.68;
+}
+
+.ios-sheet-row.is-dragging,
+[data-bento-key].ios-dragging-card,
+[data-sb-key].ios-dragging-card,
+.home-subwidget-card.ios-dragging-card {
+  transform: scale(1.02) !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24) !important;
+  background: var(--fm-card-bg);
+  outline: 1.5px solid var(--primary);
+  z-index: 30;
+  opacity: 0.96;
+}
+
+.ios-sheet-row-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.drag-grip-handle {
+  width: 22px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.drag-grip-handle:active {
+  cursor: grabbing;
+  color: var(--primary);
+}
+
+.ios-sheet-icon {
+  width: 25px;
+  height: 25px;
+  border-radius: 7px;
+  background: var(--fm-card-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-sheet-name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.ios-sheet-row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ios-size-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--fm-card-bg);
+  border: 1px solid var(--border-subtle);
+  gap: 1px;
+}
+
+.ios-size-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.1;
+}
+
+.ios-size-seg-btn.active {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary)));
+  color: var(--fm-chip-active-color, #ffffff);
+}
+
+/* Compact 38x22 iOS Switch inside Inset List */
+.switch.switch-ios {
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.switch.switch-ios .slider::before {
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  bottom: 2px;
+}
+
+.switch.switch-ios input:checked + .slider::before {
+  transform: translateX(16px);
+}
+
+/* Prevent OS callout/text-selection from hijacking 3s finger hold across ANY screen */
+.screen-view {
+  -webkit-touch-callout: none;
+}
+.screen-view .editorial-card,
+.screen-view .hero-balance-card,
+.screen-view .wallet-hero-card,
+.screen-view .dark-chart-hero,
+.screen-view .modern-top-bento,
+.screen-view .smart-quick-add-card,
+.screen-view .home-subwidget-card,
+.screen-view .settings-group-card,
+.screen-view .analytics-hero-card,
+.screen-view .loans-hero-card,
+.screen-view .driver-hero-card {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (max-width: 360px) {
+  .overview-widgets-grid {
+    grid-template-columns: 1fr;
+  }
 }
 

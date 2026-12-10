@@ -129,7 +129,7 @@
         <div class="screen-savings-card" id="savingsCardItem_${goal.id}">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 38px; height: 38px; border-radius: 12px; background: rgba(219, 39, 119, 0.15); color: #DB2777; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <div class="adaptive-icon-tint" style="--item-color: #db2777; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                 <i data-lucide="${goal.icon || "piggy-bank"}" style="width: 20px; height: 20px;"></i>
               </div>
               <div>
@@ -139,7 +139,7 @@
                 </div>
               </div>
             </div>
-            <span class="tx-badge" style="background: ${pct >= 100 ? "rgba(52, 211, 153, 0.2)" : "rgba(219, 39, 119, 0.12)"}; color: ${pct >= 100 ? "var(--income)" : "#DB2777"}; font-weight: 800; font-size: 0.78rem;">
+            <span class="tx-badge ${pct >= 100 ? "" : "adaptive-badge-tint"}" style="${pct >= 100 ? "background: var(--income-bg); color: var(--income);" : "--item-color: #db2777;"} font-weight: 800; font-size: 0.78rem;">
               ${pct}%
             </span>
           </div>

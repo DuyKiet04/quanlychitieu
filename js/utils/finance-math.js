@@ -319,11 +319,11 @@ function parseSmartExpenseText(inputStr, existingCategories = [], existingWallet
   let debtorName = "";
   const isRepayment = /(thu nợ|thu no|trả nợ|tra no|hoàn nợ|hoan no)/i.test(cleanText);
   if (!isRepayment) {
-    const debtMatch = cleanText.match(/(?:^|\s+)(?:cho\s+([^\d\s][^0-9,.;]{1,18}?)\s+(?:mượn|muon|vay)|(?:cho mượn|cho muon|ứng cho|ung cho|cho vay)\s+([^\d\s][^0-9,.;]{1,18}?))(?=\s+\d|\s*$)/i)
+    const debtMatch = cleanText.match(/(?:^|\s+)(?:(?:cho\s+)?([^\d\s][^0-9,.;]{1,18}?)\s+(?:mượn|muon|vay)|(?:cho mượn|cho muon|ứng cho|ung cho|cho vay)\s+([^\d\s][^0-9,.;]{1,18}?))(?=\s+\d|\s*$)/i)
       || cleanText.match(/(?:^|\s+)(cho mượn|cho muon|ứng cho|ung cho|tạm ứng|tam ung|cho vay)(?:\s+|$)/i);
-    if (debtMatch) {
+    if (debtMatch && !/(?:^|\s+)(?:đi|di|tôi|toi|mình|minh)\s+(?:mượn|muon|vay)(?:\s+|$)/i.test(cleanText)) {
       isDebt = true;
-      debtorName = String(debtMatch[1] || debtMatch[2] || "").replace(/\b(tiền|tien|mượn|muon|nợ|no)\b/gi, "").trim();
+      debtorName = String(debtMatch[1] || debtMatch[2] || "").replace(/\b(tiền|tien|mượn|muon|vay|nợ|no)\b/gi, "").trim();
       if (/^(cho mượn|cho muon|ứng cho|ung cho|tạm ứng|tam ung|cho vay)$/i.test(debtorName)) debtorName = "";
     }
   }
@@ -599,8 +599,8 @@ function calculateFinancialHealth() {
 
   if (inc === 0 && exp > 0) {
     status = budgetPercent >= 80 ? "Cảnh Báo" : "Chờ Thu Nhập";
-    badgeColor = budgetPercent >= 80 ? "#EF4444" : "#F59E0B";
-    badgeBg = budgetPercent >= 80 ? "rgba(239, 68, 68, 0.14)" : "rgba(245, 158, 11, 0.14)";
+    badgeColor = budgetPercent >= 80 ? "var(--expense)" : "var(--warning)";
+    badgeBg = budgetPercent >= 80 ? "var(--expense-bg)" : "var(--warning-bg)";
     advice = "Chưa ghi nhận thu nhập tháng này, đã chi " + formatVND(exp) + " (" + budgetPercent + "% hạn mức). Nhập lương hoặc thu nhập để cập nhật tỷ lệ tích lũy!";
   } else if (inc === 0 && exp === 0) {
     status = "Đầu Tháng";
@@ -609,23 +609,23 @@ function calculateFinancialHealth() {
     advice = "Chưa phát sinh giao dịch trong tháng. Hãy bắt đầu ghi chép chi tiêu đầu tiên!";
   } else if (totalScore >= 85) {
     status = "Xuất Sắc";
-    badgeColor = "#10B981";
-    badgeBg = "rgba(16, 185, 129, 0.14)";
+    badgeColor = "var(--income)";
+    badgeBg = "var(--income-bg)";
     advice = "Tỷ lệ tích lũy " + savingsRate + "% vượt trội! Bạn đang tích lũy tài sản rất kỷ luật.";
   } else if (totalScore >= 70) {
     status = "Vững Vàng";
     badgeColor = "var(--mint)";
-    badgeBg = "rgba(69, 184, 153, 0.14)";
+    badgeBg = "var(--income-bg)";
     advice = "Duy trì nhịp độ chi tiêu cân đối. Đã có " + activeDays + " ngày phát sinh giao dịch được quản lý chặt chẽ.";
   } else if (totalScore >= 50) {
     status = "Cần Cân Đối";
-    badgeColor = "#F59E0B";
-    badgeBg = "rgba(245, 158, 11, 0.14)";
+    badgeColor = "var(--warning)";
+    badgeBg = "var(--warning-bg)";
     advice = "Tốc độ chi tiêu đang chiếm gần hết thu nhập (" + (100 - savingsRate) + "%). Hãy giảm bớt các khoản mua sắm tùy hứng.";
   } else {
     status = "Cảnh Báo";
-    badgeColor = "#EF4444";
-    badgeBg = "rgba(239, 68, 68, 0.14)";
+    badgeColor = "var(--expense)";
+    badgeBg = "var(--expense-bg)";
     advice = "Chi tiêu tháng này đang vượt quá thu nhập hoặc hạn mức ngân sách! Hãy xem lại các khoản chi lớn.";
   }
 

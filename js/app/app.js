@@ -30,6 +30,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (typeof refreshNotificationsCenter === "function") {
     refreshNotificationsCenter(false);
   }
+  if (typeof startSmartNotificationScheduler === "function") {
+    startSmartNotificationScheduler();
+  }
   if (navigator.storage && typeof navigator.storage.persist === "function") {
     navigator.storage.persist().catch(() => {});
   }
@@ -51,9 +54,38 @@ window.addEventListener("DOMContentLoaded", async () => {
         }
 
         try {
-          // Register sw.js (primary) or workers.js (fallback)
+          let hadSwController = Boolean(navigator.serviceWorker.controller);
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (!hadSwController) return;
+            hadSwController = false;
+            try {
+              const k = "fm_sw_reload_ts";
+              const last = Number(sessionStorage.getItem(k) || 0);
+              if (Date.now() - last < 8000) return;
+              sessionStorage.setItem(k, String(Date.now()));
+            } catch {}
+            window.location.reload();
+          });
+
+          // Register sw.js (primary) or workers.js (fallback) with updateViaCache disabled
           swRegistration = await navigator.serviceWorker.register("./sw.js", {
             scope: "./",
+            updateViaCache: "none",
+          });
+          if (hadSwController && typeof swRegistration.update === "function") {
+            swRegistration.update().catch(() => {});
+          }
+          if (swRegistration.periodicSync && typeof swRegistration.periodicSync.register === "function") {
+            swRegistration.periodicSync.register("finmaster-daily-check", { minInterval: 12 * 3600 * 1000 }).catch(() => {});
+          }
+          navigator.serviceWorker.addEventListener("message", (event) => {
+            const msg = event?.data;
+            if (!msg) return;
+            if (msg.type === "FM_OPEN_TAB" && msg.tab && typeof switchActiveScreen === "function") {
+              switchActiveScreen(msg.tab);
+            } else if (msg.type === "FM_RUN_NOTIF_CHECK" && typeof refreshNotificationsCenter === "function") {
+              refreshNotificationsCenter(true);
+            }
           });
           console.log(
             "[FinMaster SW] Service Worker đăng ký thành công! Scope:",

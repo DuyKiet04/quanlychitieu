@@ -329,6 +329,54 @@ window.FinMasterViews["sidebar"] = () => `    <!-- Sidebar Navigation Drawer Ove
             ></i>
           </button>
 
+          <!-- 11b. Loans & Debt Book -->
+          <button class="sidebar-nav-item" data-snav="loans">
+            <div class="sidebar-item-left">
+              <div
+                class="sidebar-item-icon"
+                style="background: rgba(245, 158, 11, 0.16); color: #d97706"
+              >
+                <i data-lucide="hand-coins" style="width: 17px; height: 17px"></i>
+              </div>
+              <div>
+                <div class="sidebar-item-label">Sổ Cho Vay</div>
+              </div>
+            </div>
+            <span class="sidebar-item-badge" id="sidebarLoansBadge" style="color: #d97706">0 khoản</span>
+          </button>
+
+          <!-- 11c. Ride-Hailing / Tech Driver Hub -->
+          <button class="sidebar-nav-item" data-snav="driver">
+            <div class="sidebar-item-left">
+              <div
+                class="sidebar-item-icon"
+                style="background: rgba(22, 163, 74, 0.15); color: #16a34a"
+              >
+                <i data-lucide="bike" style="width: 17px; height: 17px"></i>
+              </div>
+              <div>
+                <div class="sidebar-item-label">Chạy xe công nghệ</div>
+              </div>
+            </div>
+            <span class="sidebar-item-badge" id="sidebarDriverBadge" style="color: #16a34a">Ca chạy</span>
+          </button>
+
+          <!-- 11d. Mua Trả Góp -->
+          <button class="sidebar-nav-item" data-snav="installments">
+            <div class="sidebar-item-left">
+              <div
+                class="sidebar-item-icon"
+                style="background: rgba(124, 58, 237, 0.14); color: #7c3aed"
+              >
+                <i data-lucide="credit-card" style="width: 17px; height: 17px"></i>
+              </div>
+              <div>
+                <div class="sidebar-item-label">Mua trả góp</div>
+              </div>
+            </div>
+            <span class="sidebar-item-badge" id="sidebarInstallmentsBadge" style="color: #7c3aed">0 gói</span>
+          </button>
+
           <!-- 12. Settings & Profile -->
           <button class="sidebar-nav-item" data-snav="settings">
             <div class="sidebar-item-left">

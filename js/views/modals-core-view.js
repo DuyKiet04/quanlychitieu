@@ -516,8 +516,8 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
               width: 100%;
               height: 40px;
               border-radius: var(--radius-sm);
-              background: var(--primary);
-              color: #fff;
+              background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary)));
+              color: var(--fm-btn-pri-color, var(--primary-ink, #fff));
               border: none;
               font-weight: 700;
               font-size: 0.82rem;

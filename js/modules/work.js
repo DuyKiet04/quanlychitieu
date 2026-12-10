@@ -124,7 +124,7 @@ function renderWorkFinanceScreen() {
   const netEl = document.getElementById("workNetBalance");
   if (netEl) {
     netEl.textContent = (netBalance >= 0 ? "+" : "") + formatVND(netBalance);
-    netEl.style.color = netBalance >= 0 ? "#6ee7b7" : "#fca5a5";
+    netEl.style.color = netBalance >= 0 ? "#ecfdf5" : "#ffe4e6";
   }
 
   const burnRateBadge = document.getElementById("workBurnRateBadge");

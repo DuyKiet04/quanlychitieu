@@ -701,13 +701,19 @@
       }
 
       .tx-badge.location {
-        background: rgba(45, 212, 191, 0.12);
-        color: #0d9488;
+        background: rgba(15, 118, 110, 0.12);
+        color: #0f766e;
         max-width: 80px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
         flex-shrink: 1;
+      }
+
+      html[data-theme="dark"] .tx-badge.location,
+      html[data-ui-style="neo-futuristic"] .tx-badge.location {
+        background: rgba(94, 234, 212, 0.16);
+        color: #5eead4;
       }
 
       .tx-right {

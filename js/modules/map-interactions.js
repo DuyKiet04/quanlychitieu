@@ -877,6 +877,10 @@ function renderAllScreens() {
   if (State.activeTab === "budgets") renderBudgetsScreen();
   if (State.activeTab === "categories") renderCategoriesScreen();
   if (State.activeTab === "recurring") renderRecurringScreen();
+  if (State.activeTab === "loans" && typeof renderLoansScreen === "function") renderLoansScreen();
+  if (State.activeTab === "driver" && typeof renderDriverScreen === "function") renderDriverScreen();
+  if (State.activeTab === "installments" && typeof renderInstallmentsScreen === "function") renderInstallmentsScreen();
+  if (typeof refreshSidebarLiveBadges === "function") refreshSidebarLiveBadges();
   if (typeof refreshNotificationsCenter === "function") refreshNotificationsCenter(true);
   if (typeof saveLocalAutoSnapshot === "function") saveLocalAutoSnapshot();
 }

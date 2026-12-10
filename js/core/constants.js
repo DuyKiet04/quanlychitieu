@@ -476,6 +476,33 @@
           color: "#DB2777",
           svg: `<svg class="nav-custom-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14v1a2 2 0 0 1-2 2h-1v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2H9v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1h3a2 2 0 0 1 2 2z"/></svg>`,
         },
+        {
+          id: "loans",
+          label: "Cho vay",
+          name: "Sổ Cho Vay & Vay Nợ",
+          desc: "Quản lý gốc, lãi, trả góp & nhắc nợ",
+          icon: "hand-coins",
+          color: "#D97706",
+          svg: `<svg class="nav-custom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="8" r="4"/><path d="M2 16h10l3 3h5v2H8l-6-5z"/></svg>`,
+        },
+        {
+          id: "driver",
+          label: "Chạy xe",
+          name: "Tài Xế Công Nghệ",
+          desc: "Ca chạy Grab/Be/Xanh SM, ví app & ODO",
+          icon: "bike",
+          color: "#16A34A",
+          svg: `<svg class="nav-custom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h3"/></svg>`,
+        },
+        {
+          id: "installments",
+          label: "Trả góp",
+          name: "Mua Trả Góp",
+          desc: "Lịch đóng kỳ hạn, lãi & tất toán trả góp",
+          icon: "credit-card",
+          color: "#7C3AED",
+          svg: `<svg class="nav-custom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`,
+        },
       ];
 
       /* Avatar Presets for Luxury Profiles */

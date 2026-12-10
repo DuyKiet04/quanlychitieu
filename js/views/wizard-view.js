@@ -260,55 +260,41 @@ window.FinMasterViews["wizard"] = () => `    <!-- ==============================
                 </div>
               </div>
 
-              <!-- Quick Camera Controls Bar inside Form -->
-              <div id="step1CameraBar" style="display: flex; gap: 8px; align-items: center">
+            </div>
+
+            <!-- Pinned Footer: 3 Clear Camera Controls (Gallery · Shutter · Skip) -->
+            <div class="wizard-sticky-footer">
+              <div class="wizard-cam-actions-3col" id="step1CameraBar">
                 <button
                   type="button"
                   id="step1GalleryBtn"
-                  class="btn-cta-secondary"
-                  style="flex: 1; height: 42px; font-size: 0.8rem"
+                  class="wizard-cam-side-btn"
+                  title="Chọn ảnh từ thư viện"
                 >
-                  <i data-lucide="image" style="width: 15px; height: 15px; color: var(--primary)"></i>
-                  <span>Thư viện ảnh</span>
+                  <i data-lucide="image" style="width: 17px; height: 17px"></i>
+                  <span>Thư viện</span>
                 </button>
                 <button
                   type="button"
                   id="cameraShutterBtn"
-                  class="btn-cta-primary"
-                  style="flex: 1.4; height: 42px; font-size: 0.84rem"
+                  class="wizard-shutter-btn"
+                  title="Chụp ảnh hóa đơn"
                 >
-                  <i data-lucide="camera" style="width: 16px; height: 16px"></i>
-                  <span>Chụp hóa đơn</span>
+                  <span class="wizard-shutter-ring">
+                    <span class="wizard-shutter-core">
+                      <i data-lucide="camera" style="width: 21px; height: 21px"></i>
+                    </span>
+                  </span>
+                  <span class="wizard-shutter-lbl" id="cameraShutterLbl">Chụp ảnh</span>
                 </button>
-              </div>
-            </div>
-
-            <!-- Pinned Footer Slide for Step 1 -->
-            <div class="wizard-sticky-footer">
-              <div class="swipe-container compact" id="step1PreviewSwipe" data-no-sheet-drag="true">
-                <div class="swipe-track-fill"></div>
-                <div class="swipe-text" id="step1SwipeText">Trượt sang phải · Chọn loại</div>
-                <div class="swipe-thumb">
-                  <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
-                </div>
-              </div>
-              <div style="text-align: center; margin-top: 7px">
                 <button
                   type="button"
                   id="step1SkipBtn"
-                  style="
-                    background: none;
-                    border: none;
-                    font-size: 0.76rem;
-                    font-weight: 700;
-                    color: var(--text-secondary);
-                    cursor: pointer;
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 4px;
-                  "
+                  class="wizard-cam-side-btn is-skip"
+                  title="Bỏ qua chụp ảnh, sang chọn loại"
                 >
-                  <span>Bỏ qua chụp ảnh → Chọn loại</span>
+                  <span id="step1SkipBtnLabel">Bỏ qua</span>
+                  <i data-lucide="arrow-right" style="width: 17px; height: 17px"></i>
                 </button>
               </div>
             </div>
@@ -508,23 +494,6 @@ window.FinMasterViews["wizard"] = () => `    <!-- ==============================
               <span class="wsap-lbl">Số tiền</span>
               <span class="wsap-val" id="wizardStickyAmountVal">0 ₫</span>
               <span class="wsap-tap-hint">Chạm sửa</span>
-            </div>
-            <!-- Inline Chi/Thu Switcher + Receipt Scanner Trigger -->
-            <div class="wizard-composer-top-bar" style="margin-bottom: 0">
-              <div class="segmented-control has-glider">
-                <button type="button" class="segment-btn expense active" id="wizardTypeExpensePill">
-                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px"></i>
-                  Chi tiêu
-                </button>
-                <button type="button" class="segment-btn income" id="wizardTypeIncomePill">
-                  <i data-lucide="arrow-down-left" style="width: 14px; height: 14px"></i>
-                  Thu nhập
-                </button>
-              </div>
-              <button type="button" class="wizard-cam-pill" id="wizardStep3CamBtn" title="Quét hoặc chọn ảnh hóa đơn">
-                <i data-lucide="camera" style="width: 14px; height: 14px"></i>
-                <span>Ảnh</span>
-              </button>
             </div>
 
             <!-- Form Field: Số tiền (Chuẩn Input hệ thống + Tùy chọn phím số) -->
@@ -998,6 +967,36 @@ window.FinMasterViews["wizard"] = () => `    <!-- ==============================
                 </div>
               </div>
 
+              <!-- Quick Preset Saver Toggle (Thêm vào Ghi nhanh) -->
+              <div
+                class="surface-inset-box wizard-quick-preset-box"
+                id="wizardQuickPresetBox"
+                style="
+                  padding: 8px 10px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 5px;
+                  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
+                "
+              >
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                  <div style="display: flex; align-items: center; gap: 7px; min-width: 0">
+                    <i data-lucide="zap" style="width: 14px; height: 14px; color: var(--primary); flex-shrink: 0"></i>
+                    <div style="min-width: 0">
+                      <div style="font-size: 0.74rem; font-weight: 800; color: var(--text-primary)">Thêm vào Ghi nhanh</div>
+                      <div style="font-size: 0.62rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Tạo nút bấm 1 chạm trên Trang chủ</div>
+                    </div>
+                  </div>
+                  <label class="switch" style="transform: scale(0.85); transform-origin: right center; flex-shrink: 0">
+                    <input type="checkbox" id="wizardSaveQuickPresetToggle" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div id="wizardQuickPresetPreviewRow" style="display: none; font-size: 0.67rem; font-weight: 700; color: var(--primary); padding-top: 2px">
+                  Mẫu tạo mới: <span id="wizardQuickPresetPreviewText">⚡ 0 ₫</span>
+                </div>
+              </div>
+
               <!-- IOU / Cho mượn Tracker Toggle & Borrower Field -->
               <div
                 class="surface-inset-box"
@@ -1193,6 +1192,14 @@ window.FinMasterViews["wizard"] = () => `    <!-- ==============================
                     id="reviewDebtText"
                     style="font-weight: 700; color: #d97706"
                     >Đang cho mượn</span
+                  >
+                </div>
+                <div class="receipt-ticket-row" id="reviewQuickPresetRow" style="display: none">
+                  <span style="color: var(--text-secondary)">Ghi nhanh</span>
+                  <span
+                    id="reviewQuickPresetText"
+                    style="font-weight: 700; color: var(--primary)"
+                    >Thêm nút 1 chạm</span
                   >
                 </div>
                 <div

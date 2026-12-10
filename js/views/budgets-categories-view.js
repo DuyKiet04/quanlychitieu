@@ -13,9 +13,6 @@ window.FinMasterViews["budgets-categories"] = () => `        <!-- ==============
               <span>Cài đặt</span>
             </button>
             <div class="subpage-title">Ngân sách</div>
-            <button type="button" class="subpage-action-btn" onclick="openCreateBudgetModal?.()" title="Thêm hạn mức">
-              <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-            </button>
           </div>
 
           <!-- Hero Monthly Budget Bento Card (Theme-Synced) -->
@@ -113,6 +110,24 @@ window.FinMasterViews["budgets-categories"] = () => `        <!-- ==============
               <span id="budgetScreenTotalSpentText">Đã chi: 0 ₫</span>
               <span id="budgetScreenTotalRemainingText">Còn lại: 0 ₫ (0%)</span>
             </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.16);flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.68rem;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="budgetRolloverSwitch" onchange="toggleBudgetRolloverSetting(this.checked)" />
+                <span>Cộng dồn dư tháng trước</span>
+                <span id="budgetRolloverPill" style="display:none;background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:99px;">+0 ₫</span>
+              </label>
+              <button type="button" id="openSalarySplitBtn" onclick="openSalaryAllocatorModal()" style="padding:4px 9px;border-radius:99px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.28);color:#fff;font-size:0.66rem;font-weight:800;cursor:pointer;">
+                Chia lương 50/30/20
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openCreateBudgetModal?.()" style="height:34px;padding:0 12px;border-radius:12px;">
+              <i data-lucide="plus" style="width:14px;height:14px"></i>
+              <span>Thêm hạn mức</span>
+            </button>
           </div>
 
           <!-- Filter Pill Tabs & Search Filter -->
@@ -181,9 +196,6 @@ window.FinMasterViews["budgets-categories"] = () => `        <!-- ==============
               <span>Cài đặt</span>
             </button>
             <div class="subpage-title">Danh mục</div>
-            <button type="button" class="subpage-action-btn" onclick="openCreateCategoryModal?.()" title="Thêm danh mục">
-              <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-            </button>
           </div>
 
           <!-- 2 Bento Summary Cards -->
@@ -299,7 +311,7 @@ window.FinMasterViews["budgets-categories"] = () => `        <!-- ==============
                 Thu nhập
               </button>
             </div>
-            <div style="position: relative; width: 120px; flex-shrink: 0">
+            <div style="position: relative; width: 108px; flex-shrink: 0">
               <input
                 type="text"
                 id="catScreenSearchInput"
@@ -318,6 +330,10 @@ window.FinMasterViews["budgets-categories"] = () => `        <!-- ==============
                 "
               ></i>
             </div>
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openCreateCategoryModal?.()" style="height:34px;padding:0 10px;border-radius:12px;flex-shrink:0;">
+              <i data-lucide="plus" style="width:14px;height:14px"></i>
+              <span>Tạo</span>
+            </button>
           </div>
 
           <!-- Category Items List Container -->

@@ -163,21 +163,21 @@
         if (healthBadge) {
           if (totalInc === 0 && totalExp === 0) {
             healthBadge.textContent = "Chưa có dữ liệu";
-            healthBadge.style.background = "rgba(255, 255, 255, 0.18)";
+            healthBadge.style.background = "rgba(10, 22, 34, 0.42)";
             healthBadge.style.color = "#FFFFFF";
           } else if (net >= 0 && totalInc > 0 && net / totalInc >= 0.25) {
             const savePct = Math.round((net / totalInc) * 100);
             healthBadge.textContent = `✓ Tiết kiệm tốt (+${savePct}%)`;
-            healthBadge.style.background = "rgba(52, 211, 153, 0.28)";
-            healthBadge.style.color = "#A7F3D0";
+            healthBadge.style.background = "rgba(6, 40, 30, 0.62)";
+            healthBadge.style.color = "#ecfdf5";
           } else if (net >= 0) {
             healthBadge.textContent = "✓ Dòng tiền cân bằng";
-            healthBadge.style.background = "rgba(52, 211, 153, 0.22)";
-            healthBadge.style.color = "#D1FAE5";
+            healthBadge.style.background = "rgba(6, 40, 30, 0.62)";
+            healthBadge.style.color = "#ecfdf5";
           } else {
             healthBadge.textContent = `⚠️ Bội chi (-${formatNumberOnly(Math.abs(net))} ₫)`;
-            healthBadge.style.background = "rgba(248, 113, 113, 0.3)";
-            healthBadge.style.color = "#FECACA";
+            healthBadge.style.background = "rgba(69, 10, 15, 0.68)";
+            healthBadge.style.color = "#fff1f2";
           }
         }
 
@@ -229,8 +229,8 @@
               ? `${rw.balanceRunwayDays} ngày`
               : "Ổn định";
           runwayBar.innerHTML = `
-            <span>⏳ Trụ ví: <strong style="color:#6ee7b7">${runwayText}</strong> · Sau định kỳ: <strong>${formatVND(rw.spendableBalance)}</strong></span>
-            <span style="color:${delta >= 0 ? "#6ee7b7" : "#fca5a5"}">${delta >= 0 ? `Dự kiến dư ${formatVND(delta)}` : `Dự vượt ${formatVND(Math.abs(delta))} (${projStr})`}</span>
+            <span>⏳ Trụ ví: <strong style="color:#ecfdf5">${runwayText}</strong> · Sau định kỳ: <strong>${formatVND(rw.spendableBalance)}</strong></span>
+            <span style="color:${delta >= 0 ? "#ecfdf5" : "#ffe4e6"}">${delta >= 0 ? `Dự kiến dư ${formatVND(delta)}` : `Dự vượt ${formatVND(Math.abs(delta))} (${projStr})`}</span>
           `;
         }
 
@@ -523,7 +523,7 @@
           item.innerHTML = `
           <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
             <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
-              <div style="width: 26px; height: 26px; border-radius: 8px; background: ${cat.color || "#2DA87B"}18; color: ${cat.color || "#2DA87B"}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <div class="adaptive-icon-tint" style="--item-color: ${cat.color || "#2DA87B"}; width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                 <i data-lucide="${cat.icon || "tag"}" style="width: 14px; height: 14px;"></i>
               </div>
               <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${cat.name}</span>
@@ -621,7 +621,7 @@
         box.style.display = "block";
         box.innerHTML = `
           <div class="cdd-head">
-            <span><strong style="color:${cat.color || "var(--primary)"}">${cat.name}</strong> · ${txs.length} GD · ${formatVND(catSum)}</span>
+            <span><strong class="adaptive-text-tint" style="--item-color:${cat.color || "#047857"}">${cat.name}</strong> · ${txs.length} GD · ${formatVND(catSum)}</span>
             <button type="button" class="cdd-close" onclick="State.selectedAnalyticsCatId = null; document.getElementById('analyticsCategoryDrilldown').style.display='none'; document.querySelectorAll('#analyticsCategoryRankList .cat-rank-item').forEach(x=>x.classList.remove('is-focused','is-dimmed'));">Đóng</button>
           </div>
           <div class="cdd-list">

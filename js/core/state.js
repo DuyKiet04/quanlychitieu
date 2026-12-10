@@ -12,6 +12,27 @@
         savingsGoals: [],
         journalMoodFilter: "all",
 
+        // V54 Loans, Ride-Hailing Driver & System Upgrades State
+        loans: [],
+        loanTabMode: "lend",
+        loanSearch: "",
+        driverShifts: [],
+        activeDriverShift: null,
+        driverMaintenance: [],
+        driverWalletBalances: {
+          grab: 0,
+          be: 0,
+          xanhsm: 0,
+          shopeefood: 0,
+          ahamove: 0,
+          codHolding: 0,
+        },
+        trashItems: [],
+        installments: [],
+        installmentFilter: "active",
+        installmentSearch: "",
+        isGuestDecoyMode: false,
+
         activeTab: "overview",
         overviewPeriod: "30d",
         overviewCustomStart: null,

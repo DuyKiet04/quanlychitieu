@@ -13,9 +13,6 @@ window.FinMasterViews["wallets"] = () => `        <!-- =========================
               <span>Trang chủ</span>
             </button>
             <div class="subpage-title">Ví tiền</div>
-            <button type="button" class="subpage-action-btn" onclick="openAddWalletModal()" title="Thêm ví">
-              <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-            </button>
           </div>
           <!-- Stacked Wallet Cards Deck + Hero Assets Card -->
           <div class="wallets-stacked-deck">
@@ -119,6 +116,10 @@ window.FinMasterViews["wallets"] = () => `        <!-- =========================
               ></i>
               <span>Ví (<span id="walletsCountBadge">0</span>)</span>
             </div>
+            <button type="button" class="btn-cta-primary btn-cta-sm" onclick="openAddWalletModal()" style="height:30px;padding:0 11px;border-radius:10px;font-size:0.72rem;">
+              <i data-lucide="plus" style="width:13px;height:13px"></i>
+              <span>Thêm ví</span>
+            </button>
           </div>
 
           <!-- Wallets Grid / Cards -->

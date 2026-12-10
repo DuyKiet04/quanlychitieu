@@ -11,6 +11,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
           <div id="overviewBentoDeck" class="overview-bento-deck">
           <!-- 1. Asymmetric 2-Column Top Bento (Left: Budget Folder, Right: Balance & Quick Actions) -->
           <div class="modern-top-bento" data-bento-key="bento-top">
+            <div class="overview-pet-perch" id="overviewPetPerch" role="button" tabindex="0" aria-label="Linh thú ngồi mép Thẻ Số dư" title="Chạm để trò chuyện với linh thú"></div>
             <!-- Left Folder Tile: Hạn mức ngân sách -->
             <div class="bento-budget-folder" id="overviewBudgetBanner" onclick="switchActiveScreen('budgets')">
               <div>
@@ -134,20 +135,20 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
             <!-- Inline Income / Expense / Net / Work KPI Strip -->
             <div class="dark-hero-stats-grid">
               <div class="dark-hero-stat">
-                <div class="dark-hero-stat-lbl"><i data-lucide="arrow-down-left" style="width:9px;height:9px;color:#6ee7b7"></i>Thu</div>
-                <div class="dark-hero-stat-val privacy-sensitive" id="overviewTotalIncome" style="color:#6ee7b7">+0 ₫</div>
+                <div class="dark-hero-stat-lbl"><i data-lucide="arrow-down-left" style="width:9px;height:9px;color:#ecfdf5"></i>Thu</div>
+                <div class="dark-hero-stat-val privacy-sensitive" id="overviewTotalIncome" style="color:#ecfdf5">+0 ₫</div>
               </div>
               <div class="dark-hero-stat">
-                <div class="dark-hero-stat-lbl"><i data-lucide="arrow-up-right" style="width:9px;height:9px;color:#fda4af"></i>Chi</div>
-                <div class="dark-hero-stat-val privacy-sensitive" id="overviewTotalExpense" style="color:#fda4af">-0 ₫</div>
+                <div class="dark-hero-stat-lbl"><i data-lucide="arrow-up-right" style="width:9px;height:9px;color:#ffe4e6"></i>Chi</div>
+                <div class="dark-hero-stat-val privacy-sensitive" id="overviewTotalExpense" style="color:#ffe4e6">-0 ₫</div>
               </div>
               <div class="dark-hero-stat">
-                <div class="dark-hero-stat-lbl"><i data-lucide="activity" style="width:9px;height:9px;color:#a7f3d0"></i>Ròng</div>
+                <div class="dark-hero-stat-lbl"><i data-lucide="activity" style="width:9px;height:9px;color:#ecfdf5"></i>Ròng</div>
                 <div class="dark-hero-stat-val privacy-sensitive" id="overviewNetIncome" style="color:#ffffff">+0 ₫</div>
               </div>
               <div class="dark-hero-stat">
-                <div class="dark-hero-stat-lbl"><i data-lucide="briefcase" style="width:9px;height:9px;color:#93c5fd"></i>Đi làm</div>
-                <div class="dark-hero-stat-val privacy-sensitive" id="overviewWorkExpense" style="color:#93c5fd">0 ₫</div>
+                <div class="dark-hero-stat-lbl"><i data-lucide="briefcase" style="width:9px;height:9px;color:#eff6ff"></i>Đi làm</div>
+                <div class="dark-hero-stat-val privacy-sensitive" id="overviewWorkExpense" style="color:#eff6ff">0 ₫</div>
               </div>
             </div>
           </div>
@@ -160,7 +161,10 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
                 <span>Ghi nhanh</span>
                 <span class="smart-ai-pill">AI</span>
               </div>
-              <span class="smart-quick-add-hint">45k cafe, 15tr lương</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="smart-batch-toggle-btn" id="smartBatchModeBtn" onclick="toggleSmartBatchMode()" title="Nhập nhiều dòng cùng lúc">Nhiều dòng</button>
+                <span class="smart-quick-add-hint">45k cafe, 15tr lương</span>
+              </div>
             </div>
             <form id="smartQuickAddForm" onsubmit="handleSmartQuickAddSubmit(event)" class="smart-quick-add-form">
               <div class="smart-input-wrapper">
@@ -185,6 +189,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
                   <span>Ghi</span>
                 </button>
               </div>
+              <textarea id="smartBatchTextarea" class="smart-batch-textarea" style="display:none" rows="3" placeholder="Mỗi dòng 1 khoản (hoặc cách bằng ;)&#10;Sáng cà phê 35k&#10;Đổ xăng 60k đi làm&#10;Nam vay 500k"></textarea>
               <div id="smartLivePreview" class="smart-live-preview hidden"></div>
             </form>
             <div class="smart-quick-chips" id="overviewSmartQuickChips">
@@ -208,7 +213,7 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
             </div>
             <button type="button" class="alert-action-btn" onclick="switchActiveScreen('budgets')">Xem</button>
           </div>
-          <div id="overviewUpcomingStrip" class="upcoming-bills-strip" style="display: none"></div>
+          <div id="overviewUpcomingStrip" class="upcoming-bills-strip" data-bento-key="bento-upcoming" style="display: none"></div>
 
           <!-- 4. Mid 2-Col Bento: Health + Today Pulse & Radar Map -->
           <div class="mid-bento-row" data-bento-key="bento-mid">
@@ -323,7 +328,20 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
           </div>
           <div id="overviewRecentList"></div>
           </div>
+
+          <!-- 6. Widget thông minh từ các trang chuyên sâu (tùy chỉnh ẩn/hiện) -->
+          <div class="bento-widgets-zone" data-bento-key="bento-widgets" id="overviewSubscreenWidgetsZone"></div>
           </div><!-- /#overviewBentoDeck -->
+
+          <!-- Nút Tùy chỉnh Trang chủ dưới đáy -->
+          <div class="overview-footer-customize">
+            <button type="button" class="overview-customize-pill-btn" id="openOverviewCustomizeBtn" onclick="openOverviewCustomizeModal()">
+              <i data-lucide="sliders-horizontal" style="width:15px;height:15px"></i>
+              <span>Tùy chỉnh Trang chủ</span>
+              <span class="overview-customize-count" id="overviewCustomizeActiveBadge">10/12 đang bật</span>
+            </button>
+            <div class="overview-customize-hint">Mẹo: Giữ ngón tay im ~3 giây ở bất kỳ trang nào để tùy chỉnh như iPhone</div>
+          </div>
         </section>
 
 `;

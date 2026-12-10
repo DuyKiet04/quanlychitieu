@@ -481,6 +481,9 @@ async function mergeBackupDataIntoIndexedDB(data) {
   const existingRecIds = new Set((State.recurring || []).map((r) => r.id));
   const existingJournalIds = new Set((State.journals || []).map((j) => j.id));
   const existingGoalIds = new Set((State.savingsGoals || []).map((g) => g.id));
+  const existingLoanIds = new Set((State.loans || []).map((l) => l.id));
+  const existingShiftIds = new Set((State.driverShifts || []).map((s) => s.id));
+  const existingInstIds = new Set((State.installments || []).map((i) => i.id));
 
   let addedTxs = 0;
   for (const c of data.categories || []) {
@@ -511,6 +514,24 @@ async function mergeBackupDataIntoIndexedDB(data) {
     if (g && g.id && !existingGoalIds.has(g.id)) {
       await DB.put("savings_goals", g);
       existingGoalIds.add(g.id);
+    }
+  }
+  for (const l of data.loans || []) {
+    if (l && l.id && !existingLoanIds.has(l.id)) {
+      await DB.put("loans", l);
+      existingLoanIds.add(l.id);
+    }
+  }
+  for (const s of data.driverShifts || []) {
+    if (s && s.id && !existingShiftIds.has(s.id)) {
+      await DB.put("driver_shifts", s);
+      existingShiftIds.add(s.id);
+    }
+  }
+  for (const inst of data.installments || []) {
+    if (inst && inst.id && !existingInstIds.has(inst.id)) {
+      await DB.put("installments", inst);
+      existingInstIds.add(inst.id);
     }
   }
   for (const tx of data.transactions) {

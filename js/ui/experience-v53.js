@@ -31,6 +31,9 @@
     recurring: "Giao dịch định kỳ",
     journal: "Nhật ký tài chính",
     savings: "Mục tiêu tiết kiệm",
+    loans: "Sổ Cho Vay & Vay Nợ",
+    driver: "Tài Xế Công Nghệ",
+    installments: "Mua Trả Góp",
     "nav-customizer": "Tùy chỉnh thanh tab",
   };
 
@@ -112,14 +115,18 @@
     "bento-top",
     "bento-chart",
     "bento-smart",
+    "bento-upcoming",
     "bento-mid",
+    "bento-widgets",
     "bento-recent",
   ];
   const BENTO_LABELS = {
     "bento-top": "Số dư & Ngân sách",
     "bento-chart": "Biểu đồ dòng tiền",
-    "bento-smart": "Ghi nhanh AI",
+    "bento-smart": "Ghi nhanh AI & Thói quen",
+    "bento-upcoming": "Hóa đơn & Hạn sắp tới",
     "bento-mid": "Sức khỏe & Radar",
+    "bento-widgets": "Widget từ các trang",
     "bento-recent": "Giao dịch gần đây",
   };
   let isOverviewReorderOpen = false;
@@ -174,9 +181,18 @@
     `;
   }
 
+  function normalizeOverviewBentoOrder(rawOrder) {
+    const base = Array.isArray(rawOrder) ? rawOrder.filter((k) => DEFAULT_BENTO_ORDER.includes(k)) : [];
+    DEFAULT_BENTO_ORDER.forEach((k) => {
+      if (!base.includes(k)) base.push(k);
+    });
+    return base;
+  }
+  window.normalizeOverviewBentoOrder = normalizeOverviewBentoOrder;
+
   function applyOverviewBentoOrder() {
     const deck = document.getElementById("overviewBentoDeck");
-    const order = getSavedOverviewBentoOrder();
+    const order = normalizeOverviewBentoOrder(getSavedOverviewBentoOrder());
     if (deck) {
       order.forEach((key, idx) => {
         const block = deck.querySelector?.(`[data-bento-key="${key}"]`);
@@ -184,11 +200,14 @@
       });
     }
     renderOverviewReorderBar();
+    if (typeof applyOverviewSectionVisibility === "function") {
+      applyOverviewSectionVisibility();
+    }
   }
   window.applyOverviewBentoOrder = applyOverviewBentoOrder;
 
   window.moveOverviewBentoBlock = (key, delta) => {
-    const order = getSavedOverviewBentoOrder();
+    const order = normalizeOverviewBentoOrder(getSavedOverviewBentoOrder());
     const idx = order.indexOf(key);
     const nextIdx = idx + delta;
     if (idx < 0 || nextIdx < 0 || nextIdx >= order.length) return;
@@ -198,6 +217,9 @@
     } catch {}
     if (typeof triggerHaptic === "function") triggerHaptic("selection");
     applyOverviewBentoOrder();
+    if (typeof renderOverviewCustomizeModalBody === "function") {
+      renderOverviewCustomizeModalBody();
+    }
   };
 
   window.resetOverviewBentoOrder = () => {
@@ -569,6 +591,8 @@
 
   function initExperienceV53() {
     applyOverviewBentoOrder();
+    if (typeof applyOverviewBlockSizes === "function") applyOverviewBlockSizes();
+    if (typeof initOverviewLongPressCustomizer === "function") initOverviewLongPressCustomizer();
     initSpatialGyroParallax();
     updateHeaderDynamicPill();
   }

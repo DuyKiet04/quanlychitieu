@@ -82,13 +82,17 @@
 
         showConfirmDialog(
           "Xóa giao dịch",
-          `Bạn có chắc muốn xóa giao dịch "${catName}" (${amtStr}) này không?`,
+          `Đưa "${catName}" (${amtStr}) vào Thùng rác (giữ 30 ngày)?`,
           async () => {
-            await DB.delete("transactions", txId);
+            if (typeof moveEntityToTrash === "function") {
+              await moveEntityToTrash("transaction", tx);
+            } else {
+              await DB.delete("transactions", txId);
+            }
             State.transactions = State.transactions.filter(
               (t) => t.id !== txId,
             );
-            showToast("Đã xóa giao dịch thành công!");
+            showToast("Đã chuyển vào Thùng rác 30 ngày!");
             renderAllScreens();
           },
         );
@@ -133,7 +137,7 @@
           const isInc = tx.type === "income";
           amountClass = isInc ? "income-text" : "expense-text";
           amountPrefix = isInc ? "+" : "-";
-          iconHtml = `<div class="tx-icon-box" style="background-color: ${cat.color}20; color: ${cat.color};"><i data-lucide="${cat.icon || "tag"}" style="width: 17px; height: 17px;"></i></div>`;
+          iconHtml = `<div class="tx-icon-box adaptive-icon-tint" style="--item-color: ${cat.color};"><i data-lucide="${cat.icon || "tag"}" style="width: 17px; height: 17px;"></i></div>`;
           titleText = tx.note ? tx.note : cat.name;
 
           const rawWallet = wallet.name || "Tiền mặt";
@@ -154,7 +158,7 @@
           const showCatTag = tx.note && cat.name && tx.note.trim().toLowerCase() !== cat.name.trim().toLowerCase();
 
           subText = `
-          ${showCatTag ? `<span class="tx-badge" style="background: ${cat.color}20; color: ${cat.color}; font-weight: 700;">${cat.name}</span>` : ""}
+          ${showCatTag ? `<span class="tx-badge adaptive-badge-tint" style="--item-color: ${cat.color}; font-weight: 700;">${cat.name}</span>` : ""}
           <span class="tx-wallet-tag" title="${rawWallet}">${shortWallet}</span>
           ${tx.isWork ? '<span class="tx-badge work"><i data-lucide="briefcase" style="width: 8px; height: 8px;"></i> Đi làm</span>' : ""}
           ${tx.isDebt ? (tx.debtSettled ? '<span class="tx-badge debt-settled"><i data-lucide="check-circle-2" style="width: 8px; height: 8px;"></i> Đã thu hồi</span>' : `<span class="tx-badge debt-open"><i data-lucide="hand-coins" style="width: 8px; height: 8px;"></i> ${tx.debtorName ? `Cho ${tx.debtorName} mượn` : "Cho mượn"}</span>`) : ""}
@@ -396,8 +400,12 @@
                   triggerHaptic("medium");
                 }
 
-                // Xóa khỏi Database & State
-                await DB.delete("transactions", tx.id);
+                // Chuyển vào Thùng rác 30 ngày & Xóa khỏi State
+                if (typeof moveEntityToTrash === "function") {
+                  await moveEntityToTrash("transaction", tx);
+                } else {
+                  await DB.delete("transactions", tx.id);
+                }
                 const originalIndex = State.transactions.findIndex((t) => t.id === tx.id);
                 State.transactions = State.transactions.filter((t) => t.id !== tx.id);
 

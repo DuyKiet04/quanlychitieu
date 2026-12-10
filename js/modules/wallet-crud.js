@@ -57,11 +57,11 @@
               "padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease;";
             const isSelected = ic === selectedWalletIcon;
             item.style.background = isSelected
-              ? "var(--primary)"
+              ? "var(--primary-solid, var(--primary))"
               : "var(--bg-card-subtle)";
-            item.style.color = isSelected ? "#FFFFFF" : "var(--text-secondary)";
+            item.style.color = isSelected ? "var(--primary-ink, #FFFFFF)" : "var(--text-secondary)";
             item.style.border = isSelected
-              ? "1px solid var(--primary)"
+              ? "1px solid var(--primary-solid, var(--primary))"
               : "1px solid var(--border-card)";
 
             item.innerHTML = `<i data-lucide="${ic}" style="width: 20px; height: 20px;"></i>`;
@@ -73,9 +73,9 @@
                 d.style.color = "var(--text-secondary)";
                 d.style.border = "1px solid var(--border-card)";
               });
-              item.style.background = "var(--primary)";
-              item.style.color = "#FFFFFF";
-              item.style.border = "1px solid var(--primary)";
+              item.style.background = "var(--primary-solid, var(--primary))";
+              item.style.color = "var(--primary-ink, #FFFFFF)";
+              item.style.border = "1px solid var(--primary-solid, var(--primary))";
             };
             iconPicker.appendChild(item);
           });
