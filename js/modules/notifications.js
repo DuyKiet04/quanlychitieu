@@ -354,6 +354,27 @@ function computeSmartNotifications() {
     }
   }
 
+  // 7b. Nhắc nhẹ viết Nhật ký phản tư cuối ngày (từ 19h nếu hôm nay có giao dịch mà chưa có bài viết)
+  const nowHour = new Date().getHours();
+  if (nowHour >= 19) {
+    const hasTodayTx = (State.transactions || []).some((t) => t && t.date === todayStr);
+    const hasTodayJournal = (State.journals || []).some((j) => j && j.date === todayStr);
+    const jNudgeId = `journal_evening_${todayStr}`;
+    if (hasTodayTx && !hasTodayJournal && !dismissed[jNudgeId]) {
+      items.push({
+        id: jNudgeId,
+        category: "journal",
+        severity: "info",
+        icon: "book-open",
+        title: "Chốt cảm xúc chi tiêu hôm nay?",
+        message: "Viết 1 dòng phản tư ngắn giúp tăng kỷ luật tài chính & cộng +2 XP cho Linh thú.",
+        actionLabel: "Viết Nhật ký",
+        actionType: "screen",
+        actionPayload: "journal",
+      });
+    }
+  }
+
   if (State.activeDriverShift) {
     const goal = Math.max(1, Number(State.activeDriverShift.rewardGoalCount) || 20);
     const done = Array.isArray(State.activeDriverShift.trips) ? State.activeDriverShift.trips.length : 0;
@@ -509,6 +530,7 @@ function getConfiguredNotifHour() {
 }
 
 function runScheduledNotifWindowCheck() {
+  if (typeof document !== "undefined" && document.hidden) return;
   if (!State.settings?.notif_system) return;
   const now = new Date();
   const curHour = now.getHours();

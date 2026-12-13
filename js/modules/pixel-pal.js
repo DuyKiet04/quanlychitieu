@@ -749,6 +749,9 @@
     renderHeaderAndCardPerches();
     renderPixelPalWidgetHost();
     renderPixelPalSettingsUI();
+    if (typeof window.renderSmartChatbotUi === "function") {
+      window.renderSmartChatbotUi();
+    }
     if (opts.keepBubble && document.getElementById("pixelPalSpeechBubble")?.classList.contains("active")) {
       showPixelPalSpeechBubble(6800);
     }

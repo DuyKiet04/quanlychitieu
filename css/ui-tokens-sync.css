@@ -2293,6 +2293,16 @@ html[data-ui-style] :is(
   .screen-savings-card,
   .savings-card,
   .journal-card,
+  .journal-checkin-card,
+  .journal-insights-card,
+  .journal-filter-card,
+  .journal-quick-card,
+  .journal-calendar-card,
+  .journal-album-card,
+  .journal-stats-card,
+  .journal-onthisday-card,
+  .journal-lock-gate,
+  .jcal-day-detail,
   .work-top-expense-card,
   .work-stat-box,
   .work-tx-item,
@@ -3334,6 +3344,7 @@ html[data-ui-style] :is(
 html[data-ui-style] :is(
   .smart-voice-btn,
   .wizard-voice-btn,
+  .journal-voice-btn,
   .tx-debt-settle-chip,
   .gmap-saved-place-chip,
   .gmap-saved-place-fly,
@@ -3347,6 +3358,7 @@ html[data-ui-style] :is(
 html[data-ui-style] :is(
   .smart-voice-btn,
   .wizard-voice-btn,
+  .journal-voice-btn,
   .tx-debt-settle-chip
 ) {
   background: var(--fm-btn-sec-bg) !important;
@@ -3356,7 +3368,8 @@ html[data-ui-style] :is(
 }
 
 html[data-ui-style] .smart-voice-btn.is-listening,
-html[data-ui-style] .wizard-voice-btn.is-listening {
+html[data-ui-style] .wizard-voice-btn.is-listening,
+html[data-ui-style] .journal-voice-btn.is-listening {
   background: var(--expense) !important;
   color: #ffffff !important;
 }
@@ -3506,9 +3519,14 @@ html[data-ui-style] :is(
 
 html[data-ui-style] :is(
   .loan-contract-item,
+  .loan-insight-strip,
+  .loan-repay-log-row,
+  .lpc-phone-pill,
   .installment-inset-box,
+  .inst-schedule-drawer,
   .driver-plat-chip,
   .driver-maint-row,
+  .driver-shift-hist-card,
   .smart-batch-textarea
 ) {
   background: var(--fm-inset-bg) !important;
@@ -3653,6 +3671,238 @@ html[data-ui-style] .dark-hero-stat {
 :is(.wallet-hero-card, .journal-hero-sync, .savings-hero-sync, .analytics-hero-card) :is(span, div) {
   --hero-dim-fallback: rgba(255, 255, 255, 0.92);
 }
+
+/* Journey Diary Map high-contrast sync across dark & light UI themes */
+html[data-ui-style][data-theme="dark"] :is(
+  .gmap-summary-chip,
+  .gmap-chips-strip .map-chip-btn:not(.active),
+  .gmap-type-chip:not(.active),
+  .jmap-trip-pill:not(.active),
+  .map-area-summary-pill
+) {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+html[data-ui-style]:not([data-theme="dark"]):not([data-ui-style="neo-futuristic"]) :is(
+  .gmap-summary-chip,
+  .gmap-chips-strip .map-chip-btn:not(.active),
+  .gmap-type-chip:not(.active),
+  .jmap-trip-pill:not(.active),
+  .map-area-summary-pill
+) {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+html[data-ui-style="neo-futuristic"] :is(
+  .gmap-summary-chip,
+  .gmap-chips-strip .map-chip-btn:not(.active),
+  .gmap-type-chip:not(.active),
+  .jmap-trip-pill:not(.active),
+  .map-area-summary-pill
+) {
+  background: rgba(12, 18, 34, 0.92) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+.jmap-trip-pill {
+  background: var(--fm-chip-bg) !important;
+  color: var(--fm-chip-color) !important;
+  border: var(--fm-chip-border) !important;
+}
+.jmap-trip-pill.active {
+  background: var(--fm-chip-active-bg, var(--primary-solid, #1d4ed8)) !important;
+  color: var(--fm-chip-active-color, #ffffff) !important;
+  border: var(--fm-chip-active-border, 1px solid var(--primary-solid, #1d4ed8)) !important;
+}
+html[data-theme="dark"]:not([data-ui-style]) .jmap-trip-pill.active {
+  background: var(--primary) !important;
+  color: #04101c !important;
+  border-color: var(--primary) !important;
+}
+#screen-map[data-map-type="journal"] #mapAreaSummaryTotal {
+  color: #1d4ed8 !important;
+}
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) #screen-map[data-map-type="journal"] #mapAreaSummaryTotal,
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) #screen-map[data-map-type="journal"] .gmap-summary-amt {
+  color: #93c5fd !important;
+}
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .gmap-summary-amt {
+  color: #fca5a5 !important;
+}
+.jmap-inline-hero,
+.jmap-inline-stop-card,
+.jreader-loc-card {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+.journal-swipe-wrapper,
+.journal-swipe-actions {
+  border-radius: var(--fm-card-radius, var(--radius-md)) !important;
+}
+html[data-ui-style] .journal-card.jcard-mood-great { border-left: 3.5px solid #047857 !important; }
+html[data-ui-style] .journal-card.jcard-mood-happy { border-left: 3.5px solid #2563eb !important; }
+html[data-ui-style] .journal-card.jcard-mood-neutral { border-left: 3.5px solid #d97706 !important; }
+html[data-ui-style] .journal-card.jcard-mood-sad { border-left: 3.5px solid #4f46e5 !important; }
+html[data-ui-style] .journal-card.jcard-mood-tired { border-left: 3.5px solid #dc2626 !important; }
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .jc-rating-chip {
+  color: #fbbf24 !important;
+  background: rgba(245, 158, 11, 0.22) !important;
+}
+.jmap-kpi-tile,
+.jloc-suggest-item,
+.jplace-entry-row {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
+}
+.jmap-mode-btn.active,
+.jmap-mood-chip.active {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+}
+html[data-theme="dark"]:not([data-ui-style]) :is(.jmap-mode-btn.active, .jmap-mood-chip.active) {
+  background: var(--primary) !important;
+  color: #04101c !important;
+}
+.journal-loc-status-hint[data-state="done"] {
+  color: #047857 !important;
+}
+.journal-loc-status-hint[data-state="warn"] {
+  color: #b45309 !important;
+}
+html[data-theme="dark"] .journal-loc-status-hint[data-state="done"] {
+  color: #34d399 !important;
+}
+html[data-theme="dark"] .journal-loc-status-hint[data-state="warn"] {
+  color: #fbbf24 !important;
+}
+
+/* Chatbot Theme & 20 UI Style Token Synchronization */
+.smart-chatbot-card {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+.smart-chat-preview-feed,
+.smart-chat-sheet-body {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+}
+.smart-chat-msg.is-bot .smart-chat-bubble {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  border: var(--fm-card-border, 1px solid var(--border-card)) !important;
+  color: var(--text-primary) !important;
+}
+.smart-chat-msg.is-user .smart-chat-bubble {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+.smart-chat-badge {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+.smart-chat-card-box {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
+}
+.smart-chat-action-pill,
+.smart-chat-suggest-chip {
+  background: var(--fm-chip-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
+  border-radius: var(--fm-chip-radius, 999px) !important;
+}
+.smart-chatbot-sheet {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  border: var(--fm-sheet-border, 1px solid var(--border-card)) !important;
+}
+.smart-chat-modal-header,
+.smart-chat-sheet-footer {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  border-color: var(--border-subtle) !important;
+}
+.smart-chat-suggestions-row {
+  background: transparent !important;
+}
+.smart-chat-card-row {
+  color: var(--text-primary) !important;
+}
+.smart-chat-corner-popover {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  border: var(--fm-card-border, 1px solid var(--border-card)) !important;
+  box-shadow: var(--fm-card-shadow, 0 18px 46px rgba(0, 0, 0, 0.26)) !important;
+}
+.smart-chat-popover-header,
+.smart-chat-popover-footer {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  border-color: var(--border-subtle) !important;
+}
+.smart-chat-popover-body {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+}
+.smart-chat-fab-btn {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+.smart-chat-hdr-icon-btn {
+  background: var(--fm-chip-bg, var(--bg-card-subtle)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
+}
+.smart-chat-popover-pet,
+.smart-chat-modal-pet {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
+}
+.smart-chat-peek-pill,
+.smart-chat-quick-item {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-card-border, 1px solid var(--border-card)) !important;
+}
+.smart-chat-plus-btn,
+.smart-chat-tool-chip {
+  background: var(--fm-chip-bg, var(--bg-card-subtle)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
+}
+.smart-chat-tool-chip.is-active {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+.smart-chat-context-banner,
+.smart-chat-search-bar {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+.smart-chat-autocomplete,
+.smart-chat-bar-chart,
+.smart-chat-gauge-card,
+.smart-chat-pin-chip {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-card) !important;
+}
+.smart-chat-ac-cmd {
+  color: var(--primary) !important;
+}
+.smart-chat-ac-desc,
+.smart-chat-spark-lbl,
+.smart-chat-msg-tool-btn {
+  color: var(--text-secondary) !important;
+}
+.smart-chat-pinned-strip {
+  background: var(--primary-light) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+
+
 
 
 

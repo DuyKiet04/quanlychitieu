@@ -69,7 +69,110 @@ const KNOWN_GEO_LOCATIONS = [
     lng: 106.6658,
     name: "Phường 10, Gò Vấp",
   },
+  {
+    keywords: ["đà lạt", "da lat", "hồ xuân hương", "lâm đồng", "langbiang"],
+    lat: 11.9404,
+    lng: 108.4583,
+    name: "TP. Đà Lạt, Lâm Đồng",
+  },
+  {
+    keywords: ["vũng tàu", "vung tau", "bãi sau", "bãi trước"],
+    lat: 10.346,
+    lng: 107.0843,
+    name: "TP. Vũng Tàu",
+  },
+  {
+    keywords: ["phú quốc", "phu quoc", "dương đông", "kiên giang"],
+    lat: 10.2899,
+    lng: 103.984,
+    name: "Phú Quốc, Kiên Giang",
+  },
+  {
+    keywords: ["nha trang", "khánh hòa", "vinpearl"],
+    lat: 12.2388,
+    lng: 109.1967,
+    name: "TP. Nha Trang",
+  },
+  {
+    keywords: ["đà nẵng", "da nang", "cầu rồng", "mỹ khê", "bà nà"],
+    lat: 16.0544,
+    lng: 108.2022,
+    name: "TP. Đà Nẵng",
+  },
+  {
+    keywords: ["hội an", "hoi an", "chùa cầu", "quảng nam"],
+    lat: 15.8801,
+    lng: 108.338,
+    name: "Phố cổ Hội An",
+  },
+  {
+    keywords: ["kinh thành huế", "sông hương", "tp huế", "tp. huế", "thừa thiên huế", "hue"],
+    lat: 16.4637,
+    lng: 107.5909,
+    name: "TP. Huế",
+  },
+  {
+    keywords: ["hồ tây", "ho tay", "tây hồ", "trích sài", "quảng an"],
+    lat: 21.057,
+    lng: 105.8224,
+    name: "Hồ Tây, Hà Nội",
+  },
+  {
+    keywords: ["hà nội", "ha noi", "hồ gươm", "ho guom", "hoàn kiếm", "phố cổ hà nội"],
+    lat: 21.0285,
+    lng: 105.8542,
+    name: "Hoàn Kiếm, Hà Nội",
+  },
+  {
+    keywords: ["sa pa", "sapa", "fansipan", "lào cai"],
+    lat: 22.3364,
+    lng: 103.8438,
+    name: "Sa Pa, Lào Cai",
+  },
+  {
+    keywords: ["mũi né", "mui ne", "phan thiết", "phan thiet", "bình thuận"],
+    lat: 10.9289,
+    lng: 108.1021,
+    name: "Phan Thiết - Mũi Né",
+  },
+  {
+    keywords: ["hạ long", "ha long", "vịnh hạ long", "quảng ninh"],
+    lat: 20.9599,
+    lng: 107.0425,
+    name: "Hạ Long, Quảng Ninh",
+  },
+  {
+    keywords: ["ninh bình", "ninh binh", "tràng an", "tam cốc"],
+    lat: 20.2506,
+    lng: 105.9745,
+    name: "Tràng An, Ninh Bình",
+  },
+  {
+    keywords: ["quy nhơn", "quy nhon", "kỳ co", "eo gió", "bình định"],
+    lat: 13.7829,
+    lng: 109.2196,
+    name: "Quy Nhơn, Bình Định",
+  },
+  {
+    keywords: ["cần thơ", "can tho", "bến ninh kiều", "cái răng"],
+    lat: 10.0452,
+    lng: 105.7469,
+    name: "Bến Ninh Kiều, Cần Thơ",
+  },
+  {
+    keywords: ["mộc châu", "moc chau", "sơn la"],
+    lat: 20.844,
+    lng: 104.641,
+    name: "Mộc Châu, Sơn La",
+  },
+  {
+    keywords: ["hà giang", "ha giang", "mã pí lèng", "đồng văn"],
+    lat: 22.8026,
+    lng: 104.9784,
+    name: "Cao nguyên Hà Giang",
+  },
 ];
+window.KNOWN_GEO_LOCATIONS = KNOWN_GEO_LOCATIONS;
 
 function getDistanceKm(lat1, lon1, lat2, lon2) {
   if (!lat1 || !lon1 || !lat2 || !lon2) return 999999;
@@ -120,6 +223,347 @@ function resolveTransactionCoordinates(tx) {
 }
 
 /**
+ * Resolve coordinates for a Journal entry (GPS coords -> Saved Place -> Known Destination -> Linked Tx)
+ */
+function resolveJournalCoordinates(entry) {
+  if (!entry) return null;
+  const locObj = typeof entry.location === "object" && entry.location ? entry.location : null;
+  const locStr = locObj ? locObj.name || locObj.address || "" : String(entry.location || "");
+
+  if (locObj && locObj.lat != null && locObj.lng != null) {
+    const lat = Number(locObj.lat);
+    const lng = Number(locObj.lng);
+    if (Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) {
+      return {
+        lat,
+        lng,
+        address: locStr || `${lat.toFixed(4)}, ${lng.toFixed(4)}`,
+        road: locObj.road || "",
+        ward: locObj.ward || "",
+        city: locObj.city || "",
+        isEstimated: false,
+      };
+    }
+  }
+
+  const textToSearch = [locStr, entry.tripName, entry.subject].filter(Boolean).join(" ").toLowerCase().trim();
+  if (textToSearch) {
+    const savedPlaces = State.settings?.saved_places || [];
+    for (const sp of savedPlaces) {
+      if (sp?.name && sp.lat != null && sp.lng != null && textToSearch.includes(String(sp.name).toLowerCase())) {
+        return {
+          lat: Number(sp.lat),
+          lng: Number(sp.lng),
+          address: locStr || sp.name,
+          isEstimated: false,
+        };
+      }
+    }
+    for (const loc of KNOWN_GEO_LOCATIONS) {
+      if (loc.keywords.some((k) => textToSearch.includes(k))) {
+        return {
+          lat: loc.lat,
+          lng: loc.lng,
+          address: locStr || loc.name,
+          resolvedArea: loc.name,
+          isEstimated: true,
+        };
+      }
+    }
+  }
+
+  if (Array.isArray(entry.linkedTxIds) && entry.linkedTxIds.length > 0 && Array.isArray(State.transactions)) {
+    for (const txId of entry.linkedTxIds) {
+      const tx = State.transactions.find((t) => t.id === txId);
+      const txCoords = tx ? resolveTransactionCoordinates(tx) : null;
+      if (txCoords) {
+        return {
+          lat: txCoords.lat,
+          lng: txCoords.lng,
+          address: locStr || txCoords.address || "Theo giao dịch liên kết",
+          isEstimated: true,
+        };
+      }
+    }
+  }
+
+  return null;
+}
+window.resolveJournalCoordinates = resolveJournalCoordinates;
+
+function calculateJournalRouteDistanceKm(points) {
+  if (!Array.isArray(points) || points.length < 2) return 0;
+  let totalKm = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    const prev = points[i - 1]?.coords;
+    const curr = points[i]?.coords;
+    if (!prev || !curr) continue;
+    const d = getDistanceKm(prev.lat, prev.lng, curr.lat, curr.lng);
+    if (Number.isFinite(d) && d > 0.02 && d < 20000) {
+      totalKm += d;
+    }
+  }
+  return Math.round(totalKm * 10) / 10;
+}
+window.calculateJournalRouteDistanceKm = calculateJournalRouteDistanceKm;
+
+function clusterJournalLocations(points, radiusKmThreshold = 0.16) {
+  if (!Array.isArray(points) || points.length === 0) return [];
+  const clusters = [];
+
+  points.forEach(({ entry, coords }) => {
+    const rawName = typeof entry.location === "object" ? entry.location?.name || "" : String(entry.location || "");
+    const cleanName = (rawName || coords.address || "Địa điểm kỷ niệm").trim();
+    const normName = cleanName.toLowerCase();
+
+    let match = null;
+    for (const cl of clusters) {
+      const dist = getDistanceKm(cl.lat, cl.lng, coords.lat, coords.lng);
+      const sameLabel = cl.normNames.has(normName);
+      if ((sameLabel && dist < 3) || dist <= radiusKmThreshold) {
+        match = cl;
+        break;
+      }
+    }
+
+    if (!match) {
+      match = {
+        id: `jloc_${clusters.length + 1}`,
+        name: cleanName,
+        lat: coords.lat,
+        lng: coords.lng,
+        normNames: new Set([normName]),
+        items: [],
+      };
+      clusters.push(match);
+    } else {
+      match.normNames.add(normName);
+      const n = match.items.length;
+      match.lat = (match.lat * n + coords.lat) / (n + 1);
+      match.lng = (match.lng * n + coords.lng) / (n + 1);
+      if (cleanName.length > match.name.length && match.name.startsWith("Tọa độ")) {
+        match.name = cleanName;
+      }
+    }
+    match.items.push({ entry, coords });
+  });
+
+  return clusters.map((cl) => {
+    const sortedDesc = [...cl.items].sort(
+      (a, b) =>
+        String(b.entry.date || "").localeCompare(String(a.entry.date || "")) ||
+        (Number(b.entry.createdAt) || 0) - (Number(a.entry.createdAt) || 0),
+    );
+    const moodCounts = { great: 0, happy: 0, neutral: 0, sad: 0, tired: 0 };
+    const visitDates = [];
+    const dateSeen = new Set();
+    const photos = [];
+    const videos = [];
+    const linkedTxIds = [];
+    const txSeen = new Set();
+    const tripNames = [];
+    const tripSeen = new Set();
+
+    sortedDesc.forEach(({ entry }) => {
+      const mKey = typeof normalizeJournalMood === "function" ? normalizeJournalMood(entry.mood) : entry.mood || "great";
+      if (moodCounts[mKey] != null) moodCounts[mKey] += 1;
+      if (entry.date && !dateSeen.has(entry.date)) {
+        dateSeen.add(entry.date);
+        visitDates.push(entry.date);
+      }
+      const pList = typeof getEntryPhotosList === "function"
+        ? getEntryPhotosList(entry)
+        : Array.isArray(entry.photos)
+          ? entry.photos
+          : entry.photo
+            ? [entry.photo]
+            : [];
+      pList.forEach((src) => photos.push({ src, entryId: entry.id }));
+      (Array.isArray(entry.videos) ? entry.videos : []).forEach((v) => videos.push({ vid: v.id || v, entryId: entry.id }));
+      (Array.isArray(entry.linkedTxIds) ? entry.linkedTxIds : []).forEach((tid) => {
+        if (!txSeen.has(tid)) {
+          txSeen.add(tid);
+          linkedTxIds.push(tid);
+        }
+      });
+      if (entry.tripName && !tripSeen.has(entry.tripName)) {
+        tripSeen.add(entry.tripName);
+        tripNames.push(entry.tripName);
+      }
+    });
+
+    let dominantMood = "great";
+    let maxM = -1;
+    Object.entries(moodCounts).forEach(([k, cnt]) => {
+      if (cnt > maxM) {
+        maxM = cnt;
+        dominantMood = k;
+      }
+    });
+
+    return {
+      id: cl.id,
+      name: cl.name,
+      lat: cl.lat,
+      lng: cl.lng,
+      entries: sortedDesc.map((x) => x.entry),
+      items: sortedDesc,
+      count: sortedDesc.length,
+      latestEntry: sortedDesc[0]?.entry || null,
+      latestDate: sortedDesc[0]?.entry?.date || "",
+      visitDates,
+      photos,
+      videos,
+      linkedTxIds,
+      tripNames,
+      moodCounts,
+      dominantMood,
+    };
+  }).sort((a, b) => String(b.latestDate || "").localeCompare(String(a.latestDate || "")) || b.count - a.count);
+}
+window.clusterJournalLocations = clusterJournalLocations;
+
+function getJournalJourneyPoints({ period = "all", month = "", mood = "all", search = "", radiusKm = 0, userLoc = null, tripFilter = "all" } = {}) {
+  const { startStr, endStr } = getDateRangeFilter(period || "all");
+  const query = String(search || "").toLowerCase().trim();
+  const activeTrip = tripFilter || "all";
+  const activeMood = mood || "all";
+  const activeMonth = String(month || "").trim();
+
+  const baseActive = (State.journals || []).filter((j) => {
+    if (!j || j.deletedAt) return false;
+    if (startStr && endStr && (j.date < startStr || j.date > endStr)) return false;
+    if (activeMonth && (!j.date || !String(j.date).startsWith(activeMonth))) return false;
+    if (activeMood !== "all") {
+      const mKey = typeof normalizeJournalMood === "function" ? normalizeJournalMood(j.mood) : j.mood || "great";
+      if (mKey !== activeMood) return false;
+    }
+    if (query) {
+      const locName = typeof j.location === "object" ? j.location?.name || "" : String(j.location || "");
+      const hay = [
+        j.subject,
+        j.content,
+        j.tripName,
+        locName,
+        ...(Array.isArray(j.tags) ? j.tags : []),
+        ...(Array.isArray(j.people) ? j.people : []),
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+
+  const tripSet = new Set();
+  baseActive.forEach((j) => {
+    if (j.tripName && String(j.tripName).trim()) {
+      tripSet.add(String(j.tripName).trim());
+    }
+  });
+  const allTrips = Array.from(tripSet);
+
+  const monthSet = new Set();
+  (State.journals || []).forEach((j) => {
+    if (j && !j.deletedAt && j.date && String(j.date).length >= 7) {
+      monthSet.add(String(j.date).slice(0, 7));
+    }
+  });
+  const availableMonths = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+
+  const scopedEntries = activeTrip === "all"
+    ? baseActive
+    : baseActive.filter((j) => String(j.tripName || "").trim() === activeTrip);
+
+  const points = [];
+  const unlocatedEntries = [];
+
+  scopedEntries.forEach((entry) => {
+    const coords = resolveJournalCoordinates(entry);
+    if (!coords) {
+      unlocatedEntries.push(entry);
+      return;
+    }
+    if (radiusKm > 0 && userLoc && userLoc.lat != null && userLoc.lng != null) {
+      const dist = getDistanceKm(userLoc.lat, userLoc.lng, coords.lat, coords.lng);
+      if (dist > radiusKm) return;
+    }
+    points.push({ entry, coords });
+  });
+
+  points.sort((a, b) => {
+    const dateDiff = String(a.entry.date || "").localeCompare(String(b.entry.date || ""));
+    if (dateDiff !== 0) return dateDiff;
+    return (Number(a.entry.createdAt) || 0) - (Number(b.entry.createdAt) || 0);
+  });
+
+  const clusters = clusterJournalLocations(points);
+  const moodStats = { great: 0, happy: 0, neutral: 0, sad: 0, tired: 0 };
+  points.forEach(({ entry }) => {
+    const mKey = typeof normalizeJournalMood === "function" ? normalizeJournalMood(entry.mood) : entry.mood || "great";
+    if (moodStats[mKey] != null) moodStats[mKey] += 1;
+  });
+
+  return {
+    points,
+    clusters,
+    unlocatedEntries,
+    unlocatedCount: unlocatedEntries.length,
+    uniquePlacesCount: clusters.length,
+    memoriesCount: points.length,
+    tripsCount: allTrips.length,
+    allTrips,
+    availableMonths,
+    moodStats,
+    totalRouteKm: calculateJournalRouteDistanceKm(points),
+  };
+}
+window.getJournalJourneyPoints = getJournalJourneyPoints;
+
+function searchJournalLocationsCatalog(query = "") {
+  const q = String(query || "").toLowerCase().trim();
+  const results = [];
+  const seen = new Set();
+
+  const pushItem = (name, lat, lng, subtitle, badge) => {
+    const clean = String(name || "").trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    if (q && !key.includes(q) && !String(subtitle || "").toLowerCase().includes(q)) return;
+    seen.add(key);
+    results.push({ name: clean, lat: Number(lat), lng: Number(lng), subtitle, badge });
+  };
+
+  (State.journals || []).forEach((j) => {
+    if (!j || j.deletedAt) return;
+    const c = resolveJournalCoordinates(j);
+    const raw = typeof j.location === "object" ? j.location?.name : String(j.location || "");
+    if (raw && c) {
+      pushItem(raw, c.lat, c.lng, j.subject ? `Kỷ niệm: ${j.subject}` : "Đã lưu trong Nhật ký", "📍 Đã ghé");
+    }
+  });
+
+  (State.settings?.saved_places || []).forEach((sp) => {
+    if (sp?.name && sp.lat != null && sp.lng != null) {
+      pushItem(sp.name, sp.lat, sp.lng, sp.address || "Địa điểm quen thuộc", "⭐ Đã lưu");
+    }
+  });
+
+  KNOWN_GEO_LOCATIONS.forEach((loc) => {
+    const kwMatch = !q || loc.name.toLowerCase().includes(q) || loc.keywords.some((k) => k.includes(q));
+    if (kwMatch && !seen.has(loc.name.toLowerCase())) {
+      seen.add(loc.name.toLowerCase());
+      results.push({ name: loc.name, lat: loc.lat, lng: loc.lng, subtitle: "Địa danh phổ biến", badge: "🗺️ Gợi ý" });
+    }
+  });
+
+  return results.slice(0, 7);
+}
+window.searchJournalLocationsCatalog = searchJournalLocationsCatalog;
+
+/**
  * Initialize Leaflet Map with Google Maps / Modern Tiles
  */
 function initSpendingMap() {
@@ -145,6 +589,7 @@ function initSpendingMap() {
   mapTileLayer.addTo(spendingMap);
 
   spendingHeatmapLayer = L.layerGroup().addTo(spendingMap);
+  journalRouteLayer = L.layerGroup().addTo(spendingMap);
   mapMarkersLayer = L.layerGroup().addTo(spendingMap);
 
   // Update visible stats & heatmap on pan / zoom
@@ -331,6 +776,25 @@ function renderSpendingMapScreen() {
   const radiusKm = Number(State.mapRadius) || 0;
   const userLoc = State.userGpsCoords;
 
+  syncMapTypeChipsActive(type);
+  const mapScreenEl = document.getElementById("screen-map");
+  if (mapScreenEl) mapScreenEl.dataset.mapType = type;
+  const tripBar = document.getElementById("mapJournalTripBar");
+  if (tripBar) tripBar.style.display = type === "journal" ? "flex" : "none";
+
+  if (type === "journal") {
+    if (mapMarkersLayer) mapMarkersLayer.clearLayers();
+    if (journalRouteLayer) journalRouteLayer.clearLayers();
+    if (spendingHeatmapLayer) spendingHeatmapLayer.clearLayers();
+    if (typeof renderJournalJourneyMap === "function") {
+      renderJournalJourneyMap({ period, search, radiusKm, userLoc });
+    }
+    syncTimeChipsActive(period);
+    if (window.lucide?.createIcons) window.lucide.createIcons();
+    return;
+  }
+
+  if (journalRouteLayer) journalRouteLayer.clearLayers();
   const { startStr, endStr } = getDateRangeFilter(period);
 
   let locatedTxs = [];
@@ -598,6 +1062,25 @@ function syncTimeChipsActive(period) {
     }
   });
 }
+
+function syncMapTypeChipsActive(type) {
+  const activeType = type || State.mapType || "all";
+  document.querySelectorAll(".gmap-type-chip[data-gmap-type]").forEach((chip) => {
+    chip.classList.toggle("active", chip.dataset.gmapType === activeType);
+  });
+  document.querySelectorAll("#mapTypeFilter .sheet-segmented-btn, #mapTypeFilter .pill-tab-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mtype === activeType);
+  });
+}
+window.syncMapTypeChipsActive = syncMapTypeChipsActive;
+
+function selectMapJournalTrip(tripName = "all") {
+  State.mapJournalTrip = tripName || "all";
+  State.mapSelectedJournalId = null;
+  if (typeof closeMapSelectedTxCard === "function") closeMapSelectedTxCard();
+  renderSpendingMapScreen();
+}
+window.selectMapJournalTrip = selectMapJournalTrip;
 
 /**
  * Handle Marker / Cluster Click

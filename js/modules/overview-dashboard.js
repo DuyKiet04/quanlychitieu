@@ -143,6 +143,9 @@
         if (typeof renderSmartQuickChips === "function") {
           renderSmartQuickChips();
         }
+        if (typeof renderSmartChatbotUi === "function") {
+          renderSmartChatbotUi();
+        }
         if (typeof renderOverviewSubscreenWidgets === "function") {
           renderOverviewSubscreenWidgets();
         }
@@ -721,6 +724,15 @@
           targetScreen: "settings",
           defaultOn: true,
         },
+        {
+          key: "widget-journal",
+          group: "widget",
+          icon: "book-open",
+          title: "Nhật ký & Tâm trạng",
+          desc: "Chuỗi kỷ luật viết nhật ký, tâm trạng nổi bật & check-in nhanh",
+          targetScreen: "journal",
+          defaultOn: false,
+        },
       ];
 
       function getOverviewVisibilityMap() {
@@ -971,6 +983,20 @@
           };
         }
 
+        if (key === "widget-journal") {
+          const st = typeof computeJournalAnalytics === "function"
+            ? computeJournalAnalytics(State.journals || [], State.transactions || [])
+            : { totalCount: 0, avgRating: "5.0", streak: 0, positivePct: 100, dominantMood: "confident" };
+          return {
+            badge: `🔥 Chuỗi ${st.streak} ngày`,
+            badgeTone: st.positivePct >= 65 ? "income" : "warn",
+            mainVal: st.totalCount > 0 ? `${st.totalCount} bài viết` : "Chưa ghi",
+            subText: `Kỷ luật TB ★ ${st.avgRating}/5 · ${st.positivePct}% tích cực`,
+            pct: st.positivePct,
+            extraRows: [],
+          };
+        }
+
         // widget-work
         const now = new Date();
         const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
@@ -1007,6 +1033,7 @@
         "widget-cashflow30",
         "widget-driver",
         "widget-work",
+        "widget-journal",
       ];
 
       const DEFAULT_OVERVIEW_SIZES = {
@@ -1023,6 +1050,7 @@
         "widget-cashflow30": "square",
         "widget-driver": "wide",
         "widget-work": "wide",
+        "widget-journal": "square",
       };
 
       /* ==========================================================================
@@ -1147,8 +1175,10 @@
         const host = getScreenHostContainer(tabId);
         if (!host) return [];
         const skipSelector =
-          "script, style, .subpage-bar, .modal-overlay, .overview-hold-ring, .ios-edit-banner, #overviewReorderBar, .overview-footer-customize";
-        const children = Array.from(host.children || []).filter((el) => !el.matches?.(skipSelector));
+          "script, style, .subpage-bar, .modal-overlay, .overview-hold-ring, .ios-edit-banner, #overviewReorderBar, .overview-footer-customize, .driver-cod-banner, .loan-insight-strip";
+        const children = Array.from(host.children || []).filter(
+          (el) => !el.matches?.(skipSelector) && el.style?.display !== "none",
+        );
         return children.map((el, idx) => {
           const key = el.dataset.sbKey || el.id || `${tabId}_sec_${idx}`;
           el.dataset.sbKey = key;
@@ -2426,7 +2456,7 @@
         const bentoMeta = {
           "bento-top": { title: "Số dư & Ngân sách", icon: "wallet", opts: [["square", "1×1"], ["wide", "2×1"]] },
           "bento-chart": { title: "Biểu đồ dòng tiền", icon: "bar-chart-3", opts: [["square", "1×1"], ["wide", "2×1"]] },
-          "bento-smart": { title: "Ghi nhanh AI", icon: "zap", opts: [["compact", "Gọn"], ["wide", "2×1"]] },
+          "bento-smart": { title: "Trợ lý Chatbot AI", icon: "bot", opts: [["compact", "Gọn"], ["wide", "2×1"]] },
           "bento-upcoming": { title: "Hóa đơn & Hạn", icon: "bell-ring", opts: null },
           "bento-mid": { title: "Sức khỏe & Radar", icon: "activity", opts: [["square", "1×1"], ["wide", "2×1"], ["large", "Lớn"]] },
           "bento-widgets": { title: "Nhóm Widget", icon: "layout-grid", opts: null },

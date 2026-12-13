@@ -582,6 +582,156 @@
           </button>
         </div>
       </nav>
+
+      <!-- Floating Bottom-Right Chatbot Corner Orb + Popover Window -->
+      <div class="smart-chat-floating-root" id="smartChatFloatingRoot">
+        <div
+          class="smart-chat-corner-popover"
+          id="smartChatCornerPopover"
+          role="dialog"
+          aria-label="Trợ lý Chatbot Tài chính"
+          aria-hidden="true"
+        >
+          <div class="smart-chat-popover-header">
+            <div class="smart-chat-popover-title-wrap">
+              <div class="smart-chat-popover-pet" id="smartChatPopoverPetAvatar"></div>
+              <div style="min-width: 0">
+                <div class="smart-chat-popover-title" id="smartChatPopoverTitle">Trợ lý Chatbot</div>
+                <div class="smart-chat-popover-sub" id="smartChatPopoverSubtitle">Offline NLU (&lt;5ms)</div>
+              </div>
+            </div>
+            <div class="smart-chat-popover-hdr-btns">
+              <button
+                type="button"
+                class="smart-chat-hdr-icon-btn"
+                id="smartChatPopoverHeightBtn"
+                onclick="toggleSmartChatPopoverHeight()"
+                title="Thu gọn / Kéo cao khung chat"
+              >
+                <i data-lucide="chevrons-up-down" style="width: 13px; height: 13px"></i>
+              </button>
+              <button
+                type="button"
+                class="smart-chat-hdr-icon-btn"
+                id="smartChatPopoverExpandSheetBtn"
+                onclick="expandSmartChatbotToSheet()"
+                title="Mở toàn màn hình"
+              >
+                <i data-lucide="maximize-2" style="width: 13px; height: 13px"></i>
+              </button>
+              <button
+                type="button"
+                class="smart-chat-hdr-icon-btn"
+                onclick="clearSmartChatHistory()"
+                title="Xóa lịch sử chat"
+              >
+                <i data-lucide="trash-2" style="width: 13px; height: 13px"></i>
+              </button>
+              <button
+                type="button"
+                class="smart-chat-hdr-icon-btn"
+                id="closeSmartChatPopoverBtn"
+                onclick="closeSmartChatbotPopover()"
+                title="Thu gọn"
+              >
+                <i data-lucide="x" style="width: 14px; height: 14px"></i>
+              </button>
+            </div>
+          </div>
+          <div class="smart-chat-context-banner" id="smartChatPopoverContextBanner"></div>
+          <div class="smart-chat-pinned-strip" id="smartChatPopoverPinnedStrip" style="display: none"></div>
+          <div class="smart-chat-popover-body" id="smartChatPopoverMessages"></div>
+          <div class="smart-chat-popover-footer">
+            <div class="smart-chat-autocomplete" id="smartChatPopoverAutocomplete" style="display: none"></div>
+            <div class="smart-chat-suggestions-row" id="smartChatPopoverSuggestions"></div>
+            <div class="smart-chat-composer-tools" id="smartChatPopoverTools" style="display: none">
+              <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('camera')">📷 Quét bill</button>
+              <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('handsfree')">🎙️ Rảnh tay</button>
+              <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('digest')">🌙 Tổng kết</button>
+              <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('sms_demo')">📋 Mẫu SMS</button>
+              <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('calc_demo')">🧮 Phép tính</button>
+              <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('bank_modal')">🏦 Nhập SMS/CSV</button>
+            </div>
+            <form id="smartChatPopoverForm" onsubmit="handleSmartChatPopoverFormSubmit(event)" class="smart-chat-modal-composer">
+              <div class="smart-input-wrapper">
+                <button
+                  type="button"
+                  class="smart-chat-plus-btn"
+                  id="smartChatPopoverPlusBtn"
+                  onclick="toggleSmartChatComposerTools('popover')"
+                  title="Tiện ích nhanh"
+                >
+                  <i data-lucide="plus" style="width: 14px; height: 14px"></i>
+                </button>
+                <input
+                  type="text"
+                  id="smartChatPopoverInput"
+                  placeholder="Nhắn thu/chi, /lệnh, @ví, dán SMS bank..."
+                  autocomplete="off"
+                  oninput="handleSmartChatInputTyping(this, 'popover')"
+                  onkeydown="handleSmartChatInputKeydown(event, 'popover')"
+                />
+                <button
+                  type="button"
+                  class="smart-voice-btn"
+                  id="smartChatPopoverVoiceBtn"
+                  onclick="startVoiceInputForTarget('smartChatPopoverInput', { mode: 'chat', buttonId: 'smartChatPopoverVoiceBtn' })"
+                  title="Nói tiếng Việt"
+                >
+                  <i data-lucide="mic" style="width: 14px; height: 14px"></i>
+                </button>
+                <button type="submit" class="smart-quick-submit-btn" id="smartChatPopoverSendBtn" title="Gửi">
+                  <i data-lucide="send" style="width: 12px; height: 12px"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Proactive Whisper Peek Pill beside FAB -->
+        <div class="smart-chat-peek-pill" id="smartChatPeekPill" role="status" aria-live="polite">
+          <button type="button" class="smart-chat-peek-body" onclick="handleSmartChatPeekClick()">
+            <span class="smart-chat-peek-text" id="smartChatPeekText"></span>
+          </button>
+          <button type="button" class="smart-chat-peek-close" onclick="dismissSmartChatPeek()" aria-label="Đóng gợi ý">✕</button>
+        </div>
+
+        <!-- Long-Press Quick Radial Action Menu -->
+        <div class="smart-chat-quick-menu" id="smartChatQuickMenu" aria-hidden="true">
+          <button type="button" class="smart-chat-quick-item" onclick="triggerSmartChatRadialAction('handsfree')">
+            <span>🎧 Rảnh tay</span>
+          </button>
+          <button type="button" class="smart-chat-quick-item" onclick="triggerSmartChatRadialAction('voice')">
+            <span>🎙️ Nói ghi</span>
+          </button>
+          <button type="button" class="smart-chat-quick-item" onclick="triggerSmartChatRadialAction('sms')">
+            <span>📋 Dán SMS</span>
+          </button>
+          <button type="button" class="smart-chat-quick-item" onclick="triggerSmartChatRadialAction('camera')">
+            <span>📷 Quét bill</span>
+          </button>
+          <button type="button" class="smart-chat-quick-item" onclick="triggerSmartChatRadialAction('today')">
+            <span>💸 Hôm nay</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="smart-chat-fab-btn"
+          id="smartChatFabBtn"
+          aria-label="Mở Trợ lý Chatbot góc dưới phải"
+          title="Chạm mở chat · Giữ hiện menu nhanh · Kéo đổi vị trí"
+        >
+          <svg class="smart-chat-fab-ring" viewBox="0 0 50 50" aria-hidden="true">
+            <circle class="ring-track" cx="25" cy="25" r="22.5"></circle>
+            <circle class="ring-prog" id="smartChatFabRingProg" cx="25" cy="25" r="22.5"></circle>
+          </svg>
+          <span class="smart-chat-fab-avatar" id="smartChatFabAvatar">
+            <i data-lucide="message-circle" style="width: 22px; height: 22px"></i>
+          </span>
+          <span class="smart-chat-fab-badge" id="smartChatFabBadge" style="display: none"></span>
+        </button>
+      </div>
     </div>
 
     <!-- SPA Overlays, Wizard & Modals Mount Anchors -->
@@ -612,6 +762,7 @@
     <script src="js/modules/overview-filters.js"></script>
     <script src="js/modules/overview-dashboard.js"></script>
     <script src="js/modules/overview-smart-add.js"></script>
+    <script src="js/modules/smart-chatbot.js"></script>
     <script src="js/modules/tx-swipe-cards.js"></script>
     <script src="js/modules/wallet-swipe-cards.js"></script>
     <script src="js/modules/tx-filter.js"></script>

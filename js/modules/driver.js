@@ -244,6 +244,22 @@ function renderDriverScreen() {
   if (appEl) appEl.textContent = State.isBalanceHidden ? "•••• ₫" : formatVND(totalAppWallets);
   const codEl = document.getElementById("driverCodHoldingVal");
   if (codEl) codEl.textContent = State.isBalanceHidden ? "•••• ₫" : formatVND(wMap.codHolding || 0);
+  const fuelEl = document.getElementById("driverShiftFuelHeroVal");
+  if (fuelEl) fuelEl.textContent = State.isBalanceHidden ? "•••• ₫" : formatVND(metrics.fuelCost || 0);
+
+  const codAlert = document.getElementById("driverCodAlertBanner");
+  if (codAlert) {
+    const codAmt = Number(wMap.codHolding) || 0;
+    if (codAmt > 0) {
+      codAlert.style.display = "flex";
+      codAlert.innerHTML = `
+        <span>📦 Đang ứng trước <strong class="privacy-sensitive">${State.isBalanceHidden ? "•••••• ₫" : formatVND(codAmt)}</strong> tiền COD</span>
+        <button type="button" class="loan-act-btn primary" onclick="openDriverAuxModal('cod_settle')">Thu hồi ngay</button>
+      `;
+    } else {
+      codAlert.style.display = "none";
+    }
+  }
 
   // Reward goal progress
   const goalTarget = Math.max(1, Number(displayShift?.rewardGoalCount ?? State.settings?.driver_reward_goal) || 20);
@@ -253,7 +269,7 @@ function renderDriverScreen() {
   if (rewardLbl) rewardLbl.textContent = `${metrics.tripCount} / ${goalTarget} cuốc`;
   if (rewardBar) rewardBar.style.width = `${goalPct}%`;
 
-  // Platform Wallets Grid
+  // Platform Wallets Grid (Clean 3-Col Bento Tiles)
   const platGrid = document.getElementById("driverPlatformWalletsGrid");
   if (platGrid) {
     platGrid.innerHTML = DRIVER_PLATFORMS.filter((p) => p.id !== "outside")
@@ -262,8 +278,12 @@ function renderDriverScreen() {
         const isLow = bal > 0 && bal < 100000;
         return `
           <div class="driver-plat-chip ${isLow ? "low-bal" : ""}" style="--plat-color:${p.color}" onclick="openDriverAuxModal('topup', '${p.id}')">
-            <span class="dpc-name">${p.name}</span>
-            <span class="dpc-val privacy-sensitive">${State.isBalanceHidden ? "•••" : formatShortVND(bal)}</span>
+            <div class="driver-plat-chip-top">
+              <span class="dpc-name">${p.name}</span>
+              <span class="driver-plat-dot"></span>
+            </div>
+            <span class="dpc-val privacy-sensitive">${State.isBalanceHidden ? "••••" : formatShortVND(bal)}</span>
+            <span style="font-size:0.56rem;color:var(--text-secondary);font-weight:700;">${isLow ? "⚠ Sắp cạn · Nạp" : "+ Nạp ví"}</span>
           </div>
         `;
       })
@@ -302,6 +322,43 @@ function renderDriverScreen() {
                 <span class="privacy-sensitive" style="font-size:0.84rem;font-weight:900;color:var(--income)">+${formatVND(tr.netFare)}</span>
                 ${active ? `<button type="button" class="driver-trip-del" onclick="deleteDriverShiftTrip('${tr.id}')" title="Xóa cuốc">✕</button>` : ""}
               </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  // Recent Closed Shifts & Weekly Summary
+  const histBox = document.getElementById("driverShiftHistoryContainer");
+  const weekBadge = document.getElementById("driverWeeklyNetBadge");
+  const closed = (State.driverShifts || []).slice().sort((a, b) => (b.endedAt || 0) - (a.endedAt || 0));
+  const weekAgoMs = Date.now() - 7 * 86400000;
+  let weekNet = active ? metrics.netProfit : 0;
+  closed.forEach((sh) => {
+    const ts = sh.endedAt || sh.startedAt || 0;
+    if (ts >= weekAgoMs) weekNet += computeShiftMetrics(sh).netProfit;
+  });
+  if (weekBadge) {
+    weekBadge.textContent = State.isBalanceHidden
+      ? "Tuần: ••••"
+      : `Tuần: ${weekNet >= 0 ? "+" : "-"}${formatShortVND(Math.abs(weekNet))}`;
+  }
+  if (histBox) {
+    if (closed.length === 0) {
+      histBox.innerHTML = `<div style="font-size:0.72rem;color:var(--text-muted);text-align:center;padding:8px 0;">Chưa có ca nào được chốt. Chốt ca để tự hạch toán vào Sổ chính!</div>`;
+    } else {
+      histBox.innerHTML = closed
+        .slice(0, 4)
+        .map((sh) => {
+          const sm = computeShiftMetrics(sh);
+          return `
+            <div class="driver-shift-hist-card">
+              <div style="min-width:0;">
+                <div style="font-size:0.76rem;font-weight:800;color:var(--text-primary);">${formatDateDisplay(sh.date)} · ${sm.tripCount} cuốc${sm.totalKm > 0 ? ` · ${sm.totalKm} km` : ""}</div>
+                <div style="font-size:0.64rem;color:var(--text-secondary);">Tổng cước ${formatShortVND(sm.grossTotal)}${sm.fuelCost > 0 ? ` · Xăng -${formatShortVND(sm.fuelCost)}` : ""}</div>
+              </div>
+              <span class="privacy-sensitive" style="font-size:0.84rem;font-weight:900;color:${sm.netProfit >= 0 ? "var(--income)" : "var(--expense)"};flex-shrink:0;">${State.isBalanceHidden ? "••••" : `${sm.netProfit >= 0 ? "+" : ""}${formatShortVND(sm.netProfit)}`}</span>
             </div>
           `;
         })
@@ -391,14 +448,23 @@ function renderDriverGoldenHours() {
 
 let _selectedTripPlatform = "grab";
 
+window.applyDriverQuickTip = (amt) => {
+  const tipInp = document.getElementById("driverTripTipInput");
+  if (!tipInp) return;
+  const cur = parseVNDInput(tipInp.value || "0");
+  tipInp.value = formatNumberOnly(cur + (Number(amt) || 0));
+  window.updateDriverTripNetPreview();
+};
+
 window.selectDriverTripPlatform = (btn) => {
   if (!btn) return;
   _selectedTripPlatform = btn.dataset.plat || "grab";
   document.querySelectorAll("#driverTripPlatformPicker .dpp-chip").forEach((b) => {
     b.classList.toggle("active", b === btn);
   });
+  const savedComm = State.settings?.driver_platform_commissions?.[_selectedTripPlatform];
   const commInp = document.getElementById("driverTripCommInput");
-  if (commInp) commInp.value = btn.dataset.comm ?? 25;
+  if (commInp) commInp.value = savedComm !== undefined ? savedComm : (btn.dataset.comm ?? 25);
   updateDriverTripNetPreview();
 };
 
@@ -451,6 +517,9 @@ async function submitDriverTrip() {
     return false;
   }
   const commPct = parseFloat(document.getElementById("driverTripCommInput")?.value || "0") || 0;
+  if (!State.settings) State.settings = {};
+  if (!State.settings.driver_platform_commissions) State.settings.driver_platform_commissions = {};
+  State.settings.driver_platform_commissions[_selectedTripPlatform] = commPct;
   const tip = parseVNDInput(document.getElementById("driverTripTipInput")?.value || "0");
   const km = Math.max(0, parseFloat(document.getElementById("driverTripKmInput")?.value || "0") || 0);
   const paymentMethod = document.getElementById("driverTripPaySelect")?.value || "cash";

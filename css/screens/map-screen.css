@@ -18,6 +18,10 @@
         margin: 0;
       }
 
+      [data-theme="dark"] #screen-map.active {
+        background: #0f172a;
+      }
+
       #spendingMapContainer {
         width: 100%;
         height: 100%;
@@ -929,18 +933,18 @@
         }
       }
 
-      /* Radiant Heatmap Atmospheric Glow */
+      /* Radiant Heatmap Atmospheric Glow (Feathered gradient avoids heavy per-frame blur recompositing) */
       .heatmap-glow-circle {
         border-radius: 50%;
         background: radial-gradient(
           circle,
-          rgba(239, 68, 68, 0.48) 0%,
-          rgba(249, 115, 22, 0.36) 26%,
-          rgba(234, 179, 8, 0.22) 52%,
-          rgba(34, 197, 94, 0.12) 74%,
+          rgba(239, 68, 68, 0.44) 0%,
+          rgba(249, 115, 22, 0.30) 30%,
+          rgba(234, 179, 8, 0.16) 56%,
+          rgba(34, 197, 94, 0.08) 78%,
           transparent 100%
         );
-        filter: blur(20px) saturate(160%);
+        filter: saturate(130%);
         pointer-events: none;
         animation: heatmapBreathe 3.5s ease-in-out infinite alternate;
       }
@@ -1230,8 +1234,21 @@
   white-space: nowrap;
 }
 [data-theme="dark"] .gmap-summary-chip {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f5f9;
+}
+.gmap-summary-amt {
+  color: #b91c1c;
+}
+[data-theme="dark"] .gmap-summary-amt {
+  color: #fca5a5;
+}
+#screen-map[data-map-type="journal"] .gmap-summary-amt {
+  color: #1d4ed8;
+}
+[data-theme="dark"] #screen-map[data-map-type="journal"] .gmap-summary-amt {
+  color: #93c5fd;
 }
 
 .gmap-chips-strip .map-chip-btn,
@@ -1255,9 +1272,9 @@
 }
 [data-theme="dark"] .gmap-chips-strip .map-chip-btn,
 [data-theme="dark"] .gmap-type-chip {
-  background: rgba(28, 34, 46, 0.92);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f5f9;
 }
 .gmap-chips-strip .map-chip-btn.active,
 .gmap-type-chip.active {
@@ -1266,9 +1283,19 @@
   border-color: var(--primary) !important;
   box-shadow: 0 3px 12px rgba(var(--primary-rgb), 0.35) !important;
 }
+[data-theme="dark"] .gmap-chips-strip .map-chip-btn.active,
+[data-theme="dark"] .gmap-type-chip.active {
+  background: var(--primary) !important;
+  color: #04101c !important;
+  border-color: var(--primary) !important;
+}
 .gmap-type-chip.active i,
 .gmap-type-chip.active svg {
   color: #ffffff !important;
+}
+[data-theme="dark"] .gmap-type-chip.active i,
+[data-theme="dark"] .gmap-type-chip.active svg {
+  color: #04101c !important;
 }
 
 /* Right-Side Google Maps Floating Round Controls */
@@ -1615,7 +1642,155 @@
   font-size: 0.69rem;
 }
 .gmap-place-sheet .map-card-primary-btn {
+  background: var(--fm-btn-pri-bg, var(--primary)) !important;
+  color: var(--fm-btn-pri-color, #ffffff) !important;
+}
+[data-theme="dark"]:not([data-ui-style]) .gmap-place-sheet .map-card-primary-btn {
   background: var(--primary) !important;
+  color: #04101c !important;
+}
+
+/* =========================================================================
+   JOURNEY DIARY MAP PINS & TRIP FILTER STRIP
+   ========================================================================= */
+.gmap-journal-trip-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.gmap-journal-trip-bar::-webkit-scrollbar {
+  display: none;
+}
+.jmap-trip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.jmap-trip-pill.active {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.journal-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+.journal-map-pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 5px;
+  border-radius: 99px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.18s cubic-bezier(0.22, 1.24, 0.36, 1), box-shadow 0.18s ease;
+}
+.journal-map-pin.active {
+  transform: scale(1.14) translate3d(0, -2px, 0);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.38);
+  z-index: 600 !important;
+}
+.jmap-pin-leg {
+  font-size: 0.64rem;
+  font-weight: 900;
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 99px;
+}
+.jmap-pin-photo {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+}
+.jmap-pin-emoji {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.jmap-pin-title {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ffffff;
+}
+.jmap-pin-arrow {
+  position: absolute;
+  left: 20px;
+  bottom: -6px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #047857;
+}
+
+.jmap-card-photos {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 0 2px;
+}
+.jmap-card-photos img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-card);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.jmap-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0;
+}
+.jmap-card-tags span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+}
+.jmap-card-excerpt {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  max-height: 66px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.gmap-place-sheet.is-expanded .jmap-card-excerpt {
+  max-height: none;
+  -webkit-line-clamp: unset;
 }
 
 

@@ -583,6 +583,15 @@
             await saveCustomQuickPresetFromTx(txRecord);
           }
 
+          if (State._wizardStartedFromChat) {
+            State._wizardStartedFromChat = false;
+            if (typeof window.notifyWizardSavedToChat === "function") {
+              try {
+                window.notifyWizardSavedToChat(txRecord, extraDebtTxs);
+              } catch {}
+            }
+          }
+
           setTimeout(
             () => {
               closeTransactionWizard();

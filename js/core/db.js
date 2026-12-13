@@ -2,7 +2,7 @@
        1. DATABASE LAYER: INDEXEDDB (FinMasterDB - Version 4)
        ========================================================================== */
       const DB_NAME = "FinMasterDB";
-      const DB_VERSION = 6;
+      const DB_VERSION = 7;
 
       let dbInstance = null;
 
@@ -77,6 +77,10 @@
 
               if (!db.objectStoreNames.contains("installments")) {
                 db.createObjectStore("installments", { keyPath: "id" });
+              }
+
+              if (!db.objectStoreNames.contains("journal_media")) {
+                db.createObjectStore("journal_media", { keyPath: "id" });
               }
             };
 

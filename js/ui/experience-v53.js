@@ -557,12 +557,29 @@
     if (gyroBound || prefersReduced || typeof window === "undefined") return;
     gyroBound = true;
 
-    const setDepth = (dx, dy) => {
+    let gyroRaf = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let lastX = NaN;
+    let lastY = NaN;
+
+    const flushDepth = () => {
+      gyroRaf = 0;
+      if (document.hidden || document.body?.classList?.contains("fm-idle-freeze")) return;
       if (document.documentElement?.getAttribute?.("data-gyro") !== "1") return;
-      const cx = Math.max(-4, Math.min(4, dx));
-      const cy = Math.max(-4, Math.min(4, dy));
-      document.documentElement.style?.setProperty?.("--gyro-x", `${cx.toFixed(2)}px`);
-      document.documentElement.style?.setProperty?.("--gyro-y", `${cy.toFixed(2)}px`);
+      if (Math.abs(targetX - lastX) < 0.14 && Math.abs(targetY - lastY) < 0.14) return;
+      lastX = targetX;
+      lastY = targetY;
+      document.documentElement.style?.setProperty?.("--gyro-x", `${targetX.toFixed(2)}px`);
+      document.documentElement.style?.setProperty?.("--gyro-y", `${targetY.toFixed(2)}px`);
+    };
+
+    const setDepth = (dx, dy) => {
+      if (document.hidden || document.body?.classList?.contains("fm-idle-freeze")) return;
+      if (document.documentElement?.getAttribute?.("data-gyro") !== "1") return;
+      targetX = Math.max(-4, Math.min(4, dx));
+      targetY = Math.max(-4, Math.min(4, dy));
+      if (!gyroRaf) gyroRaf = requestAnimationFrame(flushDepth);
     };
 
     window.addEventListener(

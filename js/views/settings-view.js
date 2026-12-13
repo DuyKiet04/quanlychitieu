@@ -1550,6 +1550,188 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
 
           <h3 class="section-title" style="margin-bottom: 8px">
             <i
+              data-lucide="bot"
+              style="width: 14px; height: 14px; color: var(--primary)"
+            ></i>
+            Chatbot &amp; Trợ lý AI
+          </h3>
+          <div class="editorial-card" id="settingsChatbotCard" style="padding: 0; margin-bottom: 12px">
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div style="min-width: 0">
+                <div style="font-size: 0.84rem; font-weight: 700">Hiện nút Chatbot nổi góc dưới phải</div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">Kéo-thả tự do quanh mép màn hình, chạm để mở chat ở mọi trang</div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="aiChatFabVisibleSwitch"
+                  checked
+                  onchange="toggleSmartChatFabVisibility(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div
+              class="settings-row"
+              onclick="resetSmartChatFabPosition()"
+              style="
+                padding: 11px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border-subtle);
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.82rem; font-weight: 700">Đặt lại nút Chatbot về góc dưới phải</div>
+                <div style="font-size: 0.64rem; color: var(--text-secondary)">Khôi phục vị trí mặc định nếu đã kéo ra chỗ khác</div>
+              </div>
+              <i data-lucide="rotate-ccw" style="width: 14px; height: 14px; color: var(--primary)"></i>
+            </div>
+
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div style="min-width: 0">
+                <div style="font-size: 0.84rem; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+                  <span>Mở rộng AI bằng API Key (Hybrid)</span>
+                  <span class="ui-style-active-badge" style="font-size: 0.6rem; padding: 1px 7px">Tùy chọn</span>
+                </div>
+                <div id="aiChatEngineStatusText" style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 2px">
+                  100% Offline Intent &amp; NLU Engine (&lt;5ms · Bảo mật)
+                </div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="aiChatExternalSwitch"
+                  onchange="toggleExternalAiChatSetting(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="aiChatExternalConfigPanel" style="display: none; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle)">
+              <div style="font-size: 0.66rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.45">
+                Mặc định app xử lý ghi chép, sửa/hoàn tác &amp; hỏi số liệu hoàn toàn Offline trên máy. Chỉ khi hỏi câu tư vấn mở mà có mạng + Key dưới đây, bot mới gửi tóm tắt số liệu sang AI.
+              </div>
+              <div class="form-row-2" style="gap: 8px; margin-bottom: 8px">
+                <div class="form-group" style="margin-bottom: 0">
+                  <label class="form-label" style="font-size: 0.7rem">Nhà cung cấp</label>
+                  <select class="form-input" id="aiChatProviderSelect" onchange="if(this.value==='openai'){document.getElementById('aiChatModelInput').value='gpt-4o-mini';}else{document.getElementById('aiChatModelInput').value='gemini-2.0-flash';}">
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openai">OpenAI / GPT</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0">
+                  <label class="form-label" style="font-size: 0.7rem">Model</label>
+                  <input type="text" class="form-input" id="aiChatModelInput" value="gemini-2.0-flash" placeholder="gemini-2.0-flash" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 10px">
+                <label class="form-label" style="font-size: 0.7rem">API Key (Lưu cục bộ trên máy)</label>
+                <input
+                  type="password"
+                  class="form-input"
+                  id="aiChatApiKeyInput"
+                  placeholder="Dán API Key Gemini hoặc OpenAI..."
+                  autocomplete="off"
+                />
+              </div>
+              <button type="button" class="btn-cta-primary btn-cta-sm" onclick="saveExternalAiChatForm()" style="width: 100%; height: 36px; border-radius: 10px; font-size: 0.78rem">
+                Lưu cấu hình AI Hybrid
+              </button>
+              <div
+                style="
+                  margin-top: 10px;
+                  padding-top: 10px;
+                  border-top: 1px dashed var(--border-subtle);
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 10px;
+                "
+              >
+                <div style="min-width: 0">
+                  <div style="font-size: 0.78rem; font-weight: 700">Gửi kèm ngữ cảnh chi tiêu chi tiết</div>
+                  <div style="font-size: 0.62rem; color: var(--text-secondary)">Top danh mục, hũ tiết kiệm &amp; định kỳ sắp trừ (ẩn danh)</div>
+                </div>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    id="aiChatRichContextSwitch"
+                    checked
+                    onchange="toggleSmartChatRichContextSetting(this.checked)"
+                  />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div style="min-width: 0">
+                <div style="font-size: 0.84rem; font-weight: 700">Tổng kết cuối ngày trong Chatbot</div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">Gợi mở Daily Digest thu/chi buổi tối từ 20h</div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="aiChatDigestSwitch"
+                  checked
+                  onchange="toggleSmartChatDigestSetting(this.checked)"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div
+              class="settings-row"
+              onclick="clearSmartChatHistory()"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+              "
+            >
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700">Xóa lịch sử trò chuyện Chatbot</div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary)">Dọn sạch các bong bóng hội thoại đã lưu</div>
+              </div>
+              <i data-lucide="trash-2" style="width: 15px; height: 15px; color: var(--expense)"></i>
+            </div>
+          </div>
+
+          <h3 class="section-title" style="margin-bottom: 8px">
+            <i
               data-lucide="bell-ring"
               style="width: 14px; height: 14px; color: var(--primary)"
             ></i>

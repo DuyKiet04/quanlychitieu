@@ -88,9 +88,12 @@
         // Spending Map State
         mapPeriod: "all",
         mapType: "all",
+        mapJournalTrip: "all",
+        mapJournalMode: "memory",
         mapRadius: 0,
         mapSearch: "",
         mapSelectedTxId: null,
+        mapSelectedJournalId: null,
         userGpsCoords: null,
         mapLayerType: "auto",
         mapHeatmapEnabled: false,
@@ -109,6 +112,7 @@
       let spendingMap = null;
       let mapTileLayer = null;
       let spendingHeatmapLayer = null;
+      let journalRouteLayer = null;
       let mapMarkersLayer = null;
       let mapRadiusCircle = null;
       let mapUserMarker = null;

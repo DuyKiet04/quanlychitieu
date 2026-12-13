@@ -1264,4 +1264,124 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
       </div>
     </div>
 
+    <!-- MODAL: TRỢ LÝ CHATBOT TÀI CHÍNH (FULL INTERACTIVE CHAT SHEET) -->
+    <div class="modal-overlay" id="smartChatbotModal">
+      <div class="bottom-sheet smart-chatbot-sheet" style="height: 84dvh; max-height: 92dvh; display: flex; flex-direction: column">
+        <div class="sheet-handle-bar"></div>
+        <div class="sheet-header smart-chat-modal-header">
+          <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1">
+            <div class="smart-chat-modal-pet" id="smartChatModalPetAvatar"></div>
+            <div style="min-width: 0">
+              <div class="sheet-title" id="smartChatModalTitle" style="font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+                Trợ lý Chatbot Tài chính
+              </div>
+              <div id="smartChatModalSubtitle" style="font-size: 0.65rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+                Offline NLU Engine (&lt;5ms · Bảo mật 100%)
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0">
+            <button
+              type="button"
+              class="btn-icon-subtle"
+              id="smartChatModalSearchToggleBtn"
+              onclick="toggleSmartChatHistorySearch()"
+              title="Tìm kiếm lịch sử chat"
+            >
+              <i data-lucide="search" style="width: 15px; height: 15px"></i>
+            </button>
+            <button
+              type="button"
+              class="btn-icon-subtle"
+              id="smartChatAiSettingsJumpBtn"
+              onclick="if(typeof closeModalSmooth==='function')closeModalSmooth('smartChatbotModal');if(typeof switchActiveScreen==='function')switchActiveScreen('settings');setTimeout(()=>{document.getElementById('settingsChatbotCard')?.scrollIntoView?.({behavior:'smooth',block:'center'});},160);"
+              title="Cài đặt AI Hybrid / API Key"
+            >
+              <i data-lucide="sliders-horizontal" style="width: 15px; height: 15px"></i>
+            </button>
+            <button
+              type="button"
+              class="btn-icon-subtle"
+              id="clearSmartChatBtn"
+              onclick="clearSmartChatHistory()"
+              title="Xóa lịch sử chat"
+            >
+              <i data-lucide="trash-2" style="width: 15px; height: 15px"></i>
+            </button>
+            <button type="button" class="btn-icon-subtle" data-modal-close="smartChatbotModal" title="Đóng">
+              <i data-lucide="x" style="width: 17px; height: 17px"></i>
+            </button>
+          </div>
+        </div>
+        <div class="smart-chat-context-banner" id="smartChatModalContextBanner"></div>
+        <div class="smart-chat-search-bar" id="smartChatModalSearchBar" style="display: none">
+          <i data-lucide="search" style="width: 13px; height: 13px; color: var(--text-secondary); flex-shrink: 0"></i>
+          <input
+            type="text"
+            id="smartChatModalSearchInput"
+            placeholder="Tìm trong lịch sử chat..."
+            autocomplete="off"
+            oninput="setSmartChatSearchQuery(this.value)"
+          />
+          <button
+            type="button"
+            class="smart-chat-search-clear"
+            id="smartChatModalSearchClearBtn"
+            onclick="setSmartChatSearchQuery('');toggleSmartChatHistorySearch(false)"
+            title="Đóng tìm kiếm"
+          >✕</button>
+        </div>
+        <div class="smart-chat-pinned-strip" id="smartChatModalPinnedStrip" style="display: none"></div>
+        <div class="sheet-body smart-chat-sheet-body" data-no-sheet-drag="true">
+          <div class="smart-chat-modal-messages" id="smartChatModalMessages"></div>
+        </div>
+        <div class="sheet-sticky-footer smart-chat-sheet-footer" data-no-sheet-drag="true">
+          <div class="smart-chat-autocomplete" id="smartChatModalAutocomplete" style="display: none"></div>
+          <div class="smart-chat-suggestions-row" id="smartChatModalSuggestions"></div>
+          <div class="smart-chat-composer-tools" id="smartChatModalTools" style="display: none">
+            <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('camera')">📷 Quét bill</button>
+            <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('handsfree')">🎙️ Rảnh tay</button>
+            <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('digest')">🌙 Tổng kết</button>
+            <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('sms_demo')">📋 Mẫu SMS</button>
+            <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('calc_demo')">🧮 Phép tính</button>
+            <button type="button" class="smart-chat-tool-chip" onclick="runSmartChatComposerTool('bank_modal')">🏦 Nhập SMS/CSV</button>
+          </div>
+          <form id="smartChatModalForm" onsubmit="handleSmartChatModalFormSubmit(event)" class="smart-chat-modal-composer">
+            <div class="smart-input-wrapper">
+              <button
+                type="button"
+                class="smart-chat-plus-btn"
+                id="smartChatModalPlusBtn"
+                onclick="toggleSmartChatComposerTools('modal')"
+                title="Tiện ích nhanh"
+              >
+                <i data-lucide="plus" style="width: 14px; height: 14px"></i>
+              </button>
+              <input
+                type="text"
+                id="smartChatModalInput"
+                placeholder="Nhắn thu/chi, /lệnh, @ví, dán SMS bank, hỏi số dư..."
+                autocomplete="off"
+                oninput="handleSmartChatInputTyping(this, 'modal')"
+                onkeydown="handleSmartChatInputKeydown(event, 'modal')"
+              />
+              <button
+                type="button"
+                class="smart-voice-btn"
+                id="smartChatModalVoiceBtn"
+                onclick="startVoiceInputForTarget('smartChatModalInput', { mode: 'chat', buttonId: 'smartChatModalVoiceBtn' })"
+                title="Nói tiếng Việt"
+              >
+                <i data-lucide="mic" style="width: 15px; height: 15px"></i>
+              </button>
+              <button type="submit" class="smart-quick-submit-btn" id="smartChatModalSendBtn" title="Gửi">
+                <i data-lucide="send" style="width: 13px; height: 13px"></i>
+                <span>Gửi</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
 `;

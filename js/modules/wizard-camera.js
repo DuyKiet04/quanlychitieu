@@ -5,6 +5,39 @@
       let cameraFacingMode = "environment"; // 'environment' (sau) hoặc 'user' (trước)
       let isCameraStarting = false;
       let cameraSessionToken = 0; // Token chống race condition và rò rỉ camera nền
+      let cameraIdleTimer = null;
+      let cameraVisibilityBound = false;
+      const CAMERA_IDLE_SLEEP_MS = 45000;
+
+      function clearCameraIdleTimer() {
+        if (cameraIdleTimer) {
+          clearTimeout(cameraIdleTimer);
+          cameraIdleTimer = null;
+        }
+      }
+
+      function resetCameraIdleTimer() {
+        clearCameraIdleTimer();
+        if (!cameraMediaStream) return;
+        cameraIdleTimer = setTimeout(() => {
+          stopLiveCamera({ reason: "idle-sleep" });
+        }, CAMERA_IDLE_SLEEP_MS);
+      }
+
+      function bindCameraPowerGuards() {
+        if (cameraVisibilityBound || typeof document === "undefined") return;
+        cameraVisibilityBound = true;
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && (cameraMediaStream || isCameraStarting)) {
+            stopLiveCamera({ reason: "tab-hidden" });
+          }
+        });
+        const liveSec = document.getElementById("cameraLiveSection");
+        if (liveSec && !liveSec._camWakeBound) {
+          liveSec._camWakeBound = true;
+          liveSec.addEventListener("pointerdown", () => resetCameraIdleTimer(), { passive: true });
+        }
+      }
 
       async function startLiveCamera() {
         const currentToken = ++cameraSessionToken;
@@ -145,6 +178,8 @@
 
             if (statusText) statusText.textContent = "Camera trực tiếp";
             if (fallbackBox) fallbackBox.style.display = "none";
+            bindCameraPowerGuards();
+            resetCameraIdleTimer();
           }
         } catch (err) {
           // Nếu phiên camera đã bị hủy do user chuyển bước thì bỏ qua không báo lỗi
@@ -200,9 +235,10 @@
         }
       }
 
-      function stopLiveCamera() {
+      function stopLiveCamera(opts = {}) {
         cameraSessionToken++;
         isCameraStarting = false;
+        clearCameraIdleTimer();
 
         if (cameraMediaStream) {
           try {
@@ -227,6 +263,20 @@
 
         const laser = document.getElementById("cameraScanLaser");
         if (laser) laser.style.display = "none";
+
+        if (opts && (opts.reason === "idle-sleep" || opts.reason === "tab-hidden")) {
+          const wizardOverlay = document.getElementById("txWizardOverlay");
+          const fallbackBox = document.getElementById("cameraFallbackBox");
+          const msg = document.getElementById("cameraFallbackMsg");
+          const statusText = document.getElementById("cameraStatusText");
+          if (wizardOverlay?.classList?.contains("active") && State.wizardStep === 1) {
+            if (fallbackBox) fallbackBox.style.display = "flex";
+            if (statusText) statusText.textContent = "Camera đang nghỉ";
+            if (msg) {
+              msg.textContent = "Camera tự tạm nghỉ để tránh nóng máy & tiết kiệm pin — bấm Thử mở lại camera hoặc Chụp ảnh!";
+            }
+          }
+        }
       }
 
       async function flipCameraFacingMode() {

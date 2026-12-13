@@ -30,7 +30,7 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
               <button class="gmap-summary-chip" id="mapFabHotspotsBtn" title="Bộ lọc & Điểm nóng">
                 <span id="mapPointCountText">0 điểm</span>
                 <span class="gmap-chip-sep">·</span>
-                <span id="mapVisibleTotalAmount" style="color:#ea4335;font-weight:800;">0 ₫</span>
+                <span id="mapVisibleTotalAmount" class="gmap-summary-amt" style="font-weight:800;">0 ₫</span>
               </button>
             </div>
 
@@ -39,6 +39,10 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
               <button class="map-chip-btn active" data-mperiod="this_month">
                 <i data-lucide="calendar" style="width: 12px; height: 12px"></i>
                 <span>Tháng này</span>
+              </button>
+              <button class="gmap-type-chip" data-gmap-type="journal">
+                <i data-lucide="book-open" style="width: 12px; height: 12px; color: var(--primary);"></i>
+                <span>Hành trình</span>
               </button>
               <button class="map-chip-btn" data-mperiod="7d">
                 <i data-lucide="clock" style="width: 12px; height: 12px"></i>
@@ -67,6 +71,7 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
                 <span id="mapFabRadiusBadge">Gần tôi</span>
               </button>
             </div>
+            <div class="gmap-journal-trip-bar" id="mapJournalTripBar" style="display: none;"></div>
           </div>
 
           <!-- Top-Right Circular Layers Button + Layers Popover Panel -->
@@ -215,6 +220,7 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
                   <button class="sheet-segmented-btn" data-mtype="expense">Chi</button>
                   <button class="sheet-segmented-btn" data-mtype="income">Thu</button>
                   <button class="sheet-segmented-btn" data-mtype="work">Đi làm</button>
+                  <button class="sheet-segmented-btn" data-mtype="journal">Hành trình</button>
                 </div>
               </div>
 

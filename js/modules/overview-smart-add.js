@@ -161,6 +161,9 @@ async function handleSmartQuickAddSubmit(e) {
     toggleSmartBatchMode();
     if (typeof SoundEngine !== "undefined") SoundEngine.play("success");
     if (typeof launchConfetti === "function") launchConfetti();
+    if (typeof window.notifyPresetRecordedInChat === "function") {
+      window.notifyPresetRecordedInChat(`Đã ghi hàng loạt **${createdIds.length} giao dịch** từ chế độ Nhiều dòng.`);
+    }
     renderAllScreens();
     showToast(`✓ Đã ghi nhanh hàng loạt ${createdIds.length} giao dịch!`, false, async () => {
       for (const cid of createdIds) {
@@ -177,8 +180,18 @@ async function handleSmartQuickAddSubmit(e) {
 
   const val = input.value.trim();
   if (!val) {
-    showToast("Vui lòng nhập cú pháp (ví dụ: Đổ xăng 50k đi làm, Ăn trưa 45k)", true);
+    showToast("Nhắn ghi nhanh hoặc hỏi số dư (vd: Cafe 35k, Hôm nay tiêu mấy?)", true);
     input.focus();
+    return;
+  }
+
+  if (typeof window.submitSmartChatWithAutoReveal === "function" || typeof window.handleSmartChatbotSubmit === "function") {
+    input.value = "";
+    input.blur();
+    if (typeof updateSmartLivePreview === "function") updateSmartLivePreview("");
+    if (typeof triggerHaptic === "function") triggerHaptic("light");
+    const submitFn = window.submitSmartChatWithAutoReveal || window.handleSmartChatbotSubmit;
+    await submitFn(val, "home");
     return;
   }
 
@@ -424,6 +437,12 @@ async function applyCustomQuickPreset(presetId) {
         showToast("Đã hoàn tác giao dịch vừa ghi!");
       },
     );
+    if (typeof window.notifyPresetRecordedInChat === "function") {
+      window.notifyPresetRecordedInChat(
+        `**${tx.note}** (${tx.type === "income" ? "+" : "-"}${formatVND(tx.amount)})`,
+        tx.id,
+      );
+    }
     renderAllScreens();
   } catch (err) {
     console.error("Quick preset save failed:", err);
@@ -504,6 +523,56 @@ function updateSmartLivePreview(rawText) {
 }
 
 let _activeVoiceSession = null;
+
+function isAppleSafariBrowser() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/i.test(ua) && !/Chrome|CriOS|FxiOS|Edg|EdgiOS|OPR|Android/i.test(ua);
+  return isIOS || isSafari;
+}
+
+function dismissVoiceHelperBanner() {
+  const b = document.getElementById("fmVoiceHelperBanner");
+  if (b) {
+    if (typeof b.remove === "function") b.remove();
+    else if (b.parentElement?.removeChild) b.parentElement.removeChild(b);
+  }
+}
+window.dismissVoiceHelperBanner = dismissVoiceHelperBanner;
+
+function showVoiceHelperBanner(inputEl, message, retryFn) {
+  if (typeof document === "undefined" || !inputEl) return;
+  dismissVoiceHelperBanner();
+  const host =
+    inputEl.closest?.(".form-group, .smart-quick-add-card, .wizard-form-card, .sheet-body") ||
+    inputEl.parentElement;
+  if (!host) return;
+
+  const banner = document.createElement("div");
+  banner.id = "fmVoiceHelperBanner";
+  banner.className = "fm-voice-hint-banner";
+  banner.innerHTML = `
+    <div class="fvh-text">${message}</div>
+    <div class="fvh-actions">
+      ${typeof retryFn === "function" ? '<button type="button" class="fvh-btn-retry">Thử lại</button>' : ""}
+      <button type="button" class="fvh-btn-close" aria-label="Đóng" onclick="dismissVoiceHelperBanner()">✕</button>
+    </div>
+  `;
+  if (typeof retryFn === "function") {
+    const rBtn = banner.querySelector(".fvh-btn-retry");
+    if (rBtn) {
+      rBtn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        dismissVoiceHelperBanner();
+        retryFn();
+      });
+    }
+  }
+  host.appendChild(banner);
+}
+
 function stopActiveVoiceInput() {
   if (!_activeVoiceSession) return;
   const sess = _activeVoiceSession;
@@ -514,31 +583,84 @@ function stopActiveVoiceInput() {
     sess.rec.onresult = null;
     sess.rec.onerror = null;
     sess.rec.onend = null;
+    sess.rec.onstart = null;
+    sess.rec.onaudiostart = null;
     sess.rec.stop();
   } catch {}
 }
+window.stopActiveVoiceInput = stopActiveVoiceInput;
 
-async function requestMicHardwarePermissionQuick() {
-  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-    return false;
+function applyVoiceTranscriptToTarget(inputEl, spoken, basePrefix, opts = {}) {
+  if (!inputEl || !spoken) return;
+  if (opts.mode === "wizard" && typeof parseSmartExpenseText === "function") {
+    const parsed = parseSmartExpenseText(spoken, State.categories, State.wallets);
+    if (parsed && parsed.amount > 0) {
+      State.wizardAmountRaw = String(parsed.amount);
+      if (typeof updateWizardAmountDisplay === "function") updateWizardAmountDisplay();
+      if (parsed.matchedCategory) {
+        State.wizardCategoryId = parsed.matchedCategory.id;
+        if (typeof renderWizardCategoryGrid === "function") renderWizardCategoryGrid();
+      }
+      if (parsed.isDebt) {
+        const dt = document.getElementById("wizardIsDebtToggle");
+        const bRow = document.getElementById("wizardBorrowerRow");
+        const bInp = document.getElementById("wizardBorrowerInput");
+        if (dt) dt.checked = true;
+        if (bRow) bRow.style.display = "block";
+        if (bInp && parsed.debtorName) bInp.value = parsed.debtorName;
+      }
+      inputEl.value = parsed.note || spoken;
+    } else {
+      inputEl.value = spoken;
+    }
+    if (typeof window.syncWizardQuickPresetPreview === "function") {
+      window.syncWizardQuickPresetPreview();
+    }
+    return;
+  }
+
+  if (opts.append && basePrefix) {
+    const sep = /[.!?…\n]$/.test(basePrefix) ? " " : " · ";
+    inputEl.value = `${basePrefix}${sep}${spoken}`;
+  } else {
+    inputEl.value = spoken;
   }
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    stream.getTracks().forEach((t) => {
-      try { t.stop(); } catch {}
-    });
-    return true;
-  } catch {
-    return false;
+    inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+  } catch {}
+  if (opts.mode === "smart") updateSmartLivePreview(inputEl.value);
+  if (typeof opts.onTranscript === "function") opts.onTranscript(inputEl.value, spoken);
+}
+
+function getAppleVoiceGuideMessage(errCode) {
+  const isStandalone = Boolean(window.navigator?.standalone === true);
+  if (isStandalone) {
+    return "Chế độ Màn hình chính iOS thường hạn chế Web Mic: hãy chạm ô nhập rồi bấm phím <b>🎙️ Micro góc dưới bàn phím iPhone</b> để đọc tiếng Việt trực tiếp!";
   }
+  if (errCode === "service-not-allowed" || errCode === "not-allowed") {
+    return "Safari đang chặn Mic/Đọc chính tả: bấm <b>aA / 🔒</b> ở thanh địa chỉ → Cho phép <b>Micro</b>, hoặc bật <b>Cài đặt iPhone → Cài đặt chung → Bàn phím → Đọc chính tả</b> (hay dùng phím 🎙️ trên bàn phím).";
+  }
+  return "Safari chưa mở được nhận diện giọng nói — hãy chạm phím <b>🎙️ Micro ngay trên bàn phím</b> iPhone/iPad để nói tiếng Việt cực nhạy!";
 }
 
 function startVoiceInputForTarget(inputId, opts = {}) {
   const inputEl = document.getElementById(inputId);
-  const btnEl = document.getElementById(opts.buttonId || (opts.mode === "wizard" ? "wizardVoiceNoteBtn" : "smartVoiceInputBtn"));
+  const defaultBtnId =
+    opts.buttonId ||
+    (opts.mode === "wizard"
+      ? "wizardVoiceNoteBtn"
+      : opts.mode === "journal"
+        ? "journalVoiceInputBtn"
+        : "smartVoiceInputBtn");
+  const btnEl = document.getElementById(defaultBtnId);
   if (!inputEl) return;
 
-  // Nhấn lần 2 khi đang nghe -> Tắt Micro ngay lập tức (tránh InvalidStateError)
+  // Release active live camera before starting voice so iOS AVAudioSession won't collide
+  if (typeof window.stopLiveCamera === "function") {
+    try { window.stopLiveCamera(); } catch {}
+  }
+
+  // Second tap stops active mic cleanly
   if (_activeVoiceSession) {
     const sameBtn = _activeVoiceSession.inputId === inputId;
     stopActiveVoiceInput();
@@ -548,155 +670,171 @@ function startVoiceInputForTarget(inputId, opts = {}) {
     }
   }
 
-  // Kiểm tra ngữ cảnh bảo mật (file:// hoặc http://192.168.x.x bị trình duyệt chặn Micro)
+  dismissVoiceHelperBanner();
+  const isApple = isAppleSafariBrowser();
+
   if (typeof window !== "undefined" && window.isSecureContext === false) {
-    inputEl.focus();
-    showToast("Micro web cần mở qua localhost hoặc HTTPS (bạn có thể nhấn phím Micro trên bàn phím điện thoại).", true);
+    inputEl.focus?.();
+    const secMsg = isApple
+      ? getAppleVoiceGuideMessage("not-allowed")
+      : "Micro web cần mở qua localhost hoặc HTTPS (bạn có thể nhấn phím Micro trên bàn phím điện thoại).";
+    showVoiceHelperBanner(inputEl, secMsg);
+    showToast("Cần HTTPS/localhost cho Web Mic — dùng 🎙️ trên bàn phím!", true);
     return;
   }
 
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
-    inputEl.focus();
-    showToast("Trình duyệt chưa hỗ trợ Speech API — hãy nhấn phím Micro 🎙️ ngay trên bàn phím để nói!", true);
+    inputEl.focus?.();
+    const noApiMsg = isApple
+      ? getAppleVoiceGuideMessage("unsupported")
+      : "Trình duyệt chưa hỗ trợ Speech API — hãy nhấn phím Micro 🎙️ ngay trên bàn phím để nói!";
+    showVoiceHelperBanner(inputEl, noApiMsg);
+    showToast("Hãy nhấn phím Micro 🎙️ ngay trên bàn phím để nói!", true);
     return;
   }
 
-  const launchRecognition = (isRetryAfterGrant = false) => {
-    try {
-      const rec = new SpeechRec();
-      rec.lang = "vi-VN";
-      rec.continuous = false;
-      rec.interimResults = true;
-      rec.maxAlternatives = 1;
+  // IMPORTANT FOR SAFARI/iOS: Always invoke rec.start() synchronously inside user tap!
+  // Never await getUserMedia() before rec.start(), or Safari loses user-gesture activation.
+  try {
+    const rec = new SpeechRec();
+    rec.lang = "vi-VN";
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
 
-      let finalTranscript = "";
-      let hasStarted = false;
-      const sess = { rec, btnEl, inputId, startWatchdog: null };
-      _activeVoiceSession = sess;
+    const basePrefix = opts.append ? (inputEl.value || "").trim() : "";
+    let committedFinal = "";
+    let lastInterim = "";
+    let hasStarted = false;
+    const startedAt = Date.now();
+    const sess = { rec, btnEl, inputId, startWatchdog: null };
+    _activeVoiceSession = sess;
 
-      if (btnEl) btnEl.classList.add("is-listening");
-      if (typeof triggerHaptic === "function") triggerHaptic("medium");
+    if (btnEl) btnEl.classList.add("is-listening");
+    if (typeof triggerHaptic === "function") triggerHaptic("medium");
 
-      sess.startWatchdog = setTimeout(() => {
-        if (!hasStarted && _activeVoiceSession === sess) {
-          stopActiveVoiceInput();
-          inputEl.focus();
-          showToast("Micro không phản hồi — hãy kiểm tra quyền Micro trình duyệt hoặc dùng Micro trên bàn phím!", true);
-        }
-      }, 3200);
-
-      rec.onstart = () => {
-        hasStarted = true;
-        if (sess.startWatchdog) {
-          clearTimeout(sess.startWatchdog);
-          sess.startWatchdog = null;
-        }
-        showToast("🎙️ Đang nghe... (nói ví dụ: 'Cà phê 35k')");
-      };
-
-      rec.onresult = (ev) => {
-        let text = "";
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
-          text += ev.results[i][0].transcript;
-          if (ev.results[i].isFinal) finalTranscript = text;
-        }
-        const spoken = (finalTranscript || text).trim();
-        if (!spoken) return;
-        if (opts.mode === "wizard" && typeof parseSmartExpenseText === "function") {
-          const parsed = parseSmartExpenseText(spoken, State.categories, State.wallets);
-          if (parsed && parsed.amount > 0) {
-            State.wizardAmountRaw = String(parsed.amount);
-            if (typeof updateWizardAmountDisplay === "function") updateWizardAmountDisplay();
-            if (parsed.matchedCategory) {
-              State.wizardCategoryId = parsed.matchedCategory.id;
-              if (typeof renderWizardCategoryGrid === "function") renderWizardCategoryGrid();
-            }
-            if (parsed.isDebt) {
-              const dt = document.getElementById("wizardIsDebtToggle");
-              const bRow = document.getElementById("wizardBorrowerRow");
-              const bInp = document.getElementById("wizardBorrowerInput");
-              if (dt) dt.checked = true;
-              if (bRow) bRow.style.display = "block";
-              if (bInp && parsed.debtorName) bInp.value = parsed.debtorName;
-            }
-            inputEl.value = parsed.note || spoken;
-          } else {
-            inputEl.value = spoken;
-          }
-          if (typeof window.syncWizardQuickPresetPreview === "function") {
-            window.syncWizardQuickPresetPreview();
-          }
-        } else {
-          inputEl.value = spoken;
-          updateSmartLivePreview(spoken);
-        }
-      };
-
-      rec.onend = () => {
-        if (_activeVoiceSession === sess) _activeVoiceSession = null;
-        if (sess.startWatchdog) clearTimeout(sess.startWatchdog);
-        if (btnEl) btnEl.classList.remove("is-listening");
-        if (opts.mode === "smart" && finalTranscript.trim()) {
-          updateSmartLivePreview(finalTranscript.trim());
-        }
-      };
-
-      rec.onerror = async (ev) => {
-        const errCode = ev?.error || "";
-        if (_activeVoiceSession === sess) _activeVoiceSession = null;
-        if (sess.startWatchdog) clearTimeout(sess.startWatchdog);
-        if (btnEl) btnEl.classList.remove("is-listening");
-
-        if (errCode === "aborted") return;
-
-        if ((errCode === "not-allowed" || errCode === "service-not-allowed") && !isRetryAfterGrant) {
-          const granted = await requestMicHardwarePermissionQuick();
-          if (granted) {
-            launchRecognition(true);
-            return;
-          }
-          inputEl.focus();
-          showToast("Micro đang bị trình duyệt chặn! Hãy mở Cài đặt trang web (biểu tượng 🔒) → Cho phép Micro.", true);
-          return;
-        }
-        if (errCode === "audio-capture") {
-          inputEl.focus();
-          showToast("Không tìm thấy Micro hoặc thiết bị ghi âm đang bị app khác sử dụng!", true);
-          return;
-        }
-        if (errCode === "network") {
-          inputEl.focus();
-          showToast("Nhận diện giọng nói cần kết nối mạng (hoặc bấm phím Micro trên bàn phím điện thoại).", true);
-          return;
-        }
-        if (errCode === "no-speech") {
-          showToast("Chưa nghe rõ giọng nói, hãy bấm lại Micro và nói gần hơn!", true);
-          return;
-        }
-        inputEl.focus();
-        showToast("Không thể bật nhận diện giọng nói trên trình duyệt này, hãy dùng Micro bàn phím!", true);
-      };
-
-      rec.start();
-    } catch (err) {
-      stopActiveVoiceInput();
-      if (!isRetryAfterGrant) {
-        requestMicHardwarePermissionQuick().then((granted) => {
-          if (granted) launchRecognition(true);
-          else {
-            inputEl.focus();
-            showToast("Không thể bật Micro — hãy cấp quyền Micro cho trình duyệt!", true);
-          }
-        });
-      } else {
-        inputEl.focus();
-        showToast("Không thể bật Micro trên thiết bị này!", true);
+    const markHearing = () => {
+      if (hasStarted) return;
+      hasStarted = true;
+      if (sess.startWatchdog) {
+        clearTimeout(sess.startWatchdog);
+        sess.startWatchdog = null;
       }
-    }
-  };
+      showToast(
+        opts.mode === "journal"
+          ? "🎙️ Đang nghe... hãy nói cảm xúc chi tiêu hôm nay"
+          : "🎙️ Đang nghe... (nói ví dụ: 'Cà phê 35k')",
+      );
+    };
 
-  launchRecognition(false);
+    // Give Safari permission sheet enough time (9.5s) before timing out
+    sess.startWatchdog = setTimeout(() => {
+      if (!hasStarted && _activeVoiceSession === sess) {
+        stopActiveVoiceInput();
+        inputEl.focus?.();
+        if (isApple) {
+          showVoiceHelperBanner(inputEl, getAppleVoiceGuideMessage("timeout"), () =>
+            startVoiceInputForTarget(inputId, opts),
+          );
+        }
+        showToast("Micro không phản hồi — hãy dùng phím Micro 🎙️ trên bàn phím!", true);
+      }
+    }, 9500);
+
+    rec.onstart = markHearing;
+    rec.onaudiostart = markHearing;
+    rec.onsoundstart = markHearing;
+
+    rec.onresult = (ev) => {
+      markHearing();
+      // Read ALL results (0..length-1) so Safari iOS never drops earlier clauses when resultIndex advances
+      let allFinal = "";
+      let allInterim = "";
+      const resList = ev?.results || [];
+      for (let i = 0; i < resList.length; i++) {
+        const piece = resList[i]?.[0]?.transcript || "";
+        if (!piece) continue;
+        if (resList[i].isFinal) {
+          allFinal += (allFinal ? " " : "") + piece.trim();
+        } else {
+          allInterim += (allInterim ? " " : "") + piece.trim();
+        }
+      }
+      if (allFinal) committedFinal = allFinal;
+      lastInterim = allInterim;
+      const spoken = [committedFinal, lastInterim].filter(Boolean).join(" ").trim();
+      if (!spoken) return;
+      applyVoiceTranscriptToTarget(inputEl, spoken, basePrefix, opts);
+    };
+
+    rec.onend = () => {
+      if (_activeVoiceSession === sess) _activeVoiceSession = null;
+      if (sess.startWatchdog) clearTimeout(sess.startWatchdog);
+      if (btnEl) btnEl.classList.remove("is-listening");
+      const elapsed = Date.now() - startedAt;
+      const finalSpoken = [committedFinal, lastInterim].filter(Boolean).join(" ").trim();
+      if (finalSpoken) {
+        applyVoiceTranscriptToTarget(inputEl, finalSpoken, basePrefix, opts);
+      } else if (isApple && elapsed < 500 && !hasStarted) {
+        // Silent instant abort on iOS standalone PWA / Dictation disabled
+        inputEl.focus?.();
+        showVoiceHelperBanner(inputEl, getAppleVoiceGuideMessage("service-not-allowed"), () =>
+          startVoiceInputForTarget(inputId, opts),
+        );
+      }
+    };
+
+    rec.onerror = (ev) => {
+      const errCode = ev?.error || "";
+      if (_activeVoiceSession === sess) _activeVoiceSession = null;
+      if (sess.startWatchdog) clearTimeout(sess.startWatchdog);
+      if (btnEl) btnEl.classList.remove("is-listening");
+
+      if (errCode === "aborted") return;
+
+      if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+        inputEl.focus?.();
+        const msg = isApple
+          ? getAppleVoiceGuideMessage(errCode)
+          : "Micro đang bị trình duyệt chặn! Hãy mở Cài đặt trang web (biểu tượng 🔒) → Cho phép Micro.";
+        showVoiceHelperBanner(inputEl, msg, () => startVoiceInputForTarget(inputId, opts));
+        showToast(isApple ? "Hãy dùng 🎙️ trên bàn phím hoặc bật Quyền Micro/Đọc chính tả Safari!" : msg, true);
+        return;
+      }
+      if (errCode === "audio-capture") {
+        inputEl.focus?.();
+        showVoiceHelperBanner(inputEl, "Không tìm thấy Micro hoặc đang bị app khác chiếm dụng — thử tắt Camera hoặc dùng 🎙️ trên bàn phím.");
+        showToast("Không mở được Micro (audio-capture)!", true);
+        return;
+      }
+      if (errCode === "network") {
+        inputEl.focus?.();
+        showVoiceHelperBanner(inputEl, "Nhận diện giọng nói Web cần mạng — bạn có thể bấm phím 🎙️ trên bàn phím iPhone/Android (chạy offline tốt).");
+        showToast("Cần kết nối mạng hoặc dùng phím Micro trên bàn phím.", true);
+        return;
+      }
+      if (errCode === "no-speech") {
+        showToast("Chưa nghe rõ giọng nói, hãy bấm lại Micro và nói gần hơn!", true);
+        return;
+      }
+      inputEl.focus?.();
+      showVoiceHelperBanner(inputEl, isApple ? getAppleVoiceGuideMessage(errCode) : "Hãy dùng phím Micro 🎙️ trên bàn phím để nhập nhanh!", () =>
+        startVoiceInputForTarget(inputId, opts),
+      );
+      showToast("Không thể bật nhận diện giọng nói, hãy dùng Micro trên bàn phím!", true);
+    };
+
+    rec.start();
+  } catch (err) {
+    stopActiveVoiceInput();
+    inputEl.focus?.();
+    const errMsg = isApple
+      ? getAppleVoiceGuideMessage("service-not-allowed")
+      : "Không thể bật Micro — hãy cấp quyền Micro cho trình duyệt hoặc dùng phím 🎙️ bàn phím!";
+    showVoiceHelperBanner(inputEl, errMsg, () => startVoiceInputForTarget(inputId, opts));
+    showToast("Không thể bật Micro trên thiết bị này!", true);
+  }
 }
 window.startVoiceInputForTarget = startVoiceInputForTarget;
 

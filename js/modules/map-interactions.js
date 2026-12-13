@@ -680,6 +680,10 @@ function renderMapHotspotsListInto(container, locatedTxs) {
  */
 function updateMapVisibleStats(allLocated = null) {
   if (!spendingMap) return;
+  if (State.mapType === "journal" && typeof updateJournalMapStatsFromBounds === "function") {
+    updateJournalMapStatsFromBounds();
+    return;
+  }
 
   const bounds = spendingMap.getBounds();
   let visibleExpense = 0;
@@ -908,7 +912,8 @@ function closeMapSelectedTxCard() {
     card.style.transition = "";
   }
   State.mapSelectedTxId = null;
-  document.querySelectorAll(".luxury-map-pin").forEach((p) => p.classList.remove("active"));
+  State.mapSelectedJournalId = null;
+  document.querySelectorAll(".luxury-map-pin, .journal-map-pin").forEach((p) => p.classList.remove("active"));
 }
 window.closeMapSelectedTxCard = closeMapSelectedTxCard;
 
@@ -1204,4 +1209,491 @@ function attachMapCardDragEngine() {
   });
 }
 window.attachMapCardDragEngine = attachMapCardDragEngine;
+
+/* =========================================================================
+   JOURNEY DIARY MAP MODE (Nhật ký Hành trình trên Bản đồ)
+   ========================================================================= */
+const JOURNAL_PIN_MOOD_THEMES = {
+  great: { emoji: "😄", bg: "#047857", border: "#d1fae5", label: "Tuyệt vời" },
+  happy: { emoji: "🙂", bg: "#1d4ed8", border: "#dbeafe", label: "Vui vẻ" },
+  neutral: { emoji: "😐", bg: "#475569", border: "#e2e8f0", label: "Bình thường" },
+  sad: { emoji: "😔", bg: "#b45309", border: "#fef3c7", label: "Buồn" },
+  tired: { emoji: "😫", bg: "#b91c1c", border: "#fee2e2", label: "Mệt mỏi" },
+};
+
+let _lastRenderedJournalPoints = {
+  points: [],
+  unlocatedEntries: [],
+  unlocatedCount: 0,
+  allTrips: [],
+  totalRouteKm: 0,
+};
+
+function escapeMapHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getJournalPinMoodTheme(rawMood) {
+  const key = typeof normalizeJournalMood === "function" ? normalizeJournalMood(rawMood) : rawMood || "great";
+  return JOURNAL_PIN_MOOD_THEMES[key] || JOURNAL_PIN_MOOD_THEMES.great;
+}
+
+function getJournalEntryPhotosSafe(entry) {
+  if (!entry) return [];
+  if (typeof getEntryPhotosList === "function") return getEntryPhotosList(entry);
+  if (Array.isArray(entry.photos) && entry.photos.length > 0) return entry.photos;
+  return entry.photo ? [entry.photo] : [];
+}
+
+function selectMapJournalMode(mode = "journey") {
+  State.mapJournalMode = mode || "journey";
+  State.mapSelectedJournalId = null;
+  if (typeof closeMapSelectedTxCard === "function") closeMapSelectedTxCard();
+  if (typeof renderSpendingMapScreen === "function") renderSpendingMapScreen();
+}
+window.selectMapJournalMode = selectMapJournalMode;
+
+function renderJournalTripFilterBar(allTrips = [], activeTrip = "all", visibleCount = 0) {
+  const bar = document.getElementById("mapJournalTripBar");
+  if (!bar) return;
+  if (State.mapType !== "journal") {
+    bar.style.display = "none";
+    bar.innerHTML = "";
+    return;
+  }
+  bar.style.display = "flex";
+  const jMode = State.mapJournalMode || "journey";
+  const modeBtns = [
+    { key: "memory", label: "📸 Memory" },
+    { key: "journey", label: "🧭 Journey" },
+    { key: "mood", label: "🎭 Mood" },
+  ]
+    .map(
+      (m) => `
+        <button type="button" class="jmap-trip-pill ${jMode === m.key ? "active" : ""}" onclick="selectMapJournalMode('${m.key}')">
+          <span>${m.label}</span>
+        </button>
+      `,
+    )
+    .join("");
+  const allBtn = `
+    <button type="button" class="jmap-trip-pill ${activeTrip === "all" ? "active" : ""}" onclick="selectMapJournalTrip('all')">
+      <span>🗺️ Tất cả (${visibleCount})</span>
+    </button>
+  `;
+  const tripBtns = (allTrips || [])
+    .map((trip) => {
+      const safe = escapeMapHtml(trip);
+      const isAct = activeTrip === trip;
+      return `
+        <button type="button" class="jmap-trip-pill ${isAct ? "active" : ""}" onclick="selectMapJournalTrip('${safe}')">
+          <span>✈️ ${safe}</span>
+        </button>
+      `;
+    })
+    .join("");
+  bar.innerHTML = modeBtns + allBtn + tripBtns;
+}
+
+function updateJournalMapStats(points, totalRouteKm, unlocatedCount = 0) {
+  const countEl = document.getElementById("mapPointCountText");
+  const totalAmtEl = document.getElementById("mapVisibleTotalAmount");
+  const areaTotalEl = document.getElementById("mapAreaSummaryTotal");
+  const pts = Array.isArray(points) ? points : [];
+  const kmText = totalRouteKm > 0 ? `~${totalRouteKm.toFixed(1)} km` : `${pts.length} kỷ niệm`;
+
+  if (countEl) countEl.textContent = `${pts.length} chặng`;
+  if (totalAmtEl) totalAmtEl.textContent = kmText;
+  if (areaTotalEl) areaTotalEl.textContent = `${pts.length} chặng · ${kmText}`;
+
+  const helperCard = document.getElementById("mapUnlocatedHelperCard");
+  const unlocatedText = document.getElementById("mapUnlocatedCountText");
+  if (helperCard && unlocatedText) {
+    helperCard.style.display = unlocatedCount > 0 ? "flex" : "none";
+    if (unlocatedCount > 0) {
+      unlocatedText.textContent = `${unlocatedCount} nhật ký chưa gắn vị trí`;
+    }
+  }
+}
+
+function updateJournalMapStatsFromBounds() {
+  if (!spendingMap || State.mapType !== "journal") return;
+  const pts = _lastRenderedJournalPoints?.points || [];
+  if (pts.length === 0) {
+    updateJournalMapStats([], 0, _lastRenderedJournalPoints?.unlocatedCount || 0);
+    return;
+  }
+  const bounds = spendingMap.getBounds();
+  const visiblePts = pts.filter((pt) => bounds.contains([pt.coords.lat, pt.coords.lng]));
+  const km =
+    typeof calculateJournalRouteDistanceKm === "function"
+      ? calculateJournalRouteDistanceKm(visiblePts)
+      : _lastRenderedJournalPoints.totalRouteKm || 0;
+  updateJournalMapStats(visiblePts, km, _lastRenderedJournalPoints?.unlocatedCount || 0);
+}
+window.updateJournalMapStatsFromBounds = updateJournalMapStatsFromBounds;
+
+function renderMapExploreSheetForJournal(points, unlocatedEntries = [], totalRouteKm = 0, allTrips = []) {
+  if (typeof renderMapSavedPlacesStrip === "function") {
+    renderMapSavedPlacesStrip();
+  }
+  const quickStrip = document.getElementById("mapExploreQuickStrip");
+  const hotspotsEl = document.getElementById("mapExploreHotspotsList");
+  const txListEl = document.getElementById("mapExploreTxList");
+  const unlocatedWrap = document.getElementById("mapExploreUnlocatedWrap");
+
+  if (quickStrip) {
+    if (!points || points.length === 0) {
+      quickStrip.innerHTML =
+        '<div style="font-size:0.72rem;color:var(--text-muted);padding:6px 2px;">Chưa có kỷ niệm nhật ký nào có vị trí GPS trong bộ lọc này.</div>';
+    } else {
+      quickStrip.innerHTML = points
+        .slice(0, 12)
+        .map(({ entry, coords }, idx) => {
+          const moodTheme = getJournalPinMoodTheme(entry.mood);
+          const legNum = idx + 1;
+          const prev = idx > 0 ? points[idx - 1].coords : null;
+          const legKm =
+            prev && typeof getDistanceKm === "function"
+              ? getDistanceKm(prev.lat, prev.lng, coords.lat, coords.lng)
+              : 0;
+          const distLabel = legKm > 0.05 ? `+${legKm.toFixed(1)} km` : formatDateDisplay(entry.date);
+          return `
+            <div class="gmap-place-chip" onclick="selectJournalMapPoint('${escapeMapHtml(entry.id)}')">
+              <div class="gmap-place-icon" style="background:${moodTheme.bg};color:#ffffff;font-size:0.85rem;font-weight:800;">
+                ${moodTheme.emoji}
+              </div>
+              <div class="gmap-place-meta">
+                <div class="gmap-place-name">#${legNum} ${escapeMapHtml(entry.subject || coords.address)}</div>
+                <div class="gmap-place-amt">${escapeMapHtml(coords.address || "Địa điểm")} · <span style="color:var(--text-muted);font-weight:600;">${distLabel}</span></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  if (hotspotsEl) {
+    if (allTrips && allTrips.length > 0) {
+      hotspotsEl.innerHTML = allTrips
+        .map((trip) => {
+          const tripPts = points.filter((p) => String(p.entry.tripName || "").trim() === trip);
+          const tripKm =
+            typeof calculateJournalRouteDistanceKm === "function"
+              ? calculateJournalRouteDistanceKm(tripPts)
+              : 0;
+          return `
+            <div class="gmap-hotspot-pill" onclick="selectMapJournalTrip('${escapeMapHtml(trip)}')" style="cursor:pointer;">
+              <span>✈️ ${escapeMapHtml(trip)}</span>
+              <strong>${tripPts.length} chặng${tripKm > 0 ? ` · ${tripKm.toFixed(1)} km` : ""}</strong>
+            </div>
+          `;
+        })
+        .join("");
+    } else if (points && points.length > 0) {
+      hotspotsEl.innerHTML = `
+        <div class="gmap-hotspot-pill">
+          <span>📓 Tổng hành trình</span>
+          <strong>${points.length} chặng${totalRouteKm > 0 ? ` · ${totalRouteKm.toFixed(1)} km` : ""}</strong>
+        </div>
+      `;
+    } else {
+      hotspotsEl.innerHTML = "";
+    }
+  }
+
+  if (txListEl) {
+    if (!points || points.length === 0) {
+      txListEl.innerHTML =
+        '<div style="font-size:0.76rem;color:var(--text-muted);text-align:center;padding:14px;">Hãy mở Nhật ký và tạo kỷ niệm mới — vị trí GPS sẽ tự động hiển thị thành chặng hành trình tại đây!</div>';
+    } else {
+      txListEl.innerHTML = points
+        .slice(0, 35)
+        .map(({ entry, coords }, idx) => {
+          const moodTheme = getJournalPinMoodTheme(entry.mood);
+          const photos = getJournalEntryPhotosSafe(entry);
+          const tripTag = entry.tripName ? ` · ✈️ ${escapeMapHtml(entry.tripName)}` : "";
+          return `
+            <div class="gmap-tx-list-row" onclick="selectJournalMapPoint('${escapeMapHtml(entry.id)}')">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <div style="width:30px;height:30px;border-radius:10px;background:${moodTheme.bg};color:#ffffff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">
+                  ${moodTheme.emoji}
+                </div>
+                <div style="min-width:0;">
+                  <div style="font-size:0.75rem;font-weight:800;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${idx + 1} · ${escapeMapHtml(entry.subject || "Nhật ký")}</div>
+                  <div style="font-size:0.63rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📍 ${escapeMapHtml(coords.address)} · ${formatDateDisplay(entry.date)}${tripTag}</div>
+                </div>
+              </div>
+              ${
+                photos[0]
+                  ? `<img src="${escapeMapHtml(photos[0])}" alt="Ảnh kỷ niệm" style="width:32px;height:32px;border-radius:8px;object-fit:cover;flex-shrink:0;" />`
+                  : `<span style="font-size:0.66rem;font-weight:800;padding:3px 7px;border-radius:99px;background:${moodTheme.bg};color:#ffffff;flex-shrink:0;">Chặng ${idx + 1}</span>`
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  if (unlocatedWrap) {
+    if (unlocatedEntries.length > 0) {
+      const firstId = escapeMapHtml(unlocatedEntries[0].id);
+      unlocatedWrap.innerHTML = `
+        <div style="padding:10px 12px;background:var(--bg-card-subtle);border-radius:12px;border:1px dashed var(--border-card);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span style="font-size:0.7rem;font-weight:700;color:var(--text-secondary);">${unlocatedEntries.length} nhật ký chưa có địa điểm</span>
+          <button type="button" onclick="openJournalEntryFromMap('${firstId}')" style="padding:5px 10px;border-radius:99px;background:#1d4ed8;color:#ffffff;border:none;font-size:0.68rem;font-weight:700;cursor:pointer;">Gắn vị trí</button>
+        </div>
+      `;
+    } else {
+      unlocatedWrap.innerHTML = "";
+    }
+  }
+}
+
+function openJournalBigMapCluster(idx) {
+  const cl = (_lastRenderedJournalPoints?.clusters || [])[Number(idx)];
+  if (cl && typeof openJournalPlaceModal === "function") {
+    openJournalPlaceModal(cl);
+  }
+}
+window.openJournalBigMapCluster = openJournalBigMapCluster;
+
+function renderJournalJourneyMap({ period = "all", search = "", radiusKm = 0, userLoc = null } = {}) {
+  if (!spendingMap || !mapMarkersLayer) return;
+  const activeTrip = State.mapJournalTrip || "all";
+  const jMode = State.mapJournalMode || "journey";
+  const data =
+    typeof getJournalJourneyPoints === "function"
+      ? getJournalJourneyPoints({ period, search, radiusKm, userLoc, tripFilter: activeTrip })
+      : { points: [], clusters: [], unlocatedEntries: [], unlocatedCount: 0, allTrips: [], totalRouteKm: 0 };
+
+  _lastRenderedJournalPoints = data;
+  const { points, clusters = [], unlocatedEntries, unlocatedCount, allTrips, totalRouteKm } = data;
+
+  const allCountForBar =
+    typeof getJournalJourneyPoints === "function"
+      ? getJournalJourneyPoints({ period, search, radiusKm, userLoc, tripFilter: "all" }).points.length
+      : points.length;
+  renderJournalTripFilterBar(allTrips, activeTrip, allCountForBar);
+
+  mapMarkersLayer.clearLayers();
+  if (journalRouteLayer) journalRouteLayer.clearLayers();
+
+  const bounds = [];
+
+  if (jMode === "memory" || jMode === "mood") {
+    clusters.forEach((cl, cIdx) => {
+      bounds.push([cl.lat, cl.lng]);
+      const moodTheme = getJournalPinMoodTheme(cl.dominantMood);
+      const bgCol = jMode === "mood" ? moodTheme.bg : "#1e293b";
+      const photoHtml = jMode === "memory" && cl.photos[0]
+        ? `<img class="jpin-photo-ring" src="${escapeMapHtml(cl.photos[0].src)}" alt="" />`
+        : `<span>${moodTheme.emoji}</span>`;
+      const badgeHtml = cl.count > 1 ? `<span class="jpin-count-badge">${cl.count}</span>` : "";
+      const pinHtml = `<div class="journal-cluster-pin" style="background:${bgCol};">${photoHtml}<span>${escapeMapHtml(cl.name.slice(0, 14))}</span>${badgeHtml}</div>`;
+      const icon = L.divIcon({
+        className: "journal-pin-wrapper",
+        html: pinHtml,
+        iconSize: null,
+        iconAnchor: [24, 20],
+      });
+      const marker = L.marker([cl.lat, cl.lng], { icon }).addTo(mapMarkersLayer);
+      marker.on("click", () => openJournalBigMapCluster(cIdx));
+    });
+  } else {
+    if (points.length >= 2 && journalRouteLayer && typeof L !== "undefined") {
+      const latLngs = points.map((p) => [p.coords.lat, p.coords.lng]);
+      L.polyline(latLngs, {
+        color: "#ffffff",
+        weight: 6,
+        opacity: 0.48,
+        lineCap: "round",
+        lineJoin: "round",
+      }).addTo(journalRouteLayer);
+      L.polyline(latLngs, {
+        color: "#1d4ed8",
+        weight: 3.5,
+        opacity: 0.92,
+        dashArray: "8, 8",
+        lineCap: "round",
+        lineJoin: "round",
+      }).addTo(journalRouteLayer);
+    }
+
+    const coordSeen = new Map();
+
+    points.forEach(({ entry, coords }, idx) => {
+      const coordKey = `${coords.lat.toFixed(4)}_${coords.lng.toFixed(4)}`;
+      const dupIdx = coordSeen.get(coordKey) || 0;
+      coordSeen.set(coordKey, dupIdx + 1);
+
+      const angle = dupIdx * 2.1;
+      const radiusDeg = dupIdx > 0 ? 0.00045 + dupIdx * 0.00018 : 0;
+      const plotLat = coords.lat + Math.sin(angle) * radiusDeg;
+      const plotLng = coords.lng + Math.cos(angle) * radiusDeg;
+      bounds.push([plotLat, plotLng]);
+
+      const moodTheme = getJournalPinMoodTheme(entry.mood);
+      const photos = getJournalEntryPhotosSafe(entry);
+      const shortTitle = escapeMapHtml((entry.subject || coords.address || "Nhật ký").slice(0, 14));
+      const isAct = State.mapSelectedJournalId === entry.id;
+      const photoThumb = photos[0]
+        ? `<img class="jmap-pin-photo" src="${escapeMapHtml(photos[0])}" alt="" />`
+        : "";
+
+      const pinHtml = `
+        <div class="journal-map-pin ${isAct ? "active" : ""}" data-journal-id="${escapeMapHtml(entry.id)}" style="background:${moodTheme.bg};border-color:${moodTheme.border};color:#ffffff;">
+          <span class="jmap-pin-leg">#${idx + 1}</span>
+          ${photoThumb}
+          <span class="jmap-pin-emoji">${moodTheme.emoji}</span>
+          <span class="jmap-pin-title">${shortTitle}</span>
+          <span class="jmap-pin-arrow" style="border-top-color:${moodTheme.bg};"></span>
+        </div>
+      `;
+
+      const icon = L.divIcon({
+        className: "journal-pin-wrapper",
+        html: pinHtml,
+        iconSize: null,
+        iconAnchor: [24, 34],
+      });
+
+      const marker = L.marker([plotLat, plotLng], { icon }).addTo(mapMarkersLayer);
+      marker.on("click", () => selectJournalMapPoint(entry.id));
+    });
+  }
+
+  if (!State.mapSelectedJournalId && bounds.length > 0) {
+    if (bounds.length === 1) {
+      spendingMap.setView(bounds[0], 14, { animate: true });
+    } else {
+      spendingMap.fitBounds(bounds, { padding: [58, 58], maxZoom: 14 });
+    }
+  }
+
+  renderMapExploreSheetForJournal(points, unlocatedEntries, totalRouteKm, allTrips);
+  updateJournalMapStats(points, totalRouteKm, unlocatedCount);
+}
+window.renderJournalJourneyMap = renderJournalJourneyMap;
+
+function openJournalEntryFromMap(entryId) {
+  if (typeof switchActiveScreen === "function") switchActiveScreen("journal");
+  setTimeout(() => {
+    if (typeof openJournalReaderModal === "function") openJournalReaderModal(entryId);
+    else if (typeof openNewJournalModal === "function") openNewJournalModal(entryId);
+  }, 160);
+}
+window.openJournalEntryFromMap = openJournalEntryFromMap;
+
+function selectJournalMapPoint(entryId) {
+  if (!entryId) return;
+  const pts = _lastRenderedJournalPoints?.points || [];
+  let idx = pts.findIndex((p) => p.entry.id === entryId);
+  let target = idx !== -1 ? pts[idx] : null;
+  if (!target) {
+    const entry = (State.journals || []).find((j) => j.id === entryId);
+    const coords = entry && typeof resolveJournalCoordinates === "function" ? resolveJournalCoordinates(entry) : null;
+    if (!entry || !coords) return;
+    target = { entry, coords };
+    idx = 0;
+  }
+
+  const { entry, coords } = target;
+  State.mapSelectedJournalId = entry.id;
+  State.mapSelectedTxId = null;
+
+  document.querySelectorAll(".journal-map-pin").forEach((el) => {
+    el.classList.toggle("active", el.dataset.journalId === entry.id);
+  });
+
+  if (spendingMap) {
+    spendingMap.flyTo([coords.lat, coords.lng], Math.max(spendingMap.getZoom(), 14), { duration: 0.55 });
+  }
+
+  const card = document.getElementById("mapSelectedTxCard");
+  if (!card) return;
+  card.classList.remove("hidden", "is-expanded", "is-dragging");
+  card.style.display = "block";
+  card.style.transform = "";
+  card.style.opacity = "1";
+
+  const moodTheme = getJournalPinMoodTheme(entry.mood);
+  const photos = getJournalEntryPhotosSafe(entry);
+  const plainText = String(entry.content || "")
+    .replace(/[#>*_`\[\]]/g, "")
+    .trim();
+  const excerpt = plainText ? `${plainText.slice(0, 140)}${plainText.length > 140 ? "..." : ""}` : "Không có nội dung chi tiết";
+  const peopleList = Array.isArray(entry.people) ? entry.people : [];
+  const photosStrip =
+    photos.length > 0
+      ? `<div class="jmap-card-photos">${photos
+          .slice(0, 4)
+          .map(
+            (src, pIdx) =>
+              `<img src="${escapeMapHtml(src)}" alt="Ảnh kỷ niệm" onclick="if(typeof openJournalPhotoViewer==='function')openJournalPhotoViewer('${escapeMapHtml(entry.id)}', ${pIdx})" />`,
+          )
+          .join("")}</div>`
+      : "";
+
+  const prev = idx > 0 ? pts[idx - 1].coords : null;
+  const legKm =
+    prev && typeof getDistanceKm === "function" ? getDistanceKm(prev.lat, prev.lng, coords.lat, coords.lng) : 0;
+  const distMeta = legKm > 0.05 ? ` · Cách chặng trước ${legKm.toFixed(1)} km` : "";
+  const tripMeta = entry.tripName ? `<span>✈️ ${escapeMapHtml(entry.tripName)}</span>` : "";
+  const peopleMeta = peopleList.length > 0 ? `<span>👥 ${escapeMapHtml(peopleList.join(", "))}</span>` : "";
+
+  card.innerHTML = `
+    <div class="map-card-drag-handle" title="Vuốt lên xem rộng · Vuốt xuống đóng"></div>
+    <div class="map-card-header">
+      <div class="map-card-cat-wrap">
+        <div class="map-card-cat-icon" style="background:${moodTheme.bg};color:#ffffff;font-size:1rem;">
+          ${moodTheme.emoji}
+        </div>
+        <div class="map-card-title-box">
+          <div class="map-card-cat-name">#${idx + 1} · ${escapeMapHtml(entry.subject || "Nhật ký hành trình")}</div>
+          <div class="map-card-tx-meta">📍 ${escapeMapHtml(coords.address)} · ${formatDateDisplay(entry.date)}${distMeta}</div>
+        </div>
+      </div>
+      <div class="map-card-amount-box">
+        <span style="font-size:0.68rem;font-weight:800;padding:3px 8px;border-radius:99px;background:${moodTheme.bg};color:#ffffff;white-space:nowrap;">${moodTheme.label}</span>
+        <button type="button" class="btn-icon-subtle" onclick="closeMapSelectedTxCard()" title="Đóng" style="width:26px;height:26px;flex-shrink:0;">
+          <i data-lucide="x" style="width:14px;height:14px;"></i>
+        </button>
+      </div>
+    </div>
+    ${photosStrip}
+    ${
+      tripMeta || peopleMeta
+        ? `<div class="jmap-card-tags">${tripMeta}${peopleMeta}</div>`
+        : ""
+    }
+    <div class="jmap-card-excerpt">${escapeMapHtml(excerpt)}</div>
+    <div class="map-card-actions-bar" style="margin-top:8px;">
+      <button type="button" class="map-card-primary-btn" onclick="openJournalEntryFromMap('${escapeMapHtml(entry.id)}')">
+        <i data-lucide="book-open" style="width:13px;height:13px;"></i>
+        <span>Xem / Sửa bài</span>
+      </button>
+      <a class="map-card-subtle-btn" href="https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+        <i data-lucide="navigation" style="width:13px;height:13px;"></i>
+        <span>Chỉ đường</span>
+      </a>
+    </div>
+  `;
+
+  if (window.lucide?.createIcons) window.lucide.createIcons();
+  attachMapCardDragEngine();
+  if (typeof window.syncMapFloatingWithSheet === "function") {
+    const sheet = document.getElementById("mapExploreSheet");
+    const h = sheet ? sheet.getBoundingClientRect().height : 158;
+    window.syncMapFloatingWithSheet(h, null, false);
+  }
+}
+window.selectJournalMapPoint = selectJournalMapPoint;
 

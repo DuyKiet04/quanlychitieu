@@ -155,9 +155,15 @@
 }
 
 .journal-card {
-  padding: 11px 12px !important;
+  padding: 13px 14px !important;
   border-radius: var(--radius-md) !important;
   margin-bottom: 8px !important;
+}
+.journal-swipe-wrapper {
+  margin-bottom: 10px !important;
+}
+.journal-swipe-wrapper .journal-card {
+  margin-bottom: 0 !important;
 }
 
 .savings-card {

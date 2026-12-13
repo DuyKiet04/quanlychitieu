@@ -4,6 +4,7 @@
         defaults = {},
       ) {
         State.editingTxId = existingTxId;
+        State._wizardStartedFromChat = Boolean(defaults && defaults.fromChat);
         State.wizardAmountRaw = "0";
         State.wizardReceiptBlob = null;
         State.wizardReceiptDataUrl = null;

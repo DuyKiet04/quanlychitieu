@@ -234,6 +234,9 @@
 
         window.FinMasterMotion?.refreshGliders?.();
         window.FinMasterMotion?.syncLiquidNavPill?.(false);
+        if (typeof window.syncSmartChatScreenContext === "function") {
+          window.syncSmartChatScreenContext(tabName);
+        }
         if (typeof window.setIosScreenEditMode === "function") {
           window.setIosScreenEditMode(false);
         }

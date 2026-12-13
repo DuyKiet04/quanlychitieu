@@ -283,186 +283,259 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
     </div>
   </div>
 </div>
-<!-- MODAL: VIẾT NHẬT KÝ TÀI CHÍNH -->
+<!-- MODAL: VIẾT NHẬT KÝ CÁ NHÂN & KỶ NIỆM -->
 <div class="modal-overlay" id="journalEntryModal">
-  <div class="bottom-sheet" style="max-height: 90vh">
+  <div class="bottom-sheet">
     <div class="sheet-handle-bar"></div>
     <div class="sheet-header">
-      <div class="sheet-title" style="display: flex; align-items: center; gap: 6px">
-        <i data-lucide="book-open" style="width: 18px; height: 18px; color: #9333ea"></i>
-        <span id="journalModalTitle">Viết nhật ký chi tiêu</span>
+      <div class="sheet-title" style="display: flex; align-items: center; gap: 6px; min-width: 0;">
+        <i data-lucide="book-open" style="width: 18px; height: 18px; color: var(--primary); flex-shrink:0;"></i>
+        <span id="journalModalTitle">Viết nhật ký cá nhân</span>
+        <span class="jmodal-draft-pill" id="journalDraftStatusPill" style="display:none;">✓ Đã lưu nháp</span>
       </div>
-      <button class="btn-icon-subtle" onclick="closeJournalModal()">
+      <button type="button" class="btn-icon-subtle" onclick="closeJournalModal()">
         <i data-lucide="x" style="width: 18px; height: 18px"></i>
       </button>
     </div>
     <div class="sheet-body">
-      <form id="journalEntryForm" onsubmit="
-              event.preventDefault();
-              saveJournalEntry();
-            ">
+      <form id="journalEntryForm" onsubmit="event.preventDefault(); saveJournalEntry();" oninput="scheduleJournalDraftAutosave()">
         <input type="hidden" id="journalEntryId" />
 
-        <!-- Ngày ghi chép -->
-        <div class="form-group" style="width: 100%; box-sizing: border-box">
-          <label class="form-label">Ngày ghi chép</label>
-          <input type="date" class="form-input" id="journalEntryDate"
-            style="width: 100%; min-width: 0; box-sizing: border-box" required />
-        </div>
-
-        <!-- Tâm trạng chi tiêu hôm nay -->
-        <div class="form-group">
-          <label class="form-label">Tâm trạng chi tiêu hôm nay</label>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap" id="journalModalMoodSelector">
-            <button type="button" class="mood-chip-btn active" data-jmood="confident"
-              onclick="selectJournalMood('confident')">
-              🌟 Tự tin
-            </button>
-            <button type="button" class="mood-chip-btn" data-jmood="happy" onclick="selectJournalMood('happy')">
-              😊 Hài lòng
-            </button>
-            <button type="button" class="mood-chip-btn" data-jmood="thinking" onclick="selectJournalMood('thinking')">
-              🤔 Đắn đo
-            </button>
-            <button type="button" class="mood-chip-btn" data-jmood="overspent" onclick="selectJournalMood('overspent')">
-              ⚠️ Hơi quá tay
-            </button>
-            <button type="button" class="mood-chip-btn" data-jmood="regret" onclick="selectJournalMood('regret')">
-              😰 Tiếc nuối
-            </button>
+        <!-- Ngày ghi chép + Ghim -->
+        <div class="form-row-2" style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;">
+          <div class="form-group" style="width: 100%; box-sizing: border-box; margin-bottom:0;">
+            <label class="form-label">Ngày kỷ niệm</label>
+            <input type="date" class="form-input" id="journalEntryDate"
+              onchange="renderJournalDateTxPicker(this.value); scheduleJournalDraftAutosave()"
+              style="width: 100%; min-width: 0; box-sizing: border-box" required />
           </div>
-          <input type="hidden" id="journalEntryMood" value="confident" />
+          <label style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 11px;border-radius:12px;border:1px solid var(--border-card);background:var(--bg-card-subtle);font-size:0.74rem;font-weight:800;color:var(--text-primary);cursor:pointer;">
+            <input type="checkbox" id="journalPinEntryToggle" style="accent-color:var(--primary);" />
+            <span>📌 Ghim</span>
+          </label>
         </div>
 
-        <!-- Đánh giá mức độ kỷ luật tài chính (1-5 sao) -->
+        <!-- Cảm xúc ngày hôm nay + Thang điểm 1-5 + Nguyên nhân -->
+        <div class="form-group" style="margin-top:10px;">
+          <label class="form-label">Cảm xúc của bạn hôm nay</label>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap" id="journalModalMoodSelector">
+            <button type="button" class="mood-chip-btn active" data-jmood="great" onclick="selectJournalMood('great')">😄 Tuyệt vời</button>
+            <button type="button" class="mood-chip-btn" data-jmood="happy" onclick="selectJournalMood('happy')">🙂 Vui vẻ</button>
+            <button type="button" class="mood-chip-btn" data-jmood="neutral" onclick="selectJournalMood('neutral')">😐 Bình thường</button>
+            <button type="button" class="mood-chip-btn" data-jmood="sad" onclick="selectJournalMood('sad')">😔 Buồn</button>
+            <button type="button" class="mood-chip-btn" data-jmood="tired" onclick="selectJournalMood('tired')">😫 Mệt mỏi</button>
+          </div>
+          <input type="hidden" id="journalEntryMood" value="great" />
+        </div>
+
         <div class="form-group">
-          <label class="form-label">Mức độ kỷ luật / Kiểm soát tài chính</label>
-          <div style="display: flex; align-items: center; gap: 8px">
-            <div id="journalStarSelector" style="
-                    display: flex;
-                    gap: 6px;
-                    font-size: 1.5rem;
-                    cursor: pointer;
-                    color: #f59e0b;
-                  ">
+          <label class="form-label">Thang điểm tâm trạng (1–5) & Nguyên nhân</label>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <div id="journalStarSelector" style="display:flex;gap:6px;font-size:1.45rem;cursor:pointer;color:#d97706;">
               <span onclick="setJournalStars(1)">★</span>
               <span onclick="setJournalStars(2)">★</span>
               <span onclick="setJournalStars(3)">★</span>
               <span onclick="setJournalStars(4)">★</span>
               <span onclick="setJournalStars(5)">★</span>
             </div>
-            <span id="journalStarsLabel" style="font-size: 0.82rem; font-weight: 800; color: #d97706">5/5 - Xuất
-              sắc</span>
+            <span id="journalStarsLabel" style="font-size: 0.8rem; font-weight: 800; color: #b45309">5/5 - Tuyệt vời</span>
           </div>
           <input type="hidden" id="journalEntryRating" value="5" />
+          <input type="text" class="form-input" id="journalEntryMoodReason"
+            placeholder="Nguyên nhân cảm xúc (vd: Gặp bạn cũ, hoàn thành dự án, ngủ ngon...)" />
         </div>
 
-        <!-- Tiêu đề & Ghi chép phản tư -->
+        <!-- Khung gợi ý phản tư 1 chạm -->
         <div class="form-group">
-          <label class="form-label">Tiêu đề nhật ký</label>
+          <label class="form-label">Gợi ý viết nhanh</label>
+          <div class="journal-prompt-chips" id="journalPromptChips">
+            <button type="button" class="journal-prompt-chip" onclick="insertJournalPrompt('happened')">📖 Chuyện hôm nay</button>
+            <button type="button" class="journal-prompt-chip" onclick="insertJournalPrompt('happy_thing')">☀️ Điều làm mình vui</button>
+            <button type="button" class="journal-prompt-chip" onclick="insertJournalPrompt('thought')">💭 Điều khiến suy nghĩ</button>
+            <button type="button" class="journal-prompt-chip" onclick="insertJournalPrompt('gratitude')">🙏 Điều biết ơn</button>
+          </div>
+        </div>
+
+        <!-- Tiêu đề & Rich Text Markdown + Dictation -->
+        <div class="form-group">
+          <label class="form-label">Tiêu đề trang nhật ký</label>
           <input type="text" class="form-input" id="journalEntrySubject"
-            placeholder="Ví dụ: Một ngày kiểm soát tốt, Hạn chế ăn ngoài..." required style="font-weight: 700" />
+            placeholder="Ví dụ: Buổi chiều bình yên ở Đà Lạt, Sinh nhật đáng nhớ..." required style="font-weight: 700" />
         </div>
 
         <div class="form-group">
-          <label class="form-label">Ghi chép & Bài học rút ra</label>
-          <textarea class="form-input" id="journalEntryContent" rows="3"
-            placeholder="Hôm nay bạn thấy thế nào về các khoản chi tiêu? Có khoản nào cảm thấy lãng phí hoặc đáng tự hào không?..."
-            style="height: auto; padding: 10px 12px; resize: vertical"></textarea>
-        </div>
-
-        <!-- Ảnh đính kèm (Camera / Thư viện) -->
-        <div class="form-group">
-          <label class="form-label">Ảnh hóa đơn / Khoảnh khắc kỷ luật</label>
-          <div style="display: flex; gap: 8px">
-            <button type="button" class="btn-wizard-back" onclick="
-                    document.getElementById('journalCameraInput').click()
-                  " style="
-                    flex: 1;
-                    height: 38px;
-                    font-size: 0.76rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 6px;
-                  ">
-              <i data-lucide="camera" style="width: 15px; height: 15px; color: #9333ea"></i>
-              Chụp ảnh
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
+            <label class="form-label" style="margin:0;">Nội dung nhật ký</label>
+            <button
+              type="button"
+              id="journalVoiceInputBtn"
+              class="journal-voice-btn"
+              title="Chuyển giọng nói thành chữ"
+              onclick="startVoiceInputForTarget('journalEntryContent', { mode: 'journal', buttonId: 'journalVoiceInputBtn', append: true })"
+            >
+              <i data-lucide="mic" style="width: 14px; height: 14px"></i>
             </button>
-            <button type="button" class="btn-wizard-back" onclick="
-                    document.getElementById('journalGalleryInput').click()
-                  " style="
-                    flex: 1;
-                    height: 38px;
-                    font-size: 0.76rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 6px;
-                  ">
-              <i data-lucide="image" style="width: 15px; height: 15px; color: var(--primary)"></i>
-              Thư viện
+          </div>
+          <div class="journal-md-toolbar">
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('bold')" title="In đậm"><b>B</b></button>
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('italic')" title="In nghiêng"><i>I</i></button>
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('list')" title="Danh sách">• List</button>
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('todo')" title="Checklist">☑ Mục</button>
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('quote')" title="Trích dẫn">❝ Quote</button>
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('emoji', '😊')">😊</button>
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('emoji', '❤️')">❤️</button>
+            <button type="button" class="jmd-btn" onclick="applyJournalMarkdown('emoji', '✨')">✨</button>
+          </div>
+          <div class="journal-textarea-wrap">
+            <textarea class="form-input" id="journalEntryContent" rows="4"
+              placeholder="Hôm nay bạn cảm thấy thế nào? Kể lại câu chuyện hôm nay bằng văn bản, danh sách, ghi âm hoặc hình ảnh..."
+              style="height: auto; padding: 10px 12px; resize: vertical"></textarea>
+          </div>
+        </div>
+
+        <!-- Kỷ niệm đa phương tiện: Nhiều Ảnh, Video & Ghi âm giọng nói -->
+        <div class="form-group">
+          <label class="form-label">Ảnh, Video & Ghi âm kỷ niệm</label>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+            <button type="button" class="btn-wizard-back" onclick="document.getElementById('journalCameraInput').click()"
+              style="height:36px;font-size:0.68rem;display:flex;align-items:center;justify-content:center;gap:4px;">
+              <i data-lucide="camera" style="width: 13px; height: 13px; color: var(--primary)"></i>
+              Chụp
+            </button>
+            <button type="button" class="btn-wizard-back" onclick="document.getElementById('journalGalleryInput').click()"
+              style="height:36px;font-size:0.68rem;display:flex;align-items:center;justify-content:center;gap:4px;">
+              <i data-lucide="images" style="width: 13px; height: 13px; color: var(--primary)"></i>
+              Nhiều ảnh
+            </button>
+            <button type="button" class="btn-wizard-back" onclick="document.getElementById('journalVideoInput').click()"
+              style="height:36px;font-size:0.68rem;display:flex;align-items:center;justify-content:center;gap:4px;">
+              <i data-lucide="video" style="width: 13px; height: 13px; color: var(--primary)"></i>
+              Video
+            </button>
+            <button type="button" class="btn-wizard-back" id="journalAudioRecBtn" onclick="toggleJournalAudioRecording()"
+              style="height:36px;font-size:0.68rem;display:flex;align-items:center;justify-content:center;gap:4px;">
+              <i data-lucide="audio-lines" style="width: 13px; height: 13px; color: var(--expense)"></i>
+              <span id="journalAudioRecLabel">Ghi âm</span>
             </button>
           </div>
           <input type="file" id="journalCameraInput" accept="image/*" capture="environment" style="display: none"
-            onchange="handleJournalPhotoChange(event.target.files[0])" />
-          <input type="file" id="journalGalleryInput" accept="image/*" style="display: none"
-            onchange="handleJournalPhotoChange(event.target.files[0])" />
+            onchange="handleJournalMultiPhotoChange(event.target.files)" />
+          <input type="file" id="journalGalleryInput" accept="image/*" multiple style="display: none"
+            onchange="handleJournalMultiPhotoChange(event.target.files)" />
+          <input type="file" id="journalVideoInput" accept="video/*" style="display: none"
+            onchange="handleJournalVideoChange(event.target.files[0])" />
 
-          <!-- Thumbnail preview if image attached -->
-          <div id="journalPhotoPreviewBox" style="
-                  display: none;
-                  align-items: center;
-                  gap: 10px;
-                  margin-top: 8px;
-                  padding: 8px 10px;
-                  background: var(--bg-card-subtle);
-                  border-radius: var(--radius-sm);
-                  border: 1px solid var(--border-card);
-                ">
-            <img id="journalPhotoPreviewImg" src="" style="
-                    width: 44px;
-                    height: 44px;
-                    object-fit: cover;
-                    border-radius: 8px;
-                    border: 1px solid var(--border-card);
-                  " alt="Nhật ký" />
-            <div style="flex: 1; min-width: 0">
-              <div style="
-                      font-size: 0.76rem;
-                      font-weight: 700;
-                      color: var(--text-primary);
-                    ">
-                Đã đính kèm ảnh
-              </div>
-              <div id="journalPhotoSizeText" style="font-size: 0.68rem; color: var(--text-secondary)">
-                Ảnh đã tối ưu hóa
-              </div>
-            </div>
-            <button type="button" class="btn-icon-subtle" onclick="removeJournalPhoto()"
-              style="color: var(--expense); width: 32px; height: 32px" title="Xóa ảnh">
-              <i data-lucide="x" style="width: 16px; height: 16px"></i>
-            </button>
-          </div>
+          <div class="jmodal-media-strip" id="journalModalMediaStrip" style="display:none;"></div>
+          <div class="jmodal-audio-rec-bar" id="journalModalAudiosList" style="display:none;"></div>
+
+          <!-- Hidden legacy hooks preserved -->
+          <div id="journalPhotoPreviewBox" style="display:none;"><img id="journalPhotoPreviewImg" src="" alt="" /><span id="journalPhotoSizeText"></span></div>
           <input type="hidden" id="journalEntryPhoto" value="" />
         </div>
 
-        <!-- Thẻ Hashtag -->
+        <!-- Địa điểm, Người liên quan & Chuyến đi/Sự kiện -->
         <div class="form-group">
-          <label class="form-label">Thẻ cảm xúc / Mục tiêu</label>
-          <input type="text" class="form-input" id="journalEntryTags"
-            placeholder="#TiếtKiệm, #ĂnUống, #ĐầuTư, #HọcTập" />
-        </div>
-
-        <div class="swipe-container compact journal-swipe" id="swipeJournalFormConfirm" data-no-sheet-drag="true" style="margin-top: 8px">
-          <div class="swipe-track-fill"></div>
-          <div class="swipe-text">Trượt sang phải để lưu nhật ký</div>
-          <div class="swipe-thumb">
-            <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+          <label class="form-label">Địa điểm, Người liên quan & Chuyến đi</label>
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;">
+            <input type="text" class="form-input" id="journalEntryLocation" placeholder="📍 Tìm hoặc nhập địa điểm (vd: Hồ Tây, Đà Lạt...)" style="flex:1;" onfocus="updateJournalLocationSuggestions(this.value)" oninput="markJournalLocationManual(); updateJournalLocationSuggestions(this.value);" />
+            <button type="button" class="jc-act-btn" id="journalClearLocationBtn" onclick="clearJournalLocation()" title="Xóa địa điểm" style="height:38px;width:36px;padding:0;justify-content:center;flex-shrink:0;display:none;">
+              <i data-lucide="x" style="width:14px;height:14px"></i>
+            </button>
+            <button type="button" class="jc-act-btn" id="journalGpsFillBtn" onclick="fillJournalGpsLocation()" style="height:38px;flex-shrink:0;">
+              <i data-lucide="map-pin" style="width:13px;height:13px"></i>
+              <span>GPS</span>
+            </button>
+          </div>
+          <div id="journalLocationStatusText" class="journal-loc-status-hint" style="display:none;font-size:0.68rem;font-weight:700;color:var(--text-muted);margin:-2px 0 6px;align-items:center;gap:4px;"></div>
+          <div id="journalLocationSuggestions" class="jloc-suggest-box" style="display:none;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <input type="text" class="form-input" id="journalEntryPeople" placeholder="👥 Người (@An, Gia đình)" />
+            <input type="text" class="form-input" id="journalEntryTrip" placeholder="✈️ Chuyến đi / Sự kiện" />
           </div>
         </div>
+
+        <!-- Thẻ Hashtag nhanh + ô nhập -->
+        <div class="form-group">
+          <label class="form-label">Thẻ Hashtag</label>
+          <div class="journal-quick-tags" id="journalQuickTagChips" style="margin-bottom:6px;">
+            <button type="button" class="journal-prompt-chip" onclick="toggleJournalTagChip('#CongViec')">#CongViec</button>
+            <button type="button" class="journal-prompt-chip" onclick="toggleJournalTagChip('#GiaDinh')">#GiaDinh</button>
+            <button type="button" class="journal-prompt-chip" onclick="toggleJournalTagChip('#DuLich')">#DuLich</button>
+            <button type="button" class="journal-prompt-chip" onclick="toggleJournalTagChip('#KyNiem')">#KyNiem</button>
+            <button type="button" class="journal-prompt-chip" onclick="toggleJournalTagChip('#BietOn')">#BietOn</button>
+          </div>
+          <input type="text" class="form-input" id="journalEntryTags"
+            placeholder="#CongViec, #GiaDinh, #DuLich" />
+        </div>
+
+        <!-- Tùy chọn phụ: Gắn giao dịch chi tiêu ngày này (gấp gọn để không rối mắt) -->
+        <details class="form-group" id="journalLinkedTxSection" style="margin-bottom:4px;">
+          <summary style="font-size:0.72rem;font-weight:800;color:var(--text-secondary);cursor:pointer;user-select:none;">
+            💳 Gắn khoản chi/thu ngày này (tùy chọn)
+          </summary>
+          <div class="journal-linked-tx-list" id="journalLinkedTxPicker" style="margin-top:6px;"></div>
+        </details>
       </form>
     </div>
+    <div class="sheet-sticky-footer">
+      <div class="swipe-container compact journal-swipe" id="swipeJournalFormConfirm" data-no-sheet-drag="true">
+        <div class="swipe-track-fill"></div>
+        <div class="swipe-text">Trượt sang phải để lưu nhật ký</div>
+        <div class="swipe-thumb">
+          <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX PHÓNG TO ẢNH NHẬT KÝ -->
+<div class="journal-photo-lightbox" id="journalPhotoLightbox" onclick="if(event.target===this) closeJournalPhotoViewer()">
+  <button type="button" class="jpl-close-btn" onclick="closeJournalPhotoViewer()" aria-label="Đóng ảnh">✕</button>
+  <img id="journalPhotoLightboxImg" src="" alt="Ảnh nhật ký phóng to" />
+</div>
+
+<!-- MODAL: ĐỌC CHI TIẾT TRANG NHẬT KÝ -->
+<div class="modal-overlay" id="journalReaderModal">
+  <div class="bottom-sheet" style="max-height: 92dvh;">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" style="display:flex;align-items:center;gap:7px;">
+        <i data-lucide="book-open" style="width:18px;height:18px;color:var(--primary)"></i>
+        <span id="journalReaderDateTitle">Trang nhật ký</span>
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:6px;">
+        <button type="button" class="jc-act-btn" id="journalReaderPinBtn" title="Ghim kỷ niệm">
+          <span>📌</span><span>Ghim</span>
+        </button>
+        <button type="button" class="btn-icon-subtle" onclick="closeJournalReaderModal()" aria-label="Đóng">
+          <i data-lucide="x" style="width: 18px; height: 18px"></i>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body" id="journalReaderBody" style="padding-bottom: 12px;"></div>
+    <div class="sheet-sticky-footer" id="journalReaderFooter" style="padding:10px 18px 14px;"></div>
+  </div>
+</div>
+
+<!-- MODAL: CHI TIẾT ĐỊA ĐIỂM KỶ NIỆM (MULTI-ENTRY PLACE SHEET) -->
+<div class="modal-overlay" id="journalPlaceModal">
+  <div class="bottom-sheet" style="max-height: 92dvh;">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div style="min-width:0;flex:1;">
+        <div class="sheet-title" style="display:flex;align-items:center;gap:7px;">
+          <i data-lucide="map-pin" style="width:18px;height:18px;color:var(--primary);flex-shrink:0;"></i>
+          <span id="journalPlaceModalTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Địa điểm kỷ niệm</span>
+        </div>
+        <div id="journalPlaceModalSubtitle" style="font-size:0.68rem;font-weight:700;color:var(--text-secondary);margin-top:2px;"></div>
+      </div>
+      <button type="button" class="btn-icon-subtle" onclick="closeJournalPlaceModal()" aria-label="Đóng">
+        <i data-lucide="x" style="width: 18px; height: 18px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" id="journalPlaceBody" style="padding-bottom: 12px;"></div>
+    <div class="sheet-sticky-footer" id="journalPlaceFooter" style="padding:10px 18px 14px;"></div>
   </div>
 </div>
 
@@ -1267,5 +1340,462 @@ window.FinMasterViews["modals-tx-extras"] = () => `<!-- MODAL: BỘ LỌC & SẮ
       </div>
     </div>
     <div class="sheet-body" id="overviewCustomizeModalBody" style="padding:10px 14px 22px;"></div>
+  </div>
+</div>
+
+<!-- MODAL: TẠO / SỬA KHOẢN CHO VAY HOẶC ĐI VAY -->
+<div class="modal-overlay" id="loanFormModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height: 92vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="loanFormModalTitle">Thêm khoản cho vay</div>
+      <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('loanFormModal')">
+        <i data-lucide="x" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding-bottom: 14px">
+      <input type="hidden" id="loanFormId" />
+
+      <div class="segmented-control has-glider" id="loanDirSegmented" style="margin-bottom:10px;">
+        <button type="button" class="segment-btn active" id="loanDirLendBtn" onclick="setLoanFormDirection('lend')">Tôi cho vay (Thu)</button>
+        <button type="button" class="segment-btn" id="loanDirBorrowBtn" onclick="setLoanFormDirection('borrow')">Tôi đi vay (Trả)</button>
+      </div>
+
+      <div class="quick-chips-strip" id="loanRecentPeopleChips" style="margin-bottom:8px;display:none;"></div>
+
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Tên người liên quan</label>
+          <input type="text" class="form-input" id="loanPersonInput" placeholder="Vd: Anh Nam, Minh..." />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">SĐT / Biệt danh</label>
+          <input type="text" class="form-input" id="loanPhoneInput" placeholder="09xx... (tuỳ chọn)" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Số tiền gốc (VNĐ)</label>
+        <input type="text" inputmode="numeric" class="form-input amount-hero-input" id="loanAmountInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value)); if(typeof updateLoanFormPreview === 'function') updateLoanFormPreview();" />
+        <div class="quick-chips-strip" data-target-input="loanAmountInput" style="margin-top:6px">
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="500000" onclick="setTimeout(()=>window.updateLoanFormPreview?.(),0)">500k</button>
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="1000000" onclick="setTimeout(()=>window.updateLoanFormPreview?.(),0)">1 Tr</button>
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="2000000" onclick="setTimeout(()=>window.updateLoanFormPreview?.(),0)">2 Tr</button>
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="5000000" onclick="setTimeout(()=>window.updateLoanFormPreview?.(),0)">5 Tr</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Kiểu tính lãi</label>
+          <select class="form-input" id="loanInterestModeSelect" onchange="toggleLoanInstallmentRow(); if(typeof updateLoanFormPreview === 'function') updateLoanFormPreview();">
+            <option value="none">Không lãi</option>
+            <option value="monthly_pct">Lãi % / tháng</option>
+            <option value="installment">Trả góp theo kỳ</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Lãi (%/tháng)</label>
+          <input type="number" step="0.1" min="0" class="form-input" id="loanRateInput" value="0" oninput="if(typeof updateLoanFormPreview === 'function') updateLoanFormPreview();" />
+        </div>
+        <div class="form-group" id="loanInstallmentCol" style="margin-bottom:0;opacity:0.55">
+          <label class="form-label">Số kỳ</label>
+          <input type="number" min="1" max="60" class="form-input" id="loanInstallmentsInput" value="1" oninput="if(typeof updateLoanFormPreview === 'function') updateLoanFormPreview();" />
+        </div>
+      </div>
+
+      <div class="surface-inset-box installment-inset-box" id="loanFormPreviewBox" style="padding:9px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;">
+        <span>Dự kiến tổng thu/trả:</span>
+        <strong style="color:var(--primary)">0 ₫</strong>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ngày phát sinh</label>
+          <input type="date" class="form-input" id="loanStartDateInput" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Hạn trả dự kiến</label>
+          <input type="date" class="form-input" id="loanDueDateInput" />
+        </div>
+      </div>
+
+      <div class="quick-chips-strip" id="loanQuickDueChips" style="margin-bottom:10px;">
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanFormDueOffset(7)">+7 ngày</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanFormDueOffset(15)">+15 ngày</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanFormDueOffset(30)">+1 tháng</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanFormDueOffset(90)">+3 tháng</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ví thực hiện</label>
+          <select class="form-input" id="loanWalletSelect"></select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Đồng bộ Sổ GD</label>
+          <select class="form-input" id="loanSyncTxSelect">
+            <option value="1">Có (Tự ghi Thu/Chi ví)</option>
+            <option value="0">Chỉ ghi sổ nợ riêng</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:4px">
+        <label class="form-label">Ghi chú / Tài sản đảm bảo</label>
+        <input type="text" class="form-input" id="loanNoteInput" placeholder="Vd: Vay xoay vốn, hẹn cuối tháng trả..." />
+      </div>
+    </div>
+    <div class="sheet-sticky-footer">
+      <div class="swipe-container compact" id="swipeLoanFormConfirm" data-no-sheet-drag="true">
+        <div class="swipe-track-fill"></div>
+        <div class="swipe-text">Trượt sang phải để lưu khoản</div>
+        <div class="swipe-thumb"><i data-lucide="arrow-right" style="width:18px;height:18px"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: THU NỢ / TRẢ BỚT MỘT PHẦN -->
+<div class="modal-overlay" id="loanRepayModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height: 86vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="loanRepayTitle">Thu hồi / Trả nợ từng phần</div>
+      <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('loanRepayModal')">
+        <i data-lucide="x" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding-bottom: 14px">
+      <input type="hidden" id="loanRepayTargetId" />
+      <div class="surface-inset-box" id="loanRepaySummaryBox" style="margin-bottom:10px;font-size:0.78rem"></div>
+
+      <div class="form-group">
+        <label class="form-label">Số tiền đợt này (VNĐ)</label>
+        <input type="text" inputmode="numeric" class="form-input amount-hero-input" id="loanRepayAmountInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value))" />
+        <div class="quick-chips-strip" id="loanRepayQuickFracChips" style="margin-top:6px;">
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanRepayPct(25)">25%</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanRepayPct(50)">50%</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanRepayPct(75)">75%</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanRepayPct(100)">Trả hết 100%</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ngày thu / trả</label>
+          <input type="date" class="form-input" id="loanRepayDateInput" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ví nhận / chi</label>
+          <select class="form-input" id="loanRepayWalletSelect"></select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:4px">
+        <label class="form-label">Ghi chú đợt trả</label>
+        <input type="text" class="form-input" id="loanRepayNoteInput" placeholder="Vd: Trả đợt 1 qua chuyển khoản..." />
+      </div>
+    </div>
+    <div class="sheet-sticky-footer">
+      <div class="swipe-container compact" id="swipeLoanRepayConfirm" data-no-sheet-drag="true">
+        <div class="swipe-track-fill"></div>
+        <div class="swipe-text">Trượt sang phải để xác nhận thu/trả</div>
+        <div class="swipe-thumb"><i data-lucide="check" style="width:18px;height:18px"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: GHI NHANH 1 CUỐC XE / ĐƠN HÀNG -->
+<div class="modal-overlay" id="driverTripModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height:92vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">+ Ghi cuốc xe / đơn hàng</div>
+      <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('driverTripModal')">
+        <i data-lucide="x" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding-bottom:14px">
+      <div class="form-label">Chọn hãng xe / nền tảng</div>
+      <div class="driver-platform-picker" id="driverTripPlatformPicker">
+        <button type="button" class="dpp-chip active" data-plat="grab" data-comm="27.2" onclick="selectDriverTripPlatform(this)">Grab</button>
+        <button type="button" class="dpp-chip" data-plat="be" data-comm="25" onclick="selectDriverTripPlatform(this)">Be</button>
+        <button type="button" class="dpp-chip" data-plat="xanhsm" data-comm="25" onclick="selectDriverTripPlatform(this)">Xanh SM</button>
+        <button type="button" class="dpp-chip" data-plat="shopeefood" data-comm="20" onclick="selectDriverTripPlatform(this)">ShopeeFood</button>
+        <button type="button" class="dpp-chip" data-plat="ahamove" data-comm="20" onclick="selectDriverTripPlatform(this)">Ahamove</button>
+        <button type="button" class="dpp-chip" data-plat="outside" data-comm="0" onclick="selectDriverTripPlatform(this)">Khách ngoài</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Giá cước thu khách (VNĐ)</label>
+        <input type="text" inputmode="numeric" class="form-input amount-hero-input" id="driverTripFareInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value)); updateDriverTripNetPreview()" />
+        <div class="quick-chips-strip" data-target-input="driverTripFareInput" style="margin-top:6px">
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="25000" onclick="setTimeout(()=>window.updateDriverTripNetPreview?.(),0)">25k</button>
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="40000" onclick="setTimeout(()=>window.updateDriverTripNetPreview?.(),0)">40k</button>
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="65000" onclick="setTimeout(()=>window.updateDriverTripNetPreview?.(),0)">65k</button>
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="100000" onclick="setTimeout(()=>window.updateDriverTripNetPreview?.(),0)">100k</button>
+          <button type="button" class="chip-btn quick-chip-btn" data-quick-amt="150000" onclick="setTimeout(()=>window.updateDriverTripNetPreview?.(),0)">150k</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Chiết khấu (%)</label>
+          <input type="number" step="0.1" min="0" max="50" class="form-input" id="driverTripCommInput" value="27.2" oninput="updateDriverTripNetPreview()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Tiền Tip (+)</label>
+          <input type="text" inputmode="numeric" class="form-input" id="driverTripTipInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value)); updateDriverTripNetPreview()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">KM cuốc</label>
+          <input type="number" step="0.1" min="0" class="form-input" id="driverTripKmInput" value="0" />
+        </div>
+      </div>
+
+      <div class="quick-chips-strip" style="margin-bottom:10px;">
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyDriverQuickTip(10000)">Tip +10k</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyDriverQuickTip(20000)">Tip +20k</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyDriverQuickTip(50000)">Tip +50k</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Thanh toán</label>
+          <select class="form-input" id="driverTripPaySelect">
+            <option value="cash">Tiền mặt cầm tay</option>
+            <option value="app">Ví App / Thẻ</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ứng trước COD/Quán</label>
+          <input type="text" inputmode="numeric" class="form-input" id="driverTripCodInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value))" />
+        </div>
+      </div>
+
+      <div class="surface-inset-box installment-inset-box" id="driverTripNetPreview" style="margin-bottom:4px;font-size:0.78rem;display:flex;justify-content:space-between;align-items:center;">
+        <span>Thực nhận cuốc này:</span>
+        <strong style="color:var(--income)">+0 ₫</strong>
+      </div>
+    </div>
+    <div class="sheet-sticky-footer">
+      <div class="swipe-container compact" id="swipeDriverTripConfirm" data-no-sheet-drag="true">
+        <div class="swipe-track-fill"></div>
+        <div class="swipe-text">Trượt sang phải để ghi cuốc</div>
+        <div class="swipe-thumb"><i data-lucide="arrow-right" style="width:18px;height:18px"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CHỐT CA & HẠCH TOÁN VÀO SỔ CHÍNH -->
+<div class="modal-overlay" id="driverShiftCloseModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height:88vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Chốt ca &amp; Ghi vào Sổ chính</div>
+      <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('driverShiftCloseModal')">
+        <i data-lucide="x" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding-bottom:14px">
+      <div class="surface-inset-box" id="driverCloseSummaryBox" style="margin-bottom:10px;font-size:0.78rem;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">ODO cuối ca (km)</label>
+          <input type="number" class="form-input" id="driverCloseOdoEndInput" placeholder="Vd: 25480" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Tiền xăng / sạc phát sinh</label>
+          <input type="text" inputmode="numeric" class="form-input" id="driverCloseFuelInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value))" />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:4px;">
+        <label class="form-label">Chốt tiền lãi vào Ví chính</label>
+        <select class="form-input" id="driverCloseTargetWallet"></select>
+      </div>
+    </div>
+    <div class="sheet-sticky-footer">
+      <div class="swipe-container compact" id="swipeDriverCloseConfirm" data-no-sheet-drag="true">
+        <div class="swipe-track-fill"></div>
+        <div class="swipe-text">Trượt sang phải để chốt ca</div>
+        <div class="swipe-thumb"><i data-lucide="check" style="width:18px;height:18px"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: THAO TÁC PHỤ TÀI XẾ (XĂNG / NẠP VÍ APP / THU COD / ODO) -->
+<div class="modal-overlay" id="driverAuxModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height:80vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="driverAuxTitle">Cập nhật</div>
+      <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('driverAuxModal')">
+        <i data-lucide="x" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding-bottom:14px">
+      <input type="hidden" id="driverAuxMode" />
+      <div class="form-group" id="driverAuxPlatformRow" style="display:none">
+        <label class="form-label">Chọn hãng xe</label>
+        <select class="form-input" id="driverAuxPlatformSelect">
+          <option value="grab">Grab</option>
+          <option value="be">Be</option>
+          <option value="xanhsm">Xanh SM</option>
+          <option value="shopeefood">ShopeeFood</option>
+          <option value="ahamove">Ahamove</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="driverAuxAmtLabel">Số tiền (VNĐ)</label>
+        <input type="text" inputmode="numeric" class="form-input amount-hero-input" id="driverAuxAmtInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value))" />
+      </div>
+      <div class="form-group" id="driverAuxNoteRow" style="margin-bottom:4px;">
+        <label class="form-label">Ghi chú</label>
+        <input type="text" class="form-input" id="driverAuxNoteInput" placeholder="Tuỳ chọn..." />
+      </div>
+    </div>
+    <div class="sheet-sticky-footer">
+      <button type="button" class="btn-cta-primary" style="width:100%;height:44px;border-radius:14px;" onclick="submitDriverAuxAction()">Xác nhận lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TẠO / SỬA GÓI MUA TRẢ GÓP -->
+<div class="modal-overlay" id="installmentFormModal">
+  <div class="bottom-sheet" data-sheet-detent="mid" style="max-height: 92vh">
+    <div class="sheet-handle-bar"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="instFormModalTitle">Thêm khoản mua trả góp</div>
+      <button type="button" class="btn-icon-subtle" onclick="closeModalSmooth('installmentFormModal')">
+        <i data-lucide="x" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+    <div class="sheet-body" style="padding-bottom: 14px">
+      <input type="hidden" id="instFormId" />
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <label class="form-label">Sản phẩm / Món đồ mua trả góp</label>
+        <input type="text" class="form-input" id="instItemInput" placeholder="VD: iPhone 16 Pro, Laptop, Xe máy..." />
+        <div class="quick-chips-strip" style="margin-top:6px;">
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstItemPreset('Điện thoại')">📱 Điện thoại</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstItemPreset('Laptop')">💻 Laptop</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstItemPreset('Xe máy')">🛵 Xe máy</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstItemPreset('Đồ gia dụng')">🏠 Gia dụng</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <label class="form-label">Đơn vị / Thẻ / Ví trả sau</label>
+        <input type="text" class="form-input" id="instProviderInput" placeholder="VD: Thẻ tín dụng 0%, Kredivo, Home Credit..." />
+        <div class="quick-chips-strip" style="margin-top:6px;">
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstProviderPreset('Thẻ tín dụng 0%')">💳 Thẻ 0%</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstProviderPreset('SPayLater / Kredivo')">🛒 Ví trả sau</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstProviderPreset('Home Credit')">🏦 Home Credit</button>
+          <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstProviderPreset('FE / HD Saison')">📄 Công ty TC</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Giá sản phẩm (₫)</label>
+          <input type="text" inputmode="numeric" class="form-input amount-hero-input" id="instPriceInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value)); updateInstallmentFormPreview();" style="font-size:1.05rem;height:42px;" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Trả trước (₫)</label>
+          <input type="text" inputmode="numeric" class="form-input amount-hero-input" id="instDownPayInput" placeholder="0" oninput="this.value = formatNumberOnly(parseVNDInput(this.value)); updateInstallmentFormPreview();" style="font-size:1.05rem;height:42px;" />
+        </div>
+      </div>
+
+      <div class="quick-chips-strip" id="instDownPctChips" style="margin-bottom:10px;">
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstDownPct(0)">Trả trước 0%</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstDownPct(20)">20%</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstDownPct(30)">30%</button>
+        <button type="button" class="chip-btn quick-chip-btn" onclick="applyInstDownPct(50)">50%</button>
+      </div>
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <label class="form-label">Số kỳ góp (tháng)</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="number" min="1" max="120" value="12" class="form-input" id="instMonthsInput" oninput="updateInstallmentFormPreview()" style="width:76px;text-align:center;font-weight:800;" />
+          <div class="quick-chips-strip" style="flex:1;margin:0;">
+            <button type="button" class="chip-btn quick-chip-btn" onclick="setInstMonthsPreset(3)">3T</button>
+            <button type="button" class="chip-btn quick-chip-btn" onclick="setInstMonthsPreset(6)">6T</button>
+            <button type="button" class="chip-btn quick-chip-btn" onclick="setInstMonthsPreset(9)">9T</button>
+            <button type="button" class="chip-btn quick-chip-btn" onclick="setInstMonthsPreset(12)">12T</button>
+            <button type="button" class="chip-btn quick-chip-btn" onclick="setInstMonthsPreset(18)">18T</button>
+            <button type="button" class="chip-btn quick-chip-btn" onclick="setInstMonthsPreset(24)">24T</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Cách tính góp</label>
+          <select class="form-input" id="instRateModeSelect" onchange="handleInstRateModeChange()">
+            <option value="zero">0% lãi (Chia đều)</option>
+            <option value="monthly_amt">Nhập tiền góp/tháng</option>
+            <option value="flat_pct">Lãi phẳng %/tháng</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0" id="instRateOrMonthlyBox">
+          <label class="form-label" id="instRateOrMonthlyLbl">Lãi / Phí</label>
+          <input type="text" inputmode="decimal" class="form-input" id="instRateOrMonthlyInput" value="0" oninput="updateInstallmentFormPreview()" placeholder="0" />
+        </div>
+      </div>
+
+      <!-- Live Preview Breakdown Card -->
+      <div class="surface-inset-box installment-inset-box" id="instModalCalcPreview" style="padding:10px 12px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <div style="font-size:0.62rem;color:var(--text-muted);font-weight:700;">Mỗi tháng phải đóng</div>
+          <div id="instPrevMonthlyVal" style="font-size:0.95rem;font-weight:900;color:var(--primary)">0 ₫</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.62rem;color:var(--text-muted);font-weight:700;">Tổng lãi &amp; phí chênh</div>
+          <div id="instPrevInterestVal" style="font-size:0.88rem;font-weight:800;color:var(--expense)">+0 ₫</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Đã đóng (kỳ)</label>
+          <input type="number" min="0" max="120" value="0" class="form-input" id="instPaidMonthsInput" oninput="updateInstallmentFormPreview()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ngày đóng/tháng</label>
+          <input type="number" min="1" max="28" value="10" class="form-input" id="instDueDayInput" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ngày bắt đầu</label>
+          <input type="date" class="form-input" id="instStartDateInput" />
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ví thanh toán</label>
+          <select class="form-input" id="instWalletSelect"></select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Ghi sổ khoản trả trước?</label>
+          <select class="form-input" id="instSyncDownTxSelect">
+            <option value="1">Có (Ghi chi trả trước)</option>
+            <option value="0">Chỉ theo dõi lịch góp</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-sticky-footer">
+      <div class="swipe-container compact" id="swipeInstallmentFormConfirm" data-no-sheet-drag="true">
+        <div class="swipe-track-fill"></div>
+        <div class="swipe-text">Trượt sang phải để lưu gói góp</div>
+        <div class="swipe-thumb"><i data-lucide="arrow-right" style="width:18px;height:18px"></i></div>
+      </div>
+    </div>
   </div>
 </div>`;

@@ -146,6 +146,17 @@ function renderInstallmentsScreen() {
   if (extEl) extEl.textContent = State.isBalanceHidden ? "•••••• ₫" : `+${formatVND(totalInterestAll)}`;
   if (dueBadge) dueBadge.textContent = `${dueSoonCount} kỳ sắp tới`;
 
+  const monthlyBudget = Math.max(1, (typeof State !== "undefined" && Number(State.settings?.monthly_budget)) || 15000000);
+  const burdenPct = Math.min(100, Math.round((totalMonthly / monthlyBudget) * 100));
+  const burdenLbl = document.getElementById("installmentsBurdenLabel");
+  const burdenFill = document.getElementById("installmentsBurdenBarFill");
+  if (burdenLbl) {
+    burdenLbl.textContent = State.isBalanceHidden
+      ? "••%"
+      : `${burdenPct}% (${formatShortVND(totalMonthly)} / ${formatShortVND(monthlyBudget)})`;
+  }
+  if (burdenFill) burdenFill.style.width = `${burdenPct}%`;
+
   const mode = State.installmentFilter || "active";
   const q = State.installmentSearch || "";
   const filtered = computed
@@ -214,13 +225,43 @@ function renderInstallmentsScreen() {
         dotsHtml += `<span class="inst-dot ${cls}" title="Kỳ ${mappedPeriod}"></span>`;
       }
 
+      const scheduleRowsHtml = Array.from({ length: m.totalMonths }, (_, pIdx) => {
+        const periodNum = pIdx + 1;
+        const dueDay = Math.min(28, Math.max(1, parseInt(item?.dueDay, 10) || 10));
+        const sp = String(item?.startDate || getTodayString()).split("-").map((n) => parseInt(n, 10));
+        const baseY = sp[0] || new Date().getFullYear();
+        const baseM = (sp[1] || 1) - 1;
+        const baseD = sp[2] || dueDay;
+        const offset = pIdx + (baseD > dueDay ? 1 : 0);
+        const dt = new Date(baseY, baseM + offset, dueDay);
+        const pDateStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+        const paidRec = Array.isArray(item.payments) ? item.payments.find((p) => Number(p.period) === periodNum) : null;
+        const isPaidPeriod = periodNum <= m.paidMonths || Boolean(paidRec);
+        const isNextPeriod = !isPaidPeriod && periodNum === m.paidMonths + 1 && !m.isSettled;
+        const tag = isPaidPeriod
+          ? `<span style="color:var(--income);font-weight:800;">✓ Đã đóng</span>`
+          : isNextPeriod && m.isOverdue
+            ? `<span style="color:var(--expense);font-weight:800;">⚠ Quá hạn</span>`
+            : isNextPeriod
+              ? `<span style="color:var(--primary);font-weight:800;">⏰ Kỳ tới</span>`
+              : `<span style="color:var(--text-muted);">Chờ kỳ</span>`;
+        return `
+          <div class="inst-sched-row">
+            <span><strong>Kỳ ${periodNum}/${m.totalMonths}</strong> · ${formatDateDisplay(paidRec?.date || pDateStr)}</span>
+            <span class="privacy-sensitive">${tag} · ${State.isBalanceHidden ? "••••" : formatShortVND(paidRec?.amount || m.monthlyPayment)}</span>
+          </div>
+        `;
+      }).join("");
+
       const actionsHtml = m.isSettled
-        ? `<button type="button" class="loan-act-btn" onclick="openInstallmentFormModal('${escapeInstHtml(item.id)}')">Chi tiết</button>
-           <button type="button" class="loan-act-btn danger" onclick="deleteInstallmentRecord('${escapeInstHtml(item.id)}')">Xóa</button>`
-        : `<button type="button" class="loan-act-btn primary" onclick="payNextInstallmentPeriod('${escapeInstHtml(item.id)}')">✓ Đóng kỳ ${m.paidMonths + 1} (${formatShortVND(m.monthlyPayment)})</button>
+        ? `<button type="button" class="loan-act-btn" onclick="toggleInstScheduleDrawer('${escapeInstHtml(item.id)}')"><i data-lucide="calendar-days" style="width:12px;height:12px"></i>Lịch ${m.totalMonths} kỳ</button>
+           <button type="button" class="loan-act-btn" onclick="openInstallmentFormModal('${escapeInstHtml(item.id)}')"><i data-lucide="pencil" style="width:12px;height:12px"></i>Sửa</button>
+           <button type="button" class="loan-act-btn danger" onclick="deleteInstallmentRecord('${escapeInstHtml(item.id)}')"><i data-lucide="trash-2" style="width:12px;height:12px"></i>Xóa</button>`
+        : `<button type="button" class="loan-act-btn primary" onclick="payNextInstallmentPeriod('${escapeInstHtml(item.id)}')"><i data-lucide="check" style="width:12px;height:12px"></i>Đóng kỳ ${m.paidMonths + 1} (${formatShortVND(m.monthlyPayment)})</button>
+           <button type="button" class="loan-act-btn" onclick="toggleInstScheduleDrawer('${escapeInstHtml(item.id)}')"><i data-lucide="calendar-days" style="width:12px;height:12px"></i>Lịch kỳ</button>
            <button type="button" class="loan-act-btn success" onclick="settleInstallmentEarly('${escapeInstHtml(item.id)}')">Tất toán</button>
-           <button type="button" class="loan-act-btn" onclick="openInstallmentFormModal('${escapeInstHtml(item.id)}')">Sửa</button>
-           <button type="button" class="loan-act-btn danger" onclick="deleteInstallmentRecord('${escapeInstHtml(item.id)}')">Xóa</button>`;
+           <button type="button" class="loan-act-btn" onclick="openInstallmentFormModal('${escapeInstHtml(item.id)}')" title="Sửa"><i data-lucide="pencil" style="width:12px;height:12px"></i></button>
+           <button type="button" class="loan-act-btn danger" onclick="deleteInstallmentRecord('${escapeInstHtml(item.id)}')" title="Xóa"><i data-lucide="trash-2" style="width:12px;height:12px"></i></button>`;
 
       return `
         <div class="editorial-card installment-card" style="margin-bottom:10px;">
@@ -252,6 +293,7 @@ function renderInstallmentsScreen() {
           </div>
 
           <div class="lci-actions">${actionsHtml}</div>
+          <div class="inst-schedule-drawer" id="instScheduleDrawer_${escapeInstHtml(item.id)}" style="display:none;">${scheduleRowsHtml}</div>
         </div>
       `;
     })
@@ -287,6 +329,21 @@ window.applyInstProviderPreset = (provider) => {
       handleInstRateModeChange();
     }
   }
+};
+
+window.toggleInstScheduleDrawer = (instId) => {
+  const dr = document.getElementById(`instScheduleDrawer_${instId}`);
+  if (!dr) return;
+  dr.style.display = dr.style.display === "none" ? "flex" : "none";
+};
+
+window.applyInstDownPct = (pct) => {
+  const price = parseVNDInput(document.getElementById("instPriceInput")?.value || "0");
+  const downEl = document.getElementById("instDownPayInput");
+  if (!downEl) return;
+  const down = price > 0 ? Math.round((price * (Number(pct) || 0)) / 100) : 0;
+  downEl.value = down > 0 ? formatNumberOnly(down) : "";
+  updateInstallmentFormPreview();
 };
 
 window.setInstMonthsPreset = (months) => {

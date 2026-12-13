@@ -177,18 +177,59 @@ function renderLoansScreen() {
     const el = document.getElementById(id);
     if (el) el.textContent = State.isBalanceHidden ? "•••••• ₫" : val;
   };
-  setTxt("loansHeroMainAmount", formatVND(totalLendRemain));
+  const mode = State.loanTabMode || "lend";
+  const topLbl = document.getElementById("loansHeroTopLabel");
+  if (topLbl) {
+    topLbl.innerHTML =
+      mode === "borrow"
+        ? '<i data-lucide="arrow-down-left" style="width:13px;height:13px"></i><span>Tôi đang đi vay (Còn phải trả)</span>'
+        : '<i data-lucide="hand-coins" style="width:13px;height:13px"></i><span>Đang cho vay (Còn phải thu)</span>';
+  }
+  setTxt("loansHeroMainAmount", formatVND(mode === "borrow" ? totalBorrowRemain : totalLendRemain));
   setTxt("loansHeroCollected", `+${formatVND(totalCollected)}`);
   setTxt("loansHeroBorrowRemain", formatVND(totalBorrowRemain));
   setTxt("loansHeroExpectedInterest", `+${formatVND(expectedInterest)}`);
 
+  const netDebt = totalLendRemain - totalBorrowRemain;
+  const netPill = document.getElementById("loansNetBalancePill");
+  if (netPill) {
+    netPill.textContent = State.isBalanceHidden
+      ? "Ròng: ••••••"
+      : `Ròng: ${netDebt >= 0 ? "+" : "-"}${formatShortVND(Math.abs(netDebt))}`;
+  }
+
   const odBadge = document.getElementById("loansOverdueCountBadge");
   if (odBadge) {
     odBadge.textContent = `${overdueCount} quá hạn`;
-    odBadge.style.background = overdueCount > 0 ? "rgba(239,68,68,0.34)" : "rgba(255,255,255,0.2)";
+    odBadge.style.background = overdueCount > 0 ? "rgba(220,38,38,0.82)" : "rgba(15,23,42,0.34)";
   }
 
-  const mode = State.loanTabMode || "lend";
+  const insightBar = document.getElementById("loansQuickInsightBar");
+  if (insightBar) {
+    const dueSoonCount = records.filter((l) => {
+      const m = computeLoanMath(l);
+      return !m.isSettled && !m.isOverdue && m.daysUntilDue !== null && m.daysUntilDue <= 5;
+    }).length;
+    if (overdueCount > 0 || dueSoonCount > 0 || records.length > 0) {
+      insightBar.style.display = "flex";
+      const alertText =
+        overdueCount > 0
+          ? `<span class="loan-status-pill overdue">⚠ ${overdueCount} khoản quá hạn</span>`
+          : dueSoonCount > 0
+            ? `<span class="loan-status-pill soon">⏰ ${dueSoonCount} khoản sắp đến hạn</span>`
+            : `<span style="color:var(--text-primary);">📋 ${records.filter((l) => !computeLoanMath(l).isSettled).length} khoản đang theo dõi</span>`;
+      insightBar.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;">${alertText}</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          ${overdueCount > 0 ? `<button type="button" class="loan-act-btn" onclick="setLoansTabMode('overdue')">Xem quá hạn</button>` : ""}
+          ${typeof exportScopedCsvReport === "function" ? `<button type="button" class="loan-act-btn" onclick="exportScopedCsvReport('loans')">Xuất CSV</button>` : ""}
+        </div>
+      `;
+    } else {
+      insightBar.style.display = "none";
+    }
+  }
+
   const q = State.loanSearch || "";
   const filtered = records.filter((l) => {
     const m = computeLoanMath(l);
@@ -215,8 +256,9 @@ function renderLoansScreen() {
   const grouped = new Map();
   filtered.forEach((l) => {
     const key = String(l.personName || "Khác").trim().toLowerCase();
-    if (!grouped.has(key)) grouped.set(key, { name: l.personName || "Khác", items: [], totalRemain: 0 });
+    if (!grouped.has(key)) grouped.set(key, { name: l.personName || "Khác", phone: l.phone || "", items: [], totalRemain: 0 });
     const g = grouped.get(key);
+    if (!g.phone && l.phone) g.phone = l.phone;
     g.items.push(l);
     g.totalRemain += computeLoanMath(l).remaining;
   });
@@ -243,15 +285,35 @@ function renderLoansScreen() {
             statusBadge = `<span class="loan-status-pill soon">Còn ${m.daysUntilDue}ng</span>`;
           }
 
+          const reps = Array.isArray(l.repayments) ? l.repayments : [];
+          const repayLogsHtml =
+            reps.length > 0
+              ? `<div class="loan-repay-drawer" id="loanRepayDrawer_${l.id}" style="display:none;">
+                  ${reps
+                    .slice()
+                    .reverse()
+                    .map(
+                      (rp) => `
+                        <div class="loan-repay-log-row">
+                          <span>${formatDateDisplay(rp.date)}${rp.note ? ` · ${rp.note}` : ""}</span>
+                          <strong class="privacy-sensitive" style="color:var(--income)">+${formatShortVND(rp.amount)}</strong>
+                        </div>
+                      `,
+                    )
+                    .join("")}
+                </div>`
+              : "";
+
           const actionBtns =
             l._source === "legacy_tx"
-              ? `<button type="button" class="loan-act-btn primary" onclick="settleDebtTransaction('${l._txId}')">✓ Thu đủ 1 chạm</button>`
+              ? `<button type="button" class="loan-act-btn primary" onclick="settleDebtTransaction('${l._txId}')"><i data-lucide="check" style="width:12px;height:12px"></i>Thu đủ</button>`
               : `
-                ${!m.isSettled ? `<button type="button" class="loan-act-btn primary" onclick="openLoanRepayModal('${l.id}')">${isBorrow ? "Trả 1 phần" : "Thu 1 phần"}</button>` : ""}
-                ${!m.isSettled ? `<button type="button" class="loan-act-btn success" onclick="settleLoanFull('${l.id}')">✓ Tất toán</button>` : ""}
-                <button type="button" class="loan-act-btn" onclick="exportLoanStatementPng('${l.id}')">🖼️ Phiếu</button>
-                <button type="button" class="loan-act-btn" onclick="openLoanFormModal('${l.id}')">✏️</button>
-                <button type="button" class="loan-act-btn danger" onclick="deleteLoanRecord('${l.id}')">🗑️</button>
+                ${!m.isSettled ? `<button type="button" class="loan-act-btn primary" onclick="openLoanRepayModal('${l.id}')"><i data-lucide="coins" style="width:12px;height:12px"></i>${isBorrow ? "Trả 1 phần" : "Thu 1 phần"}</button>` : ""}
+                ${!m.isSettled ? `<button type="button" class="loan-act-btn success" onclick="settleLoanFull('${l.id}')"><i data-lucide="check-circle" style="width:12px;height:12px"></i>Tất toán</button>` : ""}
+                ${reps.length > 0 ? `<button type="button" class="loan-act-btn" onclick="toggleLoanRepayDrawer('${l.id}')"><i data-lucide="history" style="width:12px;height:12px"></i>${reps.length} đợt</button>` : ""}
+                <button type="button" class="loan-act-btn" onclick="exportLoanStatementPng('${l.id}')" title="Xuất phiếu ảnh"><i data-lucide="file-text" style="width:12px;height:12px"></i>Phiếu</button>
+                <button type="button" class="loan-act-btn" onclick="openLoanFormModal('${l.id}')" title="Sửa"><i data-lucide="pencil" style="width:12px;height:12px"></i></button>
+                <button type="button" class="loan-act-btn danger" onclick="deleteLoanRecord('${l.id}')" title="Xóa"><i data-lucide="trash-2" style="width:12px;height:12px"></i></button>
               `;
 
           return `
@@ -262,7 +324,7 @@ function renderLoansScreen() {
                   <div class="lci-meta">Ngày ${formatDateDisplay(l.startDate)}${l.dueDate ? ` · Hạn ${formatDateDisplay(l.dueDate)}` : ""} · ${rateBadge}</div>
                 </div>
                 <div style="text-align:right;flex-shrink:0;">
-                  <div class="lci-remain privacy-sensitive" style="color:${isBorrow ? "var(--expense)" : "var(--primary)"}">${formatVND(m.remaining)}</div>
+                  <div class="lci-remain privacy-sensitive" style="color:${isBorrow ? "var(--expense)" : "var(--primary)"}">${State.isBalanceHidden ? "•••••• ₫" : formatVND(m.remaining)}</div>
                   ${statusBadge}
                 </div>
               </div>
@@ -274,6 +336,7 @@ function renderLoansScreen() {
                 <span>Đã trả: ${formatShortVND(m.paidAmount)} (${m.progressPct}%)</span>
               </div>
               <div class="lci-actions">${actionBtns}</div>
+              ${repayLogsHtml}
             </div>
           `;
         })
@@ -282,14 +345,17 @@ function renderLoansScreen() {
       return `
         <div class="editorial-card loan-person-card">
           <div class="lpc-header">
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;">
               <div class="lpc-avatar">${String(group.name || "?").trim().charAt(0).toUpperCase()}</div>
-              <div>
-                <div class="lpc-name">${group.name}</div>
-                <div class="lpc-count">${group.items.length} khoản</div>
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="lpc-name">${group.name}</span>
+                  ${group.phone ? `<button type="button" class="lpc-phone-pill" onclick="copyLoanPhone('${String(group.phone).replace(/'/g, "")}')"><i data-lucide="phone" style="width:10px;height:10px"></i>${group.phone}</button>` : ""}
+                </div>
+                <div class="lpc-count">${group.items.length} hợp đồng</div>
               </div>
             </div>
-            <div style="text-align:right;">
+            <div style="text-align:right;flex-shrink:0;">
               <div style="font-size:0.62rem;color:var(--text-muted);font-weight:700;">Còn lại</div>
               <div class="privacy-sensitive" style="font-size:0.94rem;font-weight:900;color:var(--primary)">${State.isBalanceHidden ? "•••••• ₫" : formatVND(group.totalRemain)}</div>
             </div>
@@ -303,6 +369,64 @@ function renderLoansScreen() {
   if (typeof refreshIcons === "function") refreshIcons(container);
 }
 window.renderLoansScreen = renderLoansScreen;
+
+window.toggleLoanRepayDrawer = (loanId) => {
+  const drawer = document.getElementById(`loanRepayDrawer_${loanId}`);
+  if (!drawer) return;
+  drawer.style.display = drawer.style.display === "none" ? "flex" : "none";
+};
+
+window.copyLoanPhone = (phone) => {
+  if (!phone) return;
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(phone).catch(() => {});
+  }
+  if (typeof showToast === "function") showToast(`Đã chép SĐT: ${phone}`);
+};
+
+window.applyLoanQuickPerson = (name, phone) => {
+  const pEl = document.getElementById("loanPersonInput");
+  const phEl = document.getElementById("loanPhoneInput");
+  if (pEl) pEl.value = name || "";
+  if (phEl) phEl.value = phone || "";
+};
+
+window.applyLoanFormDueOffset = (days) => {
+  const startStr = document.getElementById("loanStartDateInput")?.value || getTodayString();
+  const base = new Date(`${startStr}T00:00:00`);
+  if (Number.isNaN(base.getTime())) return;
+  base.setDate(base.getDate() + (Number(days) || 0));
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const dueStr = `${base.getFullYear()}-${pad2(base.getMonth() + 1)}-${pad2(base.getDate())}`;
+  const dueInp = document.getElementById("loanDueDateInput");
+  if (dueInp) dueInp.value = dueStr;
+  window.updateLoanFormPreview();
+};
+
+window.updateLoanFormPreview = () => {
+  const box = document.getElementById("loanFormPreviewBox");
+  if (!box) return;
+  const principal = parseVNDInput(document.getElementById("loanAmountInput")?.value || "0");
+  const interestMode = document.getElementById("loanInterestModeSelect")?.value || "none";
+  const interestRatePct = parseFloat(document.getElementById("loanRateInput")?.value || "0") || 0;
+  const installmentsCount = Math.max(1, parseInt(document.getElementById("loanInstallmentsInput")?.value || "1", 10) || 1);
+  const startDate = document.getElementById("loanStartDateInput")?.value || getTodayString();
+  const dueDate = document.getElementById("loanDueDateInput")?.value || "";
+  const calc = computeLoanMath({ principal, interestMode, interestRatePct, installmentsCount, startDate, dueDate }, dueDate || startDate);
+  const suffix = interestMode === "installment" && installmentsCount > 1 ? ` · ${formatShortVND(calc.perInstallmentAmt)}/kỳ` : "";
+  box.innerHTML = `
+    <span>Tổng thu/trả dự kiến${calc.accruedInterest > 0 ? ` (lãi +${formatShortVND(calc.accruedInterest)})` : ""}${suffix}:</span>
+    <strong style="color:var(--primary)">${formatVND(calc.totalDue)}</strong>
+  `;
+};
+
+let _repayModalRemainAmt = 0;
+window.applyLoanRepayPct = (pct) => {
+  const inp = document.getElementById("loanRepayAmountInput");
+  if (!inp || _repayModalRemainAmt <= 0) return;
+  const amt = pct >= 100 ? _repayModalRemainAmt : Math.round((_repayModalRemainAmt * pct) / 100);
+  inp.value = formatNumberOnly(amt);
+};
 
 window.openLoanFormModal = (loanId = null) => {
   populateLoanWalletSelects();
@@ -321,6 +445,29 @@ window.openLoanFormModal = (loanId = null) => {
   document.getElementById("loanNoteInput").value = existing?.note || "";
   setLoanFormDirection(existing?.direction || (State.loanTabMode === "borrow" ? "borrow" : "lend"));
   toggleLoanInstallmentRow();
+  window.updateLoanFormPreview();
+
+  const recentStrip = document.getElementById("loanRecentPeopleChips");
+  if (recentStrip) {
+    const uniq = new Map();
+    (State.loans || []).forEach((l) => {
+      const k = String(l.personName || "").trim().toLowerCase();
+      if (k && !uniq.has(k)) uniq.set(k, { name: l.personName.trim(), phone: l.phone || "" });
+    });
+    const list = Array.from(uniq.values()).slice(0, 5);
+    if (list.length > 0 && !existing) {
+      recentStrip.style.display = "flex";
+      recentStrip.innerHTML = list
+        .map(
+          (c) =>
+            `<button type="button" class="chip-btn quick-chip-btn" onclick="applyLoanQuickPerson('${c.name.replace(/'/g, "")}','${c.phone.replace(/'/g, "")}')">${c.name}</button>`,
+        )
+        .join("");
+    } else {
+      recentStrip.style.display = "none";
+      recentStrip.innerHTML = "";
+    }
+  }
 
   const slider = document.getElementById("swipeLoanFormConfirm");
   if (slider && !slider._v54Bound && typeof attachSlideToConfirm === "function") {
@@ -431,6 +578,7 @@ window.openLoanRepayModal = (loanId) => {
   const loan = (State.loans || []).find((l) => l.id === loanId);
   if (!loan) return;
   const m = computeLoanMath(loan);
+  _repayModalRemainAmt = m.remaining;
   document.getElementById("loanRepayTargetId").value = loan.id;
   document.getElementById("loanRepayTitle").textContent =
     loan.direction === "borrow" ? `Trả nợ: ${loan.personName}` : `Thu nợ: ${loan.personName}`;

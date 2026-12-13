@@ -40,9 +40,10 @@ async function moveEntityToTrash(entityType, payload) {
     entityType,
     entityId: payload.id,
     title:
+      payload.subject ||
       payload.personName ||
       payload.note ||
-      (entityType === "loan" ? "Khoản cho vay" : "Giao dịch"),
+      (entityType === "loan" ? "Khoản cho vay" : entityType === "journal" ? "Bài nhật ký" : "Giao dịch"),
     amount: Number(payload.principal ?? payload.amount) || 0,
     date: payload.date || payload.startDate || "",
     payload: JSON.parse(JSON.stringify(payload)),
@@ -54,6 +55,7 @@ async function moveEntityToTrash(entityType, payload) {
     if (entityType === "transaction") await DB.delete("transactions", payload.id);
     else if (entityType === "loan") await DB.delete("loans", payload.id);
     else if (entityType === "driver_shift") await DB.delete("driver_shifts", payload.id);
+    else if (entityType === "journal") await DB.delete("journals", payload.id);
   }
   if (!Array.isArray(State.trashItems)) State.trashItems = [];
   State.trashItems.unshift(item);
@@ -97,6 +99,12 @@ async function restoreTrashItem(trashId) {
     if (!State.driverShifts.some((s) => s.id === item.payload.id)) {
       State.driverShifts.unshift(item.payload);
     }
+  } else if (item.entityType === "journal") {
+    if (typeof DB !== "undefined" && DB.put) await DB.put("journals", item.payload);
+    if (!Array.isArray(State.journals)) State.journals = [];
+    if (!State.journals.some((j) => j.id === item.payload.id)) {
+      State.journals.unshift(item.payload);
+    }
   }
 
   if (typeof DB !== "undefined" && DB.delete) await DB.delete("trash_items", item.id);
@@ -131,11 +139,14 @@ function renderTrashBinList() {
         1,
         Math.ceil((TRASH_RETENTION_MS - (Date.now() - (Number(item.deletedAt) || Date.now()))) / 86400000),
       );
+      const subMeta = item.entityType === "journal"
+        ? `📓 Nhật ký${item.date ? ` (${item.date})` : ""} · Còn ${daysLeft} ngày`
+        : `${formatVND(item.amount)} · Còn ${daysLeft} ngày`;
       return `
         <div class="trash-item-row">
           <div style="min-width:0;flex:1;">
             <div style="font-size:0.82rem;font-weight:800;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
-            <div style="font-size:0.66rem;color:var(--text-secondary);">${formatVND(item.amount)} · Còn ${daysLeft} ngày</div>
+            <div style="font-size:0.66rem;color:var(--text-secondary);">${subMeta}</div>
           </div>
           <button type="button" class="trash-restore-btn" onclick="restoreTrashItem('${item.id}')">Khôi phục</button>
         </div>

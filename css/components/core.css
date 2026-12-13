@@ -384,12 +384,10 @@
         position: absolute;
         inset: -25% -15% 15%;
         background:
-          radial-gradient(circle at 20% 28%, rgba(127, 224, 184, 0.32), transparent 52%),
-          radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.22), transparent 48%),
-          radial-gradient(circle at 55% 65%, rgba(255, 255, 255, 0.14), transparent 50%);
-        filter: blur(18px);
-        opacity: 0.72;
-        will-change: transform;
+          radial-gradient(ellipse 68% 62% at 20% 28%, rgba(127, 224, 184, 0.30) 0%, rgba(127, 224, 184, 0.12) 40%, transparent 72%),
+          radial-gradient(ellipse 64% 58% at 82% 24%, rgba(56, 189, 248, 0.20) 0%, rgba(56, 189, 248, 0.08) 38%, transparent 70%),
+          radial-gradient(ellipse 66% 58% at 55% 65%, rgba(255, 255, 255, 0.13) 0%, transparent 70%);
+        opacity: 0.78;
         animation: auroraDrift 16s ease-in-out infinite alternate;
         pointer-events: none;
         z-index: 0;
@@ -433,7 +431,6 @@
         mask-repeat: no-repeat;
         -webkit-mask-size: 100% 100%;
         mask-size: 100% 100%;
-        will-change: transform;
       }
 
       .wave-layer-back {
@@ -579,5 +576,70 @@
         padding: 22px 28px;
         text-align: center;
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      }
+
+      /* ==========================================================================
+         ADAPTIVE GPU IDLE FREEZE & HIDDEN-LAYER ANIMATION PAUSE
+         - Zero visual change while interacting; freezes continuous compositing at
+           0 FPS after inactivity/tab-hide and pauses all hidden overlays cleanly.
+         ========================================================================== */
+      body.fm-idle-freeze .wave-layer,
+      body.fm-idle-freeze .wave-aurora-mesh,
+      body.fm-idle-freeze .radar-wave,
+      body.fm-idle-freeze .radar-live-blinker,
+      body.fm-idle-freeze .budget-bar::after,
+      body.fm-idle-freeze .savings-progress-fill::after,
+      body.fm-idle-freeze .health-gauge-box.is-breathing::before,
+      body.fm-idle-freeze .empty-state-float,
+      body.fm-idle-freeze .heatmap-glow-circle,
+      body.fm-idle-freeze .luxury-map-pin.active .map-pin-icon-wrap,
+      body.fm-idle-freeze .fm-pal-animate,
+      body.fm-idle-freeze .fm-pal-animate *,
+      body.fm-idle-freeze .fm-pal-sprite-svg .pal-eye,
+      body.fm-idle-freeze .fm-pal-sprite-svg .pal-zzz,
+      body.fm-idle-freeze .bento-balance-num,
+      body.fm-idle-freeze .hero-main-amount,
+      body.fm-idle-freeze .wallet-hero-card,
+      body.fm-idle-freeze .profile-hero-card,
+      body.fm-idle-freeze .dark-chart-hero,
+      body.fm-idle-freeze .camera-scan-laser,
+      body.fm-idle-freeze .camera-pulse-dot,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze .bento-balance-num,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze .hero-main-amount,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze #overviewTotalIncome,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze #overviewTotalExpense,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze #budgetRemainingAmount,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze .profile-hero-card,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze .dark-chart-hero,
+      html[data-ui-style="kinetic-typography"] body.fm-idle-freeze .wallet-hero-card,
+      body.fm-tab-hidden *,
+      body.fm-tab-hidden *::before,
+      body.fm-tab-hidden *::after {
+        animation-play-state: paused !important;
+      }
+
+      body.fm-idle-freeze *,
+      body.fm-tab-hidden * {
+        will-change: auto !important;
+      }
+
+      /* Never burn GPU on animations inside closed overlays or inactive screens */
+      .app-sidebar-overlay:not(.active) .wave-layer,
+      .app-sidebar-overlay:not(.active) *,
+      #txWizardOverlay:not(.active) .camera-pulse-dot,
+      #txWizardOverlay:not(.active) .camera-scan-laser,
+      .screen-view:not(.active) *,
+      .screen-view:not(.active) *::before,
+      .screen-view:not(.active) *::after,
+      body:not(.is-map-screen) #screen-map .heatmap-glow-circle,
+      body:not(.is-map-screen) #screen-map .luxury-map-pin.active .map-pin-icon-wrap {
+        animation-play-state: paused !important;
+      }
+
+      .app-skeleton-overlay.is-hidden .skeleton-shimmer,
+      .app-skeleton-overlay.is-hidden *,
+      #appSplashScreen.hidden .splash-pulse-ring,
+      #appSplashScreen.hidden .spin {
+        animation: none !important;
       }
 

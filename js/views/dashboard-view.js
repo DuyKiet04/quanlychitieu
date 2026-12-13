@@ -153,17 +153,19 @@ window.FinMasterViews["dashboard"] = () => `        <!-- =======================
             </div>
           </div>
 
-          <!-- 3. Smart Natural Language Quick Add Pill -->
-          <div class="smart-quick-add-card" data-bento-key="bento-smart">
+          <!-- 3. Slim Natural Language Quick Add Bar (Syncs seamlessly with Corner Chatbot) -->
+          <div class="smart-quick-add-card smart-chatbot-card" data-bento-key="bento-smart">
             <div class="smart-quick-add-header">
               <div class="smart-quick-add-title">
-                <i data-lucide="sparkles" style="width: 13px; height: 13px; color: var(--mint)"></i>
+                <span class="smart-chat-hdr-pet" id="smartChatHeaderPetAvatar" onclick="toggleSmartChatbotPopover()" title="Mở Chatbot góc dưới phải">
+                  <i data-lucide="sparkles" style="width: 13px; height: 13px; color: var(--mint)"></i>
+                </span>
                 <span>Ghi nhanh</span>
-                <span class="smart-ai-pill">AI</span>
+                <span class="smart-ai-pill" id="smartChatModePill">Offline &lt;5ms</span>
               </div>
-              <div style="display:flex;align-items:center;gap:6px;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <button type="button" class="smart-batch-toggle-btn" id="smartChatExpandBtn" onclick="toggleSmartChatbotPopover()" title="Mở trợ lý Chatbot góc dưới phải">💬 Chat</button>
                 <button type="button" class="smart-batch-toggle-btn" id="smartBatchModeBtn" onclick="toggleSmartBatchMode()" title="Nhập nhiều dòng cùng lúc">Nhiều dòng</button>
-                <span class="smart-quick-add-hint">45k cafe, 15tr lương</span>
               </div>
             </div>
             <form id="smartQuickAddForm" onsubmit="handleSmartQuickAddSubmit(event)" class="smart-quick-add-form">

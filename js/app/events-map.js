@@ -30,6 +30,7 @@ function initMapEventListeners() {
           .getElementById("mapFabFitBoundsBtn")
           ?.addEventListener("click", () => {
             State.mapSelectedTxId = null;
+            State.mapSelectedJournalId = null;
             renderSpendingMapScreen();
             showToast("Đã mở rộng bao quát toàn bộ điểm");
           });
@@ -104,13 +105,21 @@ function initMapEventListeners() {
         document.querySelectorAll(".gmap-type-chip[data-gmap-type]").forEach((chip) => {
           chip.addEventListener("click", () => {
             const t = chip.dataset.gmapType;
+            const prevType = State.mapType;
             State.mapType = State.mapType === t ? "all" : t;
-            document.querySelectorAll(".gmap-type-chip[data-gmap-type]").forEach((c) => {
-              c.classList.toggle("active", c.dataset.gmapType === State.mapType);
-            });
-            document.querySelectorAll("#mapTypeFilter .sheet-segmented-btn").forEach((b) => {
-              b.classList.toggle("active", b.dataset.mtype === State.mapType);
-            });
+            if (prevType !== State.mapType && typeof closeMapSelectedTxCard === "function") {
+              closeMapSelectedTxCard();
+            }
+            if (typeof syncMapTypeChipsActive === "function") {
+              syncMapTypeChipsActive(State.mapType);
+            } else {
+              document.querySelectorAll(".gmap-type-chip[data-gmap-type]").forEach((c) => {
+                c.classList.toggle("active", c.dataset.gmapType === State.mapType);
+              });
+              document.querySelectorAll("#mapTypeFilter .sheet-segmented-btn").forEach((b) => {
+                b.classList.toggle("active", b.dataset.mtype === State.mapType);
+              });
+            }
             renderSpendingMapScreen();
           });
         });

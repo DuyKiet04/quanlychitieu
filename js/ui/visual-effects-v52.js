@@ -31,23 +31,34 @@
       el.style.setProperty("--tilt-ry", "0deg");
     };
 
+    let holoRaf = 0;
+    let pendingHolos = null;
     const handleMove = (e) => {
+      if (document.hidden) return;
       const card = e.target?.closest?.(".wallet-card-item, .wallet-hero-card");
       if (!card) return;
-      const rect = card.getBoundingClientRect?.();
-      if (!rect || rect.width < 10 || rect.height < 10) return;
       const cx = e.touches?.[0]?.clientX ?? e.clientX;
       const cy = e.touches?.[0]?.clientY ?? e.clientY;
       if (typeof cx !== "number" || typeof cy !== "number") return;
-      const px = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
-      const py = Math.max(0, Math.min(1, (cy - rect.top) / rect.height));
-      const rx = ((0.5 - py) * 5.2).toFixed(2);
-      const ry = ((px - 0.5) * 6.4).toFixed(2);
-      card.classList.add("is-tilting");
-      card.style.setProperty("--holo-x", `${Math.round(px * 100)}%`);
-      card.style.setProperty("--holo-y", `${Math.round(py * 100)}%`);
-      card.style.setProperty("--tilt-rx", `${rx}deg`);
-      card.style.setProperty("--tilt-ry", `${ry}deg`);
+      pendingHolos = { card, cx, cy };
+      if (holoRaf) return;
+      holoRaf = requestAnimationFrame(() => {
+        holoRaf = 0;
+        const job = pendingHolos;
+        pendingHolos = null;
+        if (!job || !job.card?.isConnected) return;
+        const rect = job.card.getBoundingClientRect?.();
+        if (!rect || rect.width < 10 || rect.height < 10) return;
+        const px = Math.max(0, Math.min(1, (job.cx - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (job.cy - rect.top) / rect.height));
+        const rx = ((0.5 - py) * 5.2).toFixed(2);
+        const ry = ((px - 0.5) * 6.4).toFixed(2);
+        job.card.classList.add("is-tilting");
+        job.card.style.setProperty("--holo-x", `${Math.round(px * 100)}%`);
+        job.card.style.setProperty("--holo-y", `${Math.round(py * 100)}%`);
+        job.card.style.setProperty("--tilt-rx", `${rx}deg`);
+        job.card.style.setProperty("--tilt-ry", `${ry}deg`);
+      });
     };
 
     document.addEventListener("pointermove", handleMove, { passive: true });
@@ -192,10 +203,101 @@
     }
   };
 
+  /* ----------------------------------------------------------------------
+     5. ADAPTIVE GPU IDLE POWER SAVER (0 FPS Freeze After Inactivity / Tab Hide)
+     ---------------------------------------------------------------------- */
+  let idleSaverBound = false;
+  let idleFreezeTimer = null;
+  let lastActivityAt = 0;
+  let idleFreezeDelayMs = 12000;
+
+  function canEnterIdleFreeze() {
+    if (typeof document === "undefined" || !document.body) return false;
+    if (document.hidden) return true;
+    const busyEl = document.querySelector(".screen-view.ios-edit-mode, .is-dragging, .ios-floating-drag-clone");
+    if (
+      busyEl &&
+      (busyEl.classList?.contains("ios-edit-mode") ||
+        busyEl.classList?.contains("is-dragging") ||
+        busyEl.classList?.contains("ios-floating-drag-clone"))
+    ) {
+      return false;
+    }
+    return true;
+  }
+
+  function enterIdleFreeze() {
+    clearTimeout(idleFreezeTimer);
+    if (typeof document === "undefined" || !document.body) return;
+    if (!canEnterIdleFreeze()) {
+      idleFreezeTimer = setTimeout(enterIdleFreeze, idleFreezeDelayMs);
+      return;
+    }
+    document.body.classList.add("fm-idle-freeze");
+    document.body.classList.remove("fm-nav-refract-active");
+  }
+
+  function markUserActivity(opts = {}) {
+    if (typeof document === "undefined" || !document.body) return;
+    const now = Date.now();
+    const isFrozen = document.body.classList.contains("fm-idle-freeze");
+    if (!opts.force && !isFrozen && now - lastActivityAt < 450) {
+      return;
+    }
+    lastActivityAt = now;
+    if (isFrozen) {
+      document.body.classList.remove("fm-idle-freeze");
+    }
+    if (!document.hidden) {
+      document.body.classList.remove("fm-tab-hidden");
+    }
+    clearTimeout(idleFreezeTimer);
+    idleFreezeTimer = setTimeout(enterIdleFreeze, idleFreezeDelayMs);
+  }
+
+  function syncTabVisibilityFreeze() {
+    if (typeof document === "undefined" || !document.body) return;
+    if (document.hidden) {
+      clearTimeout(idleFreezeTimer);
+      document.body.classList.add("fm-tab-hidden", "fm-idle-freeze");
+      document.body.classList.remove("fm-nav-refract-active");
+    } else {
+      document.body.classList.remove("fm-tab-hidden");
+      markUserActivity({ force: true });
+    }
+  }
+
+  function initAdaptiveIdlePowerSaver() {
+    if (typeof document === "undefined") return;
+    markUserActivity({ force: true });
+    if (idleSaverBound) return;
+    idleSaverBound = true;
+
+    const wake = () => markUserActivity();
+    const opts = { passive: true, capture: true };
+    ["pointerdown", "touchstart", "keydown", "wheel"].forEach((ev) => {
+      window.addEventListener(ev, wake, opts);
+    });
+    window.addEventListener("scroll", wake, opts);
+    document.addEventListener("visibilitychange", syncTabVisibilityFreeze);
+    window.addEventListener("pageshow", () => markUserActivity({ force: true }));
+    window.addEventListener("pagehide", enterIdleFreeze);
+  }
+
+  window.FinMasterMotion = window.FinMasterMotion || {};
+  window.FinMasterMotion.markUserActivity = markUserActivity;
+  window.FinMasterMotion.enterIdleFreeze = enterIdleFreeze;
+  window.FinMasterMotion.getIdlePowerState = () => ({
+    frozen: Boolean(typeof document !== "undefined" && document.body?.classList?.contains("fm-idle-freeze")),
+    tabHidden: Boolean(typeof document !== "undefined" && document.body?.classList?.contains("fm-tab-hidden")),
+    delayMs: idleFreezeDelayMs,
+  });
+
   function initVisualEffectsV52() {
     initWalletHoloFoil();
     initTactileBorderChase();
     applyCircadianAndOledUI();
+    initAdaptiveIdlePowerSaver();
   }
   window.initVisualEffectsV52 = initVisualEffectsV52;
 })();

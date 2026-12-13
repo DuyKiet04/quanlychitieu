@@ -22,6 +22,9 @@
         if (typeof renderPixelPalSettingsUI === "function") {
           renderPixelPalSettingsUI();
         }
+        if (typeof renderSmartChatbotSettingsUI === "function") {
+          renderSmartChatbotSettingsUI();
+        }
 
         // Đồng bộ hiển thị chất lượng ảnh đã lưu
         const currentImgQuality =

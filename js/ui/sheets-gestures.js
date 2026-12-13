@@ -147,12 +147,12 @@
       const body =
         sheet.querySelector(".wizard-step-view.active .wizard-form-scroll") ||
         sheet.querySelector(".sheet-body");
-      const footer = sheet.querySelector(".wizard-step-view.active .wizard-sticky-footer");
+      const footer = sheet.querySelector(".wizard-step-view.active .wizard-sticky-footer, .sheet-sticky-footer");
       const bodyScrollH = body ? body.scrollHeight : 0;
       const footerH = footer ? footer.offsetHeight : 0;
       const measured = bodyScrollH > 0 ? hdr + bodyScrollH + footerH + 28 : 0;
       if (measured > 140) {
-        midH = Math.min(Math.round(vh * 0.62), Math.max(Math.round(vh * 0.36), measured));
+        midH = Math.min(Math.round(vh * 0.76), Math.max(Math.round(vh * 0.36), measured));
       }
     }
     const curH = sheet ? sheet.getBoundingClientRect().height || midH : midH;
@@ -178,6 +178,15 @@
   window.openModalSmooth = function (modalOrId) {
     const el = resolveOverlay(modalOrId);
     if (!el) return;
+    if (
+      typeof document !== "undefined" &&
+      document.body &&
+      typeof el.closest === "function" &&
+      el.closest(".main-scroll-view, .app-viewport") &&
+      el.parentElement !== document.body
+    ) {
+      document.body.appendChild(el);
+    }
     const sheet = el.querySelector(".bottom-sheet, .modal-box, .spotlight-sheet");
     if (sheet) {
       sheet.style.transition = "";
@@ -190,6 +199,7 @@
     el.style.transition = "";
     el.style.opacity = "";
     attachModalDrag(el);
+    if (sheet) void sheet.offsetWidth;
     el.classList.add("active");
     syncSheetDepth();
     if (typeof window.refreshIcons === "function") {
@@ -862,6 +872,9 @@
       });
     }
     document.querySelectorAll(".modal-overlay").forEach((m) => {
+      if (typeof document !== "undefined" && document.body && m.closest?.(".main-scroll-view") && m.parentElement !== document.body) {
+        document.body.appendChild(m);
+      }
       attachModalDrag(m);
       if (observedModalOverlays.has(m)) return;
       observedModalOverlays.add(m);

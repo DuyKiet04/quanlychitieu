@@ -18,6 +18,19 @@
    * iOS 26 Liquid Glass Navigation Pill Controller (spring glide + interactive drag scrub).
    */
   let liquidNavBound = false;
+  let _refractTimer = null;
+
+  function triggerNavRefractWindow(ms = 850) {
+    if (typeof document === "undefined" || !document.body) return;
+    if (!isLiquidGlassUi() || document.hidden) return;
+    document.body.classList.add("fm-nav-refract-active");
+    clearTimeout(_refractTimer);
+    if (ms > 0) {
+      _refractTimer = setTimeout(() => {
+        document.body?.classList?.remove("fm-nav-refract-active");
+      }, ms);
+    }
+  }
   function getNavTabs() {
     const grid = document.getElementById("bottomNavItemsGrid");
     return grid ? Array.from(grid.querySelectorAll(".nav-item")) : [];
@@ -65,6 +78,7 @@
       pill.style.opacity = "1";
       pill.style.width = `${pillW}px`;
       pill.style.transform = `translate3d(${clampedX}px, -50%, 0) scaleX(1.06) scaleY(0.95)`;
+      triggerNavRefractWindow(850);
       requestAnimationFrame(() => {
         setTimeout(() => {
           if (!pill.classList.contains("is-dragging")) {
@@ -141,8 +155,10 @@
         if (!isDragging && Math.abs(dx) > 7) {
           isDragging = true;
           pill.classList.add("is-dragging");
+          triggerNavRefractWindow(0);
         }
         if (!isDragging) return;
+        triggerNavRefractWindow(900);
 
         const barRect = bar.getBoundingClientRect();
         const barX = e.clientX - barRect.left;
@@ -194,6 +210,7 @@
   window.FinMasterMotion = window.FinMasterMotion || {};
   window.FinMasterMotion.syncLiquidNavPill = syncLiquidNavPill;
   window.FinMasterMotion.initLiquidGlassNav = initLiquidGlassNav;
+  window.FinMasterMotion.triggerNavRefractWindow = triggerNavRefractWindow;
 
   if (document.getElementById("appBottomNavBar")) {
     initLiquidGlassNav();

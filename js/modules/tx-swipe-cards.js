@@ -65,6 +65,13 @@
           ) {
             closeCurrentCategorySwipe();
           }
+          if (
+            typeof currentlyOpenJournalSwipeWrapper !== "undefined" &&
+            currentlyOpenJournalSwipeWrapper &&
+            !currentlyOpenJournalSwipeWrapper.contains(e.target)
+          ) {
+            closeCurrentJournalSwipe();
+          }
         },
         { passive: true },
       );

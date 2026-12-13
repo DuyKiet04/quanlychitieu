@@ -112,6 +112,7 @@
         window._skeletonShownAt = Date.now();
         const sk = document.getElementById("appSkeletonOverlay");
         if (sk) {
+          sk.style.display = "";
           sk.classList.remove("is-hidden");
         }
       }
@@ -134,6 +135,11 @@
         const wait = Math.max(0, minVisibleMs - elapsed);
         _skeletonHideTimer = setTimeout(() => {
           sk.classList.add("is-hidden");
+          setTimeout(() => {
+            if (sk.classList.contains("is-hidden")) {
+              sk.style.display = "none";
+            }
+          }, 320);
         }, wait);
       }
 

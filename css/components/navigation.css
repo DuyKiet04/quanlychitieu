@@ -8,7 +8,7 @@
         background: rgba(6, 28, 25, 0.52);
         backdrop-filter: blur(14px) saturate(180%);
         -webkit-backdrop-filter: blur(14px) saturate(180%);
-        z-index: 120;
+        z-index: 1100;
         display: flex;
         align-items: flex-end;
         justify-content: center;
@@ -135,6 +135,23 @@
         overscroll-behavior: contain;
       }
 
+      .bottom-sheet:has(> .sheet-sticky-footer) {
+        padding-bottom: 0;
+      }
+
+      .sheet-sticky-footer {
+        flex-shrink: 0;
+        padding: 10px 16px calc(12px + var(--safe-bottom));
+        background: var(--bg-card);
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      body.sheet-depth-active .floating-nav-bar {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translateX(-50%) translateY(22px) !important;
+      }
+
 
       /* ==========================================================================
          FINMASTER FLOATING NAVBAR: WHITE CARD + CENTER CONVEX DOME (EXACT MATCH)
@@ -205,8 +222,8 @@
           rgba(255, 255, 255, 0.05) 55%,
           rgba(255, 107, 0, 0.08) 100%
         );
-        backdrop-filter: url(#ios26-liquid-glass-refraction) blur(1.5px) brightness(1.18) contrast(1.06) saturate(150%);
-        -webkit-backdrop-filter: blur(10px) brightness(1.18) saturate(170%);
+        backdrop-filter: blur(14px) brightness(1.16) contrast(1.04) saturate(165%);
+        -webkit-backdrop-filter: blur(12px) brightness(1.16) saturate(170%);
         box-shadow:
           inset 0 1.5px 2px rgba(255, 255, 255, 0.62),
           inset 0 -2px 5px rgba(0, 0, 0, 0.25),
@@ -215,6 +232,11 @@
           transform 0.54s cubic-bezier(0.22, 1.32, 0.36, 1),
           width 0.42s cubic-bezier(0.22, 1.32, 0.36, 1),
           opacity 0.2s ease;
+      }
+
+      /* Optical SVG refraction lens activates cleanly while gliding or scrubbing tabs */
+      body.fm-nav-refract-active .nav-liquid-glass-pill {
+        backdrop-filter: url(#ios26-liquid-glass-refraction) blur(1.5px) brightness(1.18) contrast(1.06) saturate(150%) !important;
         will-change: transform, width;
       }
 
