@@ -295,7 +295,23 @@
           });
         });
 
-        // 10 UI Design Style Cards (Delegated single handler)
+        // 32 UI Design Style Cards + Category Filter Bar
+        document
+          .getElementById("uiStyleCatBar")
+          ?.addEventListener("click", (e) => {
+            const pill = e.target?.closest?.(".ui-style-cat-pill[data-uicat]");
+            if (!pill) return;
+            const cat = pill.dataset.uicat || "all";
+            document.querySelectorAll("#uiStyleCatBar .ui-style-cat-pill").forEach((b) => {
+              b.classList.toggle("active", b === pill);
+            });
+            document.querySelectorAll("#uiStyleThemeGrid .ui-style-card").forEach((card) => {
+              const cardCat = card.dataset.uicat || "modern";
+              const show = cat === "all" || cardCat === cat;
+              card.classList.toggle("is-cat-hidden", !show);
+            });
+          });
+
         document
           .getElementById("uiStyleThemeGrid")
           ?.addEventListener("click", (e) => {
@@ -563,24 +579,90 @@
             renderTransactionsScreen();
           });
 
-        // Financial Calendar Month Navigation
+        // Financial Calendar Month Navigation & V2 Controls
         document
           .getElementById("calPrevMonthBtn")
           ?.addEventListener("click", () => {
-            State.financialCalendarDate.setMonth(
-              State.financialCalendarDate.getMonth() - 1,
-            );
-            renderFinancialCalendar();
+            if (typeof stepCalendarPeriod === "function") stepCalendarPeriod(-1);
           });
 
         document
           .getElementById("calNextMonthBtn")
           ?.addEventListener("click", () => {
-            State.financialCalendarDate.setMonth(
-              State.financialCalendarDate.getMonth() + 1,
-            );
-            renderFinancialCalendar();
+            if (typeof stepCalendarPeriod === "function") stepCalendarPeriod(1);
           });
+
+        document
+          .getElementById("calJumpTodayBtn")
+          ?.addEventListener("click", () => {
+            if (typeof jumpCalendarToToday === "function") jumpCalendarToToday();
+          });
+
+        document
+          .getElementById("calExportIcsBtn")
+          ?.addEventListener("click", () => {
+            if (typeof exportRecurringIcsCalendar === "function") exportRecurringIcsCalendar();
+          });
+
+        document
+          .getElementById("calCurrentMonthTitleBtn")
+          ?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (typeof toggleCalendarMonthPicker === "function") toggleCalendarMonthPicker();
+          });
+
+        document
+          .getElementById("calPickerPrevYearBtn")
+          ?.addEventListener("click", () => {
+            if (typeof stepCalendarPickerYear === "function") stepCalendarPickerYear(-1);
+          });
+
+        document
+          .getElementById("calPickerNextYearBtn")
+          ?.addEventListener("click", () => {
+            if (typeof stepCalendarPickerYear === "function") stepCalendarPickerYear(1);
+          });
+
+        document.getElementById("calViewModeBar")?.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cal-view]");
+          if (btn && typeof setCalendarViewMode === "function") {
+            setCalendarViewMode(btn.dataset.calView);
+          }
+        });
+
+        document.getElementById("calTypeFilterBar")?.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cal-filter]");
+          if (btn && typeof setCalendarFilter === "function") {
+            setCalendarFilter(btn.dataset.calFilter);
+          }
+        });
+
+        document.getElementById("calToggleLunarBtn")?.addEventListener("click", () => {
+          if (typeof toggleCalendarLunar === "function") toggleCalendarLunar();
+        });
+
+        document.getElementById("calAddTxBtn")?.addEventListener("click", () => {
+          const targetDate = State.selectedCalDay || getTodayString();
+          if (typeof openTransactionWizard === "function") {
+            openTransactionWizard(null, false, { date: targetDate });
+          }
+        });
+
+        document.getElementById("calAddJournalBtn")?.addEventListener("click", () => {
+          const targetDate = State.selectedCalDay || getTodayString();
+          if (typeof openNewJournalModal === "function") {
+            openNewJournalModal(null, { presetDate: targetDate });
+          }
+        });
+
+        document.addEventListener("click", (e) => {
+          const picker = document.getElementById("calMonthYearPopover");
+          if (picker && !picker.classList.contains("hidden")) {
+            if (!e.target.closest("#calMonthYearPopover") && !e.target.closest("#calCurrentMonthTitleBtn")) {
+              picker.classList.add("hidden");
+            }
+          }
+        });
 
         if (typeof initWizardAndSubscreenListeners === "function") initWizardAndSubscreenListeners();
         if (typeof initMapEventListeners === "function") initMapEventListeners();

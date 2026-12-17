@@ -135,7 +135,7 @@
       }
       window.setColorTheme = setColorTheme;
 
-      /* 20 UI Design Style Themes Controller */
+      /* 32 UI Design Style Themes Controller */
       const UI_STYLE_THEMES = {
         "liquid-glass": "Liquid Glass UI",
         spatial: "Spatial UI",
@@ -157,6 +157,18 @@
         "kinetic-typography": "Kinetic Typography UI",
         "neo-futuristic": "Neo-Futuristic UI",
         "dashboard-editorial": "Dashboard Editorial UI",
+        noel: "Noel Giáng Sinh UI",
+        tet: "Tết Nguyên Đán UI",
+        aurora: "Aurora Cực Quang UI",
+        "matcha-zen": "Matcha Zen UI",
+        "cyber-grid": "Cyber Grid HUD UI",
+        "pastel-candy": "Pastel Macaron UI",
+        "paper-craft": "Paper Cutout UI",
+        "oceanic-deep": "Oceanic Abyss UI",
+        vaporwave: "Sunset Synthwave UI",
+        "nordic-wood": "Nordic Timber UI",
+        "pixel-arcade": "Pixel Retro 8-Bit UI",
+        "titanium-pro": "Titanium Pro UI",
       };
 
       function setUiStyleTheme(styleKey, save = true) {

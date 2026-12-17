@@ -21,7 +21,7 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
                 <i data-lucide="map-pin" style="width: 15px; height: 15px; color: #ea4335;"></i>
               </div>
 
-              <input type="text" id="mapSearchInput" class="gmap-search-input" placeholder="Tìm địa điểm, món ăn, giao dịch..." />
+              <input type="text" id="mapSearchInput" class="gmap-search-input" placeholder="Tìm địa điểm, quán ăn, giao dịch..." autocomplete="off" />
 
               <button id="mapClearSearchBtn" class="gmap-clear-btn" style="display: none;" aria-label="Xóa tìm kiếm">
                 <i data-lucide="x" style="width: 15px; height: 15px"></i>
@@ -33,6 +33,7 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
                 <span id="mapVisibleTotalAmount" class="gmap-summary-amt" style="font-weight:800;">0 ₫</span>
               </button>
             </div>
+            <div class="gmap-search-results-pop hidden" id="mapSearchResultsPopover" role="listbox" aria-label="Gợi ý địa điểm bản đồ"></div>
 
             <!-- Google Maps Horizontal Filter Pills -->
             <div class="map-time-chips-bar gmap-chips-strip" id="mapTimeChipsBar">
@@ -43,6 +44,10 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
               <button class="gmap-type-chip" data-gmap-type="journal">
                 <i data-lucide="book-open" style="width: 12px; height: 12px; color: var(--primary);"></i>
                 <span>Hành trình</span>
+              </button>
+              <button class="gmap-type-chip" data-gmap-type="driver">
+                <i data-lucide="bike" style="width: 12px; height: 12px; color: #059669;"></i>
+                <span>Tài xế</span>
               </button>
               <button class="map-chip-btn" data-mperiod="7d">
                 <i data-lucide="clock" style="width: 12px; height: 12px"></i>
@@ -66,37 +71,96 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
                 <i data-lucide="briefcase" style="width: 12px; height: 12px; color: var(--work);"></i>
                 <span>Đi làm</span>
               </button>
-              <button class="gmap-type-chip" id="mapFabRadiusBtn" title="Lọc theo bán kính GPS">
+              <button class="gmap-type-chip" id="mapFabRadiusBtn" title="Lọc giao dịch trong bán kính quanh vị trí GPS hiện tại (Nhấn để đổi 1km / 3km / 5km / 10km / Tắt)">
                 <i data-lucide="radar" style="width: 12px; height: 12px; color: var(--primary);"></i>
                 <span id="mapFabRadiusBadge">Gần tôi</span>
               </button>
             </div>
+            <div class="gmap-cat-chips-bar" id="mapCategoryChipsBar" style="display: none;"></div>
             <div class="gmap-journal-trip-bar" id="mapJournalTripBar" style="display: none;"></div>
+
+            <!-- Journal Journey Story Playback Bar -->
+            <div class="gmap-story-bar hidden" id="mapJournalStoryBar" role="region" aria-label="Phát lại hành trình"></div>
+
+            <!-- Map Floating Action Pills: Search This Area + Geo-Budget Pulse -->
+            <div class="gmap-top-pills-row">
+              <button type="button" class="gmap-search-area-pill hidden" id="mapSearchAreaBtn">
+                <i data-lucide="scan-search" style="width: 13px; height: 13px"></i>
+                <span>Tìm quanh vùng này</span>
+              </button>
+              <button type="button" class="gmap-budget-alert-pill hidden" id="mapBudgetAlertPill"></button>
+            </div>
+
+            <!-- Heatmap V2 Controls & Interactive Legend (Visible when Heatmap is ON) -->
+            <div class="gmap-heatmap-legend hidden" id="mapHeatmapLegend" role="region" aria-label="Chú thích bản đồ nhiệt">
+              <div class="ghl-head">
+                <span class="ghl-title">🔥 Nhiệt chi tiêu</span>
+                <span class="ghl-total" id="mapHeatmapTotalAmt">0 ₫</span>
+                <button type="button" class="ghl-close" onclick="toggleMapHeatmap()" title="Tắt bản đồ nhiệt" aria-label="Tắt bản đồ nhiệt">✕</button>
+              </div>
+              <div class="ghl-controls-row">
+                <div class="ghl-metric-switch">
+                  <button type="button" class="ghl-mode-pill active" data-heat-metric="amount">Tổng tiền</button>
+                  <button type="button" class="ghl-mode-pill" data-heat-metric="count">Tần suất</button>
+                </div>
+                <div class="ghl-slots-scroll">
+                  <button type="button" class="ghl-slot-chip active" data-heat-slot="all">Cả ngày</button>
+                  <button type="button" class="ghl-slot-chip" data-heat-slot="morning">Sáng</button>
+                  <button type="button" class="ghl-slot-chip" data-heat-slot="noon">Trưa</button>
+                  <button type="button" class="ghl-slot-chip" data-heat-slot="evening">Tối</button>
+                  <button type="button" class="ghl-slot-chip" data-heat-slot="weekend">C.tuần</button>
+                </div>
+              </div>
+              <div class="ghl-scale" id="mapHeatmapTierScale">
+                <button type="button" class="ghl-stop clickable" data-heat-tier="1"><i class="ghl-dot t1"></i><span>&lt;100k</span></button>
+                <button type="button" class="ghl-stop clickable" data-heat-tier="2"><i class="ghl-dot t2"></i><span>100–500k</span></button>
+                <button type="button" class="ghl-stop clickable" data-heat-tier="3"><i class="ghl-dot t3"></i><span>500k–2Tr</span></button>
+                <button type="button" class="ghl-stop clickable" data-heat-tier="4"><i class="ghl-dot t4"></i><span>&gt;2Tr</span></button>
+              </div>
+            </div>
           </div>
 
-          <!-- Top-Right Circular Layers Button + Layers Popover Panel -->
+          <!-- Top-Right Circular Layers Button + Zoom Controls + Layers Popover Panel -->
           <div class="gmap-top-right-controls">
             <button class="gmap-round-fab" id="mapFabGoogleLayerBtn" title="Loại bản đồ & Heatmap" aria-label="Loại bản đồ">
               <i data-lucide="layers" style="width: 19px; height: 19px"></i>
             </button>
 
+            <div class="gmap-zoom-pill" aria-label="Phóng to hoặc thu nhỏ bản đồ">
+              <button type="button" class="gmap-zoom-btn" id="mapFabZoomInBtn" title="Phóng to" aria-label="Phóng to">
+                <i data-lucide="plus" style="width: 16px; height: 16px"></i>
+              </button>
+              <div class="gmap-zoom-divider"></div>
+              <button type="button" class="gmap-zoom-btn" id="mapFabZoomOutBtn" title="Thu nhỏ" aria-label="Thu nhỏ">
+                <i data-lucide="minus" style="width: 16px; height: 16px"></i>
+              </button>
+            </div>
+
             <div class="gmap-layers-popover hidden" id="mapLayersPopover">
               <div class="gmap-layers-title">Loại bản đồ</div>
               <div class="gmap-layers-grid">
                 <button type="button" class="gmap-layer-tile active" data-mlayer="digital">
-                  <span class="gmap-layer-thumb gmap-thumb-default">G</span>
+                  <span class="gmap-layer-thumb gmap-thumb-default">
+                    <img class="gmap-layer-thumb-img" data-layer-preview="digital" alt="Bản đồ mặc định" loading="lazy" onerror="this.style.opacity='0'" />
+                  </span>
                   <span>Mặc định</span>
                 </button>
                 <button type="button" class="gmap-layer-tile" data-mlayer="satellite">
-                  <span class="gmap-layer-thumb gmap-thumb-sat">V</span>
+                  <span class="gmap-layer-thumb gmap-thumb-sat">
+                    <img class="gmap-layer-thumb-img" data-layer-preview="satellite" alt="Bản đồ vệ tinh" loading="lazy" onerror="this.style.opacity='0'" />
+                  </span>
                   <span>Vệ tinh</span>
                 </button>
                 <button type="button" class="gmap-layer-tile" data-mlayer="esri">
-                  <span class="gmap-layer-thumb gmap-thumb-street">ĐP</span>
+                  <span class="gmap-layer-thumb gmap-thumb-street">
+                    <img class="gmap-layer-thumb-img" data-layer-preview="esri" alt="Bản đồ đường phố" loading="lazy" onerror="this.style.opacity='0'" />
+                  </span>
                   <span>Đường phố</span>
                 </button>
                 <button type="button" class="gmap-layer-tile" data-mlayer="osm">
-                  <span class="gmap-layer-thumb gmap-thumb-osm">OSM</span>
+                  <span class="gmap-layer-thumb gmap-thumb-osm">
+                    <img class="gmap-layer-thumb-img" data-layer-preview="osm" alt="Bản đồ chi tiết" loading="lazy" onerror="this.style.opacity='0'" />
+                  </span>
                   <span>Chi tiết</span>
                 </button>
               </div>
@@ -110,12 +174,15 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
             </div>
           </div>
 
-          <!-- Lower-Right Google Maps Recenter + My Location GPS FABs -->
+          <!-- Lower-Right Google Maps Quick Add + Recenter + My Location GPS FABs -->
           <div class="gmap-bottom-fabs" id="gmapBottomFabs">
-            <button class="gmap-round-fab" id="mapFabFitBoundsBtn" title="Bao quát toàn bộ điểm" aria-label="Bao quát">
+            <button type="button" class="gmap-round-fab gmap-quickadd-fab" id="mapFabQuickAddBtn" title="Ghi giao dịch tại vị trí đang xem (hoặc nhấn giữ trên bản đồ)" aria-label="Ghi tại đây">
+              <i data-lucide="plus" style="width: 19px; height: 19px"></i>
+            </button>
+            <button type="button" class="gmap-round-fab" id="mapFabFitBoundsBtn" title="Bao quát toàn bộ điểm" aria-label="Bao quát">
               <i data-lucide="compass" style="width: 19px; height: 19px"></i>
             </button>
-            <button class="gmap-round-fab gmap-gps-fab" id="mapFabGpsBtn" title="Vị trí của tôi" aria-label="Định vị">
+            <button type="button" class="gmap-round-fab gmap-gps-fab" id="mapFabGpsBtn" title="Vị trí của tôi" aria-label="Định vị">
               <i data-lucide="locate-fixed" style="width: 20px; height: 20px; color: var(--primary);"></i>
             </button>
           </div>
@@ -150,7 +217,15 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
             </div>
 
             <div class="gmap-explore-body">
-              <div class="gmap-explore-section-lbl">Top điểm nóng chi tiêu</div>
+              <div id="mapDriverAreaBanner" class="gmap-driver-banner" style="display: none;"></div>
+              <div id="mapExploreAreaAnalytics" class="gmap-area-analytics" style="display: none;"></div>
+              <div id="mapExplorePhotoWall" class="gmap-photo-wall-wrap" style="display: none;"></div>
+              <div class="gmap-explore-section-row">
+                <div class="gmap-explore-section-lbl" style="margin:0;">Top điểm nóng chi tiêu</div>
+                <button type="button" class="gmap-zone-toggle-btn active" id="mapToggleSavedZonesBtn" onclick="toggleMapSavedZones()">
+                  <span>⭐ Vùng quen thuộc</span>
+                </button>
+              </div>
               <div id="mapExploreHotspotsList"></div>
 
               <div class="gmap-explore-section-lbl" style="margin-top: 12px;">Địa điểm giao dịch trên bản đồ</div>
@@ -220,6 +295,7 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
                   <button class="sheet-segmented-btn" data-mtype="expense">Chi</button>
                   <button class="sheet-segmented-btn" data-mtype="income">Thu</button>
                   <button class="sheet-segmented-btn" data-mtype="work">Đi làm</button>
+                  <button class="sheet-segmented-btn" data-mtype="driver">Tài xế</button>
                   <button class="sheet-segmented-btn" data-mtype="journal">Hành trình</button>
                 </div>
               </div>

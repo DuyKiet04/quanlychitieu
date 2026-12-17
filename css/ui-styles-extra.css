@@ -1,9 +1,14 @@
 /* ==========================================================================
-   FINMASTER PRO — 10 ADDITIONAL UI DESIGN STYLE THEMES (11 - 20)
+   FINMASTER PRO — ADDITIONAL UI DESIGN STYLE THEMES (11 - 32)
    11. scandinavian      12. organic-modern     13. neo-memphis
    14. editorial-luxury  15. retro-modern       16. monochrome
    17. isometric         18. kinetic-typography 19. neo-futuristic
    20. dashboard-editorial
+   21. noel (Giáng Sinh) 22. tet (Tết Nguyên Đán)
+   23. aurora            24. matcha-zen         25. cyber-grid
+   26. pastel-candy      27. paper-craft        28. oceanic-deep
+   29. vaporwave         30. nordic-wood        31. pixel-arcade
+   32. titanium-pro
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -156,6 +161,270 @@
   border-top: 3px solid #059669;
   border-radius: 4px;
 }
+
+/* 21 - 32 Miniature Visual Swatches + Mini Nav Silhouettes */
+.preview-noel {
+  background: linear-gradient(135deg, #064e3b 0%, #0f5132 58%, #991b1b 100%);
+  border: 1.5px solid #fde68a;
+}
+.preview-noel .ui-style-preview-dot {
+  background: radial-gradient(circle at 35% 35%, #fef08a, #dc2626);
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+}
+.preview-noel .ui-style-preview-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 2.5px solid #dc2626;
+  border-radius: 7px;
+}
+.preview-noel .ui-style-preview-nav {
+  background: #063022;
+  border-top: 1.5px solid #dc2626;
+}
+.preview-noel .ui-style-preview-nav-center {
+  background: #dc2626;
+  border: 1px solid #fde68a;
+  transform: translateY(-2px);
+}
+
+.preview-tet {
+  background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 62%, #d97706 100%);
+  border: 1.5px solid #fbbf24;
+}
+.preview-tet .ui-style-preview-dot {
+  background: #fbbf24;
+  border: 1.5px solid #fef3c7;
+  border-radius: 50%;
+}
+.preview-tet .ui-style-preview-pill {
+  background: #fff7ed;
+  border: 1.5px solid #f59e0b;
+  border-radius: 6px;
+}
+.preview-tet .ui-style-preview-nav {
+  background: #7f1d1d;
+  border: 1px solid #fbbf24;
+}
+.preview-tet .ui-style-preview-nav-center {
+  background: #fbbf24;
+  border: 1px solid #fffbeb;
+  transform: translateY(-2px);
+}
+
+.preview-aurora {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 48%, #6d28d9 100%);
+}
+.preview-aurora .ui-style-preview-dot {
+  background: #2dd4bf;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #5eead4;
+}
+.preview-aurora .ui-style-preview-pill {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(94, 234, 212, 0.7);
+  border-radius: 999px;
+}
+.preview-aurora .ui-style-preview-nav {
+  background: rgba(6, 28, 34, 0.85);
+  border-bottom: 1.5px solid #2dd4bf;
+}
+
+.preview-matcha-zen {
+  background: #f5f2e8;
+  border: 1px solid #c9c3a8;
+}
+.preview-matcha-zen .ui-style-preview-dot {
+  background: #4d7c0f;
+  border-radius: 6px;
+}
+.preview-matcha-zen .ui-style-preview-pill {
+  background: #fcfaf2;
+  border: 1px solid #9ab078;
+  border-radius: 6px;
+}
+.preview-matcha-zen .ui-style-preview-nav {
+  background: #e6dfc8;
+  border-radius: 3px;
+}
+.preview-matcha-zen .ui-style-preview-nav-center {
+  background: #9a3412;
+  border-radius: 3px;
+}
+
+.preview-cyber-grid {
+  background-color: #061421;
+  background-image: linear-gradient(rgba(56, 189, 248, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.2) 1px, transparent 1px);
+  background-size: 7px 7px;
+  border: 1px solid #0ea5e9;
+}
+.preview-cyber-grid .ui-style-preview-dot {
+  background: #38bdf8;
+  transform: rotate(45deg) scale(0.8);
+  border-radius: 2px;
+}
+.preview-cyber-grid .ui-style-preview-pill {
+  background: rgba(14, 165, 233, 0.22);
+  border: 1px solid #38bdf8;
+  border-radius: 2px 8px 2px 8px;
+}
+.preview-cyber-grid .ui-style-preview-nav {
+  background: #0b2236;
+  border: 1px solid #38bdf8;
+  border-radius: 2px;
+}
+
+.preview-pastel-candy {
+  background: linear-gradient(125deg, #fbcfe8 0%, #ddd6fe 50%, #a7f3d0 100%);
+}
+.preview-pastel-candy .ui-style-preview-dot {
+  background: #ec4899;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+.preview-pastel-candy .ui-style-preview-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #f472b6;
+  border-radius: 999px;
+}
+.preview-pastel-candy .ui-style-preview-nav {
+  background: rgba(255, 255, 255, 0.85);
+}
+.preview-pastel-candy .ui-style-preview-nav-center {
+  background: #ec4899;
+  border: 1px solid #ffffff;
+}
+
+.preview-paper-craft {
+  background: #e6e0d4;
+}
+.preview-paper-craft .ui-style-preview-dot {
+  background: #0f4c81;
+  border-radius: 50%;
+  box-shadow: 0 2px 0 #092c4a;
+}
+.preview-paper-craft .ui-style-preview-pill {
+  background: #fcfbf7;
+  border: 1px solid #c9c0ae;
+  box-shadow: 0 2px 0 #c9c0ae;
+  border-radius: 5px;
+}
+.preview-paper-craft .ui-style-preview-nav {
+  background: #fcfbf7;
+  box-shadow: 0 2px 0 #b8ae99;
+  border-radius: 4px;
+}
+
+.preview-oceanic-deep {
+  background: linear-gradient(145deg, #041c32 0%, #063d66 60%, #0284c7 100%);
+}
+.preview-oceanic-deep .ui-style-preview-dot {
+  background: #fb7185;
+  border-radius: 50%;
+}
+.preview-oceanic-deep .ui-style-preview-pill {
+  background: rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(125, 211, 252, 0.7);
+  border-radius: 999px;
+}
+.preview-oceanic-deep .ui-style-preview-nav {
+  background: #041c32;
+  border-radius: 8px 8px 0 0;
+}
+
+.preview-vaporwave {
+  background: linear-gradient(155deg, #2e0738 0%, #86198f 55%, #ea580c 100%);
+}
+.preview-vaporwave .ui-style-preview-dot {
+  background: #fbbf24;
+  border-radius: 50%;
+}
+.preview-vaporwave .ui-style-preview-pill {
+  background: rgba(244, 114, 182, 0.26);
+  border: 1px solid #f472b6;
+}
+.preview-vaporwave .ui-style-preview-nav {
+  background: #1f0a2b;
+  border-top: 1.5px solid #f472b6;
+}
+
+.preview-nordic-wood {
+  background: linear-gradient(135deg, #efe5d8 0%, #dfd0bc 100%);
+  border: 1px solid #c6b299;
+}
+.preview-nordic-wood .ui-style-preview-dot {
+  background: #7c2d12;
+  border-radius: 50%;
+}
+.preview-nordic-wood .ui-style-preview-pill {
+  background: #fffdf9;
+  border: 1px solid #b59e83;
+  border-radius: 7px;
+}
+.preview-nordic-wood .ui-style-preview-nav {
+  background: #7c2d12;
+  border-radius: 5px;
+}
+
+.preview-pixel-arcade {
+  background: #eef0db;
+  border: 2px solid #111827;
+}
+.preview-pixel-arcade .ui-style-preview-dot {
+  background: #ef4444;
+  border: 1.5px solid #111827;
+  border-radius: 1px;
+}
+.preview-pixel-arcade .ui-style-preview-pill {
+  background: #ffffff;
+  border: 1.5px solid #111827;
+  box-shadow: 2px 2px 0 #111827;
+  border-radius: 1px;
+}
+.preview-pixel-arcade .ui-style-preview-nav {
+  background: #1e1b4b;
+  border-radius: 1px;
+}
+.preview-pixel-arcade .ui-style-preview-nav-center {
+  background: #fde047;
+  border-radius: 1px;
+}
+
+.preview-titanium-pro {
+  background: linear-gradient(145deg, #d4d4d8 0%, #f4f4f5 50%, #a1a1aa 100%);
+  border: 1px solid #71717a;
+}
+.preview-titanium-pro .ui-style-preview-dot {
+  background: #c2410c;
+  border-radius: 4px;
+}
+.preview-titanium-pro .ui-style-preview-pill {
+  background: linear-gradient(180deg, #27272a, #18181b);
+  border-radius: 5px;
+}
+.preview-titanium-pro .ui-style-preview-nav {
+  background: #27272a;
+  border-radius: 4px;
+}
+.preview-titanium-pro .ui-style-preview-nav-center {
+  background: #ea580c;
+  border-radius: 3px;
+}
+
+/* Expressive mini nav previews on existing swatches (01 - 20) */
+.preview-liquid-glass .ui-style-preview-nav { left: 6px; right: 16px; background: rgba(255,255,255,0.65); }
+.preview-liquid-glass .ui-style-preview-nav-center { transform: translateX(10px); background: #ff6b00; }
+.preview-material3 .ui-style-preview-nav,
+.preview-minimalist .ui-style-preview-nav,
+.preview-fluent .ui-style-preview-nav,
+.preview-flat .ui-style-preview-nav,
+.preview-dashboard-editorial .ui-style-preview-nav { left: 0; right: 0; bottom: 0; border-radius: 0; }
+.preview-neo-memphis .ui-style-preview-nav { background: #18181b; border-radius: 2px; }
+.preview-neo-memphis .ui-style-preview-nav-center { background: #ffd166; border-radius: 2px; }
+.preview-editorial-luxury .ui-style-preview-nav { background: #141414; border-top: 1px solid #c5a467; border-radius: 1px; }
+.preview-editorial-luxury .ui-style-preview-nav-center { background: #c5a467; border-radius: 1px; }
+.preview-retro-modern .ui-style-preview-nav { background: #2f4739; border-radius: 3px; }
+.preview-neo-futuristic .ui-style-preview-nav { background: #090e1c; border: 1px solid #22d3ee; border-radius: 2px 6px 2px 6px; }
 
 
 /* ==========================================================================
@@ -1133,4 +1402,278 @@ html[data-ui-style="dashboard-editorial"] .theme-hero-sync {
 html[data-ui-style="dashboard-editorial"] .bento-budget-folder::before,
 html[data-ui-style="dashboard-editorial"] .top-mover-card::before {
   display: none !important;
+}
+
+/* ==========================================================================
+   V78 UPGRADE POLISH FOR STYLES 11 - 20
+   ========================================================================== */
+html[data-ui-style="scandinavian"] .editorial-card,
+html[data-ui-style="scandinavian"] .bento-balance-hero {
+  box-shadow: 0 5px 18px rgba(94, 122, 102, 0.09), inset 0 1px 0 #ffffff !important;
+}
+html[data-ui-style="organic-modern"] .bento-balance-hero,
+html[data-ui-style="organic-modern"] .editorial-card {
+  border-radius: 24px 12px 24px 12px !important;
+}
+html[data-ui-style="neo-memphis"] .app-viewport:not([data-theme="dark"]) {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 1px) !important;
+  background-size: 14px 14px !important;
+}
+html[data-ui-style="editorial-luxury"] .bento-balance-hero,
+html[data-ui-style="editorial-luxury"] .wallet-hero-card,
+html[data-ui-style="editorial-luxury"] .profile-hero-card {
+  box-shadow: inset 0 0 0 1px rgba(212, 176, 112, 0.48), 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+}
+html[data-ui-style="retro-modern"] .editorial-card,
+html[data-ui-style="retro-modern"] .bento-balance-hero {
+  box-shadow: 0 4px 0 rgba(81, 59, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+html[data-ui-style="isometric"] .bento-balance-hero,
+html[data-ui-style="isometric"] .wallet-hero-card {
+  box-shadow: -5px 5px 0 rgba(49, 46, 129, 0.34), 0 10px 24px rgba(15, 23, 42, 0.14) !important;
+}
+html[data-ui-style="dashboard-editorial"] .app-viewport:not([data-theme="dark"]) {
+  background-image: linear-gradient(rgba(15, 41, 66, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 41, 66, 0.035) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+}
+
+
+/* ==========================================================================
+   21. NOEL GIÁNG SINH UI (SEASONAL CHRISTMAS)
+   Xanh thông rừng, tuyết pha lê, ruy băng đỏ kẹo gậy & ánh vàng ấm
+   ========================================================================== */
+html[data-ui-style="noel"] .app-viewport {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.92) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.9) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 44% 10%, rgba(185, 28, 28, 0.07) 0, transparent 48%),
+    linear-gradient(180deg, #eff7f2 0%, #f5f9f6 65%, #f9f3f3 100%) !important;
+}
+html[data-ui-style="noel"][data-theme="dark"] .app-viewport {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(185, 28, 28, 0.24), transparent 55%),
+    radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.14), transparent 45%),
+    linear-gradient(180deg, #06150f 0%, #091d15 60%, #101d18 100%) !important;
+}
+
+html[data-ui-style="noel"] .app-header {
+  background: linear-gradient(135deg, #063022 0%, #0f5132 58%, #991b1b 100%) !important;
+  border-bottom: 3px solid transparent !important;
+  border-image: repeating-linear-gradient(135deg, #dc2626 0 10px, #ffffff 10px 20px) 1 !important;
+}
+html[data-ui-style="noel"] .app-header,
+html[data-ui-style="noel"] .app-header .app-brand-name,
+html[data-ui-style="noel"] .app-header .subpage-title {
+  color: #ffffff !important;
+}
+
+html[data-ui-style="noel"] .bento-balance-hero,
+html[data-ui-style="noel"] .profile-hero-card,
+html[data-ui-style="noel"] .wallet-hero-card,
+html[data-ui-style="noel"] .theme-hero-sync,
+html[data-ui-style="noel"] .journal-hero-sync,
+html[data-ui-style="noel"] .savings-hero-sync {
+  position: relative;
+  border: 1.5px solid rgba(251, 191, 36, 0.56) !important;
+  box-shadow: 0 12px 28px rgba(15, 81, 50, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-ui-style="noel"] .editorial-card,
+html[data-ui-style="noel"] .bento-budget-folder,
+html[data-ui-style="noel"] .bento-stat-card {
+  border-top: 3px solid #0f5132 !important;
+}
+html[data-ui-style="noel"][data-theme="dark"] .editorial-card,
+html[data-ui-style="noel"][data-theme="dark"] .bento-budget-folder,
+html[data-ui-style="noel"][data-theme="dark"] .bento-stat-card {
+  border-top: 3px solid #fbbf24 !important;
+}
+
+
+/* ==========================================================================
+   22. TẾT NGUYÊN ĐÁN UI (SEASONAL LUNAR NEW YEAR)
+   Đỏ son hoàng gia, bao lì xì gấm vàng, hoa mai & ánh sáng khai xuân
+   ========================================================================== */
+html[data-ui-style="tet"] .app-viewport {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(245, 158, 11, 0.14), transparent 45%),
+    radial-gradient(circle at 86% 22%, rgba(220, 38, 38, 0.1), transparent 45%),
+    linear-gradient(180deg, #fff6eb 0%, #fffaf2 55%, #fef2e4 100%) !important;
+}
+html[data-ui-style="tet"][data-theme="dark"] .app-viewport {
+  background:
+    radial-gradient(circle at 82% 14%, rgba(251, 191, 36, 0.18), transparent 45%),
+    radial-gradient(circle at 18% 28%, rgba(220, 38, 38, 0.24), transparent 50%),
+    linear-gradient(180deg, #160608 0%, #1e090c 60%, #140607 100%) !important;
+}
+
+html[data-ui-style="tet"] .app-header {
+  background: linear-gradient(135deg, #5c0b0e 0%, #991b1b 55%, #b91c1c 100%) !important;
+  border-bottom: 2px solid #f59e0b !important;
+  box-shadow: 0 6px 20px rgba(153, 27, 27, 0.24) !important;
+}
+html[data-ui-style="tet"] .app-header,
+html[data-ui-style="tet"] .app-header .app-brand-name,
+html[data-ui-style="tet"] .app-header .subpage-title {
+  color: #fef3c7 !important;
+}
+
+html[data-ui-style="tet"] .bento-balance-hero,
+html[data-ui-style="tet"] .profile-hero-card,
+html[data-ui-style="tet"] .wallet-hero-card,
+html[data-ui-style="tet"] .theme-hero-sync,
+html[data-ui-style="tet"] .journal-hero-sync,
+html[data-ui-style="tet"] .savings-hero-sync {
+  border: 1.5px solid #fbbf24 !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(254, 243, 199, 0.16),
+    0 14px 30px rgba(153, 27, 27, 0.28) !important;
+}
+
+html[data-ui-style="tet"] .editorial-card,
+html[data-ui-style="tet"] .bento-budget-folder,
+html[data-ui-style="tet"] .bento-stat-card {
+  box-shadow:
+    inset 0 0 0 1px rgba(234, 179, 8, 0.24),
+    0 6px 18px rgba(185, 28, 28, 0.08) !important;
+}
+
+
+/* ==========================================================================
+   23. AURORA BOREALIS UI
+   ========================================================================== */
+html[data-ui-style="aurora"] .app-viewport {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(45, 212, 191, 0.22), transparent 50%),
+    radial-gradient(ellipse at 85% 25%, rgba(139, 92, 246, 0.18), transparent 50%),
+    #ecf8f7 !important;
+}
+html[data-ui-style="aurora"][data-theme="dark"] .app-viewport {
+  background:
+    radial-gradient(ellipse at 15% 12%, rgba(45, 212, 191, 0.22), transparent 48%),
+    radial-gradient(ellipse at 85% 24%, rgba(168, 85, 247, 0.22), transparent 52%),
+    #06131a !important;
+}
+
+
+/* ==========================================================================
+   24. MATCHA ZEN UI
+   ========================================================================== */
+html[data-ui-style="matcha-zen"] .app-viewport {
+  background-color: #f5f3ea !important;
+  background-image: radial-gradient(rgba(63, 98, 18, 0.045) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+html[data-ui-style="matcha-zen"][data-theme="dark"] .app-viewport {
+  background-color: #14180f !important;
+  background-image: radial-gradient(rgba(163, 230, 53, 0.05) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+
+
+/* ==========================================================================
+   25. CYBER GRID HUD UI
+   ========================================================================== */
+html[data-ui-style="cyber-grid"] .app-viewport {
+  background-color: #ebf3f8 !important;
+  background-image:
+    linear-gradient(rgba(14, 116, 144, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 116, 144, 0.06) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+html[data-ui-style="cyber-grid"][data-theme="dark"] .app-viewport {
+  background-color: #050d15 !important;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+
+
+/* ==========================================================================
+   26. PASTEL MACARON UI
+   ========================================================================== */
+html[data-ui-style="pastel-candy"] .app-viewport {
+  background: linear-gradient(155deg, #fdf2f8 0%, #f5f3ff 52%, #ecfdf5 100%) !important;
+}
+html[data-ui-style="pastel-candy"][data-theme="dark"] .app-viewport {
+  background: linear-gradient(155deg, #1d1022 0%, #19132e 52%, #0e2022 100%) !important;
+}
+
+
+/* ==========================================================================
+   27. PAPER CUTOUT UI
+   ========================================================================== */
+html[data-ui-style="paper-craft"] .bento-budget-folder::before,
+html[data-ui-style="paper-craft"] .top-mover-card::before {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   28. OCEANIC ABYSS UI
+   ========================================================================== */
+html[data-ui-style="oceanic-deep"] .app-viewport {
+  background:
+    radial-gradient(circle at 80% 10%, rgba(14, 165, 233, 0.14), transparent 46%),
+    linear-gradient(180deg, #e7f4fb 0%, #f0f8fc 100%) !important;
+}
+html[data-ui-style="oceanic-deep"][data-theme="dark"] .app-viewport {
+  background:
+    radial-gradient(circle at 78% 12%, rgba(56, 189, 248, 0.16), transparent 46%),
+    linear-gradient(180deg, #041221 0%, #071b30 100%) !important;
+}
+
+
+/* ==========================================================================
+   29. SUNSET SYNTHWAVE (VAPORWAVE) UI
+   ========================================================================== */
+html[data-ui-style="vaporwave"] .app-viewport {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(194, 65, 12, 0.12), transparent 52%),
+    linear-gradient(180deg, #faf0fc 0%, #fdf2f8 100%) !important;
+}
+html[data-ui-style="vaporwave"][data-theme="dark"] .app-viewport {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(234, 88, 12, 0.2), transparent 48%),
+    radial-gradient(circle at 18% 70%, rgba(217, 70, 239, 0.16), transparent 50%),
+    #140821 !important;
+}
+
+
+/* ==========================================================================
+   30. NORDIC TIMBER (WOOD) UI
+   ========================================================================== */
+html[data-ui-style="nordic-wood"] .bento-balance-hero,
+html[data-ui-style="nordic-wood"] .wallet-hero-card,
+html[data-ui-style="nordic-wood"] .profile-hero-card {
+  border: 1.5px solid rgba(245, 158, 11, 0.42) !important;
+}
+
+
+/* ==========================================================================
+   31. PIXEL RETRO 8-BIT UI
+   ========================================================================== */
+html[data-ui-style="pixel-arcade"] .bento-balance-num,
+html[data-ui-style="pixel-arcade"] .hero-main-amount {
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace !important;
+  letter-spacing: -0.04em !important;
+}
+html[data-ui-style="pixel-arcade"] .bento-budget-folder::before,
+html[data-ui-style="pixel-arcade"] .top-mover-card::before {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   32. TITANIUM PRO UI
+   ========================================================================== */
+html[data-ui-style="titanium-pro"] .bento-balance-hero,
+html[data-ui-style="titanium-pro"] .wallet-hero-card,
+html[data-ui-style="titanium-pro"] .profile-hero-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 12px 26px rgba(0, 0, 0, 0.24) !important;
 }

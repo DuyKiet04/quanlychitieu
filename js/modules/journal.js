@@ -2143,14 +2143,14 @@ function openNewJournalModal(editId = null, opts = {}) {
   } else {
     const presetDate = opts.presetDate || getTodayIsoSafe();
     let draft = null;
-    if (!opts.promptKey && !opts.presetMood) {
+    if (!opts.promptKey && !opts.presetMood && !opts.presetDate) {
       try {
         const rawDraft = localStorage.getItem(JOURNAL_DRAFT_STORAGE_KEY);
         if (rawDraft) draft = JSON.parse(rawDraft);
       } catch {}
     }
     if (idInput) idInput.value = "";
-    if (dateInput) dateInput.value = draft?.date || presetDate;
+    if (dateInput) dateInput.value = opts.presetDate || draft?.date || presetDate;
     if (subjectInput) subjectInput.value = draft?.subject || "";
     if (contentInput) contentInput.value = draft?.content || "";
     if (tagsInput) tagsInput.value = draft?.tags || "";

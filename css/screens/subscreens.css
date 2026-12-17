@@ -974,8 +974,12 @@ html[data-ui-style="neo-futuristic"] .top-cat-pct {
 }
 
 .cal-amt-chip.recurring {
-  background: rgba(245, 158, 11, 0.14);
-  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
+  color: #92400e;
+}
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .cal-amt-chip.recurring {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
 }
 
 .cal-legend-dot.recurring {
@@ -1914,15 +1918,19 @@ body:not([data-active-tab]) .tx-month-scrubber {
 
 .cal-day-cell.cal-range-start,
 .cal-day-cell.cal-range-end {
-  background: var(--primary) !important;
-  color: #ffffff !important;
-  border-color: var(--primary) !important;
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+  border-color: var(--fm-chip-active-border, var(--primary-solid, var(--primary))) !important;
   box-shadow: 0 3px 10px var(--primary-glow);
 }
 
 .cal-day-cell.cal-range-start .cal-day-num,
-.cal-day-cell.cal-range-end .cal-day-num {
-  color: #ffffff !important;
+.cal-day-cell.cal-range-end .cal-day-num,
+.cal-day-cell.cal-range-start .cal-lunar-num,
+.cal-day-cell.cal-range-end .cal-lunar-num,
+.cal-day-cell.cal-range-start .cal-amt-chip,
+.cal-day-cell.cal-range-end .cal-amt-chip {
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
 }
 
 .cal-day-cell.cal-range-mid:not(.active-selected) {

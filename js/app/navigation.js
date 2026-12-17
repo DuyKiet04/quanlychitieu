@@ -207,7 +207,7 @@
           renderSpendingMapScreen();
           setTimeout(() => {
             if (spendingMap) {
-              spendingMap.invalidateSize();
+              spendingMap.invalidateSize({ pan: false });
             }
           }, 150);
         }

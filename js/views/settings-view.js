@@ -353,7 +353,7 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
             Giao diện & Bảo mật
           </h3>
           <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
-            <!-- 20 UI Design Style Themes -->
+            <!-- 32 UI Design Style Themes (Includes Noel & Tet + 32 Distinct Bottom Nav Bars) -->
             <div class="ui-style-section">
               <div class="ui-style-header">
                 <div>
@@ -361,7 +361,7 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                     Phong cách giao diện (UI Style)
                   </div>
                   <div style="font-size: 0.65rem; color: var(--text-secondary)">
-                    20 phong cách thiết kế bề mặt, hiệu ứng & chiều sâu
+                    32 phong cách bề mặt, hiệu ứng &amp; thanh điều hướng riêng
                   </div>
                 </div>
                 <span class="ui-style-active-badge" id="activeUiStyleBadge">
@@ -369,8 +369,46 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                 </span>
               </div>
 
+              <div class="ui-style-cat-bar" id="uiStyleCatBar">
+                <button type="button" class="ui-style-cat-pill active" data-uicat="all">Tất cả (32)</button>
+                <button type="button" class="ui-style-cat-pill" data-uicat="seasonal">Mùa Lễ (2)</button>
+                <button type="button" class="ui-style-cat-pill" data-uicat="modern">Hiện đại (10)</button>
+                <button type="button" class="ui-style-cat-pill" data-uicat="artistic">Nghệ thuật (11)</button>
+                <button type="button" class="ui-style-cat-pill" data-uicat="minimal">Pro &amp; Tối giản (9)</button>
+              </div>
+
               <div class="ui-style-grid" id="uiStyleThemeGrid">
-                <button type="button" class="ui-style-card" data-uistyle="liquid-glass">
+                <button type="button" class="ui-style-card" data-uistyle="noel" data-uicat="seasonal">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">21</span>
+                    <span class="ui-style-tag-badge">Giáng Sinh</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-noel">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Noel Giáng Sinh UI</div>
+                  <div class="ui-style-desc">Thông xanh tuyết trắng, ruy băng kẹo gậy &amp; quả châu</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="tet" data-uicat="seasonal">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">22</span>
+                    <span class="ui-style-tag-badge">Tết Cổ Truyền</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-tet">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Tết Nguyên Đán UI</div>
+                  <div class="ui-style-desc">Đỏ son gấm vàng, thanh lì xì &amp; đồng tiền may mắn</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="liquid-glass" data-uicat="modern">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">01</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -378,12 +416,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-liquid-glass">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Liquid Glass UI</div>
-                  <div class="ui-style-desc">Kính trong suốt, blur, phản chiếu, lớp giao diện nổi</div>
+                  <div class="ui-style-desc">Kính trong suốt, giọt thấu kính &amp; nút (+) tách rời</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="spatial">
+                <button type="button" class="ui-style-card" data-uistyle="spatial" data-uicat="modern">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">02</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -391,12 +430,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-spatial">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Spatial UI</div>
-                  <div class="ui-style-desc">Phân lớp, chiều sâu, thẻ nổi, không gian trực quan</div>
+                  <div class="ui-style-desc">Phân lớp visionOS, chiều sâu &amp; halo nổi trực quan</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="material3">
+                <button type="button" class="ui-style-card" data-uistyle="material3" data-uicat="modern">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">03</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -404,12 +444,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-material3">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Material Design 3</div>
-                  <div class="ui-style-desc">Đồng bộ, màu thích ứng, bo góc, elevation</div>
+                  <div class="ui-style-desc">Đồng bộ tông màu thích ứng, thanh ngang &amp; FAB bo vuông</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="clay">
+                <button type="button" class="ui-style-card" data-uistyle="clay" data-uicat="artistic">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">04</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -417,12 +458,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-clay">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Claymorphism</div>
-                  <div class="ui-style-desc">Thẻ nổi mềm mại, màu pastel, icon 3D</div>
+                  <div class="ui-style-desc">Thẻ nổi mềm mại 3D, pastel bồng bềnh &amp; gối nhún</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="neu">
+                <button type="button" class="ui-style-card" data-uistyle="neu" data-uicat="minimal">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">05</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -430,12 +472,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-neu">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Neumorphism</div>
-                  <div class="ui-style-desc">Nút lõm, nút nổi, bóng sáng tối mềm</div>
+                  <div class="ui-style-desc">Nút nhấn lõm, bề mặt đúc nổi bóng sáng tối mềm</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="minimalist">
+                <button type="button" class="ui-style-card" data-uistyle="minimalist" data-uicat="minimal">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">06</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -443,12 +486,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-minimalist">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Minimalist UI</div>
-                  <div class="ui-style-desc">Tối giản, dễ sử dụng, tập trung chức năng</div>
+                  <div class="ui-style-desc">Tối giản đơn sắc, thanh đáy viền mảnh &amp; chấm nhỏ</div>
                 </button>
 
-                <button type="button" class="ui-style-card active" data-uistyle="bento">
+                <button type="button" class="ui-style-card active" data-uistyle="bento" data-uicat="modern">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">07</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -456,12 +500,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-bento">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Bento UI</div>
-                  <div class="ui-style-desc">Thẻ đa kích thước, bố cục dạng lưới</div>
+                  <div class="ui-style-desc">Thẻ ô lưới mô-đun cân đối &amp; ô tab đóng khung</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="glassmorphism">
+                <button type="button" class="ui-style-card" data-uistyle="glassmorphism" data-uicat="modern">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">08</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -469,12 +514,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-glassmorphism">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Glassmorphism</div>
-                  <div class="ui-style-desc">Kính mờ, nền xuyên thấu, hiệu ứng blur</div>
+                  <div class="ui-style-desc">Kính mờ pha lê, nền xuyên thấu &amp; thanh quang phổ</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="fluent">
+                <button type="button" class="ui-style-card" data-uistyle="fluent" data-uicat="modern">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">09</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -482,12 +528,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-fluent">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Fluent Design</div>
-                  <div class="ui-style-desc">Ánh sáng, chiều sâu, chuyển động & chất liệu</div>
+                  <div class="ui-style-desc">Acrylic sáng, taskbar phẳng &amp; vạch sáng dưới tab</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="flat">
+                <button type="button" class="ui-style-card" data-uistyle="flat" data-uicat="minimal">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">10</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -495,12 +542,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-flat">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Flat Design</div>
-                  <div class="ui-style-desc">Thiết kế phẳng, màu rõ ràng, ít 3D</div>
+                  <div class="ui-style-desc">Thiết kế phẳng 2D dứt khoát, viền màu cạnh sắc nét</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="scandinavian">
+                <button type="button" class="ui-style-card" data-uistyle="scandinavian" data-uicat="minimal">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">11</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -508,12 +556,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-scandinavian">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Scandinavian UI</div>
-                  <div class="ui-style-desc">Trắng kem, be, xanh sage, thoáng nhẹ Bắc Âu</div>
+                  <div class="ui-style-desc">Kem ấm, xanh sage Bắc Âu &amp; thanh viền chỉ kép</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="organic-modern">
+                <button type="button" class="ui-style-card" data-uistyle="organic-modern" data-uicat="artistic">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">12</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -521,12 +570,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-organic-modern">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Organic Modern UI</div>
-                  <div class="ui-style-desc">Đường cong bất đối xứng, màu thiên nhiên</div>
+                  <div class="ui-style-desc">Đường cong đá cuội, đất nung &amp; lá thiên nhiên</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="neo-memphis">
+                <button type="button" class="ui-style-card" data-uistyle="neo-memphis" data-uicat="artistic">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">13</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -534,12 +584,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-neo-memphis">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Neo-Memphis UI</div>
-                  <div class="ui-style-desc">Họa tiết hình học vui nhộn, màu dopamine</div>
+                  <div class="ui-style-desc">Pop-Art viền đậm, bóng cứng &amp; nhãn nghiêng vui nhộn</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="editorial-luxury">
+                <button type="button" class="ui-style-card" data-uistyle="editorial-luxury" data-uicat="minimal">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">14</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -547,12 +598,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-editorial-luxury">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Editorial Luxury UI</div>
-                  <div class="ui-style-desc">Chữ serif tạp chí, ít màu, sang trọng</div>
+                  <div class="ui-style-desc">Tạp chí serif, thanh đen chỉ vàng &amp; kim cương (+)</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="retro-modern">
+                <button type="button" class="ui-style-card" data-uistyle="retro-modern" data-uicat="artistic">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">15</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -560,12 +612,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-retro-modern">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Retro Modern UI</div>
-                  <div class="ui-style-desc">Cam đất, kem, xanh rêu, cảm hứng cổ điển</div>
+                  <div class="ui-style-desc">Cam đất, xanh rêu cổ điển &amp; núm xoay đĩa than</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="monochrome">
+                <button type="button" class="ui-style-card" data-uistyle="monochrome" data-uicat="minimal">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">16</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -573,12 +626,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-monochrome">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Monochrome UI</div>
-                  <div class="ui-style-desc">Một họ màu, phân cấp sáng tối sắc nét</div>
+                  <div class="ui-style-desc">Đen trắng Swiss sắc nét, đảo màu tương phản cao</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="isometric">
+                <button type="button" class="ui-style-card" data-uistyle="isometric" data-uicat="artistic">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">17</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -586,12 +640,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-isometric">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Isometric UI</div>
-                  <div class="ui-style-desc">Khối nổi 3D phối cảnh đùn cạnh sắc sảo</div>
+                  <div class="ui-style-desc">Khối nổi 3D đùn cạnh nhiều tầng &amp; phím bật nổi</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="kinetic-typography">
+                <button type="button" class="ui-style-card" data-uistyle="kinetic-typography" data-uicat="artistic">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">18</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -599,12 +654,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-kinetic-typography">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Kinetic Typography UI</div>
-                  <div class="ui-style-desc">Số liệu thu chi chuyển động sống động</div>
+                  <div class="ui-style-desc">Chữ nổi chanh tươi trên nền tím sân khấu chuyển động</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="neo-futuristic">
+                <button type="button" class="ui-style-card" data-uistyle="neo-futuristic" data-uicat="modern">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">19</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -612,12 +668,13 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-neo-futuristic">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Neo-Futuristic UI</div>
-                  <div class="ui-style-desc">Tương lai công nghệ, gradient & ánh sáng</div>
+                  <div class="ui-style-desc">Tương lai cyan neon, đường scan laser công nghệ</div>
                 </button>
 
-                <button type="button" class="ui-style-card" data-uistyle="dashboard-editorial">
+                <button type="button" class="ui-style-card" data-uistyle="dashboard-editorial" data-uicat="minimal">
                   <div class="ui-style-card-top">
                     <span class="ui-style-num">20</span>
                     <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
@@ -625,9 +682,160 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   <div class="ui-style-preview preview-dashboard-editorial">
                     <div class="ui-style-preview-dot"></div>
                     <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
                   </div>
                   <div class="ui-style-name">Dashboard Editorial UI</div>
-                  <div class="ui-style-desc">Số liệu lớn, chuẩn báo cáo tài chính</div>
+                  <div class="ui-style-desc">Terminal tài chính navy, số tabular chuẩn báo cáo</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="aurora" data-uicat="modern">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">23</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-aurora">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Aurora Cực Quang UI</div>
+                  <div class="ui-style-desc">Bắc cực quang ngọc lục–tím phát sáng &amp; thanh phát quang</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="matcha-zen" data-uicat="minimal">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">24</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-matcha-zen">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Matcha Zen UI</div>
+                  <div class="ui-style-desc">Trà đạo Washi, khay gỗ hinoki &amp; con dấu hanko đỏ</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="cyber-grid" data-uicat="modern">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">25</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-cyber-grid">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Cyber Grid HUD UI</div>
+                  <div class="ui-style-desc">Lưới tọa độ kỹ thuật, cánh vát HUD &amp; nhân thoi (+)</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="pastel-candy" data-uicat="artistic">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">26</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-pastel-candy">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Pastel Macaron UI</div>
+                  <div class="ui-style-desc">Đào oải hương ngọt ngào, thanh kẹo dẻo &amp; nút sticker</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="paper-craft" data-uicat="artistic">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">27</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-paper-craft">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Paper Cutout UI</div>
+                  <div class="ui-style-desc">Giấy mỹ thuật cắt xếp tầng &amp; thẻ đánh dấu bookmark</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="oceanic-deep" data-uicat="modern">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">28</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-oceanic-deep">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Oceanic Abyss UI</div>
+                  <div class="ui-style-desc">Đại dương xanh thẳm, thanh lượn sóng &amp; phao san hô</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="vaporwave" data-uicat="artistic">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">29</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-vaporwave">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Sunset Synthwave UI</div>
+                  <div class="ui-style-desc">Hoàng hôn 80s tím hồng cam &amp; vạch equalizer phát sáng</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="nordic-wood" data-uicat="artistic">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">30</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-nordic-wood">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Nordic Timber UI</div>
+                  <div class="ui-style-desc">Gỗ sồi ấm Bắc Âu, viền đồng thau &amp; thanh gỗ sồi</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="pixel-arcade" data-uicat="artistic">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">31</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-pixel-arcade">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Pixel Retro 8-Bit UI</div>
+                  <div class="ui-style-desc">Máy game cầm tay pixel, viền nét &amp; nút bấm Arcade</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="titanium-pro" data-uicat="minimal">
+                  <div class="ui-style-card-top">
+                    <span class="ui-style-num">32</span>
+                    <span class="ui-style-tag-badge">Mới</span>
+                    <span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+                  </div>
+                  <div class="ui-style-preview preview-titanium-pro">
+                    <div class="ui-style-preview-dot"></div>
+                    <div class="ui-style-preview-pill"></div>
+                    <div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div>
+                  </div>
+                  <div class="ui-style-name">Titanium Pro UI</div>
+                  <div class="ui-style-desc">Titan phay xước kim loại, đèn LED cam &amp; nút CNC</div>
                 </button>
               </div>
             </div>

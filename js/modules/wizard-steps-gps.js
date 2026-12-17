@@ -132,11 +132,22 @@
             const wSel = document.getElementById("wizardWalletSelect");
             if (wSel) wSel.value = defaults.walletId;
           }
-          if (locInput) locInput.value = "";
-          if (clearLocBtn) clearLocBtn.style.display = "none";
-          if (locStatus)
-            locStatus.innerHTML =
-              '<span>Nhấn "Định vị GPS" để tự động nhận diện tên đường & phường</span>';
+          if (defaults.location && defaults.location.lat != null && defaults.location.lng != null) {
+            State.wizardLocation = { ...defaults.location };
+            if (locInput) locInput.value = defaults.location.address || "";
+            if (clearLocBtn) clearLocBtn.style.display = "block";
+            if (locStatus) {
+              locStatus.innerHTML =
+                '<span style="color: var(--income); font-weight: 600;">✓ Đã chọn vị trí từ Bản đồ</span>';
+            }
+          } else {
+            if (locInput) locInput.value = "";
+            if (clearLocBtn) clearLocBtn.style.display = "none";
+            if (locStatus) {
+              locStatus.innerHTML =
+                '<span>Nhấn "Định vị GPS" để tự động nhận diện tên đường & phường</span>';
+            }
+          }
           resetReceiptPreview();
 
           updateWizardTypeCards();
@@ -146,8 +157,10 @@
           }
           renderWizardCategoryGrid();
 
-          // Kích hoạt định vị GPS ngầm để chuẩn bị sẵn địa chỉ
-          detectCurrentLocation();
+          // Kích hoạt định vị GPS ngầm chỉ khi chưa chọn vị trí sẵn từ Bản đồ
+          if (!(defaults.location && defaults.location.lat != null)) {
+            detectCurrentLocation();
+          }
 
           // Bắt đầu từ Bước 1 (Mở camera -> Chọn loại -> Nhập thông tin -> Xem lại)
           goToWizardStep(defaults.step || 1);

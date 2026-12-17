@@ -25,19 +25,42 @@ function initMapEventListeners() {
           }
         });
 
-        // Circular FAB 2: Thu phóng toàn bộ điểm
+        // Circular FAB 2: Thu phóng toàn bộ điểm (dùng chung fitAllMarkersOnMap để tránh xung đột với locateUserOnMap)
         document
           .getElementById("mapFabFitBoundsBtn")
           ?.addEventListener("click", () => {
-            State.mapSelectedTxId = null;
-            State.mapSelectedJournalId = null;
-            renderSpendingMapScreen();
-            showToast("Đã mở rộng bao quát toàn bộ điểm");
+            if (typeof fitAllMarkersOnMap === "function") {
+              fitAllMarkersOnMap();
+            } else {
+              State.mapSelectedTxId = null;
+              State.mapSelectedJournalId = null;
+              renderSpendingMapScreen();
+            }
+          });
+
+        // Quick Add transaction right at current view / GPS center
+        document
+          .getElementById("mapFabQuickAddBtn")
+          ?.addEventListener("click", () => {
+            if (typeof window.promptMapQuickAddAtCurrentView === "function") {
+              window.promptMapQuickAddAtCurrentView();
+            }
+          });
+
+        // Compact Zoom In / Zoom Out buttons
+        document
+          .getElementById("mapFabZoomInBtn")
+          ?.addEventListener("click", () => {
+            if (spendingMap) spendingMap.zoomIn();
+          });
+        document
+          .getElementById("mapFabZoomOutBtn")
+          ?.addEventListener("click", () => {
+            if (spendingMap) spendingMap.zoomOut();
           });
 
         // Circular FAB 3: Vòng quét bán kính Gần tôi (Xoay vòng: Tắt -> 1km -> 3km -> 5km -> 10km -> Tắt)
         const radiusSteps = [0, 1, 3, 5, 10];
-        const radiusBadge = document.getElementById("mapFabRadiusBadge");
         document
           .getElementById("mapFabRadiusBtn")
           ?.addEventListener("click", () => {
@@ -47,29 +70,27 @@ function initMapEventListeners() {
             let next = radiusSteps[(idx + 1) % radiusSteps.length];
             State.mapRadius = next;
 
-            if (radiusBadge) {
-              radiusBadge.textContent = next === 0 ? "Tắt" : `${next}km`;
-            }
-
             if (next > 0) {
               if (!State.userGpsCoords) {
-                locateUserOnMap();
+                if (typeof updateMapRadiusCircle === "function") updateMapRadiusCircle();
+                locateUserOnMap({ fromRadius: true });
               } else {
-                updateMapRadiusCircle();
-                renderSpendingMapScreen();
-                showToast(`Bán kính quét: ${next} km`);
+                if (typeof updateMapRadiusCircle === "function") updateMapRadiusCircle();
+                renderSpendingMapScreen({ autoFit: false });
+                if (typeof fitMapToRadiusCircle === "function") fitMapToRadiusCircle();
+                showToast(`📡 Đang lọc giao dịch trong bán kính ≤ ${next} km quanh bạn`);
               }
             } else {
-              updateMapRadiusCircle();
-              renderSpendingMapScreen();
-              showToast("Đã tắt quét bán kính");
+              if (typeof updateMapRadiusCircle === "function") updateMapRadiusCircle();
+              renderSpendingMapScreen({ autoFit: true });
+              showToast("Đã tắt bộ lọc bán kính khoảng cách");
             }
           });
 
         // Circular FAB 4: Định vị GPS của tôi
         document
           .getElementById("mapFabGpsBtn")
-          ?.addEventListener("click", locateUserOnMap);
+          ?.addEventListener("click", () => locateUserOnMap({ fromRadius: false }));
 
         // Map Layer Picker Button + Google Maps Popover
         const layersPopover = document.getElementById("mapLayersPopover");
@@ -78,7 +99,11 @@ function initMapEventListeners() {
           ?.addEventListener("click", (e) => {
             e.stopPropagation();
             if (layersPopover) {
+              const willOpen = layersPopover.classList.contains("hidden");
               layersPopover.classList.toggle("hidden");
+              if (willOpen && typeof refreshMapLayerPreviews === "function") {
+                refreshMapLayerPreviews();
+              }
             } else {
               switchGoogleMapLayer();
             }
@@ -98,6 +123,41 @@ function initMapEventListeners() {
             if (!e.target.closest("#mapLayersPopover") && !e.target.closest("#mapFabGoogleLayerBtn")) {
               layersPopover.classList.add("hidden");
             }
+          }
+          const srPop = document.getElementById("mapSearchResultsPopover");
+          if (srPop && !srPop.classList.contains("hidden")) {
+            if (!e.target.closest("#mapSearchResultsPopover") && !e.target.closest("#mapSearchInput")) {
+              srPop.classList.add("hidden");
+            }
+          }
+        });
+
+        // Search This Area pill + Geo-Budget Pulse pill + Heatmap V2 Legend Controls
+        document.getElementById("mapSearchAreaBtn")?.addEventListener("click", () => {
+          if (typeof window.refreshCurrentMapViewportSearch === "function") {
+            window.refreshCurrentMapViewportSearch();
+          }
+        });
+        document.getElementById("mapBudgetAlertPill")?.addEventListener("click", (e) => {
+          const cid = e.currentTarget?.dataset?.catId;
+          if (cid && typeof window.setMapCategoryFilter === "function") {
+            window.setMapCategoryFilter(cid);
+          }
+        });
+        document.getElementById("mapHeatmapLegend")?.addEventListener("click", (e) => {
+          const mBtn = e.target.closest("[data-heat-metric]");
+          if (mBtn && typeof window.setMapHeatmapMetric === "function") {
+            window.setMapHeatmapMetric(mBtn.dataset.heatMetric);
+            return;
+          }
+          const sBtn = e.target.closest("[data-heat-slot]");
+          if (sBtn && typeof window.setMapHeatmapTimeSlot === "function") {
+            window.setMapHeatmapTimeSlot(sBtn.dataset.heatSlot);
+            return;
+          }
+          const tBtn = e.target.closest("[data-heat-tier]");
+          if (tBtn && typeof window.setMapHeatmapTierFilter === "function") {
+            window.setMapHeatmapTierFilter(tBtn.dataset.heatTier);
           }
         });
 
@@ -165,6 +225,7 @@ function initMapEventListeners() {
             dock.style.transform = `translate3d(0, ${-fadeOffsetPx}px, 0)`;
             dock.classList.toggle("is-dock-tucked", tucked);
           }
+          document.getElementById("screen-map")?.classList.toggle("is-sheet-full", clampedH >= s.full - 36);
           if (bottomFabs) {
             bottomFabs.style.transition = smoothTrans;
             bottomFabs.style.bottom = `${Math.round(clampedH + 12)}px`;
@@ -267,15 +328,70 @@ function initMapEventListeners() {
             });
           });
 
-        // Map Search Input
+        // Map Search Input + 2-way Omnibox Place Autocomplete
         const mapSearch = document.getElementById("mapSearchInput");
         const mapClearSearch = document.getElementById("mapClearSearchBtn");
+        const mapSearchPop = document.getElementById("mapSearchResultsPopover");
+        let _nominatimTimer = null;
+
+        const renderSearchDropdown = (queryStr, onlineList = []) => {
+          if (!mapSearchPop || typeof searchMapOmniboxPlaces !== "function") return;
+          const q = String(queryStr || "").trim();
+          const hits = searchMapOmniboxPlaces(q, onlineList);
+          if (!hits.length) {
+            mapSearchPop.classList.add("hidden");
+            mapSearchPop.innerHTML = "";
+            return;
+          }
+          mapSearchPop.classList.remove("hidden");
+          mapSearchPop.innerHTML = hits
+            .map((h) => {
+              const nm = String(h.name || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              const sub = String(h.subtitle || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              const bdg = String(h.badge || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              const enc = encodeURIComponent(h.name || "");
+              const tid = String(h.txId || "").replace(/'/g, "");
+              return `<button type="button" class="gmap-sr-item" onclick="flyToOmniboxPlace(${h.lat},${h.lng},'${enc}','${tid}')">
+                <div class="gmap-sr-main">
+                  <div class="gmap-sr-title">${nm}</div>
+                  <div class="gmap-sr-sub">${sub}</div>
+                </div>
+                <span class="gmap-sr-badge">${bdg}</span>
+              </button>`;
+            })
+            .join("");
+        };
+
         if (mapSearch) {
+          mapSearch.addEventListener("focus", () => {
+            renderSearchDropdown(mapSearch.value);
+          });
           mapSearch.addEventListener("input", (e) => {
-            State.mapSearch = e.target.value.trim();
+            const val = e.target.value.trim();
+            State.mapSearch = val;
             if (mapClearSearch)
               mapClearSearch.style.display = State.mapSearch ? "block" : "none";
             renderSpendingMapScreen();
+            renderSearchDropdown(val);
+            clearTimeout(_nominatimTimer);
+            if (val.length >= 3 && navigator.onLine !== false) {
+              _nominatimTimer = setTimeout(async () => {
+                try {
+                  const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=vn&limit=4&accept-language=vi&q=${encodeURIComponent(val)}`);
+                  if (!res.ok) return;
+                  const rows = await res.json();
+                  const onlineHits = (Array.isArray(rows) ? rows : []).map((r) => ({
+                    name: String(r.display_name || val).split(",").slice(0, 2).join(", ").trim(),
+                    subtitle: String(r.display_name || "").split(",").slice(2, 4).join(", ").trim() || "Việt Nam",
+                    lat: Number(r.lat),
+                    lng: Number(r.lon),
+                  }));
+                  if (document.activeElement === mapSearch && mapSearch.value.trim() === val) {
+                    renderSearchDropdown(val, onlineHits);
+                  }
+                } catch {}
+              }, 420);
+            }
           });
         }
 
@@ -284,6 +400,7 @@ function initMapEventListeners() {
             if (mapSearch) mapSearch.value = "";
             State.mapSearch = "";
             mapClearSearch.style.display = "none";
+            mapSearchPop?.classList.add("hidden");
             renderSpendingMapScreen();
           });
         }

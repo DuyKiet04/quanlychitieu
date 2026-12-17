@@ -639,6 +639,15 @@ async function finalizeDriverShift() {
 
   // Automatically record Net Shift Income into main Transactions ledger
   const now = Date.now();
+  const driverLoc =
+    State.userGpsCoords?.lat != null && State.userGpsCoords?.lng != null
+      ? {
+          lat: Number(State.userGpsCoords.lat),
+          lng: Number(State.userGpsCoords.lng),
+          address: shift.lastLocationAddress || "Khu vực chạy xe GPS",
+        }
+      : null;
+
   if (metrics.netTrips > 0) {
     const incCat = State.categories?.find((c) => c.id === "c_freelance") ||
       State.categories?.find((c) => c.type === "income") || { id: "c_other_inc" };
@@ -652,6 +661,7 @@ async function finalizeDriverShift() {
       note: `Chốt ca chạy xe (${metrics.tripCount} cuốc${metrics.totalKm > 0 ? `, ${metrics.totalKm}km` : ""})`,
       isWork: true,
       linkedDriverShiftId: shift.id,
+      ...(driverLoc ? { location: driverLoc } : {}),
       createdAt: now,
     };
     if (typeof DB !== "undefined" && DB.put) await DB.put("transactions", incTx);
@@ -670,6 +680,7 @@ async function finalizeDriverShift() {
       note: `Xăng / Sạc điện ca chạy xe`,
       isWork: true,
       linkedDriverShiftId: shift.id,
+      ...(shift.fuelLocation ? { location: shift.fuelLocation } : driverLoc ? { location: driverLoc } : {}),
       createdAt: now + 1,
     };
     if (typeof DB !== "undefined" && DB.put) await DB.put("transactions", fuelTx);
@@ -735,6 +746,14 @@ window.submitDriverAuxAction = async () => {
   } else if (mode === "fuel") {
     if (!State.activeDriverShift) handleDriverShiftToggle();
     State.activeDriverShift.fuelCost = (Number(State.activeDriverShift.fuelCost) || 0) + val;
+    if (State.userGpsCoords?.lat != null && State.userGpsCoords?.lng != null) {
+      const noteTxt = document.getElementById("driverAuxNoteInput")?.value?.trim();
+      State.activeDriverShift.fuelLocation = {
+        lat: Number(State.userGpsCoords.lat),
+        lng: Number(State.userGpsCoords.lng),
+        address: noteTxt || "Điểm đổ xăng / sạc điện GPS",
+      };
+    }
     persistDriverRuntimeState();
     showToast(`✓ Đã trừ chi phí xăng/sạc ${formatVND(val)} vào ca hiện tại!`);
   } else if (mode === "cod_settle") {

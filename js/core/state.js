@@ -61,6 +61,9 @@
         analyticsViewMode: "charts",
         financialCalendarDate: new Date(),
         selectedCalDay: null,
+        calendarViewMode: "month",
+        calendarFilter: "all",
+        calendarShowLunar: true,
 
         workPeriod: "this_month",
         workCustomStart: null,
@@ -88,6 +91,7 @@
         // Spending Map State
         mapPeriod: "all",
         mapType: "all",
+        mapCategoryFilter: "all",
         mapJournalTrip: "all",
         mapJournalMode: "memory",
         mapRadius: 0,
@@ -97,6 +101,10 @@
         userGpsCoords: null,
         mapLayerType: "auto",
         mapHeatmapEnabled: false,
+        mapHeatmapMetric: "amount",
+        mapHeatmapTierFilter: "all",
+        mapHeatmapTimeSlot: "all",
+        mapShowSavedZones: true,
       };
 
       /* Chart & Map Instances */
@@ -114,6 +122,7 @@
       let spendingHeatmapLayer = null;
       let journalRouteLayer = null;
       let mapMarkersLayer = null;
+      let mapSavedZonesLayer = null;
       let mapRadiusCircle = null;
       let mapUserMarker = null;
       let mapCurrentLayerKey = "google_roadmap";

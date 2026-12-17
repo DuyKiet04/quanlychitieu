@@ -21,20 +21,34 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
               <i data-lucide="calendar" style="width: 15px; height: 15px; color: var(--primary)"></i>
               <span>Lịch chi tiêu</span>
             </div>
-            <button
-              id="calJumpTodayBtn"
-              class="cal-today-pill-btn"
-              title="Về hôm nay"
-            >
-              <i data-lucide="crosshair" style="width: 12px; height: 12px"></i>
-              <span>Hôm nay</span>
-            </button>
+            <div class="cal-top-actions">
+              <button
+                type="button"
+                id="calExportIcsBtn"
+                class="cal-icon-pill-btn"
+                title="Xuất lịch nhắc Trả góp, Nợ & Định kỳ (.ics)"
+                aria-label="Xuất lịch .ics"
+              >
+                <i data-lucide="calendar-plus" style="width: 13px; height: 13px"></i>
+                <span>.ics</span>
+              </button>
+              <button
+                type="button"
+                id="calJumpTodayBtn"
+                class="cal-today-pill-btn"
+                title="Về hôm nay"
+              >
+                <i data-lucide="crosshair" style="width: 12px; height: 12px"></i>
+                <span>Hôm nay</span>
+              </button>
+            </div>
           </div>
 
-          <!-- 2. Thẻ dòng tiền tài chính theo Tháng (Monthly Hero Summary) -->
+          <!-- 2. Thẻ dòng tiền tài chính theo Tháng (Monthly Hero Summary V2) -->
           <div class="calendar-month-hero-card">
             <div class="cal-month-nav-row">
               <button
+                type="button"
                 class="cal-month-nav-btn"
                 id="calPrevMonthBtn"
                 title="Tháng trước"
@@ -43,14 +57,17 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
                 <i data-lucide="chevron-left" style="width: 18px; height: 18px"></i>
               </button>
               <div class="cal-month-picker-wrap">
-                <div class="cal-month-title" id="calCurrentMonthTitle">
-                  Tháng ...
-                </div>
-                <div class="cal-month-sub" id="calCurrentMonthTxCount">
-                  0 giao dịch
+                <button type="button" class="cal-month-picker-btn" id="calCurrentMonthTitleBtn" title="Chọn nhanh Tháng / Năm">
+                  <span class="cal-month-title" id="calCurrentMonthTitle">Tháng ...</span>
+                  <i data-lucide="chevron-down" style="width: 14px; height: 14px"></i>
+                </button>
+                <div class="cal-month-sub-row">
+                  <span class="cal-month-sub" id="calCurrentMonthTxCount">0 giao dịch</span>
+                  <span class="cal-month-pace-badge hidden" id="calMonthPaceBadge"></span>
                 </div>
               </div>
               <button
+                type="button"
                 class="cal-month-nav-btn"
                 id="calNextMonthBtn"
                 title="Tháng sau"
@@ -81,46 +98,87 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
                 <span class="cal-metric-val" id="calMonthNetText">0 ₫</span>
               </div>
             </div>
+
+            <!-- Daily Safe-to-Spend, No-Spend Streak & EOM Projection -->
+            <div class="cal-budget-velocity-box" id="calBudgetVelocityBox"></div>
           </div>
 
-          <!-- 3. Bảng Lưới Lịch (Calendar Grid) -->
+          <!-- Month / Year Quick Picker Popover (Placed below Hero for clean solid card surface) -->
+          <div class="cal-month-year-popover hidden" id="calMonthYearPopover" role="dialog" aria-label="Chọn nhanh tháng năm">
+            <div class="cmyp-year-row">
+              <button type="button" class="cmyp-yr-btn" id="calPickerPrevYearBtn" aria-label="Năm trước">◀</button>
+              <strong id="calPickerYearLabel">2026</strong>
+              <button type="button" class="cmyp-yr-btn" id="calPickerNextYearBtn" aria-label="Năm sau">▶</button>
+            </div>
+            <div class="cmyp-months-grid" id="calPickerMonthsGrid"></div>
+          </div>
+
+          <!-- 3. Bảng Lưới Lịch V2 (Month / Week / Agenda + Filter Bar) -->
           <div class="calendar-card">
-            <div class="calendar-weekdays">
-              <div>T2</div>
-              <div>T3</div>
-              <div>T4</div>
-              <div>T5</div>
-              <div>T6</div>
-              <div class="weekend">T7</div>
-              <div class="weekend">CN</div>
+            <div class="cal-toolbar-row">
+              <div class="cal-view-switcher" id="calViewModeBar" role="tablist" aria-label="Chế độ xem lịch">
+                <button type="button" class="cal-view-btn active" data-cal-view="month">Tháng</button>
+                <button type="button" class="cal-view-btn" data-cal-view="week">Tuần</button>
+                <button type="button" class="cal-view-btn" data-cal-view="agenda">Sắp tới</button>
+              </div>
+              <button type="button" class="cal-lunar-toggle-btn active" id="calToggleLunarBtn" title="Bật / tắt Âm lịch trên ô lịch">
+                <span>🌙 Âm</span>
+              </button>
             </div>
 
-            <div class="calendar-days-grid" id="financialCalendarGrid"></div>
+            <div class="cal-filter-chips-strip" id="calTypeFilterBar">
+              <button type="button" class="cal-filter-pill active" data-cal-filter="all">Tất cả</button>
+              <button type="button" class="cal-filter-pill" data-cal-filter="expense">Chi tiêu</button>
+              <button type="button" class="cal-filter-pill" data-cal-filter="income">Thu nhập</button>
+              <button type="button" class="cal-filter-pill" data-cal-filter="obligations">Nghĩa vụ</button>
+              <button type="button" class="cal-filter-pill" data-cal-filter="journal">Nhật ký</button>
+            </div>
 
-            <!-- Chú thích ký hiệu lịch -->
-            <div class="cal-grid-legend">
-              <span class="cal-legend-item">
-                <span class="cal-legend-dot income"></span> Thu
-              </span>
-              <span class="cal-legend-item">
-                <span class="cal-legend-dot expense"></span> Chi
-              </span>
-              <span class="cal-legend-item">
-                <span class="cal-legend-badge-sample"></span> Chi nhiều
-              </span>
-              <span class="cal-legend-item">
-                <span class="cal-legend-dot recurring"></span> Định kỳ
-              </span>
-              <span class="cal-legend-item">
-                <span class="cal-legend-ring-sample"></span> Hôm nay
-              </span>
+            <div id="calGridWrap">
+              <div class="calendar-weekdays">
+                <div>T2</div>
+                <div>T3</div>
+                <div>T4</div>
+                <div>T5</div>
+                <div>T6</div>
+                <div class="weekend">T7</div>
+                <div class="weekend">CN</div>
+              </div>
+
+              <div class="calendar-days-grid" id="financialCalendarGrid"></div>
+
+              <!-- Chú thích ký hiệu lịch -->
+              <div class="cal-grid-legend">
+                <span class="cal-legend-item">
+                  <span class="cal-legend-dot income"></span> Thu
+                </span>
+                <span class="cal-legend-item">
+                  <span class="cal-legend-dot expense"></span> Chi
+                </span>
+                <span class="cal-legend-item">
+                  <span class="cal-legend-badge-sample"></span> Chi nhiều
+                </span>
+                <span class="cal-legend-item">
+                  <span class="cal-legend-dot recurring"></span> Nghĩa vụ
+                </span>
+                <span class="cal-legend-item">
+                  <span class="cal-legend-ring-sample"></span> Hôm nay
+                </span>
+              </div>
+            </div>
+
+            <div id="calAgendaWrap" class="cal-agenda-wrap hidden">
+              <div id="calAgendaListContainer"></div>
             </div>
           </div>
+
+          <!-- Weekday Spending Rhythm Insights -->
+          <div class="cal-weekday-insights-card" id="calWeekdayInsightsCard"></div>
 
           <!-- Multi-Day Range Drag Compare Banner -->
           <div id="calRangeCompareBanner" class="cal-range-compare-banner" style="display: none"></div>
 
-          <!-- 4. Khối Soi Chi Tiết Ngày Được Chọn (Selected Day Inspector) -->
+          <!-- 4. Khối Soi Chi Tiết Ngày Được Chọn V2 (Selected Day Inspector) -->
           <div class="cal-selected-day-card" id="calSelectedDayBox">
             <div class="cal-day-header">
               <div class="cal-day-header-left">
@@ -131,14 +189,26 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
                   0 giao dịch
                 </div>
               </div>
-              <button
-                class="cal-add-tx-btn"
-                id="calAddTxBtn"
-                title="Ghi chép cho ngày này"
-              >
-                <i data-lucide="plus" style="width: 14px; height: 14px"></i>
-                <span>Ghi chép</span>
-              </button>
+              <div class="cal-day-header-actions">
+                <button
+                  type="button"
+                  class="cal-day-journal-btn"
+                  id="calAddJournalBtn"
+                  title="Viết nhật ký cho ngày này"
+                >
+                  <i data-lucide="book-open" style="width: 13px; height: 13px"></i>
+                  <span>Nhật ký</span>
+                </button>
+                <button
+                  type="button"
+                  class="cal-add-tx-btn"
+                  id="calAddTxBtn"
+                  title="Ghi chép cho ngày này"
+                >
+                  <i data-lucide="plus" style="width: 14px; height: 14px"></i>
+                  <span>Ghi chép</span>
+                </button>
+              </div>
             </div>
 
             <!-- 3 Cột thống kê ngày -->
@@ -156,8 +226,9 @@ window.FinMasterViews["calendar-work"] = () => `        <!-- ===================
                 <span class="val" id="calDayNetText">0 ₫</span>
               </div>
             </div>
+            <div class="cal-day-cat-summary" id="calDayCatSummary" style="display:none;"></div>
 
-            <!-- Danh sách các giao dịch trong ngày -->
+            <!-- Danh sách nghĩa vụ, nhật ký & giao dịch trong ngày -->
             <div class="cal-day-tx-list" id="calDayTxList"></div>
           </div>
         </section>
