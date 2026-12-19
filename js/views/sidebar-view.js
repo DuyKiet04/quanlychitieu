@@ -377,6 +377,22 @@ window.FinMasterViews["sidebar"] = () => `    <!-- Sidebar Navigation Drawer Ove
             <span class="sidebar-item-badge" id="sidebarInstallmentsBadge" style="color: #7c3aed">0 gói</span>
           </button>
 
+          <!-- 11e. Studio Giao Diện (60 mẫu) -->
+          <button class="sidebar-nav-item" data-snav="appearance">
+            <div class="sidebar-item-left">
+              <div
+                class="sidebar-item-icon"
+                style="background: rgba(13, 148, 136, 0.14); color: #0f766e"
+              >
+                <i data-lucide="palette" style="width: 17px; height: 17px"></i>
+              </div>
+              <div>
+                <div class="sidebar-item-label">Studio Giao Diện</div>
+              </div>
+            </div>
+            <span class="sidebar-item-badge" id="sidebarAppearanceBadge" style="color: #0f766e">60 mẫu</span>
+          </button>
+
           <!-- 12. Settings & Profile -->
           <button class="sidebar-nav-item" data-snav="settings">
             <div class="sidebar-item-left">

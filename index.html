@@ -45,7 +45,10 @@
     <link rel="stylesheet" href="css/ui-styles-extra.css" />
     <link rel="stylesheet" href="css/ui-tokens-sync.css" />
     <link rel="stylesheet" href="css/ui-nav-styles.css" />
-    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style")||"bento";document.documentElement.setAttribute("data-ui-style",s);var ct=localStorage.getItem("finmaster_color_theme")||"emerald";document.documentElement.setAttribute("data-color-theme",ct);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("finmaster_oled")==="1")document.documentElement.setAttribute("data-oled","1");if(localStorage.getItem("finmaster_circadian")==="1"){var h=new Date().getHours();document.documentElement.setAttribute("data-circadian",h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<21?"evening":"night");}if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
+    <link rel="stylesheet" href="css/ui-themes-effects.css" />
+    <link rel="stylesheet" href="css/ui-theme-skins.css" />
+    <link rel="stylesheet" href="css/appearance-studio.css" />
+    <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style")||"bento";document.documentElement.setAttribute("data-ui-style",s);var ct=localStorage.getItem("finmaster_color_theme")||"emerald";document.documentElement.setAttribute("data-color-theme",ct);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("finmaster_oled")==="1")document.documentElement.setAttribute("data-oled","1");var apRaw=localStorage.getItem("finmaster_appearance");if(apRaw){var ap=JSON.parse(apRaw);if(ap.navStyle&&ap.navStyle!=="auto")document.documentElement.setAttribute("data-nav-style",ap.navStyle);if(ap.headerStyle&&ap.headerStyle!=="auto")document.documentElement.setAttribute("data-header-style",ap.headerStyle);if(ap.waveStyle&&ap.waveStyle!=="auto")document.documentElement.setAttribute("data-wave-style",ap.waveStyle);}if(localStorage.getItem("finmaster_circadian")==="1"){var h=new Date().getHours();document.documentElement.setAttribute("data-circadian",h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<21?"evening":"night");}if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
   </head>
 
     <body>
@@ -417,6 +420,7 @@
           <div data-spa-view="analytics" hidden></div>
           <div data-spa-view="calendar-work" hidden></div>
           <div data-spa-view="settings" hidden></div>
+          <div data-spa-view="appearance" hidden></div>
           <div data-spa-view="nav-customizer" hidden></div>
           <div data-spa-view="budgets-categories" hidden></div>
           <div data-spa-view="recurring-journal-savings" hidden></div>
@@ -757,6 +761,8 @@
     <script src="js/utils/security-lock.js"></script>
     <script src="js/utils/ui-helpers.js"></script>
     <script src="js/utils/finance-math.js"></script>
+    <script src="js/modules/graphics-settings.js"></script>
+    <script src="js/modules/appearance-studio.js"></script>
 
     <!-- 3. Feature Modules -->
     <script src="js/modules/overview-filters.js"></script>
@@ -808,6 +814,7 @@
     <script src="js/views/analytics-view.js"></script>
     <script src="js/views/calendar-work-view.js"></script>
     <script src="js/views/settings-view.js"></script>
+    <script src="js/views/appearance-view.js"></script>
     <script src="js/views/nav-customizer-view.js"></script>
     <script src="js/views/budgets-categories-view.js"></script>
     <script src="js/views/recurring-journal-savings-view.js"></script>

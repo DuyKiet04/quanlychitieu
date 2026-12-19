@@ -34,6 +34,7 @@
     loans: "Sổ Cho Vay & Vay Nợ",
     driver: "Tài Xế Công Nghệ",
     installments: "Mua Trả Góp",
+    appearance: "Studio Giao Diện",
     "nav-customizer": "Tùy chỉnh thanh tab",
   };
 

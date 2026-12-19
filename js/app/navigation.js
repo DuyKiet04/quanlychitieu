@@ -29,6 +29,7 @@
             snav === State.activeTab ||
             (snav === "settings" &&
               (State.activeTab === "nav-customizer" ||
+                State.activeTab === "appearance" ||
                 State.activeTab === "budgets" ||
                 State.activeTab === "categories" ||
                 State.activeTab === "recurring"));
@@ -96,6 +97,7 @@
         State.activeTab = tabName;
         document.body.classList.toggle("is-map-screen", tabName === "map");
         document.body.classList.toggle("is-overview-screen", tabName === "overview");
+        document.body.classList.toggle("is-appearance-screen", tabName === "appearance");
         const appHdr = document.querySelector(".app-header");
         appHdr?.classList.remove("is-scrolled", "show-dynamic-pill");
         if (typeof syncContextualHeaderTitle === "function") {
@@ -120,6 +122,7 @@
               (t === "settings" &&
                 (tabName === "work" ||
                   tabName === "nav-customizer" ||
+                  tabName === "appearance" ||
                   tabName === "budgets" ||
                   tabName === "categories" ||
                   tabName === "recurring") &&
@@ -134,6 +137,7 @@
             snav === tabName ||
             (snav === "settings" &&
               (tabName === "nav-customizer" ||
+                tabName === "appearance" ||
                 tabName === "budgets" ||
                 tabName === "categories" ||
                 tabName === "recurring"));
@@ -194,6 +198,7 @@
         else if (tabName === "calendar") renderFinancialCalendar();
         else if (tabName === "work") renderWorkFinanceScreen();
         else if (tabName === "settings") renderSettingsScreen();
+        else if (tabName === "appearance" && typeof renderAppearanceStudioScreen === "function") renderAppearanceStudioScreen();
         else if (tabName === "nav-customizer") renderBottomNavCustomizer();
         else if (tabName === "budgets") renderBudgetsScreen();
         else if (tabName === "categories") renderCategoriesScreen();

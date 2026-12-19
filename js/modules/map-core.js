@@ -715,7 +715,7 @@ function initSpendingMap() {
             searchAreaBtn.classList.toggle("hidden", movedKm <= 0.45);
           }
         }
-      } catch {}
+      } catch { }
     }
   });
 
@@ -756,7 +756,7 @@ function initSpendingMap() {
             if (typeof triggerHaptic === "function") triggerHaptic("medium");
             window.promptMapQuickAddAtLatLng(latlng.lat, latlng.lng);
           }
-        } catch {}
+        } catch { }
       }, 540);
     },
     { passive: true },
@@ -786,6 +786,10 @@ function initSpendingMap() {
  */
 function getMapTileLayer(type = "digital") {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const detectRetina =
+    window.FinMasterGfx && typeof window.FinMasterGfx.getMapRetina === "function"
+      ? window.FinMasterGfx.getMapRetina()
+      : true;
 
   if (type === "satellite" || type === "google_satellite") {
     // 1. Google Maps Vệ tinh Hybrid: Ảnh vệ tinh siêu nét + Tên đường tiếng Việt
@@ -794,6 +798,7 @@ function getMapTileLayer(type = "digital") {
       {
         subdomains: ["0", "1", "2", "3"],
         maxZoom: 20,
+        detectRetina,
         attribution: "© Google Maps Satellite",
       }
     );
@@ -803,6 +808,7 @@ function getMapTileLayer(type = "digital") {
       "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
       {
         maxZoom: 19,
+        detectRetina,
         attribution: "© Esri ArcGIS",
       }
     );
@@ -813,6 +819,7 @@ function getMapTileLayer(type = "digital") {
       {
         subdomains: ["a", "b", "c"],
         maxZoom: 19,
+        detectRetina,
         attribution: "© OpenStreetMap contributors",
       }
     );
@@ -824,6 +831,7 @@ function getMapTileLayer(type = "digital") {
         "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
         {
           maxZoom: 19,
+          detectRetina,
           attribution: "© Esri ArcGIS Dark",
         }
       );
@@ -834,6 +842,7 @@ function getMapTileLayer(type = "digital") {
         {
           subdomains: ["0", "1", "2", "3"],
           maxZoom: 20,
+          detectRetina,
           attribution: "© Google Maps",
         }
       );
@@ -880,7 +889,7 @@ function refreshMapLayerPreviews() {
         lng = c.lng;
       }
       zoom = spendingMap.getZoom() || 14;
-    } catch {}
+    } catch { }
   }
   imgs.forEach((img) => {
     const lType = img.getAttribute("data-layer-preview") || "digital";
@@ -1108,7 +1117,7 @@ function updateMapRadiusCircle() {
   if (spendingMap && mapRadiusCircle) {
     try {
       spendingMap.removeLayer(mapRadiusCircle);
-    } catch {}
+    } catch { }
     mapRadiusCircle = null;
   }
   const km = Number(State.mapRadius) || 0;
@@ -1772,17 +1781,17 @@ function renderMapAreaViewportAnalytics(visibleItems) {
     ${zoneHtml}
     <div class="gaa-bars">
       ${topCats
-        .map(([cid, val]) => {
-          const cat = catLookup.get(cid) || { name: "Khác", color: "var(--primary)" };
-          const pct = expSum > 0 ? Math.max(6, Math.round((val / expSum) * 100)) : 0;
-          return `
+      .map(([cid, val]) => {
+        const cat = catLookup.get(cid) || { name: "Khác", color: "var(--primary)" };
+        const pct = expSum > 0 ? Math.max(6, Math.round((val / expSum) * 100)) : 0;
+        return `
             <div class="gaa-bar-item">
               <div class="gaa-bar-head"><span>${cat.name}</span><span>${pct}% · ${formatShortK(val)}</span></div>
               <div class="gaa-bar-track"><div class="gaa-bar-fill" style="width:${pct}%;background:${cat.color || "var(--primary)"}"></div></div>
             </div>
           `;
-        })
-        .join("")}
+      })
+      .join("")}
     </div>
   `;
 }

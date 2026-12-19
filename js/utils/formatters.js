@@ -225,76 +225,46 @@
       window.UI_STYLE_THEMES = UI_STYLE_THEMES;
       window.setUiStyleTheme = setUiStyleTheme;
 
-      /* Image Quality Control (Thấp <50KB, TB <100KB, Cao <200KB) */
+      /* Image Quality Control (Legacy bridge synced with 5-Tier Graphics Engine) */
       function applyImageQualityUI(mode) {
-        const validModes = ["low", "medium", "high"];
+        if (window.FinMasterGfx && typeof window.FinMasterGfx.updateGfxSliderUI === "function") {
+          const cur = window.FinMasterGfx.readSavedGfx();
+          const lvl = window.FinMasterGfx.clampLevel(mode, cur.image);
+          window.FinMasterGfx.updateGfxSliderUI({ ...cur, image: lvl });
+          return;
+        }
+        const validModes = ["low", "medium", "high", "very_high", "ultra"];
         if (!validModes.includes(mode)) mode = "high";
-
-        // 1. Cập nhật vị trí thanh trượt
         const slider = document.getElementById("imageQualitySlider");
         if (slider) {
-          slider.value = mode === "low" ? "1" : mode === "medium" ? "2" : "3";
-        }
-
-        // 2. Cập nhật nhãn huy hiệu góc phải
-        const badge = document.getElementById("imageQualityBadge");
-        const labels = {
-          low: "Thấp (<50KB)",
-          medium: "TB (<100KB)",
-          high: "Cao (<200KB)",
-        };
-        if (badge) {
-          badge.textContent = labels[mode] || "Cao (<200KB)";
-        }
-
-        // 3. Highlight văn bản lựa chọn tương ứng bên dưới
-        const optLow = document.getElementById("qualityOptionLow");
-        const optMedium = document.getElementById("qualityOptionMedium");
-        const optHigh = document.getElementById("qualityOptionHigh");
-        if (optLow) {
-          optLow.style.color = mode === "low" ? "var(--mint)" : "var(--text-secondary)";
-          optLow.style.fontWeight = mode === "low" ? "800" : "600";
-        }
-        if (optMedium) {
-          optMedium.style.color = mode === "medium" ? "var(--mint)" : "var(--text-secondary)";
-          optMedium.style.fontWeight = mode === "medium" ? "800" : "600";
-        }
-        if (optHigh) {
-          optHigh.style.color = mode === "high" ? "var(--mint)" : "var(--text-secondary)";
-          optHigh.style.fontWeight = mode === "high" ? "800" : "600";
+          slider.value = String(validModes.indexOf(mode) + 1);
         }
       }
       window.applyImageQualityUI = applyImageQualityUI;
 
       function onImageQualitySliderInput(val) {
-        const mode = val === "1" ? "low" : val === "2" ? "medium" : "high";
+        if (window.FinMasterGfx && typeof window.FinMasterGfx.setGfxSetting === "function") {
+          window.FinMasterGfx.setGfxSetting("image", val, true);
+          return;
+        }
+        const mode = val === "1" ? "low" : val === "2" ? "medium" : val === "4" ? "very_high" : val === "5" ? "ultra" : "high";
         setImageQualitySetting(mode);
       }
       window.onImageQualitySliderInput = onImageQualitySliderInput;
 
       async function setImageQualitySetting(mode) {
-        const validModes = ["low", "medium", "high"];
+        if (window.FinMasterGfx && typeof window.FinMasterGfx.setGfxSetting === "function") {
+          window.FinMasterGfx.setGfxSetting("image", mode, true);
+          return;
+        }
+        const validModes = ["low", "medium", "high", "very_high", "ultra"];
         if (!validModes.includes(mode)) mode = "high";
-
         State.settings.image_quality = mode;
-
-        // Lưu song song vào localStorage để đảm bảo không mất kể cả khi tắt app ngay
         try {
           localStorage.setItem("finmaster_image_quality", mode);
         } catch (e) {}
-
-        // Lưu vào IndexedDB vĩnh viễn
         await DB.put("settings", { key: "image_quality", value: mode });
-
-        // Cập nhật toàn diện giao diện
         applyImageQualityUI(mode);
-
-        const labels = {
-          low: "Thấp (<50KB)",
-          medium: "TB (<100KB)",
-          high: "Cao (<200KB)",
-        };
-        showToast(`Đã lưu chất lượng ảnh: ${labels[mode]}`);
       }
       window.setImageQualitySetting = setImageQualitySetting;
 

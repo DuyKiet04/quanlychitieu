@@ -820,20 +820,34 @@
             const img = new Image();
             img.src = e.target.result;
             img.onload = async () => {
+              const imgProf =
+                window.FinMasterGfx && typeof window.FinMasterGfx.getImageCompressionProfile === "function"
+                  ? window.FinMasterGfx.getImageCompressionProfile()
+                  : null;
               const qualityMode =
                 (State.settings && State.settings.image_quality) || "high";
-              let maxDim =
-                qualityMode === "low"
+              let maxDim = imgProf
+                ? imgProf.maxDim
+                : qualityMode === "low"
                   ? 700
                   : qualityMode === "medium"
                     ? 950
-                    : 1200;
-              let quality =
-                qualityMode === "low"
+                    : qualityMode === "very_high"
+                      ? 1920
+                      : qualityMode === "ultra"
+                        ? 2560
+                        : 1200;
+              let quality = imgProf
+                ? imgProf.quality
+                : qualityMode === "low"
                   ? 0.58
                   : qualityMode === "medium"
                     ? 0.68
-                    : 0.75;
+                    : qualityMode === "very_high"
+                      ? 0.86
+                      : qualityMode === "ultra"
+                        ? 0.94
+                        : 0.75;
               let canvas = document.createElement("canvas");
               let ctx = canvas.getContext("2d");
 

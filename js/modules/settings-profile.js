@@ -26,15 +26,27 @@
           renderSmartChatbotSettingsUI();
         }
 
-        // Đồng bộ hiển thị chất lượng ảnh đã lưu
-        const currentImgQuality =
-          State.settings.image_quality ||
-          (typeof localStorage !== "undefined"
-            ? localStorage.getItem("finmaster_image_quality")
-            : null) ||
-          "high";
-        if (typeof applyImageQualityUI === "function") {
-          applyImageQualityUI(currentImgQuality);
+        // Đồng bộ Thiết lập đồ họa 5 mức & chất lượng ảnh
+        if (window.FinMasterGfx && typeof window.FinMasterGfx.applyGraphicsSettings === "function") {
+          window.FinMasterGfx.applyGraphicsSettings(null, { refreshCharts: false });
+        }
+        if (window.FinMasterAppearance && typeof window.FinMasterAppearance.readSavedAppearance === "function") {
+          const ap = window.FinMasterAppearance.readSavedAppearance();
+          const apBadge = document.getElementById("settingsAppearanceBadge");
+          if (apBadge) {
+            const c = (ap.navStyle !== "auto" ? 1 : 0) + (ap.headerStyle !== "auto" ? 1 : 0) + (ap.waveStyle !== "auto" ? 1 : 0);
+            apBadge.textContent = c ? `${c}/3 nhóm riêng` : "60 mẫu";
+          }
+        } else {
+          const currentImgQuality =
+            State.settings.image_quality ||
+            (typeof localStorage !== "undefined"
+              ? localStorage.getItem("finmaster_image_quality")
+              : null) ||
+            "high";
+          if (typeof applyImageQualityUI === "function") {
+            applyImageQualityUI(currentImgQuality);
+          }
         }
 
         const rawSlots = State.settings.bottom_nav_slots;

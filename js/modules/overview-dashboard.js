@@ -1072,6 +1072,7 @@
         loans: "Sổ Cho Vay",
         driver: "Tài Xế Công Nghệ",
         installments: "Mua Trả Góp",
+        appearance: "Studio Giao Diện",
         "nav-customizer": "Thanh Điều Hướng",
         map: "Bản đồ Chi tiêu",
       };

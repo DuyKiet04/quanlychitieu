@@ -236,7 +236,14 @@
           refreshAllPixelPals();
         }
 
-        // Apply Image Quality Setting
+        // Apply 5-Tier Graphics Settings & Image Quality
+        if (window.FinMasterGfx && typeof window.FinMasterGfx.applyGraphicsSettings === "function") {
+          window.FinMasterGfx.applyGraphicsSettings(State.settings.gfx || null, { refreshCharts: false });
+        }
+        // Apply Appearance Studio (60 Independent Nav/Header/Wave Designs + Colors/FX)
+        if (window.FinMasterAppearance && typeof window.FinMasterAppearance.applyAppearanceToDom === "function") {
+          window.FinMasterAppearance.applyAppearanceToDom(State.settings.appearance || null);
+        }
         const imgQuality = State.settings.image_quality || "high";
         document
           .querySelectorAll("#imageQualityChipsBar .quality-preset-chip")

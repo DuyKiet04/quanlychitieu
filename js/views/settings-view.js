@@ -84,6 +84,72 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
           <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
             <div
               class="settings-row"
+              id="settingAppearanceStudioRow"
+              onclick="switchActiveScreen('appearance')"
+              style="
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+                border-bottom: 1px solid var(--border-subtle);
+              "
+            >
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div
+                  style="
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 8px;
+                    background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.2), rgba(124, 58, 237, 0.2));
+                    color: var(--primary);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                  "
+                >
+                  <i
+                    data-lucide="palette"
+                    style="width: 16px; height: 16px"
+                  ></i>
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 0.84rem;
+                      font-weight: 700;
+                      color: var(--text-primary);
+                    "
+                  >
+                    Studio Tùy chỉnh Giao diện
+                  </div>
+                  <div style="font-size: 0.65rem; color: var(--text-secondary)">
+                    20 khung Nav · 20 khung Header · 20 Sóng (tô theo chủ đề)
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px">
+                <span
+                  id="settingsAppearanceBadge"
+                  style="
+                    font-size: 0.66rem;
+                    font-weight: 800;
+                    color: var(--primary);
+                    background: var(--primary-light);
+                    padding: 2px 7px;
+                    border-radius: 99px;
+                    white-space: nowrap;
+                  "
+                >60 mẫu</span>
+                <i
+                  data-lucide="chevron-right"
+                  style="width: 16px; height: 16px; color: var(--text-muted)"
+                ></i>
+              </div>
+            </div>
+            <div
+              class="settings-row"
               id="settingNavCustomizerRow"
               onclick="switchActiveScreen('nav-customizer')"
               style="
@@ -985,86 +1051,129 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
               </div>
             </div>
 
-            <!-- Chất lượng ảnh giao dịch (Thanh trượt ngang: Thấp <50KB, TB <100KB, Cao <200KB) -->
-            <div
-              style="
-                padding: 12px 14px;
-                border-bottom: 1px solid var(--border-subtle);
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  margin-bottom: 10px;
-                "
-              >
+            <!-- Thiết lập đồ họa 5 mức (Mượt · Trung · Cao · Rất cao · Siêu cao) -->
+            <div class="gfx-settings-section" id="gfxSettingsSection">
+              <div class="gfx-header-row">
                 <div>
-                  <div style="font-size: 0.84rem; font-weight: 700">
-                    Chất lượng ảnh giao dịch
+                  <div class="gfx-title">
+                    <i data-lucide="cpu" style="width: 14px; height: 14px; color: var(--primary)"></i>
+                    <span>Thiết lập đồ họa &amp; HD</span>
                   </div>
-                  <div style="font-size: 0.65rem; color: var(--text-secondary)">
-                    Thanh trượt nén ảnh hóa đơn tối ưu bộ nhớ
+                  <div class="gfx-subtitle">
+                    Điều chỉnh thật nén ảnh, blur/chi tiết, DPR biểu đồ/bản đồ &amp; hiệu ứng GPU
                   </div>
                 </div>
-                <span
-                  id="imageQualityBadge"
-                  style="
-                    font-size: 0.7rem;
-                    font-weight: 800;
-                    color: var(--mint);
-                    background: var(--bg-card-subtle);
-                    padding: 3px 10px;
-                    border-radius: 99px;
-                    border: 1px solid var(--border-card);
-                  "
-                  >Cao (&lt;200KB)</span
-                >
+                <button type="button" class="gfx-reset-btn" onclick="applyGfxPreset('high')" title="Đặt lại mặc định Cao">
+                  Mặc định
+                </button>
               </div>
-              <div style="padding: 4px 6px">
-                <input
-                  type="range"
-                  id="imageQualitySlider"
-                  min="1"
-                  max="3"
-                  step="1"
-                  value="3"
-                  oninput="onImageQualitySliderInput(this.value)"
-                  style="
-                    width: 100%;
-                    height: 6px;
-                    accent-color: var(--mint);
-                    cursor: pointer;
-                  "
-                />
-                <div
-                  style="
-                    display: flex;
-                    justify-content: space-between;
-                    font-size: 0.68rem;
-                    font-weight: 700;
-                    color: var(--text-secondary);
-                    margin-top: 6px;
-                  "
-                >
-                  <span
-                    onclick="setImageQualitySetting('low')"
-                    style="cursor: pointer"
-                    >Thấp (&lt;50KB)</span
-                  >
-                  <span
-                    onclick="setImageQualitySetting('medium')"
-                    style="cursor: pointer"
-                    >TB (&lt;100KB)</span
-                  >
-                  <span
-                    onclick="setImageQualitySetting('high')"
-                    style="cursor: pointer"
-                    >Cao (&lt;200KB)</span
-                  >
+
+              <!-- Quick Presets -->
+              <div class="gfx-preset-bar" id="gfxPresetBar">
+                <button type="button" class="gfx-preset-btn" data-gfx-preset="battery" onclick="applyGfxPreset('battery')">Tiết kiệm</button>
+                <button type="button" class="gfx-preset-btn" data-gfx-preset="balanced" onclick="applyGfxPreset('balanced')">Cân bằng</button>
+                <button type="button" class="gfx-preset-btn active" data-gfx-preset="high" onclick="applyGfxPreset('high')">Cao</button>
+                <button type="button" class="gfx-preset-btn" data-gfx-preset="very_high" onclick="applyGfxPreset('very_high')">Rất cao</button>
+                <button type="button" class="gfx-preset-btn" data-gfx-preset="ultra" onclick="applyGfxPreset('ultra')">Siêu cao HD</button>
+              </div>
+
+              <!-- 1. Chất lượng hình ảnh -->
+              <div class="gfx-slider-card">
+                <div class="gfx-slider-top">
+                  <div>
+                    <div class="gfx-slider-lbl">Chất lượng hình ảnh</div>
+                    <div class="gfx-slider-spec" id="gfxImageSpecText">1280px · &lt;200KB</div>
+                  </div>
+                  <span class="gfx-level-badge" id="gfxImageBadge">Cao</span>
+                </div>
+                <input type="range" class="gfx-range-input" id="gfxImageSlider" min="1" max="5" step="1" value="3" oninput="setGfxSetting('image', this.value, false)" onchange="setGfxSetting('image', this.value, true)" />
+                <div class="gfx-step-labels">
+                  <button type="button" id="gfxImageOpt1" onclick="setGfxSetting('image', 1, true)">Mượt</button>
+                  <button type="button" id="gfxImageOpt2" onclick="setGfxSetting('image', 2, true)">Trung</button>
+                  <button type="button" id="gfxImageOpt3" class="active" onclick="setGfxSetting('image', 3, true)">Cao</button>
+                  <button type="button" id="gfxImageOpt4" onclick="setGfxSetting('image', 4, true)">Rất cao</button>
+                  <button type="button" id="gfxImageOpt5" onclick="setGfxSetting('image', 5, true)">Siêu cao</button>
                 </div>
               </div>
+
+              <!-- 2. Chất lượng chi tiết -->
+              <div class="gfx-slider-card">
+                <div class="gfx-slider-top">
+                  <div>
+                    <div class="gfx-slider-lbl">Chất lượng chi tiết</div>
+                    <div class="gfx-slider-spec" id="gfxDetailSpecText">Blur 16px · Đủ họa tiết</div>
+                  </div>
+                  <span class="gfx-level-badge" id="gfxDetailBadge">Cao</span>
+                </div>
+                <input type="range" class="gfx-range-input" id="gfxDetailSlider" min="1" max="5" step="1" value="3" oninput="setGfxSetting('detail', this.value, false)" onchange="setGfxSetting('detail', this.value, true)" />
+                <div class="gfx-step-labels">
+                  <button type="button" id="gfxDetailOpt1" onclick="setGfxSetting('detail', 1, true)">Mượt</button>
+                  <button type="button" id="gfxDetailOpt2" onclick="setGfxSetting('detail', 2, true)">Trung</button>
+                  <button type="button" id="gfxDetailOpt3" class="active" onclick="setGfxSetting('detail', 3, true)">Cao</button>
+                  <button type="button" id="gfxDetailOpt4" onclick="setGfxSetting('detail', 4, true)">Rất cao</button>
+                  <button type="button" id="gfxDetailOpt5" onclick="setGfxSetting('detail', 5, true)">Siêu cao</button>
+                </div>
+              </div>
+
+              <!-- 3. Độ phân giải HD -->
+              <div class="gfx-slider-card">
+                <div class="gfx-slider-top">
+                  <div>
+                    <div class="gfx-slider-lbl">Độ phân giải HD</div>
+                    <div class="gfx-slider-spec" id="gfxResSpecText">2.0x HD</div>
+                  </div>
+                  <span class="gfx-level-badge" id="gfxResBadge">Cao</span>
+                </div>
+                <input type="range" class="gfx-range-input" id="gfxResSlider" min="1" max="5" step="1" value="3" oninput="setGfxSetting('resolution', this.value, false)" onchange="setGfxSetting('resolution', this.value, true)" />
+                <div class="gfx-step-labels">
+                  <button type="button" id="gfxResOpt1" onclick="setGfxSetting('resolution', 1, true)">Mượt</button>
+                  <button type="button" id="gfxResOpt2" onclick="setGfxSetting('resolution', 2, true)">Trung</button>
+                  <button type="button" id="gfxResOpt3" class="active" onclick="setGfxSetting('resolution', 3, true)">Cao</button>
+                  <button type="button" id="gfxResOpt4" onclick="setGfxSetting('resolution', 4, true)">Rất cao</button>
+                  <button type="button" id="gfxResOpt5" onclick="setGfxSetting('resolution', 5, true)">Siêu cao</button>
+                </div>
+              </div>
+
+              <!-- 4. Hiệu ứng & chuyển động GPU -->
+              <div class="gfx-slider-card">
+                <div class="gfx-slider-top">
+                  <div>
+                    <div class="gfx-slider-lbl">Hiệu ứng &amp; chuyển động</div>
+                    <div class="gfx-slider-spec" id="gfxFxSpecText">Chuẩn · Ngủ 12s</div>
+                  </div>
+                  <span class="gfx-level-badge" id="gfxFxBadge">Cao</span>
+                </div>
+                <input type="range" class="gfx-range-input" id="gfxFxSlider" min="1" max="5" step="1" value="3" oninput="setGfxSetting('effects', this.value, false)" onchange="setGfxSetting('effects', this.value, true)" />
+                <div class="gfx-step-labels">
+                  <button type="button" id="gfxFxOpt1" onclick="setGfxSetting('effects', 1, true)">Mượt</button>
+                  <button type="button" id="gfxFxOpt2" onclick="setGfxSetting('effects', 2, true)">Trung</button>
+                  <button type="button" id="gfxFxOpt3" class="active" onclick="setGfxSetting('effects', 3, true)">Cao</button>
+                  <button type="button" id="gfxFxOpt4" onclick="setGfxSetting('effects', 4, true)">Rất cao</button>
+                  <button type="button" id="gfxFxOpt5" onclick="setGfxSetting('effects', 5, true)">Siêu cao</button>
+                </div>
+              </div>
+
+              <!-- Live Telemetry -->
+              <div class="gfx-telemetry-grid" id="gfxLiveMetricsBar">
+                <div class="gfx-tel-tile">
+                  <span>Ảnh</span>
+                  <strong id="gfxTelImage">1280px · &lt;200KB</strong>
+                </div>
+                <div class="gfx-tel-tile">
+                  <span>HD / DPR</span>
+                  <strong id="gfxTelRes">2.0x HD</strong>
+                </div>
+                <div class="gfx-tel-tile">
+                  <span>Chi tiết</span>
+                  <strong id="gfxTelDetail">16px</strong>
+                </div>
+                <div class="gfx-tel-tile">
+                  <span>Nhiệt &amp; Pin</span>
+                  <strong id="gfxTelThermal" data-tone="primary">Cân bằng · Chuẩn</strong>
+                </div>
+              </div>
+              <input type="hidden" id="imageQualitySlider" value="3" />
+              <span id="imageQualityBadge" style="display:none">Cao</span>
             </div>
 
             <!-- Mật khẩu số (PIN iPhone) -->

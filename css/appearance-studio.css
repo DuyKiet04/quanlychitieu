@@ -1,0 +1,1363 @@
+/* ==========================================================================
+   FINMASTER PRO — APPEARANCE & PERSONALIZATION STUDIO (V83)
+   PURE STRUCTURAL SKELETONS (KHUNG XƯƠNG) × 32 THEME SKINS (MÀU & TRANG TRÍ)
+   ALL 20 Nav Bars, 20 Headers, 20 Animated Waves & Live Preview are painted
+   strictly by css/ui-theme-skins.css (--fm-nav-*, --fm-hdr-*, --fm-wave-bg)!
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PART 1: STUDIO SCREEN UI & RESPONSIVE LAYOUT
+   -------------------------------------------------------------------------- */
+.ap-topbar { gap: 8px; }
+
+.ap-dice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--fm-chip-bg, var(--bg-card));
+  color: var(--text-primary);
+  font-size: 0.66rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ap-dice-btn:active { transform: scale(0.95); }
+
+.ap-studio-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+}
+
+.ap-preview-col { position: relative; z-index: 6; }
+.ap-preview-card { padding: 12px !important; }
+
+.ap-preview-hdr-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.ap-section-kicker {
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.ap-preview-title,
+.ap-group-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 2px 0 0;
+}
+
+.ap-dirty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  background: var(--income-bg, rgba(16, 185, 129, 0.14));
+  color: var(--income, #047857);
+  white-space: nowrap;
+}
+.ap-dirty-badge.is-dirty {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--warning, #b45309);
+}
+
+.ap-active-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+.ap-active-summary span {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.ap-theme-sync-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--primary-light, rgba(var(--primary-rgb), 0.1));
+  color: var(--text-primary);
+  border: 1px solid rgba(var(--primary-rgb), 0.24);
+  font-size: 0.63rem;
+  line-height: 1.38;
+}
+.ap-theme-sync-note svg { color: var(--primary); margin-top: 1px; }
+
+.ap-live-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-card-subtle);
+  cursor: pointer;
+}
+.ap-live-toggle-row strong { display: block; font-size: 0.72rem; font-weight: 800; color: var(--text-primary); }
+.ap-live-toggle-row span { display: block; font-size: 0.6rem; color: var(--text-secondary); }
+
+.ap-link-tabs-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px dashed rgba(var(--primary-rgb), 0.4);
+  background: var(--primary-light, rgba(var(--primary-rgb), 0.08));
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.69rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ap-link-tabs-btn span { flex: 1; text-align: left; }
+
+.ap-controls-col { display: flex; flex-direction: column; gap: 10px; }
+.ap-group-card { padding: 12px !important; }
+
+.ap-group-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ap-count-pill {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--primary-light, rgba(var(--primary-rgb), 0.12));
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.ap-cat-bar {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.ap-cat-bar::-webkit-scrollbar { display: none; }
+
+.ap-cat-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--fm-chip-bg, var(--bg-card-subtle));
+  color: var(--text-secondary);
+  font-size: 0.63rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ap-cat-pill.active {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+  border-color: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+}
+
+.ap-style-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ap-style-card {
+  position: relative;
+  text-align: left;
+  padding: 7px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-card);
+  background: var(--fm-card-bg, var(--bg-card));
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  min-width: 0;
+}
+.ap-style-card:active { transform: scale(0.96); }
+.ap-style-card.is-hidden { display: none !important; }
+.ap-style-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.22);
+}
+
+.ap-thumb-wrap {
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 5px;
+  background: var(--bg-card-subtle);
+}
+.ap-auto-thumb {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fm-nav-bg);
+  border: 1px solid var(--fm-nav-border-col);
+  color: var(--fm-nav-active-col);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.ap-active-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--primary-solid, var(--primary));
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.ap-style-card.active .ap-active-check { display: flex; }
+
+.ap-card-name {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ap-card-sub {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ap-mini-reset {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.6rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Sliders */
+.ap-slider-row { margin-bottom: 9px; }
+.ap-slider-lbl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  margin-bottom: 3px;
+}
+.ap-slider-lbl-row strong { color: var(--text-primary); }
+.ap-slider-lbl-row span { color: var(--primary); font-weight: 800; font-size: 0.66rem; }
+.ap-slider-row input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+.ap-slider-with-btn { display: flex; align-items: center; gap: 8px; }
+
+/* Actions Bar */
+.ap-actions-card {
+  position: sticky;
+  bottom: calc(var(--bottom-nav-height, 64px) + 12px);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 7px;
+  padding: 10px !important;
+}
+.ap-btn-reset,
+.ap-btn-cancel,
+.ap-btn-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid var(--border-card);
+  white-space: nowrap;
+}
+.ap-btn-reset,
+.ap-btn-cancel { background: var(--bg-card-subtle); color: var(--text-primary); }
+.ap-btn-save {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary)));
+  color: var(--fm-btn-pri-color, #ffffff);
+  border-color: transparent;
+}
+
+/* Responsive Tablet & Desktop 2-Column Studio */
+@media (min-width: 768px) {
+  body.is-appearance-screen .app-viewport { max-width: 960px !important; }
+  .ap-studio-layout {
+    display: grid;
+    grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+  .ap-preview-col { position: sticky; top: 12px; }
+  .ap-style-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1120px) {
+  body.is-appearance-screen .app-viewport { max-width: 1120px !important; }
+  .ap-style-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+
+/* --------------------------------------------------------------------------
+   PART 2: LIVE MINI PHONE PREVIEW (SKELETON × ACTIVE THEME SKIN)
+   -------------------------------------------------------------------------- */
+.ap-preview-phone {
+  --pv-radius: 14px;
+  --pv-glass: 0.82;
+  position: relative;
+  border-radius: 20px;
+  border: 2px solid var(--border-card);
+  background: var(--bg-body);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 226px;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+}
+
+.ap-pv-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--fm-hdr-bg);
+  color: var(--fm-hdr-text);
+  overflow: hidden;
+  transition: none;
+}
+.ap-pv-hdr-left,
+.ap-pv-hdr-icons { position: relative; z-index: 2; }
+.ap-pv-hdr-left { display: flex; align-items: center; gap: 8px; }
+.ap-pv-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--fm-hdr-sub-bg);
+  border: var(--fm-hdr-sub-bd);
+  color: var(--fm-hdr-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.58rem;
+  font-weight: 900;
+}
+.ap-pv-titles { display: flex; flex-direction: column; line-height: 1.15; }
+.ap-pv-title { font-size: 0.68rem; font-weight: 800; color: var(--fm-hdr-text); }
+.ap-pv-sub { font-size: 0.52rem; opacity: 0.84; color: var(--fm-hdr-text); }
+.ap-pv-hdr-icons { display: flex; gap: 4px; }
+.ap-pv-hdr-icons span { width: 14px; height: 14px; border-radius: 999px; background: var(--fm-hdr-sub-bg); border: var(--fm-hdr-sub-bd); }
+
+/* Preview header skeletons — pure structure painted by --fm-hdr-* */
+.ap-preview-phone[data-pv-hdr="minimal"] .ap-pv-header { padding: 7px 11px; border-bottom: 1.5px solid var(--fm-nav-border-col); }
+.ap-preview-phone[data-pv-hdr="large-title"] .ap-pv-header { padding: 14px 12px 10px; }
+.ap-preview-phone[data-pv-hdr="large-title"] .ap-pv-title { font-size: 0.92rem; }
+.ap-preview-phone[data-pv-hdr="glass"] .ap-pv-header { background: transparent; backdrop-filter: blur(14px) saturate(185%); -webkit-backdrop-filter: blur(14px) saturate(185%); }
+.ap-preview-phone[data-pv-hdr="glass"] .ap-pv-header::before { content: ""; position: absolute; inset: 0; background: var(--fm-hdr-bg); opacity: var(--pv-glass, 0.72); z-index: 0; pointer-events: none; }
+.ap-preview-phone[data-pv-hdr="rounded"] .ap-pv-header { border-radius: 0 0 18px 18px; }
+.ap-preview-phone[data-pv-hdr="profile"] .ap-pv-avatar { width: 34px; height: 34px; border: 2px solid var(--fm-hdr-text); }
+.ap-preview-phone[data-pv-hdr="centered"] .ap-pv-hdr-left { position: absolute; left: 50%; transform: translateX(-50%); }
+.ap-preview-phone[data-pv-hdr="centered"] .ap-pv-avatar { display: none; }
+.ap-preview-phone[data-pv-hdr="centered"] .ap-pv-titles { align-items: center; }
+.ap-preview-phone[data-pv-hdr="dark"] .ap-pv-header { border-bottom: 2.5px solid var(--fm-nav-accent); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.25); }
+.ap-preview-phone[data-pv-hdr="floating"] .ap-pv-header { margin: 7px 8px 0; border-radius: 14px; border: 1.5px solid var(--fm-nav-border-col); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16); }
+.ap-preview-phone[data-pv-hdr="split-pill"] .ap-pv-header { background: transparent; }
+.ap-preview-phone[data-pv-hdr="split-pill"] .ap-pv-hdr-left,
+.ap-preview-phone[data-pv-hdr="split-pill"] .ap-pv-hdr-icons { padding: 4px 8px; border-radius: 999px; background: var(--fm-hdr-bg); border: 1px solid var(--fm-nav-border-col); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14); }
+.ap-preview-phone[data-pv-hdr="brutalist-box"] .ap-pv-header { margin: 6px; border-radius: 8px; border: 2px solid var(--fm-nav-border-col); box-shadow: 3px 3px 0 var(--fm-nav-border-col); }
+.ap-preview-phone[data-pv-hdr="cyber-hud"] .ap-pv-header { border-bottom: 2px solid var(--fm-nav-accent); border-left: 2px solid var(--fm-nav-accent); border-right: 2px solid var(--fm-nav-accent); border-radius: 0 0 8px 8px; }
+.ap-preview-phone[data-pv-hdr="editorial-serif"] .ap-pv-header { border-bottom: 2px solid var(--fm-nav-accent); font-family: Georgia, serif; }
+.ap-preview-phone[data-pv-hdr="aurora-mesh"] .ap-pv-header { background: radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.24) 0%, transparent 48%), radial-gradient(circle at 86% 84%, rgba(255, 255, 255, 0.16) 0%, transparent 50%), var(--fm-hdr-bg); }
+.ap-preview-phone[data-pv-hdr="retro-ticket"] .ap-pv-header { margin: 6px; border: 1.5px dashed var(--fm-nav-accent); border-radius: 8px; }
+.ap-preview-phone[data-pv-hdr="spotlight-accent"] .ap-pv-header { border-left: 5px solid var(--fm-nav-accent); }
+.ap-preview-phone[data-pv-hdr="transparent-hero"] .ap-pv-header { background: transparent; }
+.ap-preview-phone[data-pv-hdr="neumorphic"] .ap-pv-header { margin: 6px; border-radius: 12px; box-shadow: 4px 4px 10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+.ap-preview-phone[data-pv-hdr="double-deck"] .ap-pv-header { flex-direction: column; align-items: flex-start; gap: 5px; }
+.ap-preview-phone[data-pv-hdr="illustrated"] .ap-pv-header { background: radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.28) 0 18px, transparent 19px), var(--fm-hdr-bg); }
+
+.ap-pv-wave { position: relative; z-index: 2; height: 28px; margin-top: -1px; color: var(--primary); line-height: 0; overflow: hidden; }
+.ap-pv-wave-track { display: flex; width: 200%; height: 100%; }
+.ap-pv-wave[data-pv-fx="1"][data-pv-mode="scroll"] .ap-pv-wave-track { animation: apPvWaveScroll 6s linear infinite; }
+.ap-pv-wave[data-pv-fx="1"][data-pv-mode="sway"] .ap-pv-wave-static { animation: apPvWaveSway 4.2s ease-in-out infinite; }
+.ap-pv-wave[data-pv-fx="1"][data-pv-mode="breathe"] .ap-pv-wave-static { animation: apPvWaveBreathe 3.8s ease-in-out infinite; transform-origin: center top; }
+.ap-pv-wave[data-pv-fx="1"][data-pv-mode="fade"] .ap-pv-fade-fill { animation: apPvFadeGlow 4.2s ease-in-out infinite; }
+@keyframes apPvWaveScroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes apPvWaveSway { 0%, 100% { transform: translate3d(0, 0, 0) scaleY(1); } 50% { transform: translate3d(0, 2px, 0) scaleY(1.08); } }
+@keyframes apPvWaveBreathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.16); } }
+@keyframes apPvFadeGlow { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+.ap-pv-fade-fill { width: 100%; height: 100%; background: var(--fm-wave-bg); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%); }
+
+.ap-pv-body { flex: 1; padding: 6px 10px 8px; display: flex; flex-direction: column; gap: 6px; }
+.ap-pv-bal-card {
+  padding: 9px 10px;
+  border-radius: var(--pv-radius);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.ap-pv-bal-lbl { font-size: 0.54rem; color: var(--text-secondary); font-weight: 700; }
+.ap-pv-bal-val { font-size: 0.92rem; font-weight: 900; margin: 1px 0 4px; }
+.ap-pv-bal-chips { display: flex; gap: 5px; }
+.ap-pv-bal-chips span { font-size: 0.52rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--income-bg, rgba(16, 185, 129, 0.14)); color: var(--income, #047857); }
+.ap-pv-bal-chips span:last-child { background: var(--expense-bg, rgba(239, 68, 68, 0.14)); color: var(--expense, #b91c1c); }
+.ap-pv-mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ap-pv-mini-tile { height: 24px; border-radius: calc(var(--pv-radius) * 0.7); background: var(--bg-card); border: 1px solid var(--border-subtle); }
+
+/* Preview Navigation Bar — painted strictly by --fm-nav-*! */
+.ap-pv-nav-wrap { position: relative; padding: 6px 8px 8px; }
+.ap-pv-nav-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--fm-nav-bg);
+  border: 1.5px solid var(--fm-nav-border-col);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  overflow: visible;
+}
+.ap-pv-nav-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: var(--fm-nav-decor-h, 0px);
+  background: var(--fm-nav-decor-bg, none);
+  border-radius: 0 0 4px 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+.ap-pv-nav-shape { position: absolute; inset: 0; pointer-events: none; z-index: 0; line-height: 0; }
+.ap-pv-nav-shape .ap-nav-shape-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fm-nav-bg);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.ap-pv-nav-shape .ap-nav-shape-stroke { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ap-pv-nav-shape .ap-nav-svg-path { fill: none; stroke: var(--fm-nav-border-col); }
+.ap-pv-tab { position: relative; z-index: 2; display: flex; justify-content: center; }
+.ap-pv-tab i { display: block; width: 11px; height: 7px; border-radius: 3px; background: var(--fm-nav-item-color); opacity: 0.7; }
+.ap-pv-tab.active i { background: var(--fm-nav-active-col); opacity: 1; }
+.ap-pv-fab {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -44%);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--fm-nav-cta-bg);
+  color: var(--fm-nav-cta-color);
+  border: 1.5px solid var(--fm-nav-cta-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: var(--fm-nav-cta-shadow);
+}
+.ap-pv-fab i {
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ap-preview-phone[data-pv-nav="minimal-bar"] .ap-pv-nav-wrap,
+.ap-preview-phone[data-pv-nav="material-nav"] .ap-pv-nav-wrap,
+.ap-preview-phone[data-pv-nav="top-indicator"] .ap-pv-nav-wrap,
+.ap-preview-phone[data-pv-nav="curved-nav"] .ap-pv-nav-wrap { padding: 6px 0 0; }
+.ap-preview-phone[data-pv-nav="minimal-bar"] .ap-pv-nav-bar,
+.ap-preview-phone[data-pv-nav="material-nav"] .ap-pv-nav-bar,
+.ap-preview-phone[data-pv-nav="top-indicator"] .ap-pv-nav-bar { border-radius: 0; border-left: none; border-right: none; border-bottom: none; }
+.ap-preview-phone[data-pv-nav="minimal-bar"] .ap-pv-fab { border-radius: 7px; width: 24px; height: 24px; box-shadow: none; }
+.ap-preview-phone[data-pv-nav="material-nav"] .ap-pv-tab.active i { width: 20px; height: 11px; border-radius: 99px; background: var(--fm-nav-active-bg); border: 1px solid var(--fm-nav-active-bd); }
+.ap-preview-phone[data-pv-nav="material-nav"] .ap-pv-fab { border-radius: 8px; }
+.ap-preview-phone[data-pv-nav="active-capsule"] .ap-pv-tab.active i { width: 20px; height: 12px; border-radius: 99px; background: var(--fm-nav-active-bg); border: 1px solid var(--fm-nav-active-bd); }
+.ap-preview-phone[data-pv-nav="top-indicator"] .ap-pv-tab.active::before { content: ""; position: absolute; top: -11px; width: 16px; height: 2.5px; border-radius: 2px; background: var(--fm-nav-accent); }
+.ap-preview-phone[data-pv-nav="glassmorphism"] .ap-pv-nav-bar { background: transparent; backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%); }
+.ap-preview-phone[data-pv-nav="glassmorphism"] .ap-pv-nav-bar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--fm-nav-bg); opacity: var(--pv-glass, 0.72); z-index: 0; pointer-events: none; }
+.ap-preview-phone[data-pv-nav="neon-dark"] .ap-pv-nav-bar { border: 1.5px solid var(--fm-nav-accent); box-shadow: 0 0 12px color-mix(in srgb, var(--fm-nav-accent) 60%, transparent); }
+.ap-preview-phone[data-pv-nav="royal-gold"] .ap-pv-nav-bar { border: 1.5px solid var(--fm-nav-border-col); border-top: 2.5px solid var(--fm-nav-accent); border-radius: 4px; }
+.ap-preview-phone[data-pv-nav="royal-gold"] .ap-pv-fab { border-radius: 5px; transform: translate(-50%, -44%) rotate(45deg); }
+.ap-preview-phone[data-pv-nav="royal-gold"] .ap-pv-fab i { transform: rotate(-45deg); }
+.ap-preview-phone[data-pv-nav="brutalist-pop"] .ap-pv-nav-bar { border: 2px solid var(--fm-nav-border-col); border-radius: 8px; box-shadow: 3px 3px 0 var(--fm-nav-border-col); }
+.ap-preview-phone[data-pv-nav="brutalist-pop"] .ap-pv-fab { border: 2px solid var(--fm-nav-border-col); border-radius: 7px; }
+.ap-preview-phone[data-pv-nav="split-dock"] .ap-pv-nav-bar { width: calc(100% - 38px); }
+.ap-preview-phone[data-pv-nav="split-dock"] .ap-pv-fab { left: auto; right: 9px; transform: translateY(-44%); }
+.ap-preview-phone[data-pv-nav="festive-ribbon"] .ap-pv-nav-bar { border-radius: 10px; }
+.ap-preview-phone[data-pv-nav="festive-ribbon"] .ap-pv-nav-bar::after { height: 3.5px; background: var(--fm-nav-decor-bg, repeating-linear-gradient(135deg, var(--fm-nav-accent) 0 6px, transparent 6px 12px)); }
+.ap-preview-phone[data-pv-nav="festive-ribbon"] .ap-pv-fab { transform: translate(-50%, -62%); }
+.ap-preview-phone[data-pv-nav="candy-macaron"] .ap-pv-nav-bar { border-radius: 999px; }
+.ap-preview-phone[data-pv-nav="candy-macaron"] .ap-pv-fab { transform: translate(-50%, -62%); }
+.ap-preview-phone[data-pv-nav="transparent-nav"] .ap-pv-nav-bar { background: transparent; box-shadow: none; }
+.ap-preview-phone[data-pv-nav="transparent-nav"] .ap-pv-nav-bar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--fm-nav-bg); opacity: 0.28; z-index: 0; pointer-events: none; }
+.ap-preview-phone[data-pv-nav="center-notch"] .ap-pv-nav-bar,
+.ap-preview-phone[data-pv-nav="curved-nav"] .ap-pv-nav-bar,
+.ap-preview-phone[data-pv-nav="chamfer-hud"] .ap-pv-nav-bar { background: transparent; border: none; box-shadow: none; }
+.ap-preview-phone[data-pv-nav="center-notch"] .ap-pv-nav-bar::after,
+.ap-preview-phone[data-pv-nav="curved-nav"] .ap-pv-nav-bar::after,
+.ap-preview-phone[data-pv-nav="chamfer-hud"] .ap-pv-nav-bar::after { display: none; }
+.ap-preview-phone[data-pv-nav="center-notch"] .ap-pv-nav-bar { height: 44px; padding-top: 10px; }
+.ap-preview-phone[data-pv-nav="center-notch"] .ap-pv-nav-shape { filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.16)); }
+.ap-preview-phone[data-pv-nav="center-notch"] .ap-pv-fab { top: 16px; transform: translate(-50%, -50%); width: 30px; height: 30px; }
+.ap-preview-phone[data-pv-nav="curved-nav"] .ap-pv-nav-bar { height: 44px; padding-top: 10px; }
+.ap-preview-phone[data-pv-nav="curved-nav"] .ap-pv-nav-shape { filter: drop-shadow(0 -3px 10px rgba(15, 23, 42, 0.12)); }
+.ap-preview-phone[data-pv-nav="curved-nav"] .ap-pv-fab { top: 10px; transform: translate(-50%, -50%); width: 30px; height: 30px; }
+.ap-preview-phone[data-pv-nav="chamfer-hud"] .ap-pv-fab { border-radius: 5px; transform: translate(-50%, -44%) rotate(45deg); }
+.ap-preview-phone[data-pv-nav="chamfer-hud"] .ap-pv-fab i { transform: rotate(-45deg); }
+.ap-preview-phone[data-pv-nav="retro-cassette"] .ap-pv-nav-bar { border-radius: 10px; box-shadow: 0 4px 0 var(--fm-nav-border-col); }
+.ap-preview-phone[data-pv-nav="retro-cassette"] .ap-pv-fab { transform: translate(-50%, -62%); }
+.ap-preview-phone[data-pv-nav="neumorphism"] .ap-pv-nav-bar { box-shadow: 3px 3px 7px rgba(15, 23, 42, 0.18), -3px -3px 7px rgba(255, 255, 255, 0.4); }
+.ap-preview-phone[data-pv-nav="monochrome-grid"] .ap-pv-nav-bar { border: 1.5px solid var(--fm-nav-border-col); border-radius: 4px; }
+.ap-preview-phone[data-pv-nav="double-bevel"] .ap-pv-nav-bar { border-radius: 10px; box-shadow: -3px 3px 0 color-mix(in srgb, var(--fm-nav-accent) 40%, transparent), -6px 6px 0 var(--fm-nav-border-col); }
+
+
+/* --------------------------------------------------------------------------
+   PART 3: 20 NAVIGATION BAR SKELETONS × 32 THEME SKINS (PAINTED BY THEME!)
+   Every theme (Noel, Tet, Aurora, Vaporwave, Cyber, Bento, etc.) paints
+   ALL 20 skeletons via css/ui-theme-skins.css!
+   -------------------------------------------------------------------------- */
+html[data-nav-style] .floating-nav-bar {
+  overflow: visible !important;
+  height: 62px !important;
+  bottom: calc(12px + var(--safe-bottom)) !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 auto !important;
+  transform: none !important;
+  width: calc(100% - 22px) !important;
+  max-width: 416px !important;
+  padding: 0 6px !important;
+  background: var(--fm-nav-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18) !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+/* Auto-apply active theme's decorative top ribbon (e.g. Noel candy-cane, Tet gold trim!) */
+html[data-nav-style] .floating-nav-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  right: 26px;
+  height: var(--fm-nav-decor-h, 0px);
+  background: var(--fm-nav-decor-bg, none);
+  border-radius: 0 0 4px 4px;
+  pointer-events: none;
+  z-index: 4;
+}
+html[data-nav-style] .floating-nav-bar .nav-liquid-glass-pill { display: none !important; }
+html[data-nav-style] .floating-nav-bar .nav-quick-popover { z-index: 30 !important; pointer-events: auto !important; }
+html[data-nav-style] .floating-nav-bar #bottomNavItemsGrid {
+  position: relative !important;
+  z-index: 5 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  pointer-events: auto !important;
+}
+html[data-nav-style] .floating-nav-bar .nav-center-spacer { display: block !important; }
+html[data-nav-style] .floating-nav-bar .nav-item {
+  position: relative !important;
+  z-index: 5 !important;
+  color: var(--fm-nav-item-color) !important;
+  height: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  filter: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  transition: none !important;
+}
+html[data-nav-style] .floating-nav-bar .nav-item.active { color: var(--fm-nav-active-col) !important; }
+html[data-nav-style] .floating-nav-bar .nav-item :is(.nav-icon-wrap, .nav-icon-wrap svg, .nav-label) { transition: none !important; }
+html[data-nav-style] .floating-nav-bar .nav-item .nav-icon-wrap {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+}
+html[data-nav-style] .floating-nav-bar .nav-center-action-btn {
+  position: absolute !important;
+  z-index: 10 !important;
+  left: 50% !important;
+  right: auto !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 9999px !important;
+  background: var(--fm-nav-cta-bg) !important;
+  color: var(--fm-nav-cta-color) !important;
+  border: 2px solid var(--fm-nav-cta-border) !important;
+  box-shadow: var(--fm-nav-cta-shadow) !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+html[data-nav-style] .floating-nav-bar .nav-center-action-btn svg { transform: none; transition: none !important; }
+
+/* Shaped SVG mask fill + stroke overlay (gradient themes paint cleanly!) */
+html[data-nav-style] .nav-custom-shape-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  line-height: 0 !important;
+}
+html[data-nav-style] .nav-custom-shape-bg .ap-nav-shape-fill {
+  position: absolute !important;
+  inset: 0 !important;
+  background: var(--fm-nav-bg) !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+}
+html[data-nav-style] .nav-custom-shape-bg .ap-nav-shape-stroke {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+html[data-nav-style] .nav-custom-shape-bg .ap-nav-svg-path {
+  fill: none !important;
+  stroke: var(--fm-nav-border-col) !important;
+}
+
+/* 1. Đáy phẳng tối giản */
+html[data-nav-style="minimal-bar"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(58px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-top: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: none !important;
+}
+html[data-nav-style="minimal-bar"] .floating-nav-bar .nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fm-nav-accent);
+}
+html[data-nav-style="minimal-bar"] .floating-nav-bar .nav-center-action-btn {
+  top: 29px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* 2. Viên thuốc nổi */
+html[data-nav-style="floating-pill"] .floating-nav-bar {
+  bottom: calc(14px + var(--safe-bottom)) !important;
+  width: calc(100% - 26px) !important;
+  max-width: 406px !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2) !important;
+}
+html[data-nav-style="floating-pill"] .floating-nav-bar .nav-center-action-btn {
+  width: 50px !important;
+  height: 50px !important;
+}
+
+/* 3. Khung lõm giữa — REAL BÉZIER SVG MASK painted by active theme! */
+html[data-nav-style="center-notch"] .floating-nav-bar {
+  bottom: calc(10px + var(--safe-bottom)) !important;
+  height: 78px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 14px 8px 0 !important;
+}
+html[data-nav-style="center-notch"] .floating-nav-bar::after { display: none !important; }
+html[data-nav-style="center-notch"] .nav-custom-shape-bg { filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.22)); }
+html[data-nav-style="center-notch"][data-theme="dark"] .nav-custom-shape-bg { filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.56)); }
+html[data-nav-style="center-notch"] .floating-nav-bar .nav-center-action-btn {
+  top: 20px !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 9999px !important;
+  transform: translate(-50%, -50%) !important;
+  border: 3px solid var(--fm-nav-cta-border) !important;
+}
+
+/* 4. Kính mờ nổi — uses ::before opacity so GRADIENT themes stay glass! */
+html[data-nav-style="glassmorphism"] .floating-nav-bar {
+  bottom: calc(14px + var(--safe-bottom)) !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  backdrop-filter: blur(26px) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(195%) !important;
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45), 0 14px 32px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-nav-style="glassmorphism"] .floating-nav-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fm-nav-bg);
+  opacity: var(--ap-glass-alpha, 0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 5. Viên nang tab chọn */
+html[data-nav-style="active-capsule"] .floating-nav-bar { border-radius: 26px !important; }
+html[data-nav-style="active-capsule"] .floating-nav-bar .nav-item.active .nav-icon-wrap {
+  background: var(--fm-nav-active-bg) !important;
+  border: 1px solid var(--fm-nav-active-bd) !important;
+  width: 52px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+}
+html[data-nav-style="active-capsule"] .floating-nav-bar .nav-item.active .nav-label { font-weight: 800 !important; }
+
+/* 6. Thanh Dock cao (Material 3) */
+html[data-nav-style="material-nav"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(64px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-top: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08) !important;
+}
+html[data-nav-style="material-nav"] .floating-nav-bar .nav-item.active .nav-icon-wrap {
+  width: 56px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  background: var(--fm-nav-active-bg) !important;
+  border: 1px solid var(--fm-nav-active-bd) !important;
+}
+html[data-nav-style="material-nav"] .floating-nav-bar .nav-center-action-btn {
+  top: 32px !important;
+  border-radius: 16px !important;
+}
+
+/* 7. Khung vòm cong lên — REAL SWEEPING ARCH SVG MASK painted by active theme! */
+html[data-nav-style="curved-nav"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(78px + var(--safe-bottom)) !important;
+  padding: 20px 6px var(--safe-bottom) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html[data-nav-style="curved-nav"] .floating-nav-bar::after { display: none !important; }
+html[data-nav-style="curved-nav"] .nav-custom-shape-bg { filter: drop-shadow(0 -8px 20px rgba(15, 23, 42, 0.18)); }
+html[data-nav-style="curved-nav"][data-theme="dark"] .nav-custom-shape-bg { filter: drop-shadow(0 -10px 26px rgba(0, 0, 0, 0.54)); }
+html[data-nav-style="curved-nav"] .floating-nav-bar .nav-center-action-btn {
+  top: 20px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 9999px !important;
+  transform: translate(-50%, -50%) !important;
+  border: 3px solid var(--fm-nav-cta-border) !important;
+}
+
+/* 8. Khối nổi lõm mềm (Relief) */
+html[data-nav-style="neumorphism"] .floating-nav-bar {
+  border-radius: 24px !important;
+  box-shadow: 7px 7px 14px rgba(15, 23, 42, 0.16), -7px -7px 14px rgba(255, 255, 255, 0.5) !important;
+}
+html[data-nav-style="neumorphism"][data-theme="dark"] .floating-nav-bar {
+  box-shadow: 7px 7px 14px rgba(0, 0, 0, 0.55), -5px -5px 12px rgba(255, 255, 255, 0.06) !important;
+}
+html[data-nav-style="neumorphism"] .floating-nav-bar .nav-item.active .nav-icon-wrap {
+  width: 46px !important;
+  height: 28px !important;
+  border-radius: 12px !important;
+  background: var(--fm-nav-active-bg) !important;
+  box-shadow: inset 3px 3px 6px rgba(15, 23, 42, 0.18), inset -3px -3px 6px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 9. Khung viền phát sáng (Glow Ring — uses active theme surface & accent!) */
+html[data-nav-style="neon-dark"] .floating-nav-bar {
+  border: 2px solid var(--fm-nav-accent) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--fm-nav-accent) 48%, transparent), inset 0 0 10px color-mix(in srgb, var(--fm-nav-accent) 22%, transparent) !important;
+}
+html[data-nav-style="neon-dark"] .floating-nav-bar .nav-item.active {
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--fm-nav-accent) 85%, transparent)) !important;
+}
+html[data-nav-style="neon-dark"] .floating-nav-bar .nav-center-action-btn {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--fm-nav-accent) 65%, transparent), var(--fm-nav-cta-shadow) !important;
+}
+
+/* 10. Khung trong suốt (::before opacity supports gradient themes!) */
+html[data-nav-style="transparent-nav"] .floating-nav-bar {
+  background: transparent !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid color-mix(in srgb, var(--fm-nav-border-col) 50%, transparent) !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+html[data-nav-style="transparent-nav"] .floating-nav-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fm-nav-bg);
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-nav-style="transparent-nav"] .floating-nav-bar::after { opacity: 0.6; }
+html[data-nav-style="transparent-nav"] .floating-nav-bar .nav-center-action-btn {
+  box-shadow: none !important;
+}
+
+/* 11. Tách rời nút + (Split Dock — keeps theme ornament ribbon inside left pill!) */
+html[data-nav-style="split-dock"] .floating-nav-bar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+html[data-nav-style="split-dock"] .floating-nav-bar::after { display: none !important; }
+html[data-nav-style="split-dock"] .floating-nav-bar #bottomNavItemsGrid {
+  width: calc(100% - 70px) !important;
+  height: 60px !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  padding: 0 6px !important;
+  border-radius: 9999px !important;
+  background: var(--fm-nav-bg) !important;
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.2) !important;
+  pointer-events: auto !important;
+}
+html[data-nav-style="split-dock"] .floating-nav-bar #bottomNavItemsGrid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  right: 26px;
+  height: var(--fm-nav-decor-h, 0px);
+  background: var(--fm-nav-decor-bg, none);
+  border-radius: 0 0 4px 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+html[data-nav-style="split-dock"] .floating-nav-bar .nav-center-spacer { display: none !important; }
+html[data-nav-style="split-dock"] .floating-nav-bar .nav-center-action-btn {
+  left: auto !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 9999px !important;
+}
+
+/* 12. Viền đậm bóng cứng */
+html[data-nav-style="brutalist-pop"] .floating-nav-bar {
+  border: 2.5px solid var(--fm-nav-border-col) !important;
+  border-radius: 14px !important;
+  box-shadow: 5px 5px 0 var(--fm-nav-border-col) !important;
+}
+html[data-nav-style="brutalist-pop"] .floating-nav-bar .nav-item.active .nav-icon-wrap {
+  background: var(--fm-nav-active-bg) !important;
+  border: 2px solid var(--fm-nav-border-col) !important;
+  border-radius: 6px !important;
+  width: 44px !important;
+  height: 27px !important;
+  transform: rotate(-3deg) !important;
+}
+html[data-nav-style="brutalist-pop"] .floating-nav-bar .nav-center-action-btn {
+  border: 2.5px solid var(--fm-nav-border-col) !important;
+  border-radius: 10px !important;
+  box-shadow: 3px 3px 0 var(--fm-nav-border-col) !important;
+}
+
+/* 13. Khung vát góc 45° — REAL SVG POLYGON MASK painted by active theme! */
+html[data-nav-style="chamfer-hud"] .floating-nav-bar {
+  height: 66px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html[data-nav-style="chamfer-hud"] .floating-nav-bar::after { display: none !important; }
+html[data-nav-style="chamfer-hud"] .nav-custom-shape-bg { filter: drop-shadow(0 8px 20px color-mix(in srgb, var(--fm-nav-border-col) 35%, transparent)); }
+html[data-nav-style="chamfer-hud"] .floating-nav-bar .nav-center-action-btn {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 8px !important;
+  transform: translate(-50%, -50%) rotate(45deg) !important;
+}
+html[data-nav-style="chamfer-hud"] .floating-nav-bar .nav-center-action-btn svg { transform: rotate(-45deg) !important; }
+
+/* 14. Khung vuông nút thoi (Diamond FAB) */
+html[data-nav-style="royal-gold"] .floating-nav-bar {
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  border-top: 3px solid var(--fm-nav-accent) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28) !important;
+}
+html[data-nav-style="royal-gold"] .floating-nav-bar::after { display: none !important; }
+html[data-nav-style="royal-gold"] .floating-nav-bar .nav-center-action-btn {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 6px !important;
+  transform: translate(-50%, -50%) rotate(45deg) !important;
+}
+html[data-nav-style="royal-gold"] .floating-nav-bar .nav-center-action-btn svg { transform: rotate(-45deg) !important; }
+
+/* 15. Bệ nổi nút cao (Stacked 3D) */
+html[data-nav-style="retro-cassette"] .floating-nav-bar {
+  border: 2px solid var(--fm-nav-border-col) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--fm-nav-border-col) 60%, #090d16), 0 14px 24px rgba(0, 0, 0, 0.24) !important;
+}
+html[data-nav-style="retro-cassette"] .floating-nav-bar .nav-center-action-btn {
+  top: 14px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border: 2.5px solid var(--fm-nav-cta-border) !important;
+}
+
+/* 16. Viên bầu nút nổi (Cloud Orb) */
+html[data-nav-style="candy-macaron"] .floating-nav-bar {
+  border-radius: 9999px !important;
+  border: 2px solid var(--fm-nav-border-col) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2) !important;
+}
+html[data-nav-style="candy-macaron"] .floating-nav-bar .nav-item.active { font-weight: 800 !important; }
+html[data-nav-style="candy-macaron"] .floating-nav-bar .nav-center-action-btn {
+  top: 14px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border: 3px solid var(--fm-nav-cta-border) !important;
+}
+
+/* 17. Lưới ô chia cột */
+html[data-nav-style="monochrome-grid"] .floating-nav-bar {
+  border: 2px solid var(--fm-nav-border-col) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+html[data-nav-style="monochrome-grid"] .floating-nav-bar .nav-item + .nav-item:not(.nav-center-spacer) {
+  border-left: 1px solid color-mix(in srgb, var(--fm-nav-border-col) 38%, transparent) !important;
+}
+html[data-nav-style="monochrome-grid"] .floating-nav-bar .nav-item.active { font-weight: 900 !important; }
+html[data-nav-style="monochrome-grid"] .floating-nav-bar .nav-center-action-btn { border-radius: 6px !important; }
+
+/* 18. Xếp tầng kép 3D */
+html[data-nav-style="double-bevel"] .floating-nav-bar {
+  bottom: calc(18px + var(--safe-bottom)) !important;
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  border-radius: 14px !important;
+  box-shadow: -4px 4px 0 color-mix(in srgb, var(--fm-nav-accent) 40%, var(--bg-card)), -8px 8px 0 var(--fm-nav-border-col) !important;
+}
+html[data-nav-style="double-bevel"] .floating-nav-bar .nav-center-action-btn {
+  border-radius: 10px !important;
+  box-shadow: -3px 3px 0 rgba(15, 23, 42, 0.36) !important;
+}
+
+/* 19. Vạch báo đỉnh tab */
+html[data-nav-style="top-indicator"] .floating-nav-bar {
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: calc(60px + var(--safe-bottom)) !important;
+  padding-bottom: var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-top: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: none !important;
+}
+html[data-nav-style="top-indicator"] .floating-nav-bar .nav-item.active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3.5px;
+  border-radius: 0 0 4px 4px;
+  background: var(--fm-nav-accent);
+}
+html[data-nav-style="top-indicator"] .floating-nav-bar .nav-center-action-btn { top: 30px !important; }
+
+/* 20. Thanh ruy-băng nổi (uses theme's decor ribbon if defined!) */
+html[data-nav-style="festive-ribbon"] .floating-nav-bar {
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24) !important;
+}
+html[data-nav-style="festive-ribbon"] .floating-nav-bar::after {
+  height: 4.5px;
+  background: var(--fm-nav-decor-bg, repeating-linear-gradient(135deg, var(--fm-nav-accent) 0 8px, transparent 8px 16px));
+}
+html[data-nav-style="festive-ribbon"] .floating-nav-bar .nav-center-action-btn {
+  top: 14px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border: 2.5px solid var(--fm-nav-cta-border) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   PART 4: 20 HEADER SKELETONS × 32 THEME SKINS (ALL PAINTED BY --fm-hdr-*!)
+   Every header skeleton wears the active theme's header colors & contrast.
+   -------------------------------------------------------------------------- */
+html[data-header-style] .app-header {
+  position: relative !important;
+  background: var(--fm-hdr-bg) !important;
+  color: var(--fm-hdr-text) !important;
+  transition: none !important;
+}
+html[data-header-style] .app-header :is(.header-user, .header-actions) { position: relative; z-index: 2; }
+html[data-header-style] .app-header :is(h1, p) { color: var(--fm-hdr-text) !important; }
+html[data-header-style] .app-header .btn-icon-subtle,
+html[data-header-style] .app-header #headerSidebarToggleBtn {
+  background: var(--fm-hdr-sub-bg) !important;
+  border: var(--fm-hdr-sub-bd) !important;
+  color: var(--fm-hdr-text) !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+html[data-header-style] .app-header :is(.btn-icon-subtle svg, #headerSidebarToggleBtn svg, .btn-icon-subtle i, #headerSidebarToggleBtn i) {
+  color: var(--fm-hdr-text) !important;
+  stroke: var(--fm-hdr-text) !important;
+}
+
+/* 1. Gọn phẳng 1 dòng */
+html[data-header-style="minimal"] .app-header {
+  padding-top: calc(5px + var(--safe-top, 0px)) !important;
+  padding-bottom: 5px !important;
+  border-bottom: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: none !important;
+}
+
+/* 2. Tiêu đề lớn (thu gọn khi cuộn) */
+html[data-header-style="large-title"] .app-header {
+  padding-top: calc(14px + var(--safe-top, 0px)) !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+html[data-header-style="large-title"] .app-header #headerGreeting { font-size: 1.24rem !important; letter-spacing: -0.02em; transition: font-size 0.2s ease; }
+html[data-header-style="large-title"] .app-header.is-scrolled { padding-top: calc(6px + var(--safe-top, 0px)) !important; padding-bottom: 6px !important; }
+html[data-header-style="large-title"] .app-header.is-scrolled #headerGreeting { font-size: 0.9rem !important; }
+
+/* 3. Phủ tràn viền */
+html[data-header-style="gradient"] .app-header {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* 4. Kính mờ — uses ::before opacity so gradient themes stay glass! */
+html[data-header-style="glass"] .app-header {
+  background: transparent !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+html[data-header-style="glass"] .app-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fm-hdr-bg);
+  opacity: var(--ap-glass-alpha, 0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 5. Bo đáy vòm tròn */
+html[data-header-style="rounded"] .app-header {
+  border-radius: 0 0 26px 26px !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18) !important;
+}
+
+/* 6. Avatar nổi bật */
+html[data-header-style="profile"] .app-header {
+  padding-top: calc(10px + var(--safe-top, 0px)) !important;
+  padding-bottom: 10px !important;
+}
+html[data-header-style="profile"] .app-header .header-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  border: 2.5px solid var(--fm-hdr-text) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  font-size: 0.92rem !important;
+}
+
+/* 7. Tiêu đề căn giữa */
+html[data-header-style="centered"] .app-header { flex-wrap: wrap; }
+html[data-header-style="centered"] .app-header .header-meta { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; max-width: 42%; pointer-events: none; }
+html[data-header-style="centered"] .app-header .header-avatar,
+html[data-header-style="centered"] .app-header .header-pet-chip { display: none !important; }
+
+/* 8. Vòng sáng trang trí */
+html[data-header-style="illustrated"] .app-header {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.24) 0 26px, transparent 27px),
+    radial-gradient(circle at 64% 92%, rgba(255, 255, 255, 0.16) 0 20px, transparent 21px),
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.12) 0 14px, transparent 15px),
+    var(--fm-hdr-bg) !important;
+}
+
+/* 9. Viền nhấn đáy nổi */
+html[data-header-style="dark"] .app-header {
+  border-bottom: 3px solid var(--fm-nav-accent) !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--fm-nav-accent) 26%, transparent) !important;
+}
+
+/* 10. Thẻ nổi có lề */
+html[data-header-style="floating"] .app-header {
+  margin: calc(8px + var(--safe-top, 0px)) 10px 6px !important;
+  border-radius: 18px !important;
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2) !important;
+}
+
+/* 11. 2 viên nang tách rời */
+html[data-header-style="split-pill"] .app-header {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+html[data-header-style="split-pill"] .app-header .header-user,
+html[data-header-style="split-pill"] .app-header .header-actions {
+  background: var(--fm-hdr-bg) !important;
+  padding: 4px 9px !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18) !important;
+}
+
+/* 12. Chữ Serif kẻ chỉ */
+html[data-header-style="editorial-serif"] .app-header { border-bottom: 2px solid var(--fm-nav-accent) !important; }
+html[data-header-style="editorial-serif"] .app-header #headerGreeting { font-family: Georgia, "Times New Roman", serif !important; letter-spacing: 0.02em; }
+
+/* 13. Khung viền đậm bóng cứng */
+html[data-header-style="brutalist-box"] .app-header {
+  margin: calc(6px + var(--safe-top, 0px)) 8px 6px !important;
+  border-radius: 10px !important;
+  border: 2.5px solid var(--fm-nav-border-col) !important;
+  box-shadow: 4px 4px 0 var(--fm-nav-border-col) !important;
+}
+
+/* 14. Khung viền góc kỹ thuật */
+html[data-header-style="cyber-hud"] .app-header {
+  border-left: 2.5px solid var(--fm-nav-accent) !important;
+  border-right: 2.5px solid var(--fm-nav-accent) !important;
+  border-bottom: 2px solid var(--fm-nav-accent) !important;
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--fm-nav-accent) 32%, transparent) !important;
+}
+
+/* 15. Khối nổi mềm 3D */
+html[data-header-style="neumorphic"] .app-header {
+  margin: calc(6px + var(--safe-top, 0px)) 8px 6px !important;
+  border-radius: 16px !important;
+  box-shadow: 6px 6px 14px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* 16. Thanh nhấn cạnh trái */
+html[data-header-style="spotlight-accent"] .app-header {
+  border-left: 6px solid var(--fm-nav-accent) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 17. Xếp 2 tầng gọn */
+html[data-header-style="double-deck"] .app-header {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  padding-top: calc(8px + var(--safe-top, 0px)) !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1.5px solid var(--fm-nav-border-col) !important;
+}
+html[data-header-style="double-deck"] .app-header .header-actions { justify-content: flex-end !important; }
+
+/* 18. Trong suốt hòa sóng */
+html[data-header-style="transparent-hero"] .app-header {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 19. Phủ ánh sáng đa lớp */
+html[data-header-style="aurora-mesh"] .app-header {
+  background:
+    radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.16) 0%, transparent 48%),
+    var(--fm-hdr-bg) !important;
+  border-bottom: none !important;
+}
+
+/* 20. Khung tem viền đứt */
+html[data-header-style="retro-ticket"] .app-header {
+  margin: calc(6px + var(--safe-top, 0px)) 8px 6px !important;
+  border-radius: 10px !important;
+  border: 2px dashed var(--fm-nav-accent) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   PART 5: 20 ANIMATED HEADER BOTTOM DECORATIONS (PAINTED BY --fm-wave-bg!)
+   -------------------------------------------------------------------------- */
+@keyframes apWaveScrollFront { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes apWaveScrollBack { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes apWaveScrollExtra { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes apWaveDiagSway { 0%, 100% { transform: translate3d(0, 0, 0) scaleY(1); } 50% { transform: translate3d(0, 6px, 0) scaleY(1.06); } }
+@keyframes apWaveArchBreathe { 0%, 100% { transform: scaleY(1) translate3d(0, 0, 0); } 50% { transform: scaleY(1.09) translate3d(0, 4px, 0); } }
+@keyframes apWaveFadeGlow { 0%, 100% { opacity: 0.78; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.08); } }
+
+html[data-wave-style] .wave-header-hero .wave-layer {
+  background: var(--fm-wave-bg, var(--fm-rich-hero-bg, var(--hero-gradient))) !important;
+  margin-left: 0 !important;
+  will-change: transform;
+  transform-origin: center top;
+}
+html[data-wave-style][data-ap-wave-mode="scroll"] .wave-header-hero .wave-layer {
+  width: 200% !important;
+  -webkit-mask-repeat: repeat-x !important;
+  mask-repeat: repeat-x !important;
+  -webkit-mask-size: 50% 100% !important;
+  mask-size: 50% 100% !important;
+}
+html[data-wave-style]:not([data-ap-wave-mode="scroll"]) .wave-header-hero .wave-layer {
+  width: 100% !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
+}
+html[data-wave-style] .wave-header-hero .wave-layer-front { -webkit-mask-image: var(--ap-wave-front-mask) !important; mask-image: var(--ap-wave-front-mask) !important; opacity: 0.96 !important; }
+html[data-wave-style] .wave-header-hero .wave-layer-back { -webkit-mask-image: var(--ap-wave-back-mask) !important; mask-image: var(--ap-wave-back-mask) !important; opacity: 0.44 !important; }
+html[data-wave-style] .wave-header-hero .wave-layer-extra { -webkit-mask-image: var(--ap-wave-extra-mask) !important; mask-image: var(--ap-wave-extra-mask) !important; opacity: 0.25 !important; }
+html[data-wave-style][data-ap-wave-has-back="0"] .wave-header-hero .wave-layer-back,
+html[data-wave-style][data-ap-wave-has-extra="0"] .wave-header-hero .wave-layer-extra { display: none !important; }
+
+html[data-wave-style][data-ap-wave-mode="scroll"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-front { animation: apWaveScrollFront var(--ap-wave-dur-f, 10s) linear infinite !important; }
+html[data-wave-style][data-ap-wave-mode="scroll"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-back { animation: apWaveScrollBack var(--ap-wave-dur-b, 14s) linear infinite !important; }
+html[data-wave-style][data-ap-wave-mode="scroll"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-extra { animation: apWaveScrollExtra var(--ap-wave-dur-e, 19s) linear infinite !important; }
+html[data-wave-style][data-ap-wave-mode="sway"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-front { animation: apWaveDiagSway 5.5s ease-in-out infinite !important; }
+html[data-wave-style][data-ap-wave-mode="sway"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-back { animation: apWaveDiagSway 7.5s ease-in-out infinite reverse !important; }
+html[data-wave-style][data-ap-wave-mode="breathe"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-front { animation: apWaveArchBreathe 4.8s ease-in-out infinite !important; }
+html[data-wave-style][data-ap-wave-mode="breathe"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-back { animation: apWaveArchBreathe 6.4s ease-in-out infinite reverse !important; }
+html[data-wave-style="clean-fade"]:not([data-ap-effects="0"]):not([data-gfx-fx="1"]) .wave-header-hero .wave-layer-front { animation: apWaveFadeGlow 4.6s ease-in-out infinite !important; }
+
+html[data-gfx-fx="2"] { --ap-wave-dur-f: 18s; --ap-wave-dur-b: 24s; --ap-wave-dur-e: 30s; }
+html[data-gfx-fx="4"] { --ap-wave-dur-f: 8.5s; --ap-wave-dur-b: 12s; --ap-wave-dur-e: 16s; }
+html[data-gfx-fx="5"],
+html[data-gfx-res="5"]:not([data-gfx-fx="1"]):not([data-gfx-fx="2"]) { --ap-wave-dur-f: 7s; --ap-wave-dur-b: 10s; --ap-wave-dur-e: 14s; }
+
+html[data-wave-style="clean-fade"] .wave-header-hero .wave-layer-front {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%) !important;
+}
+html[data-wave-style="straight-shadow"] .wave-header-hero .wave-layer-front { filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.24)); }
+html[data-wave-style] body.is-map-screen .wave-header-hero { display: none !important; }
+
+
+/* --------------------------------------------------------------------------
+   PART 6: SHADOW MULTIPLIER & FX SAFETY GUARDS
+   -------------------------------------------------------------------------- */
+html[data-ap-shadow="0"] :is(.editorial-card, .bento-balance-hero, .bento-budget-folder, .floating-nav-bar, .tx-card-item, .wallet-card-item) { box-shadow: none !important; }
+html[data-ap-shadow="3"] :is(.editorial-card, .bento-balance-hero, .floating-nav-bar) { box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22) !important; }
+html[data-ap-effects="0"] *,
+html[data-ap-effects="0"] *::before,
+html[data-ap-effects="0"] *::after { animation: none !important; transition-duration: 0.01ms !important; }
+html[data-gfx-detail="1"] .app-header,
+html[data-gfx-detail="1"] .floating-nav-bar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+body.fm-idle-freeze .wave-header-hero .wave-layer,
+body.fm-tab-hidden .wave-header-hero .wave-layer { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-wave-style] .wave-header-hero .wave-layer { animation: none !important; }
+}

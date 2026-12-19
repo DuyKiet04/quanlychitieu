@@ -287,6 +287,15 @@
   window.FinMasterMotion = window.FinMasterMotion || {};
   window.FinMasterMotion.markUserActivity = markUserActivity;
   window.FinMasterMotion.enterIdleFreeze = enterIdleFreeze;
+  window.FinMasterMotion.setIdleFreezeDelay = (ms) => {
+    const n = Number(ms);
+    if (Number.isFinite(n) && n >= 3000 && n <= 60000) {
+      idleFreezeDelayMs = n;
+      if (typeof document !== "undefined" && document.body && !document.hidden) {
+        markUserActivity({ force: true });
+      }
+    }
+  };
   window.FinMasterMotion.getIdlePowerState = () => ({
     frozen: Boolean(typeof document !== "undefined" && document.body?.classList?.contains("fm-idle-freeze")),
     tabHidden: Boolean(typeof document !== "undefined" && document.body?.classList?.contains("fm-tab-hidden")),

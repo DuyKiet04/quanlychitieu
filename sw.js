@@ -1,5 +1,5 @@
 // FinMaster Service Worker - True 100% Offline-First PWA + Map Tile Cache
-const CACHE_NAME = 'finmaster-v78';
+const CACHE_NAME = 'finmaster-v83';
 const MAP_TILE_CACHE = 'finmaster-map-tiles-v1';
 const MAX_MAP_TILES = 240;
 
@@ -26,6 +26,7 @@ const ASSETS_TO_CACHE = [
   './js/views/analytics-view.js',
   './js/views/calendar-work-view.js',
   './js/views/settings-view.js',
+  './js/views/appearance-view.js',
   './js/views/nav-customizer-view.js',
   './js/views/budgets-categories-view.js',
   './js/views/recurring-journal-savings-view.js',
@@ -55,6 +56,9 @@ const ASSETS_TO_CACHE = [
   './css/ui-styles-extra.css',
   './css/ui-tokens-sync.css',
   './css/ui-nav-styles.css',
+  './css/ui-themes-effects.css',
+  './css/ui-theme-skins.css',
+  './css/appearance-studio.css',
   './css/style.css',
   './js/core/db.js',
   './js/core/sound.js',
@@ -65,6 +69,8 @@ const ASSETS_TO_CACHE = [
   './js/utils/security-lock.js',
   './js/utils/ui-helpers.js',
   './js/utils/finance-math.js',
+  './js/modules/graphics-settings.js',
+  './js/modules/appearance-studio.js',
   './js/modules/overview-filters.js',
   './js/modules/overview-dashboard.js',
   './js/modules/overview-smart-add.js',

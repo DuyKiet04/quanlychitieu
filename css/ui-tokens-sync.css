@@ -1423,6 +1423,325 @@ html[data-ui-style="flat"][data-theme="dark"] .app-viewport {
   --fm-numpad-border: 2px solid #2b384c;
 }
 
+/* ==========================================================================
+   V79 SIGNATURE COLOR PALETTES FOR CORE STYLES (01-05, 08-10)
+   (07. Bento stays 100% dynamic across the 8 Color Themes!)
+   ========================================================================== */
+html[data-ui-style="liquid-glass"],
+html[data-ui-style="liquid-glass"] body,
+html[data-ui-style="liquid-glass"] .app-viewport {
+  --primary: #0369a1;
+  --primary-rgb: 3, 105, 161;
+  --primary-solid: #0369a1;
+  --primary-ink: #ffffff;
+  --primary-light: #e0f2fe;
+  --mint: #0f766e;
+  --hero-gradient: linear-gradient(140deg, #0c4a6e 0%, #0369a1 55%, #4338ca 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #0c4a6e 0%, #0369a1 55%, #4338ca 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #082f49 0%, #1e3a8a 100%);
+  --fm-btn-pri-bg: linear-gradient(135deg, #0369a1 0%, #4338ca 100%);
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #0369a1;
+  --fm-chip-active-color: #ffffff;
+  --fm-seg-active-color: #0c4a6e;
+}
+
+html[data-ui-style="liquid-glass"][data-theme="dark"],
+html[data-ui-style="liquid-glass"][data-theme="dark"] body,
+html[data-ui-style="liquid-glass"][data-theme="dark"] .app-viewport {
+  --primary: #7dd3fc;
+  --primary-rgb: 125, 211, 252;
+  --primary-solid: #0369a1;
+  --primary-ink: #082f49;
+  --primary-light: #0c2b45;
+  --mint: #5eead4;
+  --income: #34d399;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(140deg, #082f49 0%, #0369a1 55%, #3730a3 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #082f49 0%, #0369a1 55%, #3730a3 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #061f33 0%, #172554 100%);
+  --fm-btn-pri-bg: linear-gradient(135deg, #0369a1 0%, #4338ca 100%);
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #7dd3fc;
+  --fm-chip-active-color: #082f49;
+  --fm-seg-active-bg: rgba(14, 165, 233, 0.34);
+  --fm-seg-active-color: #f0f9ff;
+}
+
+html[data-ui-style="spatial"],
+html[data-ui-style="spatial"] body,
+html[data-ui-style="spatial"] .app-viewport {
+  --primary: #1e3a8a;
+  --primary-rgb: 30, 58, 138;
+  --primary-solid: #1e3a8a;
+  --primary-ink: #ffffff;
+  --primary-light: #e6ecf8;
+  --mint: #1d4ed8;
+  --hero-gradient: linear-gradient(140deg, #0f172a 0%, #1e3a8a 60%, #334155 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #0f172a 0%, #1e3a8a 60%, #334155 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+  --fm-btn-pri-bg: linear-gradient(135deg, #1e3a8a 0%, #334155 100%);
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #1e3a8a;
+  --fm-chip-active-color: #ffffff;
+}
+
+html[data-ui-style="spatial"][data-theme="dark"],
+html[data-ui-style="spatial"][data-theme="dark"] body,
+html[data-ui-style="spatial"][data-theme="dark"] .app-viewport {
+  --primary: #93c5fd;
+  --primary-rgb: 147, 197, 253;
+  --primary-solid: #1d4ed8;
+  --primary-ink: #0f172a;
+  --primary-light: #172554;
+  --mint: #93c5fd;
+  --income: #34d399;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(140deg, #090e1a 0%, #1e3a8a 60%, #1e293b 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #090e1a 0%, #1e3a8a 60%, #1e293b 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #090e1a 0%, #172033 100%);
+  --fm-btn-pri-bg: #1e40af;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #93c5fd;
+  --fm-chip-active-color: #0f172a;
+}
+
+html[data-ui-style="material3"],
+html[data-ui-style="material3"] body,
+html[data-ui-style="material3"] .app-viewport {
+  --primary: #0f766e;
+  --primary-rgb: 15, 118, 110;
+  --primary-solid: #0f766e;
+  --primary-ink: #ffffff;
+  --primary-light: #dff5f2;
+  --mint: #0f766e;
+  --hero-gradient: linear-gradient(140deg, #042f2e 0%, #0f766e 60%, #115e59 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #042f2e 0%, #0f766e 60%, #115e59 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #042f2e 0%, #134e4a 100%);
+  --fm-btn-pri-bg: #0f766e;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #0f766e;
+  --fm-chip-active-color: #ffffff;
+}
+
+html[data-ui-style="material3"][data-theme="dark"],
+html[data-ui-style="material3"][data-theme="dark"] body,
+html[data-ui-style="material3"][data-theme="dark"] .app-viewport {
+  --primary: #5eead4;
+  --primary-rgb: 94, 234, 212;
+  --primary-solid: #0f766e;
+  --primary-ink: #042f2e;
+  --primary-light: #0f3834;
+  --mint: #5eead4;
+  --income: #4ade80;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(140deg, #02201f 0%, #0f766e 60%, #115e59 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #02201f 0%, #0f766e 60%, #115e59 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #021c1b 0%, #0f3d3a 100%);
+  --fm-btn-pri-bg: #0f766e;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #5eead4;
+  --fm-chip-active-color: #042f2e;
+}
+
+html[data-ui-style="clay"],
+html[data-ui-style="clay"] body,
+html[data-ui-style="clay"] .app-viewport {
+  --primary: #6d28d9;
+  --primary-rgb: 109, 40, 217;
+  --primary-solid: #6d28d9;
+  --primary-ink: #ffffff;
+  --primary-light: #f3e8ff;
+  --mint: #be185d;
+  --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #9d174d 100%);
+  --fm-rich-hero-bg: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #9d174d 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #3b0764 0%, #5b21b6 100%);
+  --fm-btn-pri-bg: linear-gradient(135deg, #6d28d9 0%, #9d174d 100%);
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #6d28d9;
+  --fm-chip-active-color: #ffffff;
+}
+
+html[data-ui-style="clay"][data-theme="dark"],
+html[data-ui-style="clay"][data-theme="dark"] body,
+html[data-ui-style="clay"][data-theme="dark"] .app-viewport {
+  --primary: #c4b5fd;
+  --primary-rgb: 196, 181, 253;
+  --primary-solid: #7c3aed;
+  --primary-ink: #2e1065;
+  --primary-light: #34235e;
+  --mint: #f9a8d4;
+  --income: #34d399;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #831843 100%);
+  --fm-rich-hero-bg: linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #831843 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #251347 0%, #4c1d95 100%);
+  --fm-btn-pri-bg: linear-gradient(135deg, #6d28d9 0%, #9d174d 100%);
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #c4b5fd;
+  --fm-chip-active-color: #2e1065;
+}
+
+html[data-ui-style="neu"],
+html[data-ui-style="neu"] body,
+html[data-ui-style="neu"] .app-viewport {
+  --primary: #1d4ed8;
+  --primary-rgb: 29, 78, 216;
+  --primary-solid: #1d4ed8;
+  --primary-ink: #ffffff;
+  --primary-light: #dbeafe;
+  --mint: #1d4ed8;
+  --hero-gradient: linear-gradient(140deg, #1e293b 0%, #1d4ed8 65%, #1e40af 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #1e293b 0%, #1d4ed8 65%, #1e40af 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+  --fm-btn-pri-bg: #1d4ed8;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #1d4ed8;
+  --fm-chip-active-color: #ffffff;
+}
+
+html[data-ui-style="neu"][data-theme="dark"],
+html[data-ui-style="neu"][data-theme="dark"] body,
+html[data-ui-style="neu"][data-theme="dark"] .app-viewport {
+  --primary: #93c5fd;
+  --primary-rgb: 147, 197, 253;
+  --primary-solid: #2563eb;
+  --primary-ink: #0f172a;
+  --primary-light: #1e2f4f;
+  --mint: #93c5fd;
+  --income: #34d399;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(140deg, #0f172a 0%, #1e40af 65%, #1d4ed8 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #0f172a 0%, #1e40af 65%, #1d4ed8 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #131822 0%, #232c3d 100%);
+  --fm-btn-pri-bg: #1d4ed8;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #93c5fd;
+  --fm-chip-active-color: #0f172a;
+}
+
+html[data-ui-style="glassmorphism"],
+html[data-ui-style="glassmorphism"] body,
+html[data-ui-style="glassmorphism"] .app-viewport {
+  --primary: #4338ca;
+  --primary-rgb: 67, 56, 202;
+  --primary-solid: #4338ca;
+  --primary-ink: #ffffff;
+  --primary-light: #e0e7ff;
+  --mint: #0f766e;
+  --hero-gradient: linear-gradient(135deg, #312e81 0%, #4338ca 52%, #7e22ce 100%);
+  --fm-rich-hero-bg: linear-gradient(135deg, #312e81 0%, #4338ca 52%, #7e22ce 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #1e1b4b 0%, #4c1d95 100%);
+  --fm-btn-pri-bg: linear-gradient(135deg, #4338ca 0%, #7e22ce 100%);
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #4338ca;
+  --fm-chip-active-color: #ffffff;
+}
+
+html[data-ui-style="glassmorphism"][data-theme="dark"],
+html[data-ui-style="glassmorphism"][data-theme="dark"] body,
+html[data-ui-style="glassmorphism"][data-theme="dark"] .app-viewport {
+  --primary: #a5b4fc;
+  --primary-rgb: 165, 180, 252;
+  --primary-solid: #4f46e5;
+  --primary-ink: #1e1b4b;
+  --primary-light: #26235c;
+  --mint: #67e8f9;
+  --income: #34d399;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(135deg, #1e1b4b 0%, #3730a3 52%, #6b21a8 100%);
+  --fm-rich-hero-bg: linear-gradient(135deg, #1e1b4b 0%, #3730a3 52%, #6b21a8 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #141236 0%, #3b1373 100%);
+  --fm-btn-pri-bg: linear-gradient(135deg, #4338ca 0%, #7e22ce 100%);
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #a5b4fc;
+  --fm-chip-active-color: #1e1b4b;
+}
+
+html[data-ui-style="fluent"],
+html[data-ui-style="fluent"] body,
+html[data-ui-style="fluent"] .app-viewport {
+  --primary: #0f6cbd;
+  --primary-rgb: 15, 108, 189;
+  --primary-solid: #0f6cbd;
+  --primary-ink: #ffffff;
+  --primary-light: #e5f1fb;
+  --mint: #0f6cbd;
+  --hero-gradient: linear-gradient(140deg, #003e73 0%, #0f6cbd 60%, #115ea3 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #003e73 0%, #0f6cbd 60%, #115ea3 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #0b2c4a 0%, #0f5494 100%);
+  --fm-btn-pri-bg: #0f6cbd;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #0f6cbd;
+  --fm-chip-active-color: #ffffff;
+}
+
+html[data-ui-style="fluent"][data-theme="dark"],
+html[data-ui-style="fluent"][data-theme="dark"] body,
+html[data-ui-style="fluent"][data-theme="dark"] .app-viewport {
+  --primary: #60a5fa;
+  --primary-rgb: 96, 165, 250;
+  --primary-solid: #0f6cbd;
+  --primary-ink: #08203a;
+  --primary-light: #16304c;
+  --mint: #60a5fa;
+  --income: #34d399;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(140deg, #00294d 0%, #0c4f8a 60%, #0f6cbd 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #00294d 0%, #0c4f8a 60%, #0f6cbd 100%);
+  --fm-chart-hero-bg: linear-gradient(145deg, #092038 0%, #0c4070 100%);
+  --fm-btn-pri-bg: #0f6cbd;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #60a5fa;
+  --fm-chip-active-color: #08203a;
+}
+
+html[data-ui-style="flat"],
+html[data-ui-style="flat"] body,
+html[data-ui-style="flat"] .app-viewport {
+  --primary: #0e7490;
+  --primary-rgb: 14, 116, 144;
+  --primary-solid: #0e7490;
+  --primary-ink: #ffffff;
+  --primary-light: #e0f5fa;
+  --mint: #0e7490;
+  --hero-gradient: linear-gradient(140deg, #164e63 0%, #0e7490 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #164e63 0%, #0e7490 100%);
+  --fm-chart-hero-bg: #164e63;
+  --fm-btn-pri-bg: #0e7490;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #0e7490;
+  --fm-chip-active-color: #ffffff;
+}
+
+html[data-ui-style="flat"][data-theme="dark"],
+html[data-ui-style="flat"][data-theme="dark"] body,
+html[data-ui-style="flat"][data-theme="dark"] .app-viewport {
+  --primary: #22d3ee;
+  --primary-rgb: 34, 211, 238;
+  --primary-solid: #0e7490;
+  --primary-ink: #083344;
+  --primary-light: #0e3745;
+  --mint: #22d3ee;
+  --income: #34d399;
+  --expense: #fda4af;
+  --warning: #fbbf24;
+  --hero-gradient: linear-gradient(140deg, #083344 0%, #0e7490 100%);
+  --fm-rich-hero-bg: linear-gradient(140deg, #083344 0%, #0e7490 100%);
+  --fm-chart-hero-bg: #083344;
+  --fm-btn-pri-bg: #0e7490;
+  --fm-btn-pri-color: #ffffff;
+  --fm-chip-active-bg: #22d3ee;
+  --fm-chip-active-color: #083344;
+}
+
 /* 11. SCANDINAVIAN UI */
 html[data-ui-style="scandinavian"],
 html[data-ui-style="scandinavian"] body,
@@ -3703,1610 +4022,1610 @@ html[data-ui-style] :is(.subpage-back-btn, .subpage-action-btn, .cal-today-pill-
   color: var(--fm-rich-hero-color, #ffffff) !important;
 }
 
-      /* 5. ALL TEXT INPUTS, SELECTS, TEXTAREAS, SEARCH BOXES & AMOUNT FIELDS */
-      html[data-ui-style] :is(.form-input,
-        .form-select,
-        textarea.form-input,
-        .amount-hero-input,
-        .smart-input-wrapper,
-        .tx-search-box,
-        .mini-search-input) {
-        background-color: var(--fm-input-bg) !important;
-        border: var(--fm-input-border) !important;
-        border-radius: var(--fm-input-radius) !important;
-        box-shadow: var(--fm-input-shadow) !important;
-        color: var(--text-primary) !important;
-      }
-
-      html[data-ui-style] :is(.form-input:focus,
-        .form-select:focus,
-        textarea.form-input:focus,
-        .amount-hero-input:focus,
-        .smart-input-wrapper:focus-within,
-        .tx-search-box:focus-within,
-        .mini-search-input:focus) {
-        background-color: var(--fm-input-focus-bg) !important;
-        border-color: var(--fm-input-focus-border) !important;
-        box-shadow: var(--fm-input-focus-ring) !important;
-      }
-
-      /* 6. SEGMENTED CONTROLS, TAB BARS & PERIOD CAPSULE BARS */
-      html[data-ui-style] :is(.segmented-control,
-        .pill-tabs,
-        .analytics-tabs-bar,
-        .analytics-tabs-container,
-        .modal-period-capsule-bar,
-        .work-month-stepper) {
-        background: var(--fm-ctrl-bg) !important;
-        border: var(--fm-ctrl-border) !important;
-        border-radius: var(--fm-ctrl-radius) !important;
-      }
-
-      html[data-ui-style] :is(.segment-btn,
-        .pill-tab-btn,
-        .analytics-tab-btn,
-        .modal-period-pill-btn,
-        .insights-tab-btn) {
-        border-radius: var(--fm-ctrl-radius) !important;
-      }
-
-      html[data-ui-style] :is(.segment-btn.active,
-        .pill-tab-btn.active,
-        .analytics-tab-btn.active,
-        .modal-period-pill-btn.active,
-        .insights-tab-btn.active,
-        .tab-glider) {
-        background: var(--fm-seg-active-bg) !important;
-        color: var(--fm-seg-active-color) !important;
-        box-shadow: var(--fm-seg-active-shadow) !important;
-        border-radius: var(--fm-ctrl-radius) !important;
-      }
-
-      /* 7. FILTER CHIPS, QUICK AMOUNT CHIPS, MOOD/QUALITY/CATEGORY PILLS */
-      html[data-ui-style] :is(.quick-chip-btn,
-        .wizard-quick-chip,
-        .quick-preset-chip,
-        .quick-note-chip,
-        .tx-quick-chip,
-        .filter-pill-chip,
-        .budget-quick-adjust-btn,
-        .mood-chip-btn,
-        .quality-chip,
-        .cat-icon-group-pill,
-        .theme-preset-chip,
-        .smart-cat-chip,
-        .upcoming-bill-chip,
-        .bento-history-chip,
-        .analytics-filter-btn,
-        .overview-date-filter-btn,
-        .work-daily-avg-pill):where(:not(.active):not(.wizard-quick-chip-danger)) {
-        background: var(--fm-chip-bg) !important;
-        color: var(--fm-chip-color) !important;
-        border: var(--fm-chip-border) !important;
-        border-radius: var(--fm-chip-radius) !important;
-      }
-
-      html[data-ui-style] :is(.quick-chip-btn.active,
-        .tx-quick-chip.active,
-        .filter-pill-chip.active,
-        .budget-quick-adjust-btn.active,
-        .mood-chip-btn.active,
-        .quality-chip.active,
-        .cat-icon-group-pill.active,
-        .theme-preset-chip.active,
-        .quick-note-chip.active) {
-        background: var(--fm-chip-active-bg) !important;
-        color: var(--fm-chip-active-color) !important;
-        border: var(--fm-chip-active-border) !important;
-        border-radius: var(--fm-chip-radius) !important;
-      }
-
-      /* 8. ALL BUTTONS (PRIMARY, SECONDARY, DANGER, WIZARD, SUBPAGE, ICON, SWIPE) */
-      html[data-ui-style] :is(.btn-cta-primary,
-        .btn-primary,
-        .btn-wizard-next,
-        .smart-quick-submit-btn,
-        .cal-add-tx-btn,
-        .cal-empty-add-btn,
-        .smart-cat-auto-btn,
-        .alert-action-btn):not(.btn-work-accent):not(.btn-journal-accent):not(.btn-savings-accent):not(.btn-income-accent) {
-        background: var(--fm-btn-pri-bg) !important;
-        color: var(--fm-btn-pri-color) !important;
-        border: var(--fm-btn-pri-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-pri-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.btn-work-accent, .btn-journal-accent, .btn-savings-accent, .btn-income-accent) {
-        border: var(--fm-btn-pri-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-pri-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.btn-cta-secondary,
-        .btn-secondary,
-        .btn-wizard-back,
-        .bento-mini-action,
-        .wizard-cam-pill,
-        .wizard-numpad-toggle-btn,
-        .smart-cat-suggest-btn,
-        .work-month-nav-btn,
-        .cal-month-nav-btn,
-        .app-header .btn-icon-subtle,
-        .sidebar-close-btn) {
-        background: var(--fm-btn-sec-bg) !important;
-        color: var(--fm-btn-sec-color) !important;
-        border: var(--fm-btn-sec-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-sec-shadow) !important;
-      }
-
-      html[data-ui-style] .btn-cta-danger {
-        background: var(--fm-btn-danger-bg) !important;
-        color: var(--fm-btn-danger-color) !important;
-        border: var(--fm-btn-pri-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-      }
-
-      html[data-ui-style] :is(.btn-cta-danger-soft, .btn-delete) {
-        background: var(--fm-btn-danger-soft-bg) !important;
-        color: var(--fm-btn-danger-soft-color) !important;
-        border: var(--fm-btn-sec-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-      }
-
-      /* 9. NUMPAD KEYS, PASSCODE KEYPAD & SWIPE-TO-SAVE PILL */
-      html[data-ui-style] :is(.numpad-btn, .step3-numpad-btn, .passcode-key:not([style*="background: transparent"])) {
-        background: var(--fm-numpad-bg) !important;
-        border: var(--fm-numpad-border) !important;
-        border-radius: var(--fm-numpad-radius) !important;
-        box-shadow: var(--fm-numpad-shadow) !important;
-        color: var(--text-primary) !important;
-      }
-
-      html[data-ui-style] .swipe-container,
-      html[data-ui-style] .dual-swipe-container {
-        background: var(--fm-swipe-bg) !important;
-        border: var(--fm-swipe-border) !important;
-        border-radius: var(--fm-swipe-radius) !important;
-      }
-
-      html[data-ui-style] .swipe-thumb,
-      html[data-ui-style] .swipe-track-fill,
-      html[data-ui-style] .dual-swipe-thumb {
-        border-radius: var(--fm-swipe-radius) !important;
-      }
-
-      /* 10. TOGGLES, SWITCHES, PROGRESS TRACKS, BADGES & ICON BOXES */
-      html[data-ui-style] :is(.slider, .toggle-slider, .switch-slider) {
-        background-color: var(--fm-toggle-track) !important;
-        border-radius: var(--fm-toggle-radius) !important;
-      }
-
-      html[data-ui-style] :is(.slider::before, .toggle-slider::before, .switch-slider::before) {
-        border-radius: calc(var(--fm-toggle-radius) - 2px) !important;
-      }
-
-      html[data-ui-style] input:checked+ :is(.slider, .toggle-slider, .switch-slider) {
-        background-color: var(--fm-toggle-active) !important;
-      }
-
-      html[data-ui-style] :is(.budget-track,
-        .savings-progress-track,
-        .cat-rank-bar-bg,
-        .metric-bar-track,
-        .work-burn-bar-bg,
-        .wallet-pill-bar,
-        .wizard-progress-bar) {
-        background: var(--fm-track-bg) !important;
-        border-radius: var(--fm-track-radius) !important;
-      }
-
-      html[data-ui-style] :is(.icon-3d-badge, .tx-icon-box, .cat-icon-box, .cat-icon-pick-item, .smart-cat-icon-item, .auto-btn-icon-box) {
-        border-radius: var(--fm-icon-radius) !important;
-      }
-
-      html[data-ui-style] :is(.tx-badge, .smart-ai-pill, .smart-live-pill, .health-badge, .safe-spend-pill) {
-        border-radius: var(--fm-badge-radius) !important;
-      }
-
-      html[data-ui-style] :is(.smart-ai-pill, .safe-spend-pill),
-      html:not([data-ui-style]) :is(.smart-ai-pill, .safe-spend-pill) {
-        background: var(--primary-light, var(--primary-glow)) !important;
-        color: var(--primary) !important;
-        border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent) !important;
-      }
-
-      html[data-ui-style][data-theme="dark"] :is(.smart-ai-pill, .safe-spend-pill),
-      html:not([data-ui-style])[data-theme="dark"] :is(.smart-ai-pill, .safe-spend-pill) {
-        background: color-mix(in srgb, var(--primary) 16%, #0b1220) !important;
-        color: color-mix(in srgb, var(--primary) 72%, #ffffff) !important;
-        border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent) !important;
-      }
-
-      html[data-ui-style] :is(.tx-action-btn,
-        .wallet-action-btn,
-        .budget-action-btn,
-        .category-action-btn,
-        .recurring-action-btn,
-        .savings-action-btn,
-        .toast-undo-btn,
-        .receipt-preview-mini-btn) {
-        border-radius: var(--fm-btn-radius) !important;
-      }
-
-      /* 11. COMPLETENESS SYNC FOR MODALS, SETTINGS, WIZARD PREVIEW, SIDEBAR & FILTERS */
-      html[data-ui-style] :is(.btn-wallet-transfer,
-        .btn-wallet-txs,
-        .receipt-preview-mini-btn:not(.btn-delete)) {
-        background: var(--fm-btn-sec-bg) !important;
-        color: var(--fm-btn-sec-color) !important;
-        border: var(--fm-btn-sec-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-sec-shadow) !important;
-      }
-
-      html[data-ui-style] .btn-cta-income {
-        border-radius: var(--fm-btn-radius) !important;
-        border: var(--fm-btn-pri-border) !important;
-        box-shadow: var(--fm-btn-pri-shadow) !important;
-      }
-
-      html[data-ui-style] .receipt-preview-card-bottom,
-      html[data-ui-style] .ptr-pill {
-        background: var(--fm-sheet-bg) !important;
-        border: var(--fm-sheet-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-        backdrop-filter: var(--fm-sheet-blur) !important;
-        -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
-      }
-
-      html[data-ui-style] :is(.active-filter-tag,
-        .filter-count-badge,
-        .wizard-step-title-badge,
-        .sidebar-item-badge) {
-        border-radius: var(--fm-badge-radius) !important;
-      }
-
-      /* Topbar App Header Sync (Merges into Wave Hero at top, Frosts smoothly on scroll) */
-      html[data-ui-style] .app-header:not(.is-scrolled) {
-        background: var(--fm-rich-hero-bg) !important;
-        border-bottom: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        color: var(--fm-rich-hero-color) !important;
-      }
-
-      html[data-ui-style] .app-header:not(.is-scrolled) .header-meta h1,
-      html[data-ui-style] .app-header:not(.is-scrolled) .header-meta p {
-        color: var(--fm-rich-hero-color) !important;
-      }
-
-      html[data-ui-style] .app-header:not(.is-scrolled) .header-meta p {
-        opacity: 0.82;
-      }
-
-      html[data-ui-style] .app-header:not(.is-scrolled) .btn-icon-subtle,
-      html[data-ui-style] .app-header:not(.is-scrolled) #headerSidebarToggleBtn {
-        background: var(--fm-rich-hero-sub-bg) !important;
-        border: var(--fm-rich-hero-sub-border) !important;
-        color: var(--fm-rich-hero-color) !important;
-        box-shadow: none !important;
-      }
-
-      html[data-ui-style] .app-header:not(.is-scrolled) .btn-icon-subtle i,
-      html[data-ui-style] .app-header:not(.is-scrolled) .btn-icon-subtle svg,
-      html[data-ui-style] .app-header:not(.is-scrolled) #headerSidebarToggleBtn i,
-      html[data-ui-style] .app-header:not(.is-scrolled) #headerSidebarToggleBtn svg {
-        color: var(--fm-rich-hero-color) !important;
-      }
-
-      html[data-ui-style] .app-header.is-scrolled {
-        background: var(--fm-sheet-bg) !important;
-        border-bottom: 1px solid var(--border-subtle) !important;
-        backdrop-filter: var(--fm-sheet-blur) !important;
-        -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-      }
-
-      html[data-ui-style] body.is-overview-screen .modern-top-bento>* {
-        box-shadow: 0 12px 28px -6px rgba(10, 24, 30, 0.18), var(--fm-card-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.nav-quick-popover, .privacy-curtain-card) {
-        background: var(--fm-sheet-bg) !important;
-        border: var(--fm-sheet-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-      }
-
-      html[data-ui-style] .nav-quick-pop-item {
-        background: var(--fm-inset-bg) !important;
-        border: var(--fm-inset-border) !important;
-        border-radius: var(--fm-input-radius) !important;
-      }
-
-      /* Splash Screen 20-Theme Sync */
-      html[data-ui-style] #appSplashScreen {
-        background: var(--fm-rich-hero-bg, var(--hero-gradient)) !important;
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      html[data-ui-style] #appSplashScreen .splash-title,
-      html[data-ui-style] #appSplashScreen .splash-subtitle {
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      /* Dynamic Skeleton Overlay Radius Sync */
-      html[data-ui-style] .app-skeleton-overlay .skeleton-shimmer:not(.skeleton-line) {
-        border-radius: var(--fm-icon-radius) !important;
-      }
-
-      /* 12. TOAST PILL & UNDO BUTTON — FULL 20-THEME SYNC */
-      html[data-ui-style] .toast-container {
-        top: calc(var(--safe-top) + 12px);
-      }
-
-      html[data-ui-style] .toast-pill {
-        background: var(--fm-sheet-bg) !important;
-        color: var(--text-primary) !important;
-        border: var(--fm-card-border) !important;
-        border-left: 4px solid var(--income) !important;
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-        backdrop-filter: var(--fm-sheet-blur) !important;
-        -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
-        padding: 10px 14px;
-      }
-
-      html[data-ui-style] .toast-pill i,
-      html[data-ui-style] .toast-pill svg {
-        color: var(--income);
-      }
-
-      html[data-ui-style] .toast-pill.error {
-        background: color-mix(in srgb, var(--expense) 13%, var(--fm-sheet-bg)) !important;
-        border-color: var(--expense) !important;
-        border-left: 4px solid var(--expense) !important;
-        color: var(--text-primary) !important;
-      }
-
-      html[data-ui-style] .toast-pill.error i,
-      html[data-ui-style] .toast-pill.error svg {
-        color: var(--expense);
-      }
-
-      html[data-ui-style] .toast-undo-btn {
-        background: var(--fm-btn-sec-bg) !important;
-        color: var(--primary) !important;
-        border: var(--fm-btn-sec-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-sec-shadow) !important;
-        padding: 3px 10px;
-        font-size: 0.72rem;
-        font-weight: 800;
-        margin-left: 8px;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        flex-shrink: 0;
-      }
-
-      /* 13. ANALYTICS TOP MOVER CARDS — THEME & DARK-MODE SYNC */
-      html[data-ui-style] .top-mover-card.mover-tone-0 {
-        background: color-mix(in srgb, var(--primary) 10%, var(--fm-card-bg)) !important;
-      }
-
-      html[data-ui-style] .top-mover-card.mover-tone-1 {
-        background: color-mix(in srgb, #f59e0b 11%, var(--fm-card-bg)) !important;
-      }
-
-      html[data-ui-style] .top-mover-card.mover-tone-2 {
-        background: color-mix(in srgb, var(--income) 10%, var(--fm-card-bg)) !important;
-      }
-
-      /* 14. SPENDING MAP (#screen-map) UI OVERLAYS — FULL 20-THEME SYNC (Map Tiles Untouched) */
-      html[data-ui-style] .gmap-omnibox {
-        background: var(--fm-sheet-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-input-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-        backdrop-filter: var(--fm-sheet-blur) !important;
-        -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
-      }
-
-      html[data-ui-style="liquid-glass"] .gmap-omnibox,
-      html[data-ui-style="spatial"] .gmap-omnibox,
-      html[data-ui-style="bento"] .gmap-omnibox,
-      html[data-ui-style="material3"] .gmap-omnibox,
-      html[data-ui-style="clay"] .gmap-omnibox {
-        border-radius: 9999px !important;
-      }
-
-      html[data-ui-style] .gmap-summary-chip,
-      html[data-ui-style] .gmap-chips-strip .map-chip-btn:not(.active),
-      html[data-ui-style] .gmap-type-chip:not(.active),
-      html[data-ui-style] .map-area-summary-pill {
-        background: var(--fm-chip-bg) !important;
-        color: var(--fm-chip-color) !important;
-        border: var(--fm-chip-border) !important;
-        border-radius: var(--fm-chip-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-        backdrop-filter: var(--fm-card-blur) !important;
-        -webkit-backdrop-filter: var(--fm-card-blur) !important;
-      }
-
-      html[data-ui-style] .gmap-chips-strip .map-chip-btn.active,
-      html[data-ui-style] .gmap-type-chip.active {
-        background: var(--fm-chip-active-bg) !important;
-        color: var(--fm-chip-active-color) !important;
-        border: var(--fm-chip-active-border) !important;
-        border-radius: var(--fm-chip-radius) !important;
-      }
-
-      html[data-ui-style] .gmap-chips-strip .map-chip-btn.active i,
-      html[data-ui-style] .gmap-chips-strip .map-chip-btn.active svg,
-      html[data-ui-style] .gmap-type-chip.active i,
-      html[data-ui-style] .gmap-type-chip.active svg {
-        color: var(--fm-chip-active-color) !important;
-      }
-
-      html[data-ui-style] .gmap-round-fab {
-        background: var(--fm-card-bg) !important;
-        color: var(--text-primary) !important;
-        border: var(--fm-card-border) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-        backdrop-filter: var(--fm-card-blur) !important;
-        -webkit-backdrop-filter: var(--fm-card-blur) !important;
-      }
-
-      html[data-ui-style="neo-memphis"] .gmap-round-fab,
-      html[data-ui-style="editorial-luxury"] .gmap-round-fab,
-      html[data-ui-style="minimalist"] .gmap-round-fab,
-      html[data-ui-style="flat"] .gmap-round-fab,
-      html[data-ui-style="neo-futuristic"] .gmap-round-fab,
-      html[data-ui-style="dashboard-editorial"] .gmap-round-fab {
-        border-radius: var(--fm-btn-radius) !important;
-      }
-
-      html[data-ui-style] .gmap-layers-popover,
-      html[data-ui-style] .map-lightbox-card,
-      html[data-ui-style] .quiet-luxury-popup .leaflet-popup-content-wrapper {
-        background: var(--fm-sheet-bg) !important;
-        border: var(--fm-sheet-border) !important;
-        border-radius: var(--fm-modal-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-        backdrop-filter: var(--fm-sheet-blur) !important;
-        -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
-        color: var(--text-primary) !important;
-      }
-
-      html[data-ui-style] .gmap-explore-sheet,
-      html[data-ui-style] .gmap-place-sheet,
-      html[data-ui-style] .map-bottom-sheet-card {
-        background: var(--fm-sheet-bg) !important;
-        border: var(--fm-sheet-border) !important;
-        border-radius: var(--fm-sheet-radius) !important;
-        box-shadow: var(--fm-sheet-shadow) !important;
-        backdrop-filter: var(--fm-sheet-blur) !important;
-        -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
-      }
-
-      html[data-ui-style] .gmap-place-sheet,
-      html[data-ui-style] .map-bottom-sheet-card {
-        border-radius: var(--fm-card-radius) !important;
-      }
-
-      html[data-ui-style] :is(.gmap-place-chip,
-        .gmap-tx-list-row,
-        .map-tx-list-item,
-        .gmap-heatmap-row,
-        .sheet-segmented-group) {
-        background: var(--fm-inset-bg) !important;
-        border: var(--fm-inset-border) !important;
-        border-radius: var(--fm-input-radius) !important;
-      }
-
-      html[data-ui-style] .sheet-segmented-btn {
-        border-radius: var(--fm-ctrl-radius) !important;
-      }
-
-      html[data-ui-style] .sheet-segmented-btn.active {
-        background: var(--fm-seg-active-bg) !important;
-        color: var(--fm-seg-active-color) !important;
-        box-shadow: var(--fm-seg-active-shadow) !important;
-      }
-
-      html[data-ui-style] .map-card-primary-btn {
-        background: var(--fm-btn-pri-bg) !important;
-        color: var(--fm-btn-pri-color) !important;
-        border: var(--fm-btn-pri-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-pri-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.map-card-subtle-btn, .hotspot-fly-btn) {
-        background: var(--fm-btn-sec-bg) !important;
-        color: var(--fm-btn-sec-color) !important;
-        border: var(--fm-btn-sec-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-sec-shadow) !important;
-      }
-
-      /* Sub-screen wave-header buttons must keep high-contrast frosted white-on-hero styling */
-      html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-stepper,
-        .work-month-nav-btn) {
-        background: rgba(10, 22, 34, 0.68) !important;
-        border: 1px solid rgba(255, 255, 255, 0.32) !important;
-        color: #ffffff !important;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
-      }
-
-      html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-nav-btn) :is(i, svg, span) {
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      html[data-ui-style] :is(.subpage-bar, .work-flow-card) :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-nav-btn,
-        .work-month-picker-trigger) :is(i, svg, span) {
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      /* iPhone PWA Home-Indicator Root Canvas Safety */
-      html[data-ui-style] {
-        background: var(--bg-body);
-      }
-
-      html[data-ui-style] .sidebar-item-icon {
-        border-radius: var(--fm-icon-radius) !important;
-      }
-
-      html[data-ui-style] :is(.nav-slot-add-btn,
-        .nav-slot-remove-btn,
-        .nav-customizer-center-dot,
-        .wizard-step-dot,
-        .passcode-lock-icon) {
-        border-radius: var(--fm-icon-radius) !important;
-      }
-
-      html[data-ui-style] .sheet-header {
-        border-bottom-color: var(--border-subtle) !important;
-      }
-
-      /* Monochrome Light Hero Safety & Dark Surface Guarantee */
-      html[data-ui-style="monochrome"]:not([data-theme="dark"]),
-      html[data-ui-style="monochrome"]:not([data-theme="dark"]) body,
-      html[data-ui-style="monochrome"]:not([data-theme="dark"]) .app-viewport {
-        --primary-solid: #171717;
-        --primary-ink: #ffffff;
-        --fm-rich-hero-bg: linear-gradient(145deg, #121212 0%, #262626 100%);
-        --fm-rich-hero-color: #ffffff;
-        --fm-chart-hero-bg: #171717;
-        --fm-chart-hero-color: #ffffff;
-      }
-
-      /* Sub-screen wave-header buttons must keep high-contrast frosted white-on-hero styling */
-      html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-stepper,
-        .work-month-nav-btn) {
-        background: rgba(10, 22, 34, 0.68) !important;
-        border: 1px solid rgba(255, 255, 255, 0.32) !important;
-        color: #ffffff !important;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
-      }
-
-      html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-nav-btn) :is(i, svg, span) {
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      /* Dark Chart Hero & Glider Contrast Sync (Prevents white-on-white / invisible tabs) */
-      html[data-ui-style] .dark-chart-hero .insights-switcher {
-        background: var(--fm-rich-hero-sub-bg, rgba(255, 255, 255, 0.14)) !important;
-        border: var(--fm-rich-hero-sub-border, 1px solid rgba(255, 255, 255, 0.22)) !important;
-      }
-
-      html[data-ui-style] .dark-chart-hero .insights-tab-btn:not(.active) {
-        color: rgba(255, 255, 255, 0.78) !important;
-      }
-
-      html[data-ui-style] .dark-chart-hero .insights-tab-btn.active {
-        background: var(--fm-seg-active-bg) !important;
-        color: var(--fm-seg-active-color) !important;
-      }
-
-      html[data-ui-style] .dark-chart-hero .tab-glider {
-        background: var(--fm-seg-active-bg) !important;
-      }
-
-      html[data-ui-style] .has-glider> :is(.segment-btn, .pill-tab-btn, .analytics-tab-btn, .insights-tab-btn).active {
-        color: var(--fm-seg-active-color) !important;
-      }
-
-      /* Universal Contrast Protection for V50-V54 Action Buttons, Active Chips, Checkmarks & Calendar Cells */
-      html[data-ui-style] :is(.driver-qa-btn.primary,
-        .loan-act-btn.primary,
-        .tx-drawer-btn.primary) {
-        background: var(--fm-btn-pri-bg) !important;
-        color: var(--fm-btn-pri-color) !important;
-        border: var(--fm-btn-pri-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-pri-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.driver-qa-btn.primary,
-        .loan-act-btn.primary,
-        .tx-drawer-btn.primary) :is(i, svg, span) {
-        color: var(--fm-btn-pri-color) !important;
-      }
-
-      html[data-ui-style] :is(.dpp-chip.active,
-        .trash-restore-btn,
-        .smart-batch-toggle-btn.active,
-        .wizard-calc-btn.done,
-        .tx-scrub-tick.active) {
-        background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
-        border-color: var(--fm-chip-active-border, var(--primary-solid, var(--primary))) !important;
-      }
-
-      html[data-ui-style] .ui-style-card.active .ui-style-check {
-        background: var(--primary-solid, var(--primary)) !important;
-        color: var(--primary-ink, #ffffff) !important;
-      }
-
-      html[data-ui-style] .cal-day-cell.active-selected {
-        background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
-        border-color: var(--fm-chip-active-border, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      html[data-ui-style] .cal-day-cell.active-selected .cal-day-num,
-      html[data-ui-style] .cal-day-cell.active-selected .cal-amt-chip {
-        color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      /* OLED Midnight Deep Black Surface & Border Harmony */
-      html[data-theme="dark"][data-oled="1"] body,
-      html[data-theme="dark"][data-oled="1"] .app-viewport {
-        --bg-body: #000000;
-        --bg-card: #090b0f;
-        --bg-card-subtle: #11151d;
-        --fm-card-bg: #090b0f;
-        --fm-sheet-bg: #0b0d12;
-        --fm-wizard-bg: #000000;
-        --fm-inset-bg: #10141c;
-        --fm-ctrl-bg: #10141c;
-        --fm-card-border: 1px solid rgba(var(--primary-rgb), 0.22);
-      }
-
-      html[data-ui-style] .settings-row {
-        border-color: var(--border-subtle) !important;
-      }
-
-      html[data-ui-style] .active-filter-bar {
-        background: transparent;
-      }
-
-      /* 14. V50 UPGRADED INTERACTIVE COMPONENTS — ALL 20 UI THEMES SYNC */
-      html[data-ui-style] :is(.tx-debt-summary-banner,
-        .bank-import-row,
-        .cal-recurring-due-card) {
-        background: var(--fm-card-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.smart-voice-btn,
-        .wizard-voice-btn,
-        .journal-voice-btn,
-        .tx-debt-settle-chip,
-        .gmap-saved-place-chip,
-        .gmap-saved-place-fly,
-        .gmap-saved-place-del,
-        .bank-import-type-pill,
-        .wizard-habit-chip) {
-        border-radius: var(--fm-btn-radius) !important;
-      }
-
-      html[data-ui-style] :is(.smart-voice-btn,
-        .wizard-voice-btn,
-        .journal-voice-btn,
-        .tx-debt-settle-chip) {
-        background: var(--fm-btn-sec-bg) !important;
-        color: var(--fm-btn-sec-color) !important;
-        border: var(--fm-btn-sec-border) !important;
-        box-shadow: var(--fm-btn-sec-shadow) !important;
-      }
-
-      html[data-ui-style] .smart-voice-btn.is-listening,
-      html[data-ui-style] .wizard-voice-btn.is-listening,
-      html[data-ui-style] .journal-voice-btn.is-listening {
-        background: var(--expense) !important;
-        color: #ffffff !important;
-      }
-
-      html[data-ui-style] :is(.debt-open, .debt-settled, .has-undo) {
-        border-radius: var(--fm-badge-radius) !important;
-      }
-
-      html[data-ui-style] .bank-import-check-wrap {
-        accent-color: var(--primary);
-      }
-
-      /* 15. V51 UPGRADED COMPONENTS — ALL 20 UI THEMES SYNC */
-      html[data-ui-style] :is(.sub-radar-box,
-        .sub-radar-row,
-        .tx-bulk-toolbar,
-        .wrapped-stat-row,
-        .spotlight-calc-card) {
-        background: var(--fm-card-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-      }
-
-      html[data-ui-style] .wrapped-hero-card {
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.sub-radar-add-btn,
-        .tx-bulk-pill-btn,
-        .spotlight-calc-btn) {
-        background: var(--fm-btn-sec-bg) !important;
-        color: var(--fm-btn-sec-color) !important;
-        border: var(--fm-btn-sec-border) !important;
-        border-radius: var(--fm-btn-radius) !important;
-        box-shadow: var(--fm-btn-sec-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.v51-dup-badge, .savings-pace-pill) {
-        border-radius: var(--fm-badge-radius) !important;
-      }
-
-      /* --- V52 Visual Effects, Adaptive Mood & OLED Sync across all 20 UI Styles --- */
-      html[data-ui-style] .wave-aurora-mesh {
-        mix-blend-mode: soft-light;
-      }
-
-      html[data-ui-style] :is(.empty-state-box, .empty-state-float) {
-        color: var(--text-muted);
-      }
-
-      html[data-ui-style] .is-tactile-lit {
-        box-shadow: 0 0 0 2px var(--primary), 0 6px 18px -4px var(--primary-glow) !important;
-      }
-
-      html[data-ui-style][data-theme="dark"][data-oled="1"] {
-        --bg-body: #000000;
-        --bg-card: #080a0d;
-        --bg-card-subtle: #0f1318;
-        --bg-card-hover: #161b22;
-        --fm-card-bg: #080a0d;
-        --fm-card-border: 1px solid rgba(255, 255, 255, 0.11);
-        --fm-sheet-bg: #080a0d;
-        --fm-sheet-border: 1px solid rgba(255, 255, 255, 0.11);
-        --fm-wizard-bg: #000000;
-        --fm-inset-bg: #0f1318;
-        --fm-input-bg: #0f1318;
-        --fm-ctrl-bg: #0f1318;
-      }
-
-      /* --- V53 VisionOS 45deg Specular Edge & All New Layout/Viz Component Tokens --- */
-      html[data-ui-style]:is([data-ui-style="liquid-glass"],
-        [data-ui-style="spatial"],
-        [data-ui-style="glassmorphism"]) :is(.editorial-card, .bento-balance-hero, .wallet-focused-panel, .sankey-flow-card, .overview-reorder-bar, .cal-range-compare-banner) {
-        box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.42), var(--fm-card-shadow) !important;
-      }
-
-      html[data-ui-style][data-theme="dark"] :is(.editorial-card, .bento-balance-hero, .wallet-focused-panel, .sankey-flow-card, .overview-reorder-bar, .cal-range-compare-banner) {
-        box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14), var(--fm-card-shadow) !important;
-      }
-
-      html[data-ui-style] :is(.overview-reorder-bar,
-        .wallet-focused-panel,
-        .cal-range-compare-banner,
-        .sankey-flow-card) {
-        background: var(--fm-card-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-      }
-
-      html[data-ui-style] :is(.header-dynamic-pill,
-        .wizard-sticky-amount-pill,
-        .tx-month-scrubber) {
-        background: var(--fm-card-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-pill-radius, 999px) !important;
-      }
-
-      html[data-ui-style] :is(.overview-reorder-btn,
-        .reorder-reset-btn,
-        .reorder-step-btn,
-        .wizard-calc-btn,
-        .wfp-chip-btn,
-        .tx-drawer-btn,
-        .tx-quick-expand-btn,
-        .header-context-back-btn,
-        .cdd-close,
-        .crcb-close) {
-        border-radius: var(--fm-btn-radius) !important;
-      }
-
-      html[data-ui-style] :is(.tx-inline-drawer,
-        .cat-drilldown-drawer,
-        .reorder-row-item,
-        .cdd-row) {
-        background: var(--fm-inset-bg) !important;
-      }
-
-      /* --- V54 Loans, Driver Cockpit & System Upgrades Token Sync --- */
-      html[data-ui-style] :is(.loan-person-card,
-        .installment-card,
-        .driver-trip-row,
-        .driver-qa-btn,
-        .notif-bills-timeline-wrap,
-        .trash-item-row) {
-        background: var(--fm-card-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-      }
-
-      /* Non-theme-style subpage-bar pill baseline */
-      .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-stepper,
-        .work-month-nav-btn) {
-        background: rgba(10, 22, 34, 0.68);
-        border: 1px solid rgba(255, 255, 255, 0.32);
-        color: #ffffff;
-      }
-
-      .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-stepper,
-        .work-month-nav-btn,
-        .work-month-label),
-      .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-nav-btn) :is(i, svg, span) {
-        color: #ffffff !important;
-      }
-
-      html[data-ui-style] :is(.loan-status-pill,
-        .driver-kpi-pill,
-        .driver-trip-badge) {
-        border-radius: var(--fm-badge-radius) !important;
-      }
-
-      /* Adaptive WCAG contrast for dynamic category, journal, & driver platform colors */
-      .adaptive-badge-tint {
-        background: color-mix(in srgb, var(--item-color, var(--primary)) 14%, transparent) !important;
-        color: color-mix(in srgb, var(--item-color, var(--primary)) 50%, #0f172a) !important;
-      }
-
-      .adaptive-icon-tint {
-        background: color-mix(in srgb, var(--item-color, var(--primary)) 15%, transparent) !important;
-        color: color-mix(in srgb, var(--item-color, var(--primary)) 52%, #0f172a) !important;
-      }
-
-      .adaptive-text-tint {
-        color: color-mix(in srgb, var(--item-color, var(--primary)) 52%, #0f172a) !important;
-      }
-
-      html[data-theme="dark"] .adaptive-badge-tint {
-        background: color-mix(in srgb, var(--item-color, var(--primary)) 22%, transparent) !important;
-        color: color-mix(in srgb, var(--item-color, var(--primary)) 66%, #f8fafc) !important;
-      }
-
-      html[data-theme="dark"] .adaptive-icon-tint {
-        background: color-mix(in srgb, var(--item-color, var(--primary)) 22%, transparent) !important;
-        color: color-mix(in srgb, var(--item-color, var(--primary)) 70%, #f8fafc) !important;
-      }
-
-      html[data-theme="dark"] .adaptive-text-tint {
-        color: color-mix(in srgb, var(--item-color, var(--primary)) 68%, #f8fafc) !important;
-      }
-
-      .driver-plat-chip .dpc-name {
-        color: color-mix(in srgb, var(--plat-color, var(--primary)) 50%, #0f172a) !important;
-      }
-
-      html[data-theme="dark"] .driver-plat-chip .dpc-name {
-        color: color-mix(in srgb, var(--plat-color, var(--primary)) 68%, #f8fafc) !important;
-      }
-
-      .driver-trip-badge {
-        background: color-mix(in srgb, var(--plat-color, var(--primary)) 15%, transparent) !important;
-        color: color-mix(in srgb, var(--plat-color, var(--primary)) 50%, #0f172a) !important;
-      }
-
-      /* Calendar V2 & Work Finance V2 Tokens Sync across 8 Themes x 20 UI Styles */
-      :is(.calendar-month-hero-card, .work-flow-card) .cbv-pill-card {
-        background: rgba(10, 22, 34, 0.34) !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      :is(.calendar-month-hero-card, .work-flow-card) :is(.cbv-pill-card strong, .cbv-lbl, .cbv-budget-head, .cal-month-picker-btn, .cal-month-pace-badge, .work-hero-foot-meta, .work-runway-pill, .work-metric-item .val, .work-flow-pct) {
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      .work-flow-card :is(.work-flow-pct, .work-runway-pill) {
-        background: rgba(10, 22, 34, 0.36) !important;
-        border: 1px solid rgba(255, 255, 255, 0.24) !important;
-      }
-
-      .work-qa-btn,
-      .work-preset-chip,
-      .work-ot-pill-btn,
-      .work-search-box,
-      .work-ot-history-row {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        border-color: var(--border-card) !important;
-        color: var(--text-primary) !important;
-      }
-
-      .work-qa-btn span,
-      .work-preset-chip .wpc-lbl,
-      .work-banner-title,
-      .work-search-box input {
-        color: var(--text-primary) !important;
-      }
-
-      .work-banner-sub,
-      .work-weekday-sub,
-      .work-cal-legend-row,
-      .work-empty-muted {
-        color: var(--text-secondary) !important;
-      }
-
-      .calendar-month-hero-card .cal-month-pace-badge {
-        background: rgba(10, 22, 34, 0.42) !important;
-        border-color: rgba(255, 255, 255, 0.26) !important;
-      }
-
-      .calendar-month-hero-card .cbv-track,
-      .work-flow-card .work-burn-bar-bg {
-        background: rgba(255, 255, 255, 0.22) !important;
-      }
-
-      .cal-weekday-insights-card,
-      .cal-month-year-popover {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        border-color: var(--border-card) !important;
-        color: var(--text-primary) !important;
-      }
-
-      .cal-day-journal-btn,
-      .cal-ob-act-btn.subtle,
-      .cal-day-cat-pill,
-      .cmyp-yr-btn {
-        background: var(--fm-chip-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border-color: var(--border-card) !important;
-      }
-
-      .cas-box,
-      .cal-day-eco-card,
-      .cmyp-month-tile,
-      .cwi-badge,
-      .cwi-track {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        border-color: var(--border-subtle) !important;
-        color: var(--text-primary) !important;
-      }
-
-      .cal-view-btn.active,
-      .cal-filter-pill.active,
-      .cal-lunar-toggle-btn.active,
-      .cmyp-month-tile.active,
-      .cal-add-tx-btn,
-      .cal-ob-act-btn:not(.subtle) {
-        background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .cmyp-month-tile.active .cmyp-m-sub {
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .cal-view-btn,
-      .cal-filter-pill,
-      .cal-lunar-toggle-btn,
-      .cas-box span,
-      .cal-ob-sub,
-      .cwi-amt,
-      .cwi-lbl:not(.weekend),
-      .cal-day-sec-lbl,
-      .cdec-sub,
-      .cmyp-m-sub {
-        color: var(--text-secondary) !important;
-      }
-
-      .cal-ob-title,
-      .cwi-title,
-      .cdec-title {
-        color: var(--text-primary) !important;
-      }
-
-      html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .cal-amt-chip.recurring {
-        background: rgba(245, 158, 11, 0.22) !important;
-        color: #fde68a !important;
-      }
-
-      html[data-ui-style] .cal-day-cell.active-selected .cal-amt-chip.recurring {
-        color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      /* Non-theme-style subpage-bar pill baseline */
-      .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-stepper,
-        .work-month-nav-btn) {
-        background: rgba(10, 22, 34, 0.68);
-        border: 1px solid rgba(255, 255, 255, 0.32);
-        color: #ffffff;
-      }
-
-      .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-stepper,
-        .work-month-nav-btn,
-        .work-month-label),
-      .subpage-bar :is(.subpage-back-btn,
-        .subpage-action-btn,
-        .cal-today-pill-btn,
-        .cal-icon-pill-btn,
-        .work-month-nav-btn) :is(i, svg, span) {
-        color: #ffffff !important;
-      }
-
-      html[data-ui-style="monochrome"][data-theme="dark"] {
-        --text-muted: #a3a3a3;
-      }
-
-      html[data-ui-style="monochrome"] :is(.btn-work-accent, .btn-journal-accent, .btn-savings-accent, .btn-income-accent) {
-        background: #171717 !important;
-        color: #ffffff !important;
-        border: 1px solid #171717 !important;
-      }
-
-      html[data-ui-style="monochrome"][data-theme="dark"] :is(.btn-work-accent, .btn-journal-accent, .btn-savings-accent, .btn-income-accent) {
-        background: #ffffff !important;
-        color: #0a0a0a !important;
-        border: 1px solid #ffffff !important;
-      }
-
-      html[data-ui-style="neo-memphis"][data-theme="dark"] .bento-mini-action :is(span, i, svg) {
-        color: #ffd166 !important;
-      }
-
-      /* Dark frosted inner tiles & high-contrast captions inside vibrant hero gradients */
-      .dark-hero-stat,
-      html[data-ui-style] .dark-hero-stat {
-        background: rgba(8, 16, 28, 0.28) !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
-      }
-
-      :is(.dark-hero-stat-lbl, .work-flow-card .lbl, .work-flow-tag, .dark-chart-hero .insights-tab-btn:not(.active), .theme-hero-sync .hero-sub-label, .profile-hero-card p, .wallet-hero-card .lbl, .analytics-hero-card > div:first-child span) {
-        color: rgba(255, 255, 255, 0.94) !important;
-      }
-
-      #openSalarySplitBtn,
-      .driver-hero-shift-btn {
-        background: rgba(8, 16, 28, 0.36) !important;
-        color: #ffffff !important;
-        border: 1px solid rgba(255, 255, 255, 0.32) !important;
-      }
-
-      :is(.wallet-hero-card, .journal-hero-sync, .savings-hero-sync, .analytics-hero-card) :is(span, div) {
-        --hero-dim-fallback: rgba(255, 255, 255, 0.92);
-      }
-
-      /* Journey Diary Map high-contrast sync across dark & light UI themes */
-      html[data-ui-style][data-theme="dark"] :is(.gmap-summary-chip,
-        .gmap-chips-strip .map-chip-btn:not(.active),
-        .gmap-type-chip:not(.active),
-        .jmap-trip-pill:not(.active),
-        .map-area-summary-pill) {
-        background: rgba(15, 23, 42, 0.9) !important;
-        color: #f1f5f9 !important;
-        border-color: rgba(255, 255, 255, 0.2) !important;
-      }
-
-      html[data-ui-style]:not([data-theme="dark"]):not([data-ui-style="neo-futuristic"]) :is(.gmap-summary-chip,
-        .gmap-chips-strip .map-chip-btn:not(.active),
-        .gmap-type-chip:not(.active),
-        .jmap-trip-pill:not(.active),
-        .map-area-summary-pill) {
-        background: rgba(255, 255, 255, 0.94) !important;
-        color: #0f172a !important;
-        border-color: rgba(15, 23, 42, 0.14) !important;
-      }
-
-      html[data-ui-style="neo-futuristic"] :is(.gmap-summary-chip,
-        .gmap-chips-strip .map-chip-btn:not(.active),
-        .gmap-type-chip:not(.active),
-        .jmap-trip-pill:not(.active),
-        .map-area-summary-pill) {
-        background: rgba(12, 18, 34, 0.92) !important;
-        color: #e2e8f0 !important;
-        border-color: rgba(56, 189, 248, 0.35) !important;
-      }
-
-      .jmap-trip-pill {
-        background: var(--fm-chip-bg) !important;
-        color: var(--fm-chip-color) !important;
-        border: var(--fm-chip-border) !important;
-      }
-
-      .jmap-trip-pill.active {
-        background: var(--fm-chip-active-bg, var(--primary-solid, #1d4ed8)) !important;
-        color: var(--fm-chip-active-color, #ffffff) !important;
-        border: var(--fm-chip-active-border, 1px solid var(--primary-solid, #1d4ed8)) !important;
-      }
-
-      html[data-theme="dark"]:not([data-ui-style]) .jmap-trip-pill.active {
-        background: var(--primary) !important;
-        color: #04101c !important;
-        border-color: var(--primary) !important;
-      }
-
-      #screen-map[data-map-type="journal"] #mapAreaSummaryTotal {
-        color: #1d4ed8 !important;
-      }
-
-      html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) #screen-map[data-map-type="journal"] #mapAreaSummaryTotal,
-      html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) #screen-map[data-map-type="journal"] .gmap-summary-amt {
-        color: #93c5fd !important;
-      }
-
-      html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .gmap-summary-amt {
-        color: #fca5a5 !important;
-      }
-
-      .jmap-inline-hero,
-      .jmap-inline-stop-card,
-      .jreader-loc-card {
-        background: var(--fm-card-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-      }
-
-      .journal-swipe-wrapper,
-      .journal-swipe-actions {
-        border-radius: var(--fm-card-radius, var(--radius-md)) !important;
-      }
-
-      html[data-ui-style] .journal-card.jcard-mood-great {
-        border-left: 3.5px solid #047857 !important;
-      }
-
-      html[data-ui-style] .journal-card.jcard-mood-happy {
-        border-left: 3.5px solid #2563eb !important;
-      }
-
-      html[data-ui-style] .journal-card.jcard-mood-neutral {
-        border-left: 3.5px solid #d97706 !important;
-      }
-
-      html[data-ui-style] .journal-card.jcard-mood-sad {
-        border-left: 3.5px solid #4f46e5 !important;
-      }
-
-      html[data-ui-style] .journal-card.jcard-mood-tired {
-        border-left: 3.5px solid #dc2626 !important;
-      }
-
-      html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .jc-rating-chip {
-        color: #fbbf24 !important;
-        background: rgba(245, 158, 11, 0.22) !important;
-      }
-
-      .jmap-kpi-tile,
-      .jloc-suggest-item,
-      .jplace-entry-row {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
-      }
-
-      .jmap-mode-btn.active,
-      .jmap-mood-chip.active {
-        background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      html[data-theme="dark"]:not([data-ui-style]) :is(.jmap-mode-btn.active, .jmap-mood-chip.active) {
-        background: var(--primary) !important;
-        color: #04101c !important;
-      }
-
-      .journal-loc-status-hint[data-state="done"] {
-        color: #047857 !important;
-      }
-
-      .journal-loc-status-hint[data-state="warn"] {
-        color: #b45309 !important;
-      }
-
-      html[data-theme="dark"] .journal-loc-status-hint[data-state="done"] {
-        color: #34d399 !important;
-      }
-
-      html[data-theme="dark"] .journal-loc-status-hint[data-state="warn"] {
-        color: #fbbf24 !important;
-      }
-
-      /* Chatbot Theme & 20 UI Style Token Synchronization */
-      .smart-chatbot-card {
-        background: var(--fm-card-bg) !important;
-        border: var(--fm-card-border) !important;
-        border-radius: var(--fm-card-radius) !important;
-        box-shadow: var(--fm-card-shadow) !important;
-      }
-
-      .smart-chat-preview-feed,
-      .smart-chat-sheet-body {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-      }
-
-      .smart-chat-msg.is-bot .smart-chat-bubble {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        border: var(--fm-card-border, 1px solid var(--border-card)) !important;
-        color: var(--text-primary) !important;
-      }
-
-      .smart-chat-msg.is-user .smart-chat-bubble {
-        background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .smart-chat-badge {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        color: var(--text-secondary) !important;
-        border: 1px solid var(--border-subtle) !important;
-      }
-
-      .smart-chat-card-box {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
-      }
-
-      .smart-chat-action-pill,
-      .smart-chat-suggest-chip {
-        background: var(--fm-chip-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
-        border-radius: var(--fm-chip-radius, 999px) !important;
-      }
-
-      .smart-chatbot-sheet {
-        background: var(--fm-sheet-bg, var(--bg-card)) !important;
-        border: var(--fm-sheet-border, 1px solid var(--border-card)) !important;
-      }
-
-      .smart-chat-modal-header,
-      .smart-chat-sheet-footer {
-        background: var(--fm-sheet-bg, var(--bg-card)) !important;
-        border-color: var(--border-subtle) !important;
-      }
-
-      .smart-chat-suggestions-row {
-        background: transparent !important;
-      }
-
-      .smart-chat-card-row {
-        color: var(--text-primary) !important;
-      }
-
-      .smart-chat-corner-popover {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        border: var(--fm-card-border, 1px solid var(--border-card)) !important;
-        box-shadow: var(--fm-card-shadow, 0 18px 46px rgba(0, 0, 0, 0.26)) !important;
-      }
-
-      .smart-chat-popover-header,
-      .smart-chat-popover-footer {
-        background: var(--fm-sheet-bg, var(--bg-card)) !important;
-        border-color: var(--border-subtle) !important;
-      }
-
-      .smart-chat-popover-body {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-      }
-
-      .smart-chat-fab-btn {
-        background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .smart-chat-hdr-icon-btn {
-        background: var(--fm-chip-bg, var(--bg-card-subtle)) !important;
-        color: var(--text-primary) !important;
-        border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
-      }
-
-      .smart-chat-popover-pet,
-      .smart-chat-modal-pet {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
-      }
-
-      .smart-chat-peek-pill,
-      .smart-chat-quick-item {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border: var(--fm-card-border, 1px solid var(--border-card)) !important;
-      }
-
-      .smart-chat-plus-btn,
-      .smart-chat-tool-chip {
-        background: var(--fm-chip-bg, var(--bg-card-subtle)) !important;
-        color: var(--text-primary) !important;
-        border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
-      }
-
-      .smart-chat-tool-chip.is-active {
-        background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .smart-chat-context-banner,
-      .smart-chat-search-bar {
-        background: var(--fm-sheet-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border-color: var(--border-subtle) !important;
-      }
-
-      .smart-chat-autocomplete,
-      .smart-chat-bar-chart,
-      .smart-chat-gauge-card,
-      .smart-chat-pin-chip {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border-color: var(--border-card) !important;
-      }
-
-      .smart-chat-ac-cmd {
-        color: var(--primary) !important;
-      }
-
-      .smart-chat-ac-desc,
-      .smart-chat-spark-lbl,
-      .smart-chat-msg-tool-btn {
-        color: var(--text-secondary) !important;
-      }
-
-      .smart-chat-pinned-strip {
-        background: var(--primary-light) !important;
-        border-color: var(--border-subtle) !important;
-      }
-
-      .gmap-heatmap-legend,
-      .gmap-layers-popover,
-      .gmap-zoom-pill,
-      .gmap-search-results-pop,
-      .gmap-story-bar,
-      .gmap-budget-alert-pill,
-      .gmap-saved-zone-pin {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border-color: var(--border-card) !important;
-      }
-
-      .gmap-budget-alert-pill {
-        color: var(--expense) !important;
-      }
-
-      .gmap-cat-chip,
-      .gmap-zone-toggle-btn,
-      .gmap-sr-badge {
-        background: var(--fm-chip-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border-color: var(--border-card) !important;
-      }
-
-      .gmap-cat-chip.active,
-      .gmap-zone-toggle-btn.active,
-      .gmap-search-area-pill,
-      .ghl-mode-pill.active,
-      .ghl-slot-chip.active,
-      .gsb-btn.primary,
-      .gdb-link-btn {
-        background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .gmap-area-analytics,
-      .gmap-driver-banner,
-      .map-place-insight-bar {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        border-color: var(--border-card) !important;
-      }
-
-      .gaa-metric,
-      .gdb-stat,
-      .gaa-zone-pill,
-      .mpib-badge {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-      }
-
-      .mpib-badge.up {
-        color: var(--expense) !important;
-      }
-
-      .mpib-badge.down {
-        color: var(--income) !important;
-      }
-
-      .ghl-stop,
-      .gaa-lbl,
-      .ghl-mode-pill,
-      .ghl-slot-chip,
-      .gsb-meta,
-      .gmap-sr-sub,
-      .gdb-stat span {
-        color: var(--text-secondary) !important;
-      }
-
-      .ghl-mode-pill.active,
-      .ghl-slot-chip.active {
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .gmap-sr-title,
-      .gsb-badge,
-      .gdb-title,
-      .gdb-stat strong,
-      .gdc-cnt,
-      .gdc-pill {
-        color: var(--text-primary) !important;
-      }
-
-      .gdc-core,
-      .gdc-pill,
-      .gdc-ring circle,
-      .gdc-ring .gdc-bg {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-      }
-
-      .gdc-ring circle,
-      .gdc-ring .gdc-bg {
-        fill: var(--fm-card-bg, var(--bg-card)) !important;
-      }
-
-      .gdc-ring .gdc-inc {
-        fill: transparent !important;
-        stroke: var(--income, #10b981) !important;
-      }
-
-      .gdc-ring .gdc-exp {
-        fill: transparent !important;
-        stroke: var(--expense, #ef4444) !important;
-      }
-
-      /* Calendar V2 Tokens Sync across 8 Themes x 20 UI Styles */
-      .calendar-month-hero-card .cbv-pill-card {
-        background: rgba(10, 22, 34, 0.34) !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      .calendar-month-hero-card :is(.cbv-pill-card strong, .cbv-lbl, .cbv-budget-head, .cal-month-picker-btn, .cal-month-pace-badge) {
-        color: var(--fm-rich-hero-color, #ffffff) !important;
-      }
-
-      .calendar-month-hero-card .cal-month-pace-badge {
-        background: rgba(10, 22, 34, 0.42) !important;
-        border-color: rgba(255, 255, 255, 0.26) !important;
-      }
-
-      .calendar-month-hero-card .cbv-track {
-        background: rgba(255, 255, 255, 0.22) !important;
-      }
-
-      .cal-weekday-insights-card,
-      .cal-month-year-popover {
-        background: var(--fm-card-bg, var(--bg-card)) !important;
-        border-color: var(--border-card) !important;
-        color: var(--text-primary) !important;
-      }
-
-      .cal-day-journal-btn,
-      .cal-ob-act-btn.subtle,
-      .cal-day-cat-pill,
-      .cmyp-yr-btn {
-        background: var(--fm-chip-bg, var(--bg-card)) !important;
-        color: var(--text-primary) !important;
-        border-color: var(--border-card) !important;
-      }
-
-      .cas-box,
-      .cal-day-eco-card,
-      .cmyp-month-tile,
-      .cwi-badge,
-      .cwi-track {
-        background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
-        border-color: var(--border-subtle) !important;
-        color: var(--text-primary) !important;
-      }
-
-      .cal-view-btn.active,
-      .cal-filter-pill.active,
-      .cal-lunar-toggle-btn.active,
-      .cmyp-month-tile.active,
-      .cal-add-tx-btn,
-      .cal-ob-act-btn:not(.subtle) {
-        background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .cmyp-month-tile.active .cmyp-m-sub {
-        color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
-      }
-
-      .cal-view-btn,
-      .cal-filter-pill,
-      .cal-lunar-toggle-btn,
-      .cas-box span,
-      .cal-ob-sub,
-      .cwi-amt,
-      .cwi-lbl:not(.weekend),
-      .cal-day-sec-lbl,
-      .cdec-sub,
-      .cmyp-m-sub {
-        color: var(--text-secondary) !important;
-      }
-
-      .cal-ob-title,
-      .cwi-title,
-      .cdec-title {
-        color: var(--text-primary) !important;
-      }
-
-      html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .cal-amt-chip.recurring {
-        background: rgba(245, 158, 11, 0.22) !important;
-        color: #fde68a !important;
-      }
-
-      html[data-ui-style] .cal-day-cell.active-selected .cal-amt-chip.recurring {
-        color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
-      }
+/* 5. ALL TEXT INPUTS, SELECTS, TEXTAREAS, SEARCH BOXES & AMOUNT FIELDS */
+html[data-ui-style] :is(.form-input,
+  .form-select,
+  textarea.form-input,
+  .amount-hero-input,
+  .smart-input-wrapper,
+  .tx-search-box,
+  .mini-search-input) {
+  background-color: var(--fm-input-bg) !important;
+  border: var(--fm-input-border) !important;
+  border-radius: var(--fm-input-radius) !important;
+  box-shadow: var(--fm-input-shadow) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-ui-style] :is(.form-input:focus,
+  .form-select:focus,
+  textarea.form-input:focus,
+  .amount-hero-input:focus,
+  .smart-input-wrapper:focus-within,
+  .tx-search-box:focus-within,
+  .mini-search-input:focus) {
+  background-color: var(--fm-input-focus-bg) !important;
+  border-color: var(--fm-input-focus-border) !important;
+  box-shadow: var(--fm-input-focus-ring) !important;
+}
+
+/* 6. SEGMENTED CONTROLS, TAB BARS & PERIOD CAPSULE BARS */
+html[data-ui-style] :is(.segmented-control,
+  .pill-tabs,
+  .analytics-tabs-bar,
+  .analytics-tabs-container,
+  .modal-period-capsule-bar,
+  .work-month-stepper) {
+  background: var(--fm-ctrl-bg) !important;
+  border: var(--fm-ctrl-border) !important;
+  border-radius: var(--fm-ctrl-radius) !important;
+}
+
+html[data-ui-style] :is(.segment-btn,
+  .pill-tab-btn,
+  .analytics-tab-btn,
+  .modal-period-pill-btn,
+  .insights-tab-btn) {
+  border-radius: var(--fm-ctrl-radius) !important;
+}
+
+html[data-ui-style] :is(.segment-btn.active,
+  .pill-tab-btn.active,
+  .analytics-tab-btn.active,
+  .modal-period-pill-btn.active,
+  .insights-tab-btn.active,
+  .tab-glider) {
+  background: var(--fm-seg-active-bg) !important;
+  color: var(--fm-seg-active-color) !important;
+  box-shadow: var(--fm-seg-active-shadow) !important;
+  border-radius: var(--fm-ctrl-radius) !important;
+}
+
+/* 7. FILTER CHIPS, QUICK AMOUNT CHIPS, MOOD/QUALITY/CATEGORY PILLS */
+html[data-ui-style] :is(.quick-chip-btn,
+  .wizard-quick-chip,
+  .quick-preset-chip,
+  .quick-note-chip,
+  .tx-quick-chip,
+  .filter-pill-chip,
+  .budget-quick-adjust-btn,
+  .mood-chip-btn,
+  .quality-chip,
+  .cat-icon-group-pill,
+  .theme-preset-chip,
+  .smart-cat-chip,
+  .upcoming-bill-chip,
+  .bento-history-chip,
+  .analytics-filter-btn,
+  .overview-date-filter-btn,
+  .work-daily-avg-pill):where(:not(.active):not(.wizard-quick-chip-danger)) {
+  background: var(--fm-chip-bg) !important;
+  color: var(--fm-chip-color) !important;
+  border: var(--fm-chip-border) !important;
+  border-radius: var(--fm-chip-radius) !important;
+}
+
+html[data-ui-style] :is(.quick-chip-btn.active,
+  .tx-quick-chip.active,
+  .filter-pill-chip.active,
+  .budget-quick-adjust-btn.active,
+  .mood-chip-btn.active,
+  .quality-chip.active,
+  .cat-icon-group-pill.active,
+  .theme-preset-chip.active,
+  .quick-note-chip.active) {
+  background: var(--fm-chip-active-bg) !important;
+  color: var(--fm-chip-active-color) !important;
+  border: var(--fm-chip-active-border) !important;
+  border-radius: var(--fm-chip-radius) !important;
+}
+
+/* 8. ALL BUTTONS (PRIMARY, SECONDARY, DANGER, WIZARD, SUBPAGE, ICON, SWIPE) */
+html[data-ui-style] :is(.btn-cta-primary,
+  .btn-primary,
+  .btn-wizard-next,
+  .smart-quick-submit-btn,
+  .cal-add-tx-btn,
+  .cal-empty-add-btn,
+  .smart-cat-auto-btn,
+  .alert-action-btn):not(.btn-work-accent):not(.btn-journal-accent):not(.btn-savings-accent):not(.btn-income-accent) {
+  background: var(--fm-btn-pri-bg) !important;
+  color: var(--fm-btn-pri-color) !important;
+  border: var(--fm-btn-pri-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-pri-shadow) !important;
+}
+
+html[data-ui-style] :is(.btn-work-accent, .btn-journal-accent, .btn-savings-accent, .btn-income-accent) {
+  border: var(--fm-btn-pri-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-pri-shadow) !important;
+}
+
+html[data-ui-style] :is(.btn-cta-secondary,
+  .btn-secondary,
+  .btn-wizard-back,
+  .bento-mini-action,
+  .wizard-cam-pill,
+  .wizard-numpad-toggle-btn,
+  .smart-cat-suggest-btn,
+  .work-month-nav-btn,
+  .cal-month-nav-btn,
+  .app-header .btn-icon-subtle,
+  .sidebar-close-btn) {
+  background: var(--fm-btn-sec-bg) !important;
+  color: var(--fm-btn-sec-color) !important;
+  border: var(--fm-btn-sec-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-sec-shadow) !important;
+}
+
+html[data-ui-style] .btn-cta-danger {
+  background: var(--fm-btn-danger-bg) !important;
+  color: var(--fm-btn-danger-color) !important;
+  border: var(--fm-btn-pri-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+}
+
+html[data-ui-style] :is(.btn-cta-danger-soft, .btn-delete) {
+  background: var(--fm-btn-danger-soft-bg) !important;
+  color: var(--fm-btn-danger-soft-color) !important;
+  border: var(--fm-btn-sec-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+}
+
+/* 9. NUMPAD KEYS, PASSCODE KEYPAD & SWIPE-TO-SAVE PILL */
+html[data-ui-style] :is(.numpad-btn, .step3-numpad-btn, .passcode-key:not([style*="background: transparent"])) {
+  background: var(--fm-numpad-bg) !important;
+  border: var(--fm-numpad-border) !important;
+  border-radius: var(--fm-numpad-radius) !important;
+  box-shadow: var(--fm-numpad-shadow) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-ui-style] .swipe-container,
+html[data-ui-style] .dual-swipe-container {
+  background: var(--fm-swipe-bg) !important;
+  border: var(--fm-swipe-border) !important;
+  border-radius: var(--fm-swipe-radius) !important;
+}
+
+html[data-ui-style] .swipe-thumb,
+html[data-ui-style] .swipe-track-fill,
+html[data-ui-style] .dual-swipe-thumb {
+  border-radius: var(--fm-swipe-radius) !important;
+}
+
+/* 10. TOGGLES, SWITCHES, PROGRESS TRACKS, BADGES & ICON BOXES */
+html[data-ui-style] :is(.slider, .toggle-slider, .switch-slider) {
+  background-color: var(--fm-toggle-track) !important;
+  border-radius: var(--fm-toggle-radius) !important;
+}
+
+html[data-ui-style] :is(.slider::before, .toggle-slider::before, .switch-slider::before) {
+  border-radius: calc(var(--fm-toggle-radius) - 2px) !important;
+}
+
+html[data-ui-style] input:checked+ :is(.slider, .toggle-slider, .switch-slider) {
+  background-color: var(--fm-toggle-active) !important;
+}
+
+html[data-ui-style] :is(.budget-track,
+  .savings-progress-track,
+  .cat-rank-bar-bg,
+  .metric-bar-track,
+  .work-burn-bar-bg,
+  .wallet-pill-bar,
+  .wizard-progress-bar) {
+  background: var(--fm-track-bg) !important;
+  border-radius: var(--fm-track-radius) !important;
+}
+
+html[data-ui-style] :is(.icon-3d-badge, .tx-icon-box, .cat-icon-box, .cat-icon-pick-item, .smart-cat-icon-item, .auto-btn-icon-box) {
+  border-radius: var(--fm-icon-radius) !important;
+}
+
+html[data-ui-style] :is(.tx-badge, .smart-ai-pill, .smart-live-pill, .health-badge, .safe-spend-pill) {
+  border-radius: var(--fm-badge-radius) !important;
+}
+
+html[data-ui-style] :is(.smart-ai-pill, .safe-spend-pill),
+html:not([data-ui-style]) :is(.smart-ai-pill, .safe-spend-pill) {
+  background: var(--primary-light, var(--primary-glow)) !important;
+  color: var(--primary) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent) !important;
+}
+
+html[data-ui-style][data-theme="dark"] :is(.smart-ai-pill, .safe-spend-pill),
+html:not([data-ui-style])[data-theme="dark"] :is(.smart-ai-pill, .safe-spend-pill) {
+  background: color-mix(in srgb, var(--primary) 16%, #0b1220) !important;
+  color: color-mix(in srgb, var(--primary) 72%, #ffffff) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent) !important;
+}
+
+html[data-ui-style] :is(.tx-action-btn,
+  .wallet-action-btn,
+  .budget-action-btn,
+  .category-action-btn,
+  .recurring-action-btn,
+  .savings-action-btn,
+  .toast-undo-btn,
+  .receipt-preview-mini-btn) {
+  border-radius: var(--fm-btn-radius) !important;
+}
+
+/* 11. COMPLETENESS SYNC FOR MODALS, SETTINGS, WIZARD PREVIEW, SIDEBAR & FILTERS */
+html[data-ui-style] :is(.btn-wallet-transfer,
+  .btn-wallet-txs,
+  .receipt-preview-mini-btn:not(.btn-delete)) {
+  background: var(--fm-btn-sec-bg) !important;
+  color: var(--fm-btn-sec-color) !important;
+  border: var(--fm-btn-sec-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-sec-shadow) !important;
+}
+
+html[data-ui-style] .btn-cta-income {
+  border-radius: var(--fm-btn-radius) !important;
+  border: var(--fm-btn-pri-border) !important;
+  box-shadow: var(--fm-btn-pri-shadow) !important;
+}
+
+html[data-ui-style] .receipt-preview-card-bottom,
+html[data-ui-style] .ptr-pill {
+  background: var(--fm-sheet-bg) !important;
+  border: var(--fm-sheet-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+  backdrop-filter: var(--fm-sheet-blur) !important;
+  -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
+}
+
+html[data-ui-style] :is(.active-filter-tag,
+  .filter-count-badge,
+  .wizard-step-title-badge,
+  .sidebar-item-badge) {
+  border-radius: var(--fm-badge-radius) !important;
+}
+
+/* Topbar App Header Sync (Merges into Wave Hero at top, Frosts smoothly on scroll) */
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) {
+  background: var(--fm-rich-hero-bg) !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--fm-rich-hero-color) !important;
+}
+
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) .header-meta h1,
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) .header-meta p {
+  color: var(--fm-rich-hero-color) !important;
+}
+
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) .header-meta p {
+  opacity: 0.82;
+}
+
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) .btn-icon-subtle,
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) #headerSidebarToggleBtn {
+  background: var(--fm-rich-hero-sub-bg) !important;
+  border: var(--fm-rich-hero-sub-border) !important;
+  color: var(--fm-rich-hero-color) !important;
+  box-shadow: none !important;
+}
+
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) .btn-icon-subtle i,
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) .btn-icon-subtle svg,
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) #headerSidebarToggleBtn i,
+html[data-ui-style]:not([data-header-style]) .app-header:not(.is-scrolled) #headerSidebarToggleBtn svg {
+  color: var(--fm-rich-hero-color) !important;
+}
+
+html[data-ui-style]:not([data-header-style]) .app-header.is-scrolled {
+  background: var(--fm-sheet-bg) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  backdrop-filter: var(--fm-sheet-blur) !important;
+  -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+html[data-ui-style] body.is-overview-screen .modern-top-bento>* {
+  box-shadow: 0 12px 28px -6px rgba(10, 24, 30, 0.18), var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style] :is(.nav-quick-popover, .privacy-curtain-card) {
+  background: var(--fm-sheet-bg) !important;
+  border: var(--fm-sheet-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style] .nav-quick-pop-item {
+  background: var(--fm-inset-bg) !important;
+  border: var(--fm-inset-border) !important;
+  border-radius: var(--fm-input-radius) !important;
+}
+
+/* Splash Screen 20-Theme Sync */
+html[data-ui-style] #appSplashScreen {
+  background: var(--fm-rich-hero-bg, var(--hero-gradient)) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+html[data-ui-style] #appSplashScreen .splash-title,
+html[data-ui-style] #appSplashScreen .splash-subtitle {
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+/* Dynamic Skeleton Overlay Radius Sync */
+html[data-ui-style] .app-skeleton-overlay .skeleton-shimmer:not(.skeleton-line) {
+  border-radius: var(--fm-icon-radius) !important;
+}
+
+/* 12. TOAST PILL & UNDO BUTTON — FULL 20-THEME SYNC */
+html[data-ui-style] .toast-container {
+  top: calc(var(--safe-top) + 12px);
+}
+
+html[data-ui-style] .toast-pill {
+  background: var(--fm-sheet-bg) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-card-border) !important;
+  border-left: 4px solid var(--income) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+  backdrop-filter: var(--fm-sheet-blur) !important;
+  -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
+  padding: 10px 14px;
+}
+
+html[data-ui-style] .toast-pill i,
+html[data-ui-style] .toast-pill svg {
+  color: var(--income);
+}
+
+html[data-ui-style] .toast-pill.error {
+  background: color-mix(in srgb, var(--expense) 13%, var(--fm-sheet-bg)) !important;
+  border-color: var(--expense) !important;
+  border-left: 4px solid var(--expense) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-ui-style] .toast-pill.error i,
+html[data-ui-style] .toast-pill.error svg {
+  color: var(--expense);
+}
+
+html[data-ui-style] .toast-undo-btn {
+  background: var(--fm-btn-sec-bg) !important;
+  color: var(--primary) !important;
+  border: var(--fm-btn-sec-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-sec-shadow) !important;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-left: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* 13. ANALYTICS TOP MOVER CARDS — THEME & DARK-MODE SYNC */
+html[data-ui-style] .top-mover-card.mover-tone-0 {
+  background: color-mix(in srgb, var(--primary) 10%, var(--fm-card-bg)) !important;
+}
+
+html[data-ui-style] .top-mover-card.mover-tone-1 {
+  background: color-mix(in srgb, #f59e0b 11%, var(--fm-card-bg)) !important;
+}
+
+html[data-ui-style] .top-mover-card.mover-tone-2 {
+  background: color-mix(in srgb, var(--income) 10%, var(--fm-card-bg)) !important;
+}
+
+/* 14. SPENDING MAP (#screen-map) UI OVERLAYS — FULL 20-THEME SYNC (Map Tiles Untouched) */
+html[data-ui-style] .gmap-omnibox {
+  background: var(--fm-sheet-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-input-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+  backdrop-filter: var(--fm-sheet-blur) !important;
+  -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
+}
+
+html[data-ui-style="liquid-glass"] .gmap-omnibox,
+html[data-ui-style="spatial"] .gmap-omnibox,
+html[data-ui-style="bento"] .gmap-omnibox,
+html[data-ui-style="material3"] .gmap-omnibox,
+html[data-ui-style="clay"] .gmap-omnibox {
+  border-radius: 9999px !important;
+}
+
+html[data-ui-style] .gmap-summary-chip,
+html[data-ui-style] .gmap-chips-strip .map-chip-btn:not(.active),
+html[data-ui-style] .gmap-type-chip:not(.active),
+html[data-ui-style] .map-area-summary-pill {
+  background: var(--fm-chip-bg) !important;
+  color: var(--fm-chip-color) !important;
+  border: var(--fm-chip-border) !important;
+  border-radius: var(--fm-chip-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+  backdrop-filter: var(--fm-card-blur) !important;
+  -webkit-backdrop-filter: var(--fm-card-blur) !important;
+}
+
+html[data-ui-style] .gmap-chips-strip .map-chip-btn.active,
+html[data-ui-style] .gmap-type-chip.active {
+  background: var(--fm-chip-active-bg) !important;
+  color: var(--fm-chip-active-color) !important;
+  border: var(--fm-chip-active-border) !important;
+  border-radius: var(--fm-chip-radius) !important;
+}
+
+html[data-ui-style] .gmap-chips-strip .map-chip-btn.active i,
+html[data-ui-style] .gmap-chips-strip .map-chip-btn.active svg,
+html[data-ui-style] .gmap-type-chip.active i,
+html[data-ui-style] .gmap-type-chip.active svg {
+  color: var(--fm-chip-active-color) !important;
+}
+
+html[data-ui-style] .gmap-round-fab {
+  background: var(--fm-card-bg) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-card-border) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+  backdrop-filter: var(--fm-card-blur) !important;
+  -webkit-backdrop-filter: var(--fm-card-blur) !important;
+}
+
+html[data-ui-style="neo-memphis"] .gmap-round-fab,
+html[data-ui-style="editorial-luxury"] .gmap-round-fab,
+html[data-ui-style="minimalist"] .gmap-round-fab,
+html[data-ui-style="flat"] .gmap-round-fab,
+html[data-ui-style="neo-futuristic"] .gmap-round-fab,
+html[data-ui-style="dashboard-editorial"] .gmap-round-fab {
+  border-radius: var(--fm-btn-radius) !important;
+}
+
+html[data-ui-style] .gmap-layers-popover,
+html[data-ui-style] .map-lightbox-card,
+html[data-ui-style] .quiet-luxury-popup .leaflet-popup-content-wrapper {
+  background: var(--fm-sheet-bg) !important;
+  border: var(--fm-sheet-border) !important;
+  border-radius: var(--fm-modal-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+  backdrop-filter: var(--fm-sheet-blur) !important;
+  -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-ui-style] .gmap-explore-sheet,
+html[data-ui-style] .gmap-place-sheet,
+html[data-ui-style] .map-bottom-sheet-card {
+  background: var(--fm-sheet-bg) !important;
+  border: var(--fm-sheet-border) !important;
+  border-radius: var(--fm-sheet-radius) !important;
+  box-shadow: var(--fm-sheet-shadow) !important;
+  backdrop-filter: var(--fm-sheet-blur) !important;
+  -webkit-backdrop-filter: var(--fm-sheet-blur) !important;
+}
+
+html[data-ui-style] .gmap-place-sheet,
+html[data-ui-style] .map-bottom-sheet-card {
+  border-radius: var(--fm-card-radius) !important;
+}
+
+html[data-ui-style] :is(.gmap-place-chip,
+  .gmap-tx-list-row,
+  .map-tx-list-item,
+  .gmap-heatmap-row,
+  .sheet-segmented-group) {
+  background: var(--fm-inset-bg) !important;
+  border: var(--fm-inset-border) !important;
+  border-radius: var(--fm-input-radius) !important;
+}
+
+html[data-ui-style] .sheet-segmented-btn {
+  border-radius: var(--fm-ctrl-radius) !important;
+}
+
+html[data-ui-style] .sheet-segmented-btn.active {
+  background: var(--fm-seg-active-bg) !important;
+  color: var(--fm-seg-active-color) !important;
+  box-shadow: var(--fm-seg-active-shadow) !important;
+}
+
+html[data-ui-style] .map-card-primary-btn {
+  background: var(--fm-btn-pri-bg) !important;
+  color: var(--fm-btn-pri-color) !important;
+  border: var(--fm-btn-pri-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-pri-shadow) !important;
+}
+
+html[data-ui-style] :is(.map-card-subtle-btn, .hotspot-fly-btn) {
+  background: var(--fm-btn-sec-bg) !important;
+  color: var(--fm-btn-sec-color) !important;
+  border: var(--fm-btn-sec-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-sec-shadow) !important;
+}
+
+/* Sub-screen wave-header buttons must keep high-contrast frosted white-on-hero styling */
+html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-stepper,
+  .work-month-nav-btn) {
+  background: rgba(10, 22, 34, 0.68) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-nav-btn) :is(i, svg, span) {
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+html[data-ui-style] :is(.subpage-bar, .work-flow-card) :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-nav-btn,
+  .work-month-picker-trigger) :is(i, svg, span) {
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+/* iPhone PWA Home-Indicator Root Canvas Safety */
+html[data-ui-style] {
+  background: var(--bg-body);
+}
+
+html[data-ui-style] .sidebar-item-icon {
+  border-radius: var(--fm-icon-radius) !important;
+}
+
+html[data-ui-style] :is(.nav-slot-add-btn,
+  .nav-slot-remove-btn,
+  .nav-customizer-center-dot,
+  .wizard-step-dot,
+  .passcode-lock-icon) {
+  border-radius: var(--fm-icon-radius) !important;
+}
+
+html[data-ui-style] .sheet-header {
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+/* Monochrome Light Hero Safety & Dark Surface Guarantee */
+html[data-ui-style="monochrome"]:not([data-theme="dark"]),
+html[data-ui-style="monochrome"]:not([data-theme="dark"]) body,
+html[data-ui-style="monochrome"]:not([data-theme="dark"]) .app-viewport {
+  --primary-solid: #171717;
+  --primary-ink: #ffffff;
+  --fm-rich-hero-bg: linear-gradient(145deg, #121212 0%, #262626 100%);
+  --fm-rich-hero-color: #ffffff;
+  --fm-chart-hero-bg: #171717;
+  --fm-chart-hero-color: #ffffff;
+}
+
+/* Sub-screen wave-header buttons must keep high-contrast frosted white-on-hero styling */
+html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-stepper,
+  .work-month-nav-btn) {
+  background: rgba(10, 22, 34, 0.68) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+html[data-ui-style] .subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-nav-btn) :is(i, svg, span) {
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+/* Dark Chart Hero & Glider Contrast Sync (Prevents white-on-white / invisible tabs) */
+html[data-ui-style] .dark-chart-hero .insights-switcher {
+  background: var(--fm-rich-hero-sub-bg, rgba(255, 255, 255, 0.14)) !important;
+  border: var(--fm-rich-hero-sub-border, 1px solid rgba(255, 255, 255, 0.22)) !important;
+}
+
+html[data-ui-style] .dark-chart-hero .insights-tab-btn:not(.active) {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-ui-style] .dark-chart-hero .insights-tab-btn.active {
+  background: var(--fm-seg-active-bg) !important;
+  color: var(--fm-seg-active-color) !important;
+}
+
+html[data-ui-style] .dark-chart-hero .tab-glider {
+  background: var(--fm-seg-active-bg) !important;
+}
+
+html[data-ui-style] .has-glider> :is(.segment-btn, .pill-tab-btn, .analytics-tab-btn, .insights-tab-btn).active {
+  color: var(--fm-seg-active-color) !important;
+}
+
+/* Universal Contrast Protection for V50-V54 Action Buttons, Active Chips, Checkmarks & Calendar Cells */
+html[data-ui-style] :is(.driver-qa-btn.primary,
+  .loan-act-btn.primary,
+  .tx-drawer-btn.primary) {
+  background: var(--fm-btn-pri-bg) !important;
+  color: var(--fm-btn-pri-color) !important;
+  border: var(--fm-btn-pri-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-pri-shadow) !important;
+}
+
+html[data-ui-style] :is(.driver-qa-btn.primary,
+  .loan-act-btn.primary,
+  .tx-drawer-btn.primary) :is(i, svg, span) {
+  color: var(--fm-btn-pri-color) !important;
+}
+
+html[data-ui-style] :is(.dpp-chip.active,
+  .trash-restore-btn,
+  .smart-batch-toggle-btn.active,
+  .wizard-calc-btn.done,
+  .tx-scrub-tick.active) {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+  border-color: var(--fm-chip-active-border, var(--primary-solid, var(--primary))) !important;
+}
+
+html[data-ui-style] .ui-style-card.active .ui-style-check {
+  background: var(--primary-solid, var(--primary)) !important;
+  color: var(--primary-ink, #ffffff) !important;
+}
+
+html[data-ui-style] .cal-day-cell.active-selected {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  border-color: var(--fm-chip-active-border, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+}
+
+html[data-ui-style] .cal-day-cell.active-selected .cal-day-num,
+html[data-ui-style] .cal-day-cell.active-selected .cal-amt-chip {
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+}
+
+/* OLED Midnight Deep Black Surface & Border Harmony */
+html[data-theme="dark"][data-oled="1"] body,
+html[data-theme="dark"][data-oled="1"] .app-viewport {
+  --bg-body: #000000;
+  --bg-card: #090b0f;
+  --bg-card-subtle: #11151d;
+  --fm-card-bg: #090b0f;
+  --fm-sheet-bg: #0b0d12;
+  --fm-wizard-bg: #000000;
+  --fm-inset-bg: #10141c;
+  --fm-ctrl-bg: #10141c;
+  --fm-card-border: 1px solid rgba(var(--primary-rgb), 0.22);
+}
+
+html[data-ui-style] .settings-row {
+  border-color: var(--border-subtle) !important;
+}
+
+html[data-ui-style] .active-filter-bar {
+  background: transparent;
+}
+
+/* 14. V50 UPGRADED INTERACTIVE COMPONENTS — ALL 20 UI THEMES SYNC */
+html[data-ui-style] :is(.tx-debt-summary-banner,
+  .bank-import-row,
+  .cal-recurring-due-card) {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style] :is(.smart-voice-btn,
+  .wizard-voice-btn,
+  .journal-voice-btn,
+  .tx-debt-settle-chip,
+  .gmap-saved-place-chip,
+  .gmap-saved-place-fly,
+  .gmap-saved-place-del,
+  .bank-import-type-pill,
+  .wizard-habit-chip) {
+  border-radius: var(--fm-btn-radius) !important;
+}
+
+html[data-ui-style] :is(.smart-voice-btn,
+  .wizard-voice-btn,
+  .journal-voice-btn,
+  .tx-debt-settle-chip) {
+  background: var(--fm-btn-sec-bg) !important;
+  color: var(--fm-btn-sec-color) !important;
+  border: var(--fm-btn-sec-border) !important;
+  box-shadow: var(--fm-btn-sec-shadow) !important;
+}
+
+html[data-ui-style] .smart-voice-btn.is-listening,
+html[data-ui-style] .wizard-voice-btn.is-listening,
+html[data-ui-style] .journal-voice-btn.is-listening {
+  background: var(--expense) !important;
+  color: #ffffff !important;
+}
+
+html[data-ui-style] :is(.debt-open, .debt-settled, .has-undo) {
+  border-radius: var(--fm-badge-radius) !important;
+}
+
+html[data-ui-style] .bank-import-check-wrap {
+  accent-color: var(--primary);
+}
+
+/* 15. V51 UPGRADED COMPONENTS — ALL 20 UI THEMES SYNC */
+html[data-ui-style] :is(.sub-radar-box,
+  .sub-radar-row,
+  .tx-bulk-toolbar,
+  .wrapped-stat-row,
+  .spotlight-calc-card) {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style] .wrapped-hero-card {
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style] :is(.sub-radar-add-btn,
+  .tx-bulk-pill-btn,
+  .spotlight-calc-btn) {
+  background: var(--fm-btn-sec-bg) !important;
+  color: var(--fm-btn-sec-color) !important;
+  border: var(--fm-btn-sec-border) !important;
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-sec-shadow) !important;
+}
+
+html[data-ui-style] :is(.v51-dup-badge, .savings-pace-pill) {
+  border-radius: var(--fm-badge-radius) !important;
+}
+
+/* --- V52 Visual Effects, Adaptive Mood & OLED Sync across all 20 UI Styles --- */
+html[data-ui-style] .wave-aurora-mesh {
+  mix-blend-mode: soft-light;
+}
+
+html[data-ui-style] :is(.empty-state-box, .empty-state-float) {
+  color: var(--text-muted);
+}
+
+html[data-ui-style] .is-tactile-lit {
+  box-shadow: 0 0 0 2px var(--primary), 0 6px 18px -4px var(--primary-glow) !important;
+}
+
+html[data-ui-style][data-theme="dark"][data-oled="1"] {
+  --bg-body: #000000;
+  --bg-card: #080a0d;
+  --bg-card-subtle: #0f1318;
+  --bg-card-hover: #161b22;
+  --fm-card-bg: #080a0d;
+  --fm-card-border: 1px solid rgba(255, 255, 255, 0.11);
+  --fm-sheet-bg: #080a0d;
+  --fm-sheet-border: 1px solid rgba(255, 255, 255, 0.11);
+  --fm-wizard-bg: #000000;
+  --fm-inset-bg: #0f1318;
+  --fm-input-bg: #0f1318;
+  --fm-ctrl-bg: #0f1318;
+}
+
+/* --- V53 VisionOS 45deg Specular Edge & All New Layout/Viz Component Tokens --- */
+html[data-ui-style]:is([data-ui-style="liquid-glass"],
+  [data-ui-style="spatial"],
+  [data-ui-style="glassmorphism"]) :is(.editorial-card, .bento-balance-hero, .wallet-focused-panel, .sankey-flow-card, .overview-reorder-bar, .cal-range-compare-banner) {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.42), var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style][data-theme="dark"] :is(.editorial-card, .bento-balance-hero, .wallet-focused-panel, .sankey-flow-card, .overview-reorder-bar, .cal-range-compare-banner) {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14), var(--fm-card-shadow) !important;
+}
+
+html[data-ui-style] :is(.overview-reorder-bar,
+  .wallet-focused-panel,
+  .cal-range-compare-banner,
+  .sankey-flow-card) {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+}
+
+html[data-ui-style] :is(.header-dynamic-pill,
+  .wizard-sticky-amount-pill,
+  .tx-month-scrubber) {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-pill-radius, 999px) !important;
+}
+
+html[data-ui-style] :is(.overview-reorder-btn,
+  .reorder-reset-btn,
+  .reorder-step-btn,
+  .wizard-calc-btn,
+  .wfp-chip-btn,
+  .tx-drawer-btn,
+  .tx-quick-expand-btn,
+  .header-context-back-btn,
+  .cdd-close,
+  .crcb-close) {
+  border-radius: var(--fm-btn-radius) !important;
+}
+
+html[data-ui-style] :is(.tx-inline-drawer,
+  .cat-drilldown-drawer,
+  .reorder-row-item,
+  .cdd-row) {
+  background: var(--fm-inset-bg) !important;
+}
+
+/* --- V54 Loans, Driver Cockpit & System Upgrades Token Sync --- */
+html[data-ui-style] :is(.loan-person-card,
+  .installment-card,
+  .driver-trip-row,
+  .driver-qa-btn,
+  .notif-bills-timeline-wrap,
+  .trash-item-row) {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+}
+
+/* Non-theme-style subpage-bar pill baseline */
+.subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-stepper,
+  .work-month-nav-btn) {
+  background: rgba(10, 22, 34, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+.subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-stepper,
+  .work-month-nav-btn,
+  .work-month-label),
+.subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-nav-btn) :is(i, svg, span) {
+  color: #ffffff !important;
+}
+
+html[data-ui-style] :is(.loan-status-pill,
+  .driver-kpi-pill,
+  .driver-trip-badge) {
+  border-radius: var(--fm-badge-radius) !important;
+}
+
+/* Adaptive WCAG contrast for dynamic category, journal, & driver platform colors */
+.adaptive-badge-tint {
+  background: color-mix(in srgb, var(--item-color, var(--primary)) 14%, transparent) !important;
+  color: color-mix(in srgb, var(--item-color, var(--primary)) 50%, #0f172a) !important;
+}
+
+.adaptive-icon-tint {
+  background: color-mix(in srgb, var(--item-color, var(--primary)) 15%, transparent) !important;
+  color: color-mix(in srgb, var(--item-color, var(--primary)) 52%, #0f172a) !important;
+}
+
+.adaptive-text-tint {
+  color: color-mix(in srgb, var(--item-color, var(--primary)) 52%, #0f172a) !important;
+}
+
+html[data-theme="dark"] .adaptive-badge-tint {
+  background: color-mix(in srgb, var(--item-color, var(--primary)) 22%, transparent) !important;
+  color: color-mix(in srgb, var(--item-color, var(--primary)) 66%, #f8fafc) !important;
+}
+
+html[data-theme="dark"] .adaptive-icon-tint {
+  background: color-mix(in srgb, var(--item-color, var(--primary)) 22%, transparent) !important;
+  color: color-mix(in srgb, var(--item-color, var(--primary)) 70%, #f8fafc) !important;
+}
+
+html[data-theme="dark"] .adaptive-text-tint {
+  color: color-mix(in srgb, var(--item-color, var(--primary)) 68%, #f8fafc) !important;
+}
+
+.driver-plat-chip .dpc-name {
+  color: color-mix(in srgb, var(--plat-color, var(--primary)) 50%, #0f172a) !important;
+}
+
+html[data-theme="dark"] .driver-plat-chip .dpc-name {
+  color: color-mix(in srgb, var(--plat-color, var(--primary)) 68%, #f8fafc) !important;
+}
+
+.driver-trip-badge {
+  background: color-mix(in srgb, var(--plat-color, var(--primary)) 15%, transparent) !important;
+  color: color-mix(in srgb, var(--plat-color, var(--primary)) 50%, #0f172a) !important;
+}
+
+/* Calendar V2 & Work Finance V2 Tokens Sync across 8 Themes x 20 UI Styles */
+:is(.calendar-month-hero-card, .work-flow-card) .cbv-pill-card {
+  background: rgba(10, 22, 34, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+:is(.calendar-month-hero-card, .work-flow-card) :is(.cbv-pill-card strong, .cbv-lbl, .cbv-budget-head, .cal-month-picker-btn, .cal-month-pace-badge, .work-hero-foot-meta, .work-runway-pill, .work-metric-item .val, .work-flow-pct) {
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+.work-flow-card :is(.work-flow-pct, .work-runway-pill) {
+  background: rgba(10, 22, 34, 0.36) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+.work-qa-btn,
+.work-preset-chip,
+.work-ot-pill-btn,
+.work-search-box,
+.work-ot-history-row {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border-color: var(--border-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.work-qa-btn span,
+.work-preset-chip .wpc-lbl,
+.work-banner-title,
+.work-search-box input {
+  color: var(--text-primary) !important;
+}
+
+.work-banner-sub,
+.work-weekday-sub,
+.work-cal-legend-row,
+.work-empty-muted {
+  color: var(--text-secondary) !important;
+}
+
+.calendar-month-hero-card .cal-month-pace-badge {
+  background: rgba(10, 22, 34, 0.42) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+.calendar-month-hero-card .cbv-track,
+.work-flow-card .work-burn-bar-bg {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+.cal-weekday-insights-card,
+.cal-month-year-popover {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  border-color: var(--border-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.cal-day-journal-btn,
+.cal-ob-act-btn.subtle,
+.cal-day-cat-pill,
+.cmyp-yr-btn {
+  background: var(--fm-chip-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-card) !important;
+}
+
+.cas-box,
+.cal-day-eco-card,
+.cmyp-month-tile,
+.cwi-badge,
+.cwi-track {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+.cal-view-btn.active,
+.cal-filter-pill.active,
+.cal-lunar-toggle-btn.active,
+.cmyp-month-tile.active,
+.cal-add-tx-btn,
+.cal-ob-act-btn:not(.subtle) {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.cmyp-month-tile.active .cmyp-m-sub {
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.cal-view-btn,
+.cal-filter-pill,
+.cal-lunar-toggle-btn,
+.cas-box span,
+.cal-ob-sub,
+.cwi-amt,
+.cwi-lbl:not(.weekend),
+.cal-day-sec-lbl,
+.cdec-sub,
+.cmyp-m-sub {
+  color: var(--text-secondary) !important;
+}
+
+.cal-ob-title,
+.cwi-title,
+.cdec-title {
+  color: var(--text-primary) !important;
+}
+
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .cal-amt-chip.recurring {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+}
+
+html[data-ui-style] .cal-day-cell.active-selected .cal-amt-chip.recurring {
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+}
+
+/* Non-theme-style subpage-bar pill baseline */
+.subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-stepper,
+  .work-month-nav-btn) {
+  background: rgba(10, 22, 34, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+.subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-stepper,
+  .work-month-nav-btn,
+  .work-month-label),
+.subpage-bar :is(.subpage-back-btn,
+  .subpage-action-btn,
+  .cal-today-pill-btn,
+  .cal-icon-pill-btn,
+  .work-month-nav-btn) :is(i, svg, span) {
+  color: #ffffff !important;
+}
+
+html[data-ui-style="monochrome"][data-theme="dark"] {
+  --text-muted: #a3a3a3;
+}
+
+html[data-ui-style="monochrome"] :is(.btn-work-accent, .btn-journal-accent, .btn-savings-accent, .btn-income-accent) {
+  background: #171717 !important;
+  color: #ffffff !important;
+  border: 1px solid #171717 !important;
+}
+
+html[data-ui-style="monochrome"][data-theme="dark"] :is(.btn-work-accent, .btn-journal-accent, .btn-savings-accent, .btn-income-accent) {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  border: 1px solid #ffffff !important;
+}
+
+html[data-ui-style="neo-memphis"][data-theme="dark"] .bento-mini-action :is(span, i, svg) {
+  color: #ffd166 !important;
+}
+
+/* Dark frosted inner tiles & high-contrast captions inside vibrant hero gradients */
+.dark-hero-stat,
+html[data-ui-style] .dark-hero-stat {
+  background: rgba(8, 16, 28, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+:is(.dark-hero-stat-lbl, .work-flow-card .lbl, .work-flow-tag, .dark-chart-hero .insights-tab-btn:not(.active), .theme-hero-sync .hero-sub-label, .profile-hero-card p, .wallet-hero-card .lbl, .analytics-hero-card > div:first-child span) {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+#openSalarySplitBtn,
+.driver-hero-shift-btn {
+  background: rgba(8, 16, 28, 0.36) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+}
+
+:is(.wallet-hero-card, .journal-hero-sync, .savings-hero-sync, .analytics-hero-card) :is(span, div) {
+  --hero-dim-fallback: rgba(255, 255, 255, 0.92);
+}
+
+/* Journey Diary Map high-contrast sync across dark & light UI themes */
+html[data-ui-style][data-theme="dark"] :is(.gmap-summary-chip,
+  .gmap-chips-strip .map-chip-btn:not(.active),
+  .gmap-type-chip:not(.active),
+  .jmap-trip-pill:not(.active),
+  .map-area-summary-pill) {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-ui-style]:not([data-theme="dark"]):not([data-ui-style="neo-futuristic"]) :is(.gmap-summary-chip,
+  .gmap-chips-strip .map-chip-btn:not(.active),
+  .gmap-type-chip:not(.active),
+  .jmap-trip-pill:not(.active),
+  .map-area-summary-pill) {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-ui-style="neo-futuristic"] :is(.gmap-summary-chip,
+  .gmap-chips-strip .map-chip-btn:not(.active),
+  .gmap-type-chip:not(.active),
+  .jmap-trip-pill:not(.active),
+  .map-area-summary-pill) {
+  background: rgba(12, 18, 34, 0.92) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+.jmap-trip-pill {
+  background: var(--fm-chip-bg) !important;
+  color: var(--fm-chip-color) !important;
+  border: var(--fm-chip-border) !important;
+}
+
+.jmap-trip-pill.active {
+  background: var(--fm-chip-active-bg, var(--primary-solid, #1d4ed8)) !important;
+  color: var(--fm-chip-active-color, #ffffff) !important;
+  border: var(--fm-chip-active-border, 1px solid var(--primary-solid, #1d4ed8)) !important;
+}
+
+html[data-theme="dark"]:not([data-ui-style]) .jmap-trip-pill.active {
+  background: var(--primary) !important;
+  color: #04101c !important;
+  border-color: var(--primary) !important;
+}
+
+#screen-map[data-map-type="journal"] #mapAreaSummaryTotal {
+  color: #1d4ed8 !important;
+}
+
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) #screen-map[data-map-type="journal"] #mapAreaSummaryTotal,
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) #screen-map[data-map-type="journal"] .gmap-summary-amt {
+  color: #93c5fd !important;
+}
+
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .gmap-summary-amt {
+  color: #fca5a5 !important;
+}
+
+.jmap-inline-hero,
+.jmap-inline-stop-card,
+.jreader-loc-card {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+
+.journal-swipe-wrapper,
+.journal-swipe-actions {
+  border-radius: var(--fm-card-radius, var(--radius-md)) !important;
+}
+
+html[data-ui-style] .journal-card.jcard-mood-great {
+  border-left: 3.5px solid #047857 !important;
+}
+
+html[data-ui-style] .journal-card.jcard-mood-happy {
+  border-left: 3.5px solid #2563eb !important;
+}
+
+html[data-ui-style] .journal-card.jcard-mood-neutral {
+  border-left: 3.5px solid #d97706 !important;
+}
+
+html[data-ui-style] .journal-card.jcard-mood-sad {
+  border-left: 3.5px solid #4f46e5 !important;
+}
+
+html[data-ui-style] .journal-card.jcard-mood-tired {
+  border-left: 3.5px solid #dc2626 !important;
+}
+
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .jc-rating-chip {
+  color: #fbbf24 !important;
+  background: rgba(245, 158, 11, 0.22) !important;
+}
+
+.jmap-kpi-tile,
+.jloc-suggest-item,
+.jplace-entry-row {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
+}
+
+.jmap-mode-btn.active,
+.jmap-mood-chip.active {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+}
+
+html[data-theme="dark"]:not([data-ui-style]) :is(.jmap-mode-btn.active, .jmap-mood-chip.active) {
+  background: var(--primary) !important;
+  color: #04101c !important;
+}
+
+.journal-loc-status-hint[data-state="done"] {
+  color: #047857 !important;
+}
+
+.journal-loc-status-hint[data-state="warn"] {
+  color: #b45309 !important;
+}
+
+html[data-theme="dark"] .journal-loc-status-hint[data-state="done"] {
+  color: #34d399 !important;
+}
+
+html[data-theme="dark"] .journal-loc-status-hint[data-state="warn"] {
+  color: #fbbf24 !important;
+}
+
+/* Chatbot Theme & 20 UI Style Token Synchronization */
+.smart-chatbot-card {
+  background: var(--fm-card-bg) !important;
+  border: var(--fm-card-border) !important;
+  border-radius: var(--fm-card-radius) !important;
+  box-shadow: var(--fm-card-shadow) !important;
+}
+
+.smart-chat-preview-feed,
+.smart-chat-sheet-body {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+}
+
+.smart-chat-msg.is-bot .smart-chat-bubble {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  border: var(--fm-card-border, 1px solid var(--border-card)) !important;
+  color: var(--text-primary) !important;
+}
+
+.smart-chat-msg.is-user .smart-chat-bubble {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.smart-chat-badge {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.smart-chat-card-box {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
+}
+
+.smart-chat-action-pill,
+.smart-chat-suggest-chip {
+  background: var(--fm-chip-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
+  border-radius: var(--fm-chip-radius, 999px) !important;
+}
+
+.smart-chatbot-sheet {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  border: var(--fm-sheet-border, 1px solid var(--border-card)) !important;
+}
+
+.smart-chat-modal-header,
+.smart-chat-sheet-footer {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.smart-chat-suggestions-row {
+  background: transparent !important;
+}
+
+.smart-chat-card-row {
+  color: var(--text-primary) !important;
+}
+
+.smart-chat-corner-popover {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  border: var(--fm-card-border, 1px solid var(--border-card)) !important;
+  box-shadow: var(--fm-card-shadow, 0 18px 46px rgba(0, 0, 0, 0.26)) !important;
+}
+
+.smart-chat-popover-header,
+.smart-chat-popover-footer {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.smart-chat-popover-body {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+}
+
+.smart-chat-fab-btn {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.smart-chat-hdr-icon-btn {
+  background: var(--fm-chip-bg, var(--bg-card-subtle)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
+}
+
+.smart-chat-popover-pet,
+.smart-chat-modal-pet {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border: var(--fm-inset-border, 1px solid var(--border-card)) !important;
+}
+
+.smart-chat-peek-pill,
+.smart-chat-quick-item {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-card-border, 1px solid var(--border-card)) !important;
+}
+
+.smart-chat-plus-btn,
+.smart-chat-tool-chip {
+  background: var(--fm-chip-bg, var(--bg-card-subtle)) !important;
+  color: var(--text-primary) !important;
+  border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
+}
+
+.smart-chat-tool-chip.is-active {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.smart-chat-context-banner,
+.smart-chat-search-bar {
+  background: var(--fm-sheet-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.smart-chat-autocomplete,
+.smart-chat-bar-chart,
+.smart-chat-gauge-card,
+.smart-chat-pin-chip {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-card) !important;
+}
+
+.smart-chat-ac-cmd {
+  color: var(--primary) !important;
+}
+
+.smart-chat-ac-desc,
+.smart-chat-spark-lbl,
+.smart-chat-msg-tool-btn {
+  color: var(--text-secondary) !important;
+}
+
+.smart-chat-pinned-strip {
+  background: var(--primary-light) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.gmap-heatmap-legend,
+.gmap-layers-popover,
+.gmap-zoom-pill,
+.gmap-search-results-pop,
+.gmap-story-bar,
+.gmap-budget-alert-pill,
+.gmap-saved-zone-pin {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-card) !important;
+}
+
+.gmap-budget-alert-pill {
+  color: var(--expense) !important;
+}
+
+.gmap-cat-chip,
+.gmap-zone-toggle-btn,
+.gmap-sr-badge {
+  background: var(--fm-chip-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-card) !important;
+}
+
+.gmap-cat-chip.active,
+.gmap-zone-toggle-btn.active,
+.gmap-search-area-pill,
+.ghl-mode-pill.active,
+.ghl-slot-chip.active,
+.gsb-btn.primary,
+.gdb-link-btn {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.gmap-area-analytics,
+.gmap-driver-banner,
+.map-place-insight-bar {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border-color: var(--border-card) !important;
+}
+
+.gaa-metric,
+.gdb-stat,
+.gaa-zone-pill,
+.mpib-badge {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+}
+
+.mpib-badge.up {
+  color: var(--expense) !important;
+}
+
+.mpib-badge.down {
+  color: var(--income) !important;
+}
+
+.ghl-stop,
+.gaa-lbl,
+.ghl-mode-pill,
+.ghl-slot-chip,
+.gsb-meta,
+.gmap-sr-sub,
+.gdb-stat span {
+  color: var(--text-secondary) !important;
+}
+
+.ghl-mode-pill.active,
+.ghl-slot-chip.active {
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.gmap-sr-title,
+.gsb-badge,
+.gdb-title,
+.gdb-stat strong,
+.gdc-cnt,
+.gdc-pill {
+  color: var(--text-primary) !important;
+}
+
+.gdc-core,
+.gdc-pill,
+.gdc-ring circle,
+.gdc-ring .gdc-bg {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+}
+
+.gdc-ring circle,
+.gdc-ring .gdc-bg {
+  fill: var(--fm-card-bg, var(--bg-card)) !important;
+}
+
+.gdc-ring .gdc-inc {
+  fill: transparent !important;
+  stroke: var(--income, #10b981) !important;
+}
+
+.gdc-ring .gdc-exp {
+  fill: transparent !important;
+  stroke: var(--expense, #ef4444) !important;
+}
+
+/* Calendar V2 Tokens Sync across 8 Themes x 20 UI Styles */
+.calendar-month-hero-card .cbv-pill-card {
+  background: rgba(10, 22, 34, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+.calendar-month-hero-card :is(.cbv-pill-card strong, .cbv-lbl, .cbv-budget-head, .cal-month-picker-btn, .cal-month-pace-badge) {
+  color: var(--fm-rich-hero-color, #ffffff) !important;
+}
+
+.calendar-month-hero-card .cal-month-pace-badge {
+  background: rgba(10, 22, 34, 0.42) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+.calendar-month-hero-card .cbv-track {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+.cal-weekday-insights-card,
+.cal-month-year-popover {
+  background: var(--fm-card-bg, var(--bg-card)) !important;
+  border-color: var(--border-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.cal-day-journal-btn,
+.cal-ob-act-btn.subtle,
+.cal-day-cat-pill,
+.cmyp-yr-btn {
+  background: var(--fm-chip-bg, var(--bg-card)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-card) !important;
+}
+
+.cas-box,
+.cal-day-eco-card,
+.cmyp-month-tile,
+.cwi-badge,
+.cwi-track {
+  background: var(--fm-inset-bg, var(--bg-card-subtle)) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+.cal-view-btn.active,
+.cal-filter-pill.active,
+.cal-lunar-toggle-btn.active,
+.cmyp-month-tile.active,
+.cal-add-tx-btn,
+.cal-ob-act-btn:not(.subtle) {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.cmyp-month-tile.active .cmyp-m-sub {
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+}
+
+.cal-view-btn,
+.cal-filter-pill,
+.cal-lunar-toggle-btn,
+.cas-box span,
+.cal-ob-sub,
+.cwi-amt,
+.cwi-lbl:not(.weekend),
+.cal-day-sec-lbl,
+.cdec-sub,
+.cmyp-m-sub {
+  color: var(--text-secondary) !important;
+}
+
+.cal-ob-title,
+.cwi-title,
+.cdec-title {
+  color: var(--text-primary) !important;
+}
+
+html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .cal-amt-chip.recurring {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+}
+
+html[data-ui-style] .cal-day-cell.active-selected .cal-amt-chip.recurring {
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+}

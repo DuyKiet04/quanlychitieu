@@ -1,0 +1,567 @@
+/* ==========================================================================
+   FINMASTER PRO V79 — 32 DISTINCT THEME LAYOUTS, EFFECTS & 5-TIER GRAPHICS ENGINE
+   - Part A: Settings 5-Tier Graphics Panel UI (Mượt · Trung · Cao · Rất cao · Siêu cao)
+   - Part B: Real Graphics Tier CSS Engine (Detail Blur · HD Crispness · GPU FX)
+   - Part C: 6 Architectural Overview Layouts distributed across all 32 UI Styles
+   - Part D: Signature Tactile Press & Ambient Hero Effects per UI Style
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PART A: THIẾT LẬP ĐỒ HỌA (GRAPHICS SETTINGS PANEL)
+   -------------------------------------------------------------------------- */
+.gfx-settings-section {
+  padding: 13px 14px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gfx-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gfx-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.gfx-subtitle {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.gfx-reset-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--fm-chip-bg, var(--bg-card-subtle));
+  color: var(--text-primary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gfx-preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.gfx-preset-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.gfx-preset-btn {
+  flex: 1 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--fm-chip-bg, var(--bg-card-subtle));
+  color: var(--text-secondary);
+  font-size: 0.63rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.gfx-preset-btn:active {
+  transform: scale(0.95);
+}
+.gfx-preset-btn.active {
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+  border-color: var(--fm-chip-active-bg, var(--primary-solid, var(--primary))) !important;
+}
+
+.gfx-slider-card {
+  padding: 9px 10px;
+  margin-bottom: 7px;
+  border-radius: var(--fm-input-radius, 12px);
+  background: var(--fm-inset-bg, var(--bg-card-subtle));
+  border: var(--fm-inset-border, 1px solid var(--border-subtle));
+}
+
+.gfx-slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.gfx-slider-lbl {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.gfx-slider-spec {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.gfx-level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  background: var(--fm-chip-active-bg, var(--primary-solid, var(--primary)));
+  color: var(--fm-chip-active-color, var(--primary-ink, #ffffff));
+  white-space: nowrap;
+}
+
+.gfx-range-input {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  margin: 4px 0 6px;
+  display: block;
+}
+
+.gfx-step-labels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.gfx-step-labels button {
+  background: transparent;
+  border: none;
+  padding: 3px 1px;
+  border-radius: 6px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gfx-step-labels button.active {
+  color: var(--primary);
+  background: var(--primary-light, rgba(var(--primary-rgb), 0.12));
+  font-weight: 900;
+}
+
+html[data-theme="dark"] .gfx-step-labels button.active {
+  color: var(--text-primary);
+  background: rgba(var(--primary-rgb), 0.24);
+}
+
+.gfx-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.gfx-tel-tile {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--fm-card-bg, var(--bg-card));
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gfx-tel-tile span {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.gfx-tel-tile strong {
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gfx-tel-tile strong[data-tone="income"] { color: var(--income); }
+.gfx-tel-tile strong[data-tone="warning"] { color: var(--warning); }
+.gfx-tel-tile strong[data-tone="expense"] { color: var(--expense); }
+
+
+/* --------------------------------------------------------------------------
+   PART B: REAL GRAPHICS TIER CSS ENGINE
+   -------------------------------------------------------------------------- */
+/* Detail Tier 1 (Mượt): Disable expensive backdrop-filters & heavy glows */
+html[data-gfx-detail="1"] :is(.app-header, .editorial-card, .bento-balance-hero, .bento-budget-folder, .bento-stat-card, .smart-quick-add-card, .floating-nav-bar, .bottom-sheet, .modal-overlay, .nav-liquid-glass-pill, #bottomNavItemsGrid, .gmap-omnibox, .gmap-round-fab, .gmap-layers-popover) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-gfx-detail="1"] :is(.bento-balance-hero, .profile-hero-card, .wallet-hero-card, .dark-chart-hero)::before,
+html[data-gfx-detail="1"] :is(.bento-balance-hero, .profile-hero-card, .wallet-hero-card, .dark-chart-hero)::after,
+html[data-gfx-detail="1"] .app-viewport::before,
+html[data-gfx-detail="1"] .app-viewport::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+/* Detail Tier 2 (Trung): Light compact blur */
+html[data-gfx-detail="2"] :is(.app-header, .bottom-sheet, .nav-liquid-glass-pill, #bottomNavItemsGrid) {
+  backdrop-filter: blur(6px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(120%) !important;
+}
+
+/* Detail Tier 4 (Rất cao): Rich specular depth */
+html[data-gfx-detail="4"] :is(.app-header, .bottom-sheet, .editorial-card, .floating-nav-bar) {
+  --fm-card-blur: blur(22px) saturate(165%);
+}
+
+/* Detail Tier 5 (Siêu cao): Maximum glass saturation & ambient glow */
+html[data-gfx-detail="5"] :is(.app-header, .bottom-sheet, .nav-liquid-glass-pill, #bottomNavItemsGrid) {
+  backdrop-filter: blur(30px) saturate(205%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(205%) !important;
+}
+
+/* Resolution Tier (HD Crispness & SVG/Image Filtering) */
+html[data-gfx-res="1"] svg { shape-rendering: optimizeSpeed; }
+html[data-gfx-res="1"] canvas { image-rendering: auto; }
+html[data-gfx-res="4"] svg,
+html[data-gfx-res="5"] svg { shape-rendering: geometricPrecision; }
+html[data-gfx-res="4"] body,
+html[data-gfx-res="5"] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html[data-gfx-res="5"] canvas {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
+
+/* Effects Tier 1 (Mượt): Instant crisp response, zero decorative animations */
+html[data-gfx-fx="1"] *,
+html[data-gfx-fx="1"] *::before,
+html[data-gfx-fx="1"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+html[data-gfx-fx="2"] .dark-chart-hero::after,
+html[data-gfx-fx="2"] .wave-header-hero::after,
+html[data-gfx-fx="2"] .bento-balance-hero::after {
+  animation: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   PART C: 6 ARCHITECTURAL OVERVIEW LAYOUTS ACROSS 32 UI STYLES
+   Safe with iPhone home drag/resize (:not(.bento-size-square))
+   -------------------------------------------------------------------------- */
+
+/* LAYOUT B: FULL-WIDTH FLAGSHIP BALANCE HERO ON TOP + HORIZONTAL BUDGET STRIP
+   (Noel, Tết, Liquid Glass, Spatial, Aurora, Pastel Candy, Minimalist, Flat) */
+html:is([data-ui-style="noel"], [data-ui-style="tet"], [data-ui-style="liquid-glass"], [data-ui-style="spatial"], [data-ui-style="aurora"], [data-ui-style="pastel-candy"], [data-ui-style="minimalist"], [data-ui-style="flat"]) .modern-top-bento:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 9px !important;
+}
+html:is([data-ui-style="noel"], [data-ui-style="tet"], [data-ui-style="liquid-glass"], [data-ui-style="spatial"], [data-ui-style="aurora"], [data-ui-style="pastel-candy"], [data-ui-style="minimalist"], [data-ui-style="flat"]) .modern-top-bento:not(.bento-size-square) .bento-balance-hero {
+  order: -1;
+  padding: 14px 14px 12px !important;
+}
+html:is([data-ui-style="noel"], [data-ui-style="tet"], [data-ui-style="liquid-glass"], [data-ui-style="spatial"], [data-ui-style="aurora"], [data-ui-style="pastel-candy"]) .modern-top-bento:not(.bento-size-square) .bento-balance-num {
+  text-align: center;
+  font-size: 1.72rem !important;
+  margin: 4px 0 8px !important;
+}
+html:is([data-ui-style="noel"], [data-ui-style="tet"], [data-ui-style="liquid-glass"], [data-ui-style="spatial"], [data-ui-style="aurora"], [data-ui-style="pastel-candy"], [data-ui-style="minimalist"], [data-ui-style="flat"]) .modern-top-bento:not(.bento-size-square) .bento-balance-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+html:is([data-ui-style="noel"], [data-ui-style="tet"], [data-ui-style="liquid-glass"], [data-ui-style="spatial"], [data-ui-style="aurora"], [data-ui-style="pastel-candy"], [data-ui-style="minimalist"], [data-ui-style="flat"]) .modern-top-bento:not(.bento-size-square) .bento-budget-folder {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+}
+html:is([data-ui-style="noel"], [data-ui-style="tet"], [data-ui-style="liquid-glass"], [data-ui-style="spatial"], [data-ui-style="aurora"], [data-ui-style="pastel-candy"], [data-ui-style="minimalist"], [data-ui-style="flat"]) .modern-top-bento:not(.bento-size-square) .bento-budget-folder > div:last-child {
+  margin-top: 0 !important;
+}
+html:is([data-ui-style="noel"], [data-ui-style="tet"], [data-ui-style="aurora"], [data-ui-style="spatial"]) .mid-bento-row:not(.bento-size-square) .mini-map-widget-card {
+  order: -1;
+}
+
+/* LAYOUT C: REVERSED COMMAND SPLIT (BALANCE LEFT 1.26fr | BUDGET RIGHT 0.74fr) + 2x2 KPI TERMINAL
+   (Dashboard Editorial, Titanium Pro, Cyber Grid, Neo-Futuristic, Monochrome, Fluent) */
+html:is([data-ui-style="dashboard-editorial"], [data-ui-style="titanium-pro"], [data-ui-style="cyber-grid"], [data-ui-style="neo-futuristic"], [data-ui-style="monochrome"], [data-ui-style="fluent"]) .modern-top-bento:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.74fr) !important;
+  gap: 8px !important;
+}
+html:is([data-ui-style="dashboard-editorial"], [data-ui-style="titanium-pro"], [data-ui-style="cyber-grid"], [data-ui-style="neo-futuristic"], [data-ui-style="monochrome"], [data-ui-style="fluent"]) .modern-top-bento:not(.bento-size-square) .bento-balance-hero {
+  order: -1;
+}
+html:is([data-ui-style="dashboard-editorial"], [data-ui-style="titanium-pro"], [data-ui-style="cyber-grid"], [data-ui-style="neo-futuristic"], [data-ui-style="monochrome"], [data-ui-style="fluent"]) .dark-hero-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+}
+html:is([data-ui-style="dashboard-editorial"], [data-ui-style="titanium-pro"], [data-ui-style="cyber-grid"], [data-ui-style="neo-futuristic"], [data-ui-style="monochrome"], [data-ui-style="fluent"]) .dark-hero-stat-val {
+  font-size: 0.86rem !important;
+}
+
+/* LAYOUT D: EDITORIAL SHOWCASE / MAGAZINE STACK (Airy Centered Typography + Stacked Mid Row)
+   (Editorial Luxury, Matcha Zen, Nordic Wood, Retro Modern, Organic Modern) */
+html:is([data-ui-style="editorial-luxury"], [data-ui-style="matcha-zen"], [data-ui-style="nordic-wood"], [data-ui-style="retro-modern"], [data-ui-style="organic-modern"]) .overview-bento-deck {
+  gap: 12px !important;
+}
+html:is([data-ui-style="editorial-luxury"], [data-ui-style="matcha-zen"]) .modern-top-bento:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+}
+html:is([data-ui-style="editorial-luxury"], [data-ui-style="matcha-zen"]) .mid-bento-row:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+}
+html[data-ui-style="editorial-luxury"] :is(.bento-balance-num, .hero-main-amount, #budgetRemainingAmount, .section-title) {
+  font-family: Georgia, "Times New Roman", serif !important;
+  letter-spacing: 0.01em !important;
+}
+html[data-ui-style="editorial-luxury"] .bento-balance-num {
+  text-align: center;
+  font-size: 1.85rem !important;
+}
+html:is([data-ui-style="nordic-wood"], [data-ui-style="retro-modern"], [data-ui-style="organic-modern"]) .mid-bento-row:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 11px !important;
+}
+
+/* LAYOUT E: POP / ARCADE RADAR-FIRST GRID (Equal Blocks + Flipped Radar Left + 2x2 KPIs)
+   (Neo-Memphis, Pixel Arcade, Oceanic Deep, Vaporwave, Isometric, Kinetic Typography) */
+html:is([data-ui-style="neo-memphis"], [data-ui-style="pixel-arcade"], [data-ui-style="oceanic-deep"], [data-ui-style="vaporwave"], [data-ui-style="isometric"], [data-ui-style="kinetic-typography"]) .modern-top-bento:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+}
+html:is([data-ui-style="neo-memphis"], [data-ui-style="pixel-arcade"], [data-ui-style="oceanic-deep"], [data-ui-style="vaporwave"], [data-ui-style="isometric"], [data-ui-style="kinetic-typography"]) .mid-bento-row:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr) !important;
+}
+html:is([data-ui-style="neo-memphis"], [data-ui-style="pixel-arcade"], [data-ui-style="oceanic-deep"], [data-ui-style="vaporwave"], [data-ui-style="isometric"], [data-ui-style="kinetic-typography"]) .mid-bento-row:not(.bento-size-square) .mini-map-widget-card {
+  order: -1;
+}
+html:is([data-ui-style="neo-memphis"], [data-ui-style="pixel-arcade"], [data-ui-style="kinetic-typography"]) .dark-hero-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+/* LAYOUT F: WIDE AIRY PILL CARDS (Clay, Neu, Glassmorphism, Material 3) */
+html:is([data-ui-style="clay"], [data-ui-style="glassmorphism"]) .modern-top-bento:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr) !important;
+  gap: 11px !important;
+}
+html:is([data-ui-style="material3"], [data-ui-style="neu"]) .mid-bento-row:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
+  gap: 10px !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   PART D: SIGNATURE AMBIENT & TACTILE EFFECTS PER THEME (GPU-COMPOSITED)
+   Automatically paused when idle, hidden, map open, or Low FX tier
+   -------------------------------------------------------------------------- */
+@keyframes fmSoftShimmer {
+  0%, 100% { transform: translateX(-110%) skewX(-16deg); opacity: 0; }
+  30% { opacity: 0.22; }
+  65% { transform: translateX(130%) skewX(-16deg); opacity: 0; }
+}
+
+@keyframes fmAuroraBreath {
+  0%, 100% { opacity: 0.35; transform: scale(1) translate3d(0, 0, 0); }
+  50% { opacity: 0.65; transform: scale(1.06) translate3d(8px, -6px, 0); }
+}
+
+@keyframes fmNoelFrost {
+  0% { transform: translate3d(0, -14px, 0); opacity: 0.25; }
+  50% { opacity: 0.65; }
+  100% { transform: translate3d(6px, 18px, 0); opacity: 0.15; }
+}
+
+@keyframes fmCyberSweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15%, 80% { opacity: 0.28; }
+  100% { transform: translateY(220%); opacity: 0; }
+}
+
+/* Activate hero ambient layers only on FX >= 3 (Standard/High/Ultra), paused on idle/map */
+html:not([data-gfx-fx="1"]):not([data-gfx-fx="2"]):not([data-gfx-detail="1"]) body:not(.fm-idle-freeze):not(.fm-tab-hidden):not(.is-map-screen) .dark-chart-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Noel: Frost Sparkle Veil */
+html[data-ui-style="noel"]:not([data-gfx-fx="1"]):not([data-gfx-fx="2"]):not([data-gfx-detail="1"]) body:not(.fm-idle-freeze):not(.fm-tab-hidden) .dark-chart-hero::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 52% 16%, rgba(254, 240, 138, 0.45) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 82% 38%, rgba(255, 255, 255, 0.48) 0 2px, transparent 3px),
+    radial-gradient(circle at 28% 72%, rgba(255, 255, 255, 0.35) 0 1.5px, transparent 2.5px);
+  animation: fmNoelFrost 7s ease-in-out infinite;
+}
+
+/* Tết: Imperial Gold Sheen */
+html[data-ui-style="tet"]:not([data-gfx-fx="1"]):not([data-gfx-fx="2"]):not([data-gfx-detail="1"]) body:not(.fm-idle-freeze):not(.fm-tab-hidden) .dark-chart-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.24), transparent);
+  animation: fmSoftShimmer 6.5s ease-in-out infinite;
+}
+
+/* Aurora / Vaporwave / Oceanic: Breathing Ambient Halo */
+html:is([data-ui-style="aurora"], [data-ui-style="vaporwave"], [data-ui-style="oceanic-deep"]):not([data-gfx-fx="1"]):not([data-gfx-fx="2"]):not([data-gfx-detail="1"]) body:not(.fm-idle-freeze):not(.fm-tab-hidden) .dark-chart-hero::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  background: radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.2), transparent 52%);
+  animation: fmAuroraBreath 8s ease-in-out infinite;
+}
+
+/* Cyber Grid / Neo-Futuristic: Laser Scanline Sweep */
+html:is([data-ui-style="cyber-grid"], [data-ui-style="neo-futuristic"]):not([data-gfx-fx="1"]):not([data-gfx-fx="2"]):not([data-gfx-detail="1"]) body:not(.fm-idle-freeze):not(.fm-tab-hidden) .dark-chart-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.22), transparent);
+  animation: fmCyberSweep 5.5s linear infinite;
+}
+
+/* Glassmorphism / Liquid Glass / Titanium Pro: Specular Light Sweep (FX >= 4) */
+html:is([data-ui-style="liquid-glass"], [data-ui-style="glassmorphism"], [data-ui-style="titanium-pro"]):is([data-gfx-fx="4"], [data-gfx-fx="5"]):not([data-gfx-detail="1"]) body:not(.fm-idle-freeze):not(.fm-tab-hidden) .dark-chart-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  animation: fmSoftShimmer 7.5s ease-in-out infinite;
+}
+
+/* Unique Tactile Press Physics per Theme */
+html:is([data-ui-style="pixel-arcade"], [data-ui-style="neo-memphis"]) :is(.bento-mini-action, .ui-style-card, .tx-card-item):active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 #111827 !important;
+}
+html[data-ui-style="isometric"] :is(.bento-mini-action, .ui-style-card):active {
+  transform: translate(-2px, 2px) !important;
+  box-shadow: -1px 1px 0 rgba(49, 46, 129, 0.35) !important;
+}
+html:is([data-ui-style="clay"], [data-ui-style="pastel-candy"]) :is(.bento-mini-action, .ui-style-card, .nav-item):active {
+  transform: scale(0.92, 0.88) !important;
+}
+html[data-ui-style="kinetic-typography"] :is(.bento-mini-action, .ui-style-card):active {
+  transform: scale(0.95) skewX(-2deg) !important;
+}
+html[data-ui-style="cyber-grid"] .bento-balance-hero {
+  position: relative;
+}
+html[data-ui-style="cyber-grid"] .bento-balance-hero::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--primary);
+  border-right: 2px solid var(--primary);
+  pointer-events: none;
+}
+html[data-ui-style="cyber-grid"] .bento-balance-num {
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace !important;
+}
+html[data-ui-style="vaporwave"] .dark-chart-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--fm-chart-hero-bg) !important;
+}
+html[data-ui-style="vaporwave"] .dark-chart-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 16px;
+}
+html[data-ui-style="tet"] .bento-balance-hero {
+  position: relative;
+}
+html[data-ui-style="tet"] .bento-balance-hero::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 14px;
+  border: 1px solid rgba(217, 119, 6, 0.24);
+  pointer-events: none;
+}
+html[data-ui-style="noel"] .bento-budget-folder,
+html[data-ui-style="noel"] .modern-top-bento:not(.bento-size-square) .bento-budget-folder {
+  position: relative;
+  overflow: hidden;
+  padding-top: 13px !important;
+}
+html[data-ui-style="noel"] .bento-budget-folder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  width: 100%;
+  border-radius: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, #b91c1c 0 8px, #ffffff 8px 16px, #0f5132 16px 24px);
+}
+html[data-ui-style="neo-memphis"] .bento-mini-action:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+html[data-ui-style="neo-memphis"] .bento-mini-action:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+/* Reduced motion & idle freeze safety guard */
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-style] .dark-chart-hero::after {
+    animation: none !important;
+  }
+}
+body.fm-idle-freeze .dark-chart-hero::after,
+body.fm-tab-hidden .dark-chart-hero::after,
+body.is-map-screen .dark-chart-hero::after {
+  animation-play-state: paused !important;
+}
