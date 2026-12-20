@@ -98,6 +98,9 @@
         const isGoingBack = Boolean(opts.isBack || (tabName === "overview" && prevTab !== "overview"));
 
         State.activeTab = tabName;
+        if (prevTab === "map" && tabName !== "map" && window.FinMasterMapJourney?.stopJourneyPlayback) {
+          window.FinMasterMapJourney.stopJourneyPlayback();
+        }
         document.body.classList.toggle("is-map-screen", tabName === "map");
         document.body.classList.toggle("is-overview-screen", tabName === "overview");
         document.body.classList.toggle("is-appearance-screen", tabName === "appearance");

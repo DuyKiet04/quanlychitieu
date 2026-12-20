@@ -164,6 +164,21 @@ window.FinMasterViews["map"] = () => `<!-- =====================================
                   <span>Chi tiết</span>
                 </button>
               </div>
+              <div class="gmap-layers-title" style="margin-top:8px;">Chế độ hiển thị</div>
+              <div class="gmap-display-mode-row" id="mapDisplayModeRow">
+                <button type="button" class="gmap-display-mode-btn active" data-mdisplay="pins" onclick="setMapDisplayMode('pins')">
+                  <i data-lucide="map-pin" style="width:15px;height:15px;"></i>
+                  <span>Điểm</span>
+                </button>
+                <button type="button" class="gmap-display-mode-btn" data-mdisplay="photos" onclick="setMapDisplayMode('photos')">
+                  <i data-lucide="image" style="width:15px;height:15px;"></i>
+                  <span>Ảnh</span>
+                </button>
+                <button type="button" class="gmap-display-mode-btn" data-mdisplay="journey" onclick="setMapDisplayMode('journey')">
+                  <i data-lucide="route" style="width:15px;height:15px;"></i>
+                  <span>Hành trình</span>
+                </button>
+              </div>
               <button type="button" class="gmap-heatmap-row" id="mapHeatmapToggleBtn">
                 <span style="display:flex;align-items:center;gap:6px;">
                   <i data-lucide="flame" style="width: 15px; height: 15px; color: #f97316;"></i>

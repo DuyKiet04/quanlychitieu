@@ -36,6 +36,14 @@
      Closes top-most overlay smoothly in priority order before leaving screen
      ------------------------------------------------------------------------ */
   function closeTopLayerSmoothly() {
+    // 0. Fullscreen Receipt Photo Story Viewer
+    const storyEl = document.getElementById("fmReceiptStoryModal");
+    if (storyEl?.classList?.contains("active")) {
+      if (window.FinMasterReceiptStory?.close) window.FinMasterReceiptStory.close();
+      else storyEl.classList.remove("active");
+      return true;
+    }
+
     // 1. Chatbot corner popover
     const chatPop = document.getElementById("smartChatCornerPopover");
     if (chatPop?.classList?.contains("active")) {

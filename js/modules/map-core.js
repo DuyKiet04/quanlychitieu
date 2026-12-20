@@ -1454,6 +1454,28 @@ function renderTransactionClustersOnMap(locatedTxs, autoFit = false) {
   if (!spendingMap || !mapMarkersLayer) return { spotClusters: [], bounds: [], activeClusterToRender: null };
   mapMarkersLayer.clearLayers();
 
+  const displayMode = window.FinMasterMapJourney?.getDisplayMode
+    ? window.FinMasterMapJourney.getDisplayMode()
+    : (State.mapDisplayMode || "pins");
+  window.FinMasterMapJourney?.syncDisplayModeButtons?.(displayMode);
+  if (displayMode === "photos" && window.FinMasterMapJourney?.renderPhotoPins) {
+    window.FinMasterMapJourney.renderPhotoPins(locatedTxs);
+    return {
+      spotClusters: buildSpotClusters(locatedTxs),
+      bounds: locatedTxs.map((x) => [x.coords.lat, x.coords.lng]),
+      activeClusterToRender: null,
+    };
+  }
+  if (displayMode === "journey" && window.FinMasterMapJourney?.renderJourneyMode) {
+    window.FinMasterMapJourney.renderJourneyMode(locatedTxs, autoFit);
+    return {
+      spotClusters: buildSpotClusters(locatedTxs),
+      bounds: locatedTxs.map((x) => [x.coords.lat, x.coords.lng]),
+      activeClusterToRender: null,
+    };
+  }
+  window.FinMasterMapJourney?.clearJourneyLayer?.();
+
   const spotClusters = buildSpotClusters(locatedTxs);
   _lastMapClusters = spotClusters;
   const visualNodes = buildZoomClusterNodes(spotClusters);
