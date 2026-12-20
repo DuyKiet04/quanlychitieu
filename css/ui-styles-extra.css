@@ -1677,3 +1677,65 @@ html[data-ui-style="titanium-pro"] .profile-hero-card {
     inset 0 -1px 0 rgba(0, 0, 0, 0.4),
     0 12px 26px rgba(0, 0, 0, 0.24) !important;
 }
+
+
+/* V84: +10 Settings Mini Preview Cards (33..42) */
+.preview-sakura-spring { background: linear-gradient(135deg, #fff1f5, #f9a8d4 65%, #be185d); border: 1.5px solid #be185d; }
+.preview-sakura-spring .ui-style-preview-dot { background: #be185d; border: 1.5px solid #fff; border-radius: 50%; }
+.preview-sakura-spring .ui-style-preview-pill { background: #fff; border-radius: 8px; }
+.preview-sakura-spring .ui-style-preview-nav { background: #fce7f3; border-top: 2px solid #be185d; }
+.preview-sakura-spring .ui-style-preview-nav-center { background: #be185d; border-radius: 50%; }
+
+.preview-mid-autumn { background: linear-gradient(135deg, #172554, #7c2d12 65%, #d97706); border: 1.5px solid #fbbf24; }
+.preview-mid-autumn .ui-style-preview-dot { background: #fde047; border-radius: 50%; }
+.preview-mid-autumn .ui-style-preview-pill { background: rgba(255,251,235,0.92); border-radius: 7px; }
+.preview-mid-autumn .ui-style-preview-nav { background: #0f172a; border-top: 1.5px solid #fbbf24; }
+.preview-mid-autumn .ui-style-preview-nav-center { background: #f59e0b; border-radius: 50%; }
+
+.preview-cyberpunk-tokyo { background: linear-gradient(135deg, #07040f, #3b0764 60%, #e11d48); border: 1.5px solid #a3e635; }
+.preview-cyberpunk-tokyo .ui-style-preview-dot { background: #a3e635; border-radius: 2px; }
+.preview-cyberpunk-tokyo .ui-style-preview-pill { background: #120923; border: 1px solid #f43f5e; border-radius: 2px; }
+.preview-cyberpunk-tokyo .ui-style-preview-nav { background: #0b0518; border-top: 1.5px solid #a3e635; }
+.preview-cyberpunk-tokyo .ui-style-preview-nav-center { background: #f43f5e; border-radius: 2px; transform: rotate(45deg); }
+
+.preview-desert-dune { background: linear-gradient(135deg, #fbf3e8, #fdba74 55%, #9a3412); border: 1.5px solid #9a3412; }
+.preview-desert-dune .ui-style-preview-dot { background: #9a3412; border-radius: 50%; }
+.preview-desert-dune .ui-style-preview-pill { background: #fffaf2; border-radius: 8px; }
+.preview-desert-dune .ui-style-preview-nav { background: #f2e2ce; border-top: 1.5px solid #b45309; }
+.preview-desert-dune .ui-style-preview-nav-center { background: #9a3412; border-radius: 50%; }
+
+.preview-cosmic-galaxy { background: linear-gradient(135deg, #09061a, #4c1d95 55%, #1d4ed8); border: 1.5px solid #c4b5fd; }
+.preview-cosmic-galaxy .ui-style-preview-dot { background: #ede9fe; border-radius: 50%; }
+.preview-cosmic-galaxy .ui-style-preview-pill { background: rgba(255,255,255,0.18); border: 1px solid rgba(196,181,253,0.45); border-radius: 8px; }
+.preview-cosmic-galaxy .ui-style-preview-nav { background: #140e30; border-top: 1.5px solid #c4b5fd; }
+.preview-cosmic-galaxy .ui-style-preview-nav-center { background: #7c3aed; border-radius: 50%; }
+
+.preview-emerald-rainforest { background: linear-gradient(135deg, #022c22, #065f46 58%, #22c55e); border: 1.5px solid #4ade80; }
+.preview-emerald-rainforest .ui-style-preview-dot { background: #4ade80; border-radius: 50%; }
+.preview-emerald-rainforest .ui-style-preview-pill { background: rgba(236,253,245,0.92); border-radius: 7px; }
+.preview-emerald-rainforest .ui-style-preview-nav { background: #022c22; border-top: 1.5px solid #4ade80; }
+.preview-emerald-rainforest .ui-style-preview-nav-center { background: #22c55e; border-radius: 50%; }
+
+.preview-coffee-roastery { background: linear-gradient(135deg, #271209, #5c2d16 58%, #b45309); border: 1.5px solid #d97706; }
+.preview-coffee-roastery .ui-style-preview-dot { background: #fde68a; border-radius: 4px; }
+.preview-coffee-roastery .ui-style-preview-pill { background: #f7f0e6; border-radius: 5px; }
+.preview-coffee-roastery .ui-style-preview-nav { background: #241108; border-top: 1.5px solid #b45309; }
+.preview-coffee-roastery .ui-style-preview-nav-center { background: #b45309; border-radius: 4px; }
+
+.preview-crystal-ice { background: linear-gradient(135deg, #e0f2fe, #38bdf8 58%, #0369a1); border: 1.5px solid #0284c7; }
+.preview-crystal-ice .ui-style-preview-dot { background: #fff; border-radius: 3px; transform: rotate(45deg); }
+.preview-crystal-ice .ui-style-preview-pill { background: rgba(255,255,255,0.88); border-radius: 6px; }
+.preview-crystal-ice .ui-style-preview-nav { background: #bae6fd; border-top: 1.5px solid #0284c7; }
+.preview-crystal-ice .ui-style-preview-nav-center { background: #0369a1; border-radius: 4px; }
+
+.preview-synth-sunset { background: linear-gradient(135deg, #4a044e, #be185d 52%, #ea580c); border: 1.5px solid #fdba74; }
+.preview-synth-sunset .ui-style-preview-dot { background: #fde047; border-radius: 50%; }
+.preview-synth-sunset .ui-style-preview-pill { background: rgba(255,247,237,0.88); border-radius: 8px; }
+.preview-synth-sunset .ui-style-preview-nav { background: #4a044e; border-top: 1.5px solid #fdba74; }
+.preview-synth-sunset .ui-style-preview-nav-center { background: #fbbf24; border-radius: 50%; }
+
+.preview-halloween-night { background: linear-gradient(135deg, #13091a, #581c87 58%, #ea580c); border: 1.5px solid #fb923c; }
+.preview-halloween-night .ui-style-preview-dot { background: #fb923c; border-radius: 50%; }
+.preview-halloween-night .ui-style-preview-pill { background: #21102d; border: 1px solid #fb923c; border-radius: 7px; }
+.preview-halloween-night .ui-style-preview-nav { background: #13091a; border-top: 1.5px solid #fb923c; }
+.preview-halloween-night .ui-style-preview-nav-center { background: #ea580c; border-radius: 50%; }

@@ -80,6 +80,16 @@
       { label: "😊 Mood 7 ngày", prompt: "Tâm trạng 7 ngày qua sao?" },
       { label: "📝 Ghi nhanh nhật ký", prompt: "Nhật ký Hôm nay làm việc hiệu quả và rất vui" },
     ],
+    map: [
+      { label: "🔍 Tìm Cafe gần đây", prompt: "Tìm giao dịch cafe" },
+      { label: "📊 Danh mục cao nhất", prompt: "Danh mục nào cao nhất?" },
+      { label: "💸 Hôm nay tiêu mấy?", prompt: "Hôm nay tiêu bao nhiêu rồi?" },
+    ],
+    calendar: [
+      { label: "📅 So sánh 3 tháng", prompt: "So sánh 3 tháng" },
+      { label: "🔮 Dự báo cuối tháng", prompt: "Dự báo cuối tháng" },
+      { label: "💸 Hôm nay tiêu mấy?", prompt: "Hôm nay tiêu bao nhiêu rồi?" },
+    ],
   };
 
   function getContextualSuggestions() {
@@ -203,6 +213,9 @@
   window.saveSmartChatbotAiConfig = saveSmartChatbotAiConfig;
 
   function loadChatHistory() {
+    if (window.FinMasterChatbotV5 && typeof window.FinMasterChatbotV5.loadHistoryForThread === "function") {
+      return window.FinMasterChatbotV5.loadHistoryForThread(window.FinMasterChatbotV5.getActiveThreadId());
+    }
     try {
       if (typeof localStorage !== "undefined") {
         const raw = localStorage.getItem(CHAT_HISTORY_KEY);
@@ -216,6 +229,9 @@
   }
 
   function saveChatHistory(list) {
+    if (window.FinMasterChatbotV5 && typeof window.FinMasterChatbotV5.saveHistoryForThread === "function") {
+      return window.FinMasterChatbotV5.saveHistoryForThread(window.FinMasterChatbotV5.getActiveThreadId(), list);
+    }
     const trimmed = Array.isArray(list) ? list.slice(-MAX_HISTORY_ITEMS) : [];
     try {
       if (typeof localStorage !== "undefined") {
@@ -261,9 +277,12 @@
       badge: msg.badge || "",
       cards: Array.isArray(msg.cards) ? msg.cards : [],
       bars: Array.isArray(msg.bars) ? msg.bars : [],
+      donut: msg.donut || null,
+      compareDeltas: Array.isArray(msg.compareDeltas) ? msg.compareDeltas : [],
       spark: msg.spark || null,
       gauges: Array.isArray(msg.gauges) ? msg.gauges : [],
       actions: Array.isArray(msg.actions) ? msg.actions : [],
+      followups: Array.isArray(msg.followups) ? msg.followups : [],
       pinned: Boolean(msg.pinned),
       ts: msg.ts || Date.now(),
     };
@@ -272,9 +291,10 @@
     }
     history.push(item);
     saveChatHistory(history);
-    renderSmartChatbotUi();
+    renderSmartChatbotUi({ forceScroll: item.role === "user" });
     return item;
   }
+  window.pushSmartChatBotPayload = pushChatMessage;
 
   function isAnyChatUiOpen() {
     const pop = document.getElementById("smartChatCornerPopover")?.classList?.contains("active");
@@ -2422,12 +2442,23 @@
 
     _chatRuntime.isBusy = true;
     try {
-      const effectiveRaw = resolveSlashAndAtSyntax(raw);
+      // V5 Macro command & alias expansion (100% offline)
+      if (window.FinMasterChatbotV5) {
+        const macroCmdRes = window.FinMasterChatbotV5.tryHandleMacroCommand?.(raw);
+        if (macroCmdRes) {
+          pushChatMessage({ role: "user", text: raw });
+          return pushChatMessage(macroCmdRes);
+        }
+      }
+      const macroExp = window.FinMasterChatbotV5?.expandMacroIfExact?.(raw);
+      const rawExpanded = macroExp?.macro ? macroExp.text : raw;
+
+      const effectiveRaw = resolveSlashAndAtSyntax(rawExpanded);
       const normalizedInput = collapseInlineMathExpressions(expandShortcutAliases(effectiveRaw));
       const normStr = normVn(normalizedInput);
 
       // Push user message bubble immediately
-      pushChatMessage({ role: "user", text: raw });
+      pushChatMessage({ role: "user", text: macroExp?.macro ? `${raw} (⚡ ${macroExp.text})` : raw });
 
       // A0. Pending SMS Import confirmation
       if (_chatRuntime.pendingSmsRows) {
@@ -2536,6 +2567,12 @@
       // F. Cross-module creation & navigation
       const crossHandled = await handleCrossModuleActions(normalizedInput, normStr);
       if (crossHandled) return crossHandled;
+
+      // G0. V4 Offline NLU, Fuzzy Search, Anomaly, Habits & Forecast Engine
+      if (window.FinMasterChatbotV4 && typeof window.FinMasterChatbotV4.resolveV4Query === "function") {
+        const v4Res = window.FinMasterChatbotV4.resolveV4Query(normalizedInput, normStr);
+        if (v4Res) return pushChatMessage(v4Res);
+      }
 
       // G. Real-Data Query Intents
       const queryHandled = handleDataQueryIntent(normalizedInput, normStr);
@@ -2897,6 +2934,26 @@
       });
       return;
     }
+    if (act.type === "v5_apply_budgets" && window.FinMasterChatbotV5?.applyBudgetSuggestions) {
+      await window.FinMasterChatbotV5.applyBudgetSuggestions(act.recs || []);
+      return;
+    }
+    if (act.type === "v5_undo_budgets" && window.FinMasterChatbotV5?.undoAppliedBudgets) {
+      await window.FinMasterChatbotV5.undoAppliedBudgets();
+      return;
+    }
+    if (act.type === "v5_trash_dups" && window.FinMasterChatbotV5?.trashDuplicateTxs) {
+      await window.FinMasterChatbotV5.trashDuplicateTxs(act.txIds || []);
+      return;
+    }
+    if (act.type === "v5_restore_dups" && window.FinMasterChatbotV5?.restoreTrashedDuplicates) {
+      await window.FinMasterChatbotV5.restoreTrashedDuplicates();
+      return;
+    }
+    if (act.type === "v5_quick_cat" && window.FinMasterChatbotV5?.quickAssignCategory) {
+      await window.FinMasterChatbotV5.quickAssignCategory(act.txId, act.categoryId);
+      return;
+    }
     if (act.type === "convert_radar" && typeof detectHiddenSubscriptions === "function") {
       const list = detectHiddenSubscriptions(State.transactions, State.recurring);
       const cand = list[act.radarIdx || 0];
@@ -2992,27 +3049,39 @@
       .replace(/\*([^*]+)\*/g, "<em>$1</em>");
   }
 
-  function renderChatBubbleHtml(msg, compact = false) {
+  function renderChatBubbleHtml(msg, compact = false, opts = {}) {
     const isUser = msg.role === "user";
     const cardsHtml =
       !compact && Array.isArray(msg.cards) && msg.cards.length
-        ? msg.cards
-            .map(
-              (c) => `
-              <div class="smart-chat-card-box">
-                <div class="smart-chat-card-title">${escHtml(c.title)}</div>
-                ${(c.rows || [])
-                  .map(
-                    (r) => `
-                    <div class="smart-chat-card-row">
-                      <span>${escHtml(r.label)}</span>
-                      <strong class="tone-${escHtml(r.tone || "primary")}">${escHtml(r.value)}</strong>
-                    </div>`,
-                  )
-                  .join("")}
-              </div>`,
-            )
-            .join("")
+        ? (window.FinMasterChatbotV5?.renderCardsV2Html
+            ? window.FinMasterChatbotV5.renderCardsV2Html(msg.cards, msg.id || "c")
+            : msg.cards
+                .map(
+                  (c) => `
+                  <div class="smart-chat-card-box">
+                    <div class="smart-chat-card-title">${escHtml(c.title)}</div>
+                    ${(c.rows || [])
+                      .map(
+                        (r) => `
+                        <div class="smart-chat-card-row">
+                          <span>${escHtml(r.label)}</span>
+                          <strong class="tone-${escHtml(r.tone || "primary")}">${escHtml(r.value)}</strong>
+                        </div>`,
+                      )
+                      .join("")}
+                  </div>`,
+                )
+                .join(""))
+        : "";
+
+    const donutHtml =
+      !compact && msg.donut && window.FinMasterChatbotV5?.renderDonutSvgHtml
+        ? window.FinMasterChatbotV5.renderDonutSvgHtml(msg.donut, msg.id || "d")
+        : "";
+
+    const deltaHtml =
+      !compact && Array.isArray(msg.compareDeltas) && msg.compareDeltas.length && window.FinMasterChatbotV5?.renderCompareDeltaHtml
+        ? window.FinMasterChatbotV5.renderCompareDeltaHtml(msg.compareDeltas)
         : "";
 
     const barsHtml =
@@ -3085,29 +3154,59 @@
         </div>`
       : "";
 
+    const followups = !compact && !isUser && Array.isArray(msg.followups) ? msg.followups.slice(0, 4) : [];
+    const followupsHtml = followups.length
+      ? `<div class="smart-chat-followup-wrap">
+          <div class="smart-chat-followup-label">Gợi ý câu hỏi tiếp theo</div>
+          <div class="smart-chat-followup-row">
+            ${followups
+              .map(
+                (q) =>
+                  `<button type="button" class="smart-chat-followup-chip" data-prompt="${escHtml(q)}" onclick="event.stopPropagation();handleSmartChatbotSubmit(this.dataset.prompt,'followup')">${escHtml(q)}</button>`,
+              )
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
     const canPinCopy = !compact && msg.id && msg.id !== "welcome_full";
+    const timeHtml = msg.ts && window.FinMasterChatbotV5?.formatShortTime
+      ? `<span class="cbv5-msg-time">${escHtml(window.FinMasterChatbotV5.formatShortTime(msg.ts))}</span>`
+      : "";
+    const hasExportVisual = Boolean((msg.bars && msg.bars.length) || (msg.cards && msg.cards.length) || msg.donut);
     const toolsHtml = canPinCopy
       ? `<div class="smart-chat-msg-tools">
           ${
             isUser
-              ? `<button type="button" class="smart-chat-msg-tool-btn" onclick="reaskChatMessage('${escHtml(msg.id)}')" title="Hỏi lại">↻ Hỏi lại</button>`
+              ? `<button type="button" class="smart-chat-msg-tool-btn" onclick="reaskChatMessage('${escHtml(msg.id)}')" title="Hỏi lại">↻ Hỏi lại</button>
+                 <button type="button" class="smart-chat-msg-tool-btn" onclick="FinMasterChatbotV5.deleteSingleMessage('${escHtml(msg.id)}')" title="Xóa tin này">🗑</button>`
               : `<button type="button" class="smart-chat-msg-tool-btn ${msg.pinned ? "is-active" : ""}" onclick="togglePinChatMessage('${escHtml(msg.id)}')" title="Ghim">${msg.pinned ? "📌 Đã ghim" : "📌 Ghim"}</button>
-                 <button type="button" class="smart-chat-msg-tool-btn" onclick="copyChatMessageText('${escHtml(msg.id)}')" title="Sao chép">📋 Chép</button>`
+                 <button type="button" class="smart-chat-msg-tool-btn" onclick="copyChatMessageText('${escHtml(msg.id)}')" title="Sao chép">📋 Chép</button>
+                 <button type="button" class="smart-chat-msg-tool-btn cbv5-tts-btn" data-msg="${escHtml(msg.id)}" onclick="FinMasterChatbotV5.speakChatMessage('${escHtml(msg.id)}')" title="Đọc to">🔊 Đọc</button>
+                 ${hasExportVisual ? `<button type="button" class="smart-chat-msg-tool-btn" onclick="FinMasterChatbotV5.exportChatCardPng('${escHtml(msg.id)}')" title="Xuất ảnh PNG">🖼️ PNG</button>` : ""}
+                 <button type="button" class="smart-chat-msg-tool-btn" onclick="FinMasterChatbotV5.deleteSingleMessage('${escHtml(msg.id)}')" title="Xóa tin này">🗑</button>`
           }
+          ${timeHtml}
         </div>`
       : "";
 
+    const groupedCls = opts.grouped ? "cbv5-grouped" : "";
+    const popCls = opts.animate ? "cbv5-pop-in" : "";
+
     return `
-      <div class="smart-chat-msg ${isUser ? "is-user" : "is-bot"} ${compact ? "is-compact" : ""} ${msg.pinned ? "is-pinned" : ""}" data-msgid="${escHtml(msg.id || "")}">
+      <div class="smart-chat-msg ${isUser ? "is-user" : "is-bot"} ${compact ? "is-compact" : ""} ${msg.pinned ? "is-pinned" : ""} ${groupedCls} ${popCls}" data-msgid="${escHtml(msg.id || "")}">
         ${!isUser ? `<div class="smart-chat-avatar">${renderPetAvatarHtml(compact ? 22 : 28)}</div>` : ""}
         <div class="smart-chat-bubble">
           ${!isUser && msg.badge ? `<div class="smart-chat-badge">${escHtml(msg.badge)}</div>` : ""}
           <div class="smart-chat-text">${formatSimpleRichText(msg.text)}</div>
+          ${deltaHtml}
+          ${donutHtml}
           ${cardsHtml}
           ${barsHtml}
           ${sparkHtml}
           ${gaugesHtml}
           ${actionsHtml}
+          ${followupsHtml}
           ${toolsHtml}
         </div>
       </div>
@@ -3456,6 +3555,10 @@
 
   window.handleSmartChatInputTyping = (inputEl, which = "popover") => {
     const val = String(inputEl?.value || "");
+    if (window.FinMasterChatbotV5) {
+      window.FinMasterChatbotV5.updateLivePreview?.(which, val);
+      window.FinMasterChatbotV5.syncComposerMicSend?.(which, val);
+    }
     if (val.startsWith("/") && !val.includes(" ")) {
       const q = val.toLowerCase();
       const hits = SLASH_COMMANDS.filter((c) => c.cmd.startsWith(q));
@@ -3779,7 +3882,50 @@
       .join("");
   }
 
-  function renderSmartChatbotUi() {
+  let _chatViewportBound = false;
+
+  function getChatScrollContainer(feedEl) {
+    if (!feedEl) return null;
+    if (
+      feedEl.classList?.contains("smart-chat-popover-body") ||
+      feedEl.classList?.contains("smart-chat-sheet-body")
+    ) {
+      return feedEl;
+    }
+    return feedEl.closest?.(".smart-chat-sheet-body, .smart-chat-popover-body") || feedEl;
+  }
+
+  function scrollChatFeedToBottom(feedEl) {
+    const scroller = getChatScrollContainer(feedEl);
+    if (!scroller) return;
+    const apply = () => {
+      try {
+        scroller.scrollTop = scroller.scrollHeight;
+      } catch {}
+    };
+    apply();
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(apply);
+    }
+    setTimeout(apply, 60);
+    setTimeout(apply, 220);
+  }
+
+  function bindChatViewportAutoScroll() {
+    if (_chatViewportBound || typeof window === "undefined" || !window.visualViewport) return;
+    _chatViewportBound = true;
+    window.visualViewport.addEventListener("resize", () => {
+      if (document.getElementById("smartChatbotModal")?.classList?.contains("active")) {
+        scrollChatFeedToBottom(document.getElementById("smartChatModalMessages"));
+      }
+      if (document.getElementById("smartChatCornerPopover")?.classList?.contains("active")) {
+        scrollChatFeedToBottom(document.getElementById("smartChatPopoverMessages"));
+      }
+    });
+  }
+
+  function renderSmartChatbotUi(opts = {}) {
+    bindChatViewportAutoScroll();
     syncSmartChatbotModeUi();
     updateSmartChatContextBanners();
     initSmartChatFabInteractions();
@@ -3803,12 +3949,26 @@
       ? history.filter((m) => normVn(`${m.text || ""} ${m.badge || ""}`).includes(qNorm))
       : history;
 
+    const buildGroupedHtml = (arr) => {
+      let lastDay = "";
+      let lastRole = "";
+      return arr.map((m) => {
+        const day = window.FinMasterChatbotV5?.dayLabelFromTs ? window.FinMasterChatbotV5.dayLabelFromTs(m.ts) : "";
+        const dayHtml = day && day !== lastDay ? `<div class="cbv5-day-divider">${escHtml(day)}</div>` : "";
+        const grouped = Boolean(day && day === lastDay && m.role === lastRole);
+        const animate = Boolean(window.FinMasterChatbotV5?.shouldMarkAnimate?.(m.id));
+        lastDay = day;
+        lastRole = m.role;
+        return dayHtml + renderChatBubbleHtml(m, false, { grouped, animate });
+      }).join("");
+    };
+
     const htmlBody =
       (history.length === 0
         ? renderChatBubbleHtml(welcomeMsg, false)
         : visibleHistory.length === 0
           ? `<div style="text-align:center;padding:24px 12px;font-size:0.78rem;color:var(--text-secondary)">Không tìm thấy tin nhắn nào khớp "${escHtml(_chatRuntime.searchQuery)}".</div>`
-          : visibleHistory.map((m) => renderChatBubbleHtml(m, false)).join("")) + renderTypingIndicatorHtml();
+          : buildGroupedHtml(visibleHistory)) + renderTypingIndicatorHtml();
 
     renderPinnedStripInto("smartChatPopoverPinnedStrip", history);
     renderPinnedStripInto("smartChatModalPinnedStrip", history);
@@ -3816,13 +3976,11 @@
     const popFeed = document.getElementById("smartChatPopoverMessages");
     if (popFeed) {
       popFeed.innerHTML = htmlBody;
-      popFeed.scrollTop = popFeed.scrollHeight;
     }
 
     const modalFeed = document.getElementById("smartChatModalMessages");
     if (modalFeed) {
       modalFeed.innerHTML = htmlBody;
-      modalFeed.scrollTop = modalFeed.scrollHeight;
     }
 
     renderSuggestionsInto("smartChatPopoverSuggestions");
@@ -3834,6 +3992,23 @@
         refreshIcons(modalFeed);
       } catch {}
     }
+
+    if (window.FinMasterChatbotV5) {
+      window.FinMasterChatbotV5.syncV5ShellUi?.();
+      window.FinMasterChatbotV5.syncComposerMicSend?.("popover", document.getElementById("smartChatPopoverInput")?.value || "");
+      window.FinMasterChatbotV5.syncComposerMicSend?.("modal", document.getElementById("smartChatModalInput")?.value || "");
+    }
+
+    // Smart Scroll Lock: respect user scrolling up unless forceScroll (opening/sending)
+    const force = Boolean(opts.forceScroll);
+    if (!qNorm) {
+      if (popFeed && (!window.FinMasterChatbotV5 || window.FinMasterChatbotV5.shouldAutoScroll("popover", force))) {
+        scrollChatFeedToBottom(popFeed);
+      }
+      if (modalFeed && (!window.FinMasterChatbotV5 || window.FinMasterChatbotV5.shouldAutoScroll("modal", force))) {
+        scrollChatFeedToBottom(modalFeed);
+      }
+    }
   }
   window.renderSmartChatbotUi = renderSmartChatbotUi;
 
@@ -3842,7 +4017,7 @@
     closeSmartChatQuickMenu();
     dismissSmartChatPeek();
     _chatRuntime.hasUnread = false;
-    renderSmartChatbotUi();
+    renderSmartChatbotUi({ forceScroll: true });
     const pop = document.getElementById("smartChatCornerPopover");
     const fab = document.getElementById("smartChatFabBtn");
     if (pop) {
@@ -3851,8 +4026,7 @@
     }
     if (fab) fab.classList.add("is-open");
     setTimeout(() => {
-      const pf = document.getElementById("smartChatPopoverMessages");
-      if (pf) pf.scrollTop = pf.scrollHeight;
+      scrollChatFeedToBottom(document.getElementById("smartChatPopoverMessages"));
       if (opts.focusInput !== false) {
         document.getElementById("smartChatPopoverInput")?.focus?.();
       }
@@ -3891,18 +4065,18 @@
     const text = inp.value.trim();
     if (!text) return;
     inp.value = "";
+    window.FinMasterChatbotV5?.updateLivePreview?.("popover", "");
     await handleSmartChatbotSubmit(text, "popover");
   };
 
   window.openSmartChatbotSheet = () => {
     if (document.getElementById("screen-overview")?.classList?.contains("ios-edit-mode")) return;
     _chatRuntime.hasUnread = false;
-    renderSmartChatbotUi();
+    renderSmartChatbotUi({ forceScroll: true });
     if (typeof openModalSmooth === "function") openModalSmooth("smartChatbotModal");
     else document.getElementById("smartChatbotModal")?.classList.add("active");
     setTimeout(() => {
-      const modalFeed = document.getElementById("smartChatModalMessages");
-      if (modalFeed) modalFeed.scrollTop = modalFeed.scrollHeight;
+      scrollChatFeedToBottom(document.getElementById("smartChatModalMessages"));
       document.getElementById("smartChatModalInput")?.focus?.();
     }, 180);
   };
@@ -3915,6 +4089,7 @@
     const text = inp.value.trim();
     if (!text) return;
     inp.value = "";
+    window.FinMasterChatbotV5?.updateLivePreview?.("modal", "");
     await handleSmartChatbotSubmit(text, "modal");
   };
 

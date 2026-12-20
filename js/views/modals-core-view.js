@@ -1331,11 +1331,21 @@ window.FinMasterViews["modals-core"] = () => `    <!-- =========================
             title="Đóng tìm kiếm"
           >✕</button>
         </div>
+        <div class="cbv5-mode-tabs" id="smartChatModalModeTabs">
+          <button type="button" class="cbv5-tab-btn is-active" data-tab="chat" onclick="FinMasterChatbotV5.setModalTabMode('chat')">💬 Chat</button>
+          <button type="button" class="cbv5-tab-btn" data-tab="commands" onclick="FinMasterChatbotV5.setModalTabMode('commands')">⚡ Lệnh nhanh</button>
+          <button type="button" class="cbv5-tab-btn" data-tab="pinned" onclick="FinMasterChatbotV5.setModalTabMode('pinned')">📌 Đã ghim</button>
+        </div>
+        <div class="cbv5-thread-rail" id="smartChatThreadRail"></div>
         <div class="smart-chat-pinned-strip" id="smartChatModalPinnedStrip" style="display: none"></div>
         <div class="sheet-body smart-chat-sheet-body" data-no-sheet-drag="true">
           <div class="smart-chat-modal-messages" id="smartChatModalMessages"></div>
         </div>
+        <div class="cbv5-pane" id="smartChatCommandsPane" style="display: none" data-no-sheet-drag="true"></div>
+        <div class="cbv5-pane" id="smartChatPinnedPane" style="display: none" data-no-sheet-drag="true"></div>
+        <button type="button" class="cbv5-scroll-latest-btn" id="smartChatModalScrollBtn" onclick="FinMasterChatbotV5.jumpToLatest('modal')" title="Cuộn xuống mới nhất">↓<span class="cbv5-scroll-unread" style="display:none">0</span></button>
         <div class="sheet-sticky-footer smart-chat-sheet-footer" data-no-sheet-drag="true">
+          <div class="cbv5-live-preview" id="smartChatModalLivePreview"></div>
           <div class="smart-chat-autocomplete" id="smartChatModalAutocomplete" style="display: none"></div>
           <div class="smart-chat-suggestions-row" id="smartChatModalSuggestions"></div>
           <div class="smart-chat-composer-tools" id="smartChatModalTools" style="display: none">

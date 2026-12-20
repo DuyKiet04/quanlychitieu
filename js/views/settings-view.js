@@ -125,7 +125,7 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                     Studio Tùy chỉnh Giao diện
                   </div>
                   <div style="font-size: 0.65rem; color: var(--text-secondary)">
-                    20 khung Nav · 20 khung Header · 20 Sóng (tô theo chủ đề)
+                    30 khung Nav · 30 khung Header · 30 Sóng (tô theo chủ đề)
                   </div>
                 </div>
               </div>
@@ -141,7 +141,7 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                     border-radius: 99px;
                     white-space: nowrap;
                   "
-                >60 mẫu</span>
+                >90 khung</span>
                 <i
                   data-lucide="chevron-right"
                   style="width: 16px; height: 16px; color: var(--text-muted)"
@@ -419,7 +419,7 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
             Giao diện & Bảo mật
           </h3>
           <div class="editorial-card" style="padding: 0; margin-bottom: 12px">
-            <!-- 32 UI Design Style Themes (Includes Noel & Tet + 32 Distinct Bottom Nav Bars) -->
+            <!-- 42 UI Design Style Themes (Includes Noel, Tet, Sakura, Mid-Autumn, Halloween + 42 Distinct Navs & Animations) -->
             <div class="ui-style-section">
               <div class="ui-style-header">
                 <div>
@@ -427,7 +427,7 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                     Phong cách giao diện (UI Style)
                   </div>
                   <div style="font-size: 0.65rem; color: var(--text-secondary)">
-                    32 phong cách bề mặt, hiệu ứng &amp; thanh điều hướng riêng
+                    42 phong cách bề mặt, animation riêng &amp; thanh điều hướng riêng
                   </div>
                 </div>
                 <span class="ui-style-active-badge" id="activeUiStyleBadge">
@@ -902,6 +902,76 @@ window.FinMasterViews["settings"] = () => `        <!-- ========================
                   </div>
                   <div class="ui-style-name">Titanium Pro UI</div>
                   <div class="ui-style-desc">Titan phay xước kim loại, đèn LED cam &amp; nút CNC</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="sakura-spring" data-uicat="seasonal">
+                  <div class="ui-style-card-top"><span class="ui-style-num">33</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-sakura-spring"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Hoa Anh Đào UI</div>
+                  <div class="ui-style-desc">Hồng sakura dịu nhẹ &amp; cánh hoa bay chéo</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="mid-autumn" data-uicat="seasonal">
+                  <div class="ui-style-card-top"><span class="ui-style-num">34</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-mid-autumn"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Trung Thu Đèn Lồng UI</div>
+                  <div class="ui-style-desc">Trời đêm chàm, vàng rằm &amp; đèn lồng thả bay</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="cyberpunk-tokyo" data-uicat="artistic">
+                  <div class="ui-style-card-top"><span class="ui-style-num">35</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-cyberpunk-tokyo"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Cyberpunk 2099 UI</div>
+                  <div class="ui-style-desc">Lime axit, hồng neon &amp; tia glitch chéo</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="desert-dune" data-uicat="artistic">
+                  <div class="ui-style-card-top"><span class="ui-style-num">36</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-desert-dune"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Sa Mạc Hoàng Hôn UI</div>
+                  <div class="ui-style-desc">Cát nung ấm áp &amp; làn khí sa mạc trôi</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="cosmic-galaxy" data-uicat="modern">
+                  <div class="ui-style-card-top"><span class="ui-style-num">37</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-cosmic-galaxy"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Ngân Hà Vũ Trụ UI</div>
+                  <div class="ui-style-desc">Tinh vân tím sâu, sao nhấp nháy &amp; sao băng</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="emerald-rainforest" data-uicat="minimal">
+                  <div class="ui-style-card-top"><span class="ui-style-num">38</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-emerald-rainforest"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Rừng Mưa Nhiệt Đới UI</div>
+                  <div class="ui-style-desc">Xanh lá rừng sương &amp; đom đóm phát sáng</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="coffee-roastery" data-uicat="minimal">
+                  <div class="ui-style-card-top"><span class="ui-style-num">39</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-coffee-roastery"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Quán Cà Phê Cổ UI</div>
+                  <div class="ui-style-desc">Espresso trầm ấm, crema &amp; làn khói bốc nhẹ</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="crystal-ice" data-uicat="modern">
+                  <div class="ui-style-card-top"><span class="ui-style-num">40</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-crystal-ice"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Băng Tinh Pha Lê UI</div>
+                  <div class="ui-style-desc">Băng lam trong suốt &amp; tinh thể rơi lấp lánh</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="synth-sunset" data-uicat="artistic">
+                  <div class="ui-style-card-top"><span class="ui-style-num">41</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-synth-sunset"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Hoàng Hôn Retro 80s UI</div>
+                  <div class="ui-style-desc">Cam hồng tím hoàng hôn &amp; sóng chân trời</div>
+                </button>
+
+                <button type="button" class="ui-style-card" data-uistyle="halloween-night" data-uicat="seasonal">
+                  <div class="ui-style-card-top"><span class="ui-style-num">42</span><span class="ui-style-tag-badge">Mới</span><span class="ui-style-check"><i data-lucide="check" style="width:10px;height:10px"></i></span></div>
+                  <div class="ui-style-preview preview-halloween-night"><div class="ui-style-preview-dot"></div><div class="ui-style-preview-pill"></div><div class="ui-style-preview-nav"><div class="ui-style-preview-nav-center"></div></div></div>
+                  <div class="ui-style-name">Đêm Halloween UI</div>
+                  <div class="ui-style-desc">Tím ma mị, cam bí ngô &amp; đốm lửa ma bay</div>
                 </button>
               </div>
             </div>

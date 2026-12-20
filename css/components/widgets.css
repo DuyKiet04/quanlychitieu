@@ -1165,6 +1165,44 @@ html[data-theme="dark"] .quick-preset-del-btn {
   transform: scale(0.94);
 }
 
+.smart-chat-followup-wrap {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border-subtle, rgba(148, 163, 184, 0.25));
+}
+
+.smart-chat-followup-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  letter-spacing: 0.01em;
+}
+
+.smart-chat-followup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.smart-chat-followup-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-card);
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.smart-chat-followup-chip:active {
+  transform: scale(0.94);
+  opacity: 0.85;
+}
+
 .smart-chat-modal-pet {
   width: 34px;
   height: 34px;

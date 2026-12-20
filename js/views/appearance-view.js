@@ -12,7 +12,7 @@ window.FinMasterViews["appearance"] = () => `
               <span>Cài đặt</span>
             </button>
             <div class="subpage-title">Studio Khung Xương</div>
-            <button type="button" class="ap-dice-btn" onclick="FinMasterAppearance.randomizeCombo()" title="Phối ngẫu nhiên 8.000 tổ hợp">
+            <button type="button" class="ap-dice-btn" onclick="FinMasterAppearance.randomizeCombo()" title="Phối ngẫu nhiên 27.000 tổ hợp">
               <i data-lucide="shuffle" style="width: 14px; height: 14px"></i>
               <span>Ngẫu nhiên</span>
             </button>
@@ -25,7 +25,7 @@ window.FinMasterViews["appearance"] = () => `
                 <div class="ap-preview-hdr-row">
                   <div>
                     <div class="ap-section-kicker">1 · XEM TRƯỚC TRỰC TIẾP</div>
-                    <div class="ap-preview-title">60 khung · Tự tô màu theo chủ đề</div>
+                    <div class="ap-preview-title">90 khung · Tự tô màu theo chủ đề</div>
                   </div>
                   <span class="ap-dirty-badge" id="apDirtyIndicator">Đã đồng bộ</span>
                 </div>
@@ -104,9 +104,9 @@ window.FinMasterViews["appearance"] = () => `
                 <div class="ap-group-head">
                   <div>
                     <div class="ap-section-kicker">2 · THANH ĐIỀU HƯỚNG</div>
-                    <h3 class="ap-group-title">20 khung Navigation Bar</h3>
+                    <h3 class="ap-group-title">30 khung Navigation Bar</h3>
                   </div>
-                  <span class="ap-count-pill">20 + Auto</span>
+                  <span class="ap-count-pill">30 + Auto</span>
                 </div>
                 <div class="ap-cat-bar" id="apNavCatBar">
                   <button type="button" class="ap-cat-pill active" data-cat="all" onclick="FinMasterAppearance.filterGroupCategory('nav','all')">Tất cả</button>
@@ -122,9 +122,9 @@ window.FinMasterViews["appearance"] = () => `
                 <div class="ap-group-head">
                   <div>
                     <div class="ap-section-kicker">3 · HEADER DESIGN</div>
-                    <h3 class="ap-group-title">20 khung Header đầu trang</h3>
+                    <h3 class="ap-group-title">30 khung Header đầu trang</h3>
                   </div>
-                  <span class="ap-count-pill">20 + Auto</span>
+                  <span class="ap-count-pill">30 + Auto</span>
                 </div>
                 <div class="ap-cat-bar" id="apHeaderCatBar">
                   <button type="button" class="ap-cat-pill active" data-cat="all" onclick="FinMasterAppearance.filterGroupCategory('header','all')">Tất cả</button>
@@ -140,9 +140,9 @@ window.FinMasterViews["appearance"] = () => `
                 <div class="ap-group-head">
                   <div>
                     <div class="ap-section-kicker">4 · TRANG TRÍ DƯỚI HEADER</div>
-                    <h3 class="ap-group-title">20 đường phân cách & sóng</h3>
+                    <h3 class="ap-group-title">30 đường phân cách & sóng</h3>
                   </div>
-                  <span class="ap-count-pill">20 + Auto</span>
+                  <span class="ap-count-pill">30 + Auto</span>
                 </div>
                 <div class="ap-cat-bar" id="apWaveCatBar">
                   <button type="button" class="ap-cat-pill active" data-cat="all" onclick="FinMasterAppearance.filterGroupCategory('wave','all')">Tất cả</button>

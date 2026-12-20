@@ -1,5 +1,5 @@
 // FinMaster Service Worker - True 100% Offline-First PWA + Map Tile Cache
-const CACHE_NAME = 'finmaster-v83';
+const CACHE_NAME = 'finmaster-v88';
 const MAP_TILE_CACHE = 'finmaster-map-tiles-v1';
 const MAX_MAP_TILES = 240;
 
@@ -45,6 +45,8 @@ const ASSETS_TO_CACHE = [
   './css/components/forms-modals.css',
   './css/components/widgets.css',
   './css/components/pixel-pal.css',
+  './css/smart-chatbot-v5.css',
+  './css/system-polish-v88.css',
   './css/calendar.css',
   './css/screens/overview-wallets.css',
   './css/screens/wizard-swipe.css',
@@ -58,7 +60,9 @@ const ASSETS_TO_CACHE = [
   './css/ui-nav-styles.css',
   './css/ui-themes-effects.css',
   './css/ui-theme-skins.css',
+  './css/ui-theme-animations.css',
   './css/appearance-studio.css',
+  './css/appearance-studio-extra.css',
   './css/style.css',
   './js/core/db.js',
   './js/core/sound.js',
@@ -70,10 +74,13 @@ const ASSETS_TO_CACHE = [
   './js/utils/ui-helpers.js',
   './js/utils/finance-math.js',
   './js/modules/graphics-settings.js',
+  './js/modules/theme-animations.js',
   './js/modules/appearance-studio.js',
   './js/modules/overview-filters.js',
   './js/modules/overview-dashboard.js',
   './js/modules/overview-smart-add.js',
+  './js/modules/smart-chatbot-v4.js',
+  './js/modules/smart-chatbot-v5.js',
   './js/modules/smart-chatbot.js',
   './js/modules/tx-swipe-cards.js',
   './js/modules/wallet-swipe-cards.js',
@@ -101,6 +108,7 @@ const ASSETS_TO_CACHE = [
   './js/modules/driver.js',
   './js/modules/installments.js',
   './js/modules/system-upgrades-v54.js',
+  './js/modules/system-core-v88.js',
   './js/modules/pixel-pal.js',
   './js/modules/categories.js',
   './js/modules/map-core.js',

@@ -41,13 +41,17 @@
     <link rel="stylesheet" href="css/screens/subscreens.css" />
     <link rel="stylesheet" href="css/screens/modern-fintech-v27.css" />
     <link rel="stylesheet" href="css/components/pixel-pal.css" />
+    <link rel="stylesheet" href="css/smart-chatbot-v5.css" />
+    <link rel="stylesheet" href="css/system-polish-v88.css" />
     <link rel="stylesheet" href="css/ui-styles.css" />
     <link rel="stylesheet" href="css/ui-styles-extra.css" />
     <link rel="stylesheet" href="css/ui-tokens-sync.css" />
     <link rel="stylesheet" href="css/ui-nav-styles.css" />
     <link rel="stylesheet" href="css/ui-themes-effects.css" />
     <link rel="stylesheet" href="css/ui-theme-skins.css" />
+    <link rel="stylesheet" href="css/ui-theme-animations.css" />
     <link rel="stylesheet" href="css/appearance-studio.css" />
+    <link rel="stylesheet" href="css/appearance-studio-extra.css" />
     <script>(function(){try{var s=localStorage.getItem("finmaster_ui_style")||"bento";document.documentElement.setAttribute("data-ui-style",s);var ct=localStorage.getItem("finmaster_color_theme")||"emerald";document.documentElement.setAttribute("data-color-theme",ct);if(localStorage.getItem("finmaster_dark_mode")==="1")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("finmaster_oled")==="1")document.documentElement.setAttribute("data-oled","1");var apRaw=localStorage.getItem("finmaster_appearance");if(apRaw){var ap=JSON.parse(apRaw);if(ap.navStyle&&ap.navStyle!=="auto")document.documentElement.setAttribute("data-nav-style",ap.navStyle);if(ap.headerStyle&&ap.headerStyle!=="auto")document.documentElement.setAttribute("data-header-style",ap.headerStyle);if(ap.waveStyle&&ap.waveStyle!=="auto")document.documentElement.setAttribute("data-wave-style",ap.waveStyle);}if(localStorage.getItem("finmaster_circadian")==="1"){var h=new Date().getHours();document.documentElement.setAttribute("data-circadian",h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<21?"evening":"night");}if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){document.documentElement.classList.add("is-standalone-pwa");}}catch(_){}})();</script>
   </head>
 
@@ -645,7 +649,9 @@
           <div class="smart-chat-context-banner" id="smartChatPopoverContextBanner"></div>
           <div class="smart-chat-pinned-strip" id="smartChatPopoverPinnedStrip" style="display: none"></div>
           <div class="smart-chat-popover-body" id="smartChatPopoverMessages"></div>
+          <button type="button" class="cbv5-scroll-latest-btn" id="smartChatPopoverScrollBtn" onclick="FinMasterChatbotV5.jumpToLatest('popover')" title="Cuộn xuống mới nhất">↓<span class="cbv5-scroll-unread" style="display:none">0</span></button>
           <div class="smart-chat-popover-footer">
+            <div class="cbv5-live-preview" id="smartChatPopoverLivePreview"></div>
             <div class="smart-chat-autocomplete" id="smartChatPopoverAutocomplete" style="display: none"></div>
             <div class="smart-chat-suggestions-row" id="smartChatPopoverSuggestions"></div>
             <div class="smart-chat-composer-tools" id="smartChatPopoverTools" style="display: none">
@@ -762,12 +768,15 @@
     <script src="js/utils/ui-helpers.js"></script>
     <script src="js/utils/finance-math.js"></script>
     <script src="js/modules/graphics-settings.js"></script>
+    <script src="js/modules/theme-animations.js"></script>
     <script src="js/modules/appearance-studio.js"></script>
 
     <!-- 3. Feature Modules -->
     <script src="js/modules/overview-filters.js"></script>
     <script src="js/modules/overview-dashboard.js"></script>
     <script src="js/modules/overview-smart-add.js"></script>
+    <script src="js/modules/smart-chatbot-v4.js"></script>
+    <script src="js/modules/smart-chatbot-v5.js"></script>
     <script src="js/modules/smart-chatbot.js"></script>
     <script src="js/modules/tx-swipe-cards.js"></script>
     <script src="js/modules/wallet-swipe-cards.js"></script>
@@ -795,6 +804,7 @@
     <script src="js/modules/driver.js"></script>
     <script src="js/modules/installments.js"></script>
     <script src="js/modules/system-upgrades-v54.js"></script>
+    <script src="js/modules/system-core-v88.js"></script>
     <script src="js/modules/pixel-pal.js"></script>
     <script src="js/modules/categories.js"></script>
     <script src="js/modules/map-core.js"></script>

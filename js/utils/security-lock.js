@@ -12,7 +12,18 @@ let lastBackgroundTimestamp = 0;
 let biometricPromptInFlight = false;
 let sensitiveTabsUnlockedUntil = 0;
 let pendingSensitiveTabCallback = null;
-const SENSITIVE_LOCK_TABS = new Set(["wallets", "transactions", "analytics", "journal", "savings"]);
+const SENSITIVE_LOCK_TABS = new Set(["wallets", "transactions", "analytics", "journal", "savings", "loans", "driver", "installments"]);
+
+function timingSafeEqualStr(a, b) {
+  const sa = String(a ?? "");
+  const sb = String(b ?? "");
+  if (sa.length !== sb.length) return false;
+  let diff = 0;
+  for (let i = 0; i < sa.length; i++) {
+    diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  }
+  return diff === 0;
+}
 
 function bytesToBase64Url(bytes) {
   let bin = "";
@@ -79,10 +90,10 @@ async function verifyPinMatch(rawPin) {
   await migratePlaintextPinIfNeeded();
   if (State.settings?.passcode_hash && State.settings?.passcode_salt) {
     const candidate = await hashPinWithSalt(rawPin, State.settings.passcode_salt);
-    return candidate === State.settings.passcode_hash;
+    return timingSafeEqualStr(candidate, State.settings.passcode_hash);
   }
   if (State.settings?.passcode_pin) {
-    return String(rawPin) === String(State.settings.passcode_pin);
+    return timingSafeEqualStr(String(rawPin), String(State.settings.passcode_pin));
   }
   return false;
 }
@@ -503,17 +514,49 @@ function checkPasscodeOnLaunch() {
   }
 }
 
+let _curtainHideTimer = null;
+
 function setPrivacyCurtainVisible(show) {
   const curtain = document.getElementById("privacyCurtainOverlay");
   if (!curtain) return;
+  if (_curtainHideTimer) {
+    clearTimeout(_curtainHideTimer);
+    _curtainHideTimer = null;
+  }
   const shouldProtect =
     State.settings?.privacy_curtain !== false &&
     (Boolean(State.settings?.passcode_enabled && hasPinConfigured()) || Boolean(State.isBalanceHidden));
   if (show && shouldProtect) {
+    curtain.classList.remove("is-hiding");
     curtain.classList.add("active");
-  } else {
-    curtain.classList.remove("active");
+  } else if (curtain.classList.contains("active")) {
+    curtain.classList.add("is-hiding");
+    _curtainHideTimer = setTimeout(() => {
+      curtain.classList.remove("active", "is-hiding");
+      _curtainHideTimer = null;
+    }, 200);
   }
+}
+
+// Active foreground idle auto-lock watcher (locks even if screen stays on)
+let _activeIdleLockTimer = null;
+function bumpActiveIdleAutoLock() {
+  if (_activeIdleLockTimer) clearTimeout(_activeIdleLockTimer);
+  if (typeof State === "undefined" || !State.settings?.passcode_enabled || !hasPinConfigured()) return;
+  const sec = Number(State.settings?.passcode_auto_lock_sec ?? 0);
+  if (sec <= 0) return;
+  _activeIdleLockTimer = setTimeout(() => {
+    if (document.getElementById("passcodeLockOverlay")?.classList?.contains("active")) return;
+    sensitiveTabsUnlockedUntil = 0;
+    if (!State.settings?.sensitive_tab_lock) {
+      showPasscodeLockScreen(false);
+    }
+  }, sec * 1000);
+}
+if (typeof document !== "undefined") {
+  ["pointerdown", "keydown", "touchstart"].forEach((ev) => {
+    document.addEventListener(ev, bumpActiveIdleAutoLock, { passive: true });
+  });
 }
 
 document.addEventListener("visibilitychange", () => {

@@ -1,0 +1,539 @@
+/* ==========================================================================
+   FINMASTER SMART CHATBOT V5 — PRO UI, THREADS, DONUT SVG & GPU ANIMATIONS
+   - Theme-synced strictly via CSS tokens across all 42 UI styles / Dark / Light
+   - GPU-only keyframes (transform / opacity / stroke-dashoffset)
+   - Disabled automatically under data-gfx-fx="1", fm-idle-freeze, reduced-motion
+   ========================================================================== */
+
+/* Multi-Thread Pill Rail & Mode Tabs */
+.cbv5-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--fm-sheet-bg, var(--bg-card));
+  flex-shrink: 0;
+}
+
+.cbv5-tab-btn {
+  flex: 1;
+  border: 1px solid var(--border-subtle);
+  background: var(--fm-inset-bg, var(--bg-card-subtle));
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.cbv5-tab-btn.is-active {
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary)));
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff));
+  border-color: transparent;
+}
+
+.cbv5-thread-rail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--fm-sheet-bg, var(--bg-card));
+  flex-shrink: 0;
+}
+
+.cbv5-thread-rail::-webkit-scrollbar { display: none; }
+
+.cbv5-thread-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--fm-chip-border, var(--border-card));
+  background: var(--fm-chip-bg, var(--bg-card));
+  flex-shrink: 0;
+  padding-right: 2px;
+}
+
+.cbv5-thread-pill.is-active {
+  background: var(--primary-light, rgba(16, 185, 129, 0.14));
+  border-color: var(--primary, #10b981);
+}
+
+.cbv5-thread-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cbv5-thread-x {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  padding: 2px 5px 2px 0;
+  cursor: pointer;
+}
+
+.cbv5-thread-add {
+  border: 1px dashed var(--border-card);
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 999px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 2-Snap Bottom Sheet */
+#smartChatbotModal .smart-chatbot-sheet {
+  position: relative;
+}
+
+#smartChatbotModal .smart-chatbot-sheet.cbv5-sheet-half {
+  max-height: 58vh !important;
+  height: 58vh !important;
+  transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#smartChatbotModal .smart-chatbot-sheet.cbv5-sheet-full {
+  max-height: 94vh !important;
+  height: 90vh !important;
+  transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Side Panes (Quick Commands & Pinned Hub) */
+.cbv5-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 18px;
+  background: var(--bg-card-subtle);
+}
+
+.cbv5-macro-box,
+.cbv5-cmd-group {
+  background: var(--fm-card-bg, var(--bg-card));
+  border: var(--fm-card-border, 1px solid var(--border-card));
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.cbv5-cmd-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 7px;
+}
+
+.cbv5-cmd-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cbv5-cmd-chip {
+  border: var(--fm-chip-border, 1px solid var(--border-card));
+  background: var(--fm-chip-bg, var(--bg-card-subtle));
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.cbv5-macro-form {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr auto;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.cbv5-macro-form input {
+  min-width: 0;
+  border: 1px solid var(--border-card);
+  background: var(--fm-inset-bg, var(--bg-card-subtle));
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+
+.cbv5-macro-form button {
+  border: none;
+  border-radius: 10px;
+  background: var(--fm-btn-pri-bg, var(--primary-solid, var(--primary)));
+  color: var(--fm-btn-pri-color, var(--primary-ink, #fff));
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0 11px;
+  cursor: pointer;
+}
+
+.cbv5-macro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cbv5-macro-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: var(--fm-inset-bg, var(--bg-card-subtle));
+}
+
+.cbv5-macro-run {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 0.68rem;
+  cursor: pointer;
+  display: flex;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cbv5-macro-run span { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; }
+
+.cbv5-macro-del {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+}
+
+.cbv5-empty-mini { font-size: 0.68rem; color: var(--text-secondary); }
+.cbv5-empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cbv5-pinned-card {
+  background: var(--fm-card-bg, var(--bg-card));
+  border: var(--fm-card-border, 1px solid var(--border-card));
+  border-radius: 14px;
+  padding: 10px 11px;
+  margin-bottom: 9px;
+}
+
+.cbv5-pinned-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.cbv5-pinned-body { font-size: 0.76rem; color: var(--text-primary); line-height: 1.45; margin-bottom: 8px; }
+.cbv5-pinned-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Live Intent Preview Pill */
+.cbv5-live-preview {
+  display: none;
+  padding: 0 2px 6px;
+}
+
+.cbv5-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--fm-inset-bg, var(--bg-card-subtle));
+  color: var(--text-primary);
+  border: 1px solid var(--border-card);
+}
+
+.cbv5-preview-pill.tone-expense { color: var(--expense); }
+.cbv5-preview-pill.tone-income { color: var(--income); }
+.cbv5-preview-pill.tone-warning { color: var(--warning); }
+
+/* Sticky Day Divider & Grouping */
+.cbv5-day-divider {
+  position: sticky;
+  top: 4px;
+  z-index: 5;
+  align-self: center;
+  margin: 6px 0 4px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.61rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--fm-card-bg, var(--bg-card)) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.smart-chat-msg.cbv5-grouped { margin-top: -5px; }
+.smart-chat-msg.cbv5-grouped .smart-chat-avatar { visibility: hidden; }
+.cbv5-msg-time {
+  font-size: 0.56rem;
+  opacity: 0.62;
+  margin-left: auto;
+  padding-left: 6px;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Donut SVG */
+.cbv5-donut-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--fm-inset-bg, var(--bg-card-subtle));
+  border: var(--fm-inset-border, 1px solid var(--border-subtle));
+}
+
+.cbv5-donut-svg-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
+.cbv5-donut-svg { width: 96px; height: 96px; transform: rotate(-90deg); }
+.cbv5-donut-arc {
+  cursor: pointer;
+  transition: stroke-width 0.16s ease, opacity 0.16s ease;
+  animation: cbV5DonutDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cbv5-donut-arc.is-active { stroke-width: 17; }
+.cbv5-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 8px;
+}
+.cbv5-donut-c-label { font-size: 0.54rem; color: var(--text-secondary); max-width: 58px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cbv5-donut-c-val { font-size: 0.82rem; font-weight: 800; color: var(--text-primary); line-height: 1.05; }
+.cbv5-donut-c-amt { font-size: 0.5rem; font-weight: 700; color: var(--text-secondary); }
+.cbv5-donut-legend { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cbv5-donut-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  padding: 2px 5px;
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.63rem;
+  cursor: pointer;
+  text-align: left;
+}
+.cbv5-donut-leg-item.is-active { background: var(--fm-card-bg, var(--bg-card)); }
+.cbv5-donut-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.cbv5-donut-leg-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cbv5-donut-leg-val { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Compare Delta Bars */
+.cbv5-delta-card {
+  margin-top: 7px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: var(--fm-inset-bg, var(--bg-card-subtle));
+  border: var(--fm-inset-border, 1px solid var(--border-subtle));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cbv5-delta-head { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-primary); }
+.cbv5-delta-bars { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
+.cbv5-delta-bar {
+  display: block;
+  height: 5px;
+  width: var(--cbv5-pct, 10%);
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: cbV5BarGrow 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cbv5-delta-bar.is-prev { background: var(--text-secondary); opacity: 0.35; }
+.cbv5-delta-bar.is-cur.is-up { background: var(--expense); }
+.cbv5-delta-bar.is-cur.is-down { background: var(--income); }
+
+/* Clickable + Collapsible Card Rows */
+.smart-chat-card-row.is-clickable { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin: 0 -4px; }
+.smart-chat-card-row.is-clickable:active { background: var(--primary-light, rgba(16, 185, 129, 0.12)); }
+.cbv5-row-extra.is-hidden { display: none !important; }
+.cbv5-expand-rows-btn {
+  margin-top: 5px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--primary, #10b981);
+  font-size: 0.64rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+/* Floating Jump-to-Latest Button */
+.cbv5-scroll-latest-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 92px;
+  z-index: 10;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--fm-card-bg, var(--bg-card));
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.9);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cbv5-scroll-latest-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.cbv5-scroll-unread {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--expense, #ef4444);
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Proactive Nudge Dot on Floating Orb FAB */
+.cbv5-fab-nudge-dot {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--warning, #f59e0b);
+  color: #1a1202;
+  font-size: 0.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-card, #fff);
+  z-index: 4;
+}
+
+/* Dynamic Mic / Send Toggle */
+.smart-quick-submit-btn.is-compact-hidden {
+  opacity: 0.45;
+  transform: scale(0.92);
+}
+.smart-voice-btn.is-primary-mic {
+  background: var(--primary-light, rgba(16, 185, 129, 0.16)) !important;
+  color: var(--primary, #059669) !important;
+}
+
+/* GPU-only Animations */
+.smart-chat-bar-fill {
+  transform-origin: left center;
+  animation: cbV5BarGrow 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.smart-chat-msg.cbv5-pop-in {
+  animation: cbV5PopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.smart-chat-corner-popover.active {
+  transform-origin: bottom right;
+  animation: cbV5MorphIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cbv5-tts-btn.is-speaking {
+  color: var(--primary, #059669) !important;
+  font-weight: 800;
+}
+
+@keyframes cbV5PopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cbV5BarGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes cbV5DonutDraw {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cbV5MorphIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Graphics Tier 1 / Idle Freeze / Reduced Motion Guard */
+html[data-gfx-fx="1"] .smart-chat-msg.cbv5-pop-in,
+html[data-gfx-fx="1"] .smart-chat-bar-fill,
+html[data-gfx-fx="1"] .cbv5-delta-bar,
+html[data-gfx-fx="1"] .cbv5-donut-arc,
+html[data-gfx-fx="1"] .smart-chat-corner-popover.active,
+body.fm-idle-freeze .smart-chat-bar-fill,
+body.fm-idle-freeze .cbv5-donut-arc,
+body.fm-tab-hidden .smart-chat-bar-fill {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-chat-msg.cbv5-pop-in,
+  .smart-chat-bar-fill,
+  .cbv5-delta-bar,
+  .cbv5-donut-arc,
+  .smart-chat-corner-popover.active {
+    animation: none !important;
+  }
+}

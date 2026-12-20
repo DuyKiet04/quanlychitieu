@@ -5329,11 +5329,16 @@ html[data-theme="dark"] .journal-loc-status-hint[data-state="warn"] {
 }
 
 .smart-chat-action-pill,
-.smart-chat-suggest-chip {
+.smart-chat-suggest-chip,
+.smart-chat-followup-chip {
   background: var(--fm-chip-bg, var(--bg-card)) !important;
   color: var(--text-primary) !important;
   border: var(--fm-chip-border, 1px solid var(--border-card)) !important;
   border-radius: var(--fm-chip-radius, 999px) !important;
+}
+
+.smart-chat-followup-label {
+  color: var(--text-secondary) !important;
 }
 
 .smart-chatbot-sheet {
@@ -5431,6 +5436,11 @@ html[data-theme="dark"] .journal-loc-status-hint[data-state="warn"] {
 .smart-chat-spark-lbl,
 .smart-chat-msg-tool-btn {
   color: var(--text-secondary) !important;
+}
+
+.smart-chat-msg.is-user .smart-chat-msg-tool-btn {
+  color: var(--fm-btn-pri-color, var(--primary-ink, #ffffff)) !important;
+  opacity: 0.88;
 }
 
 .smart-chat-pinned-strip {
@@ -5628,4 +5638,309 @@ html:is([data-theme="dark"], [data-ui-style="neo-futuristic"]) .cal-amt-chip.rec
 
 html[data-ui-style] .cal-day-cell.active-selected .cal-amt-chip.recurring {
   color: var(--fm-chip-active-color, var(--primary-ink, #ffffff)) !important;
+}
+
+
+/* ==========================================================================
+   V84: +10 NEW UI STYLE THEMES (33..42 — TOTAL 42 THEMES, WCAG >= 4.3:1)
+   ========================================================================== */
+
+/* 33. SAKURA SPRING (Hoa Anh Đào Nhật) */
+html[data-ui-style="sakura-spring"],
+html[data-ui-style="sakura-spring"] body,
+html[data-ui-style="sakura-spring"] .app-viewport {
+  --bg-body: #fff3f7; --bg-card: #ffffff; --bg-card-subtle: #fce7ef;
+  --primary: #be185d; --primary-rgb: 190, 24, 93; --primary-solid: #be185d; --primary-ink: #ffffff; --primary-light: #fce7f3;
+  --mint: #047857; --income: #047857; --expense: #b91c1c; --warning: #b45309;
+  --text-primary: #3b1024; --text-secondary: #7a3b58; --border-card: rgba(190, 24, 93, 0.24);
+  --hero-gradient: linear-gradient(135deg, #831843 0%, #be185d 56%, #ec4899 100%);
+  --fm-card-bg: #ffffff; --fm-card-border: 1.5px solid rgba(190, 24, 93, 0.2); --fm-card-radius: 20px; --fm-card-shadow: 0 8px 22px rgba(190, 24, 93, 0.1);
+  --fm-rich-hero-bg: linear-gradient(135deg, #831843 0%, #be185d 56%, #db2777 100%); --fm-rich-hero-color: #ffffff; --fm-rich-hero-sub-bg: rgba(255, 255, 255, 0.18); --fm-rich-hero-sub-border: 1px solid rgba(255, 255, 255, 0.34);
+  --fm-chart-hero-bg: linear-gradient(155deg, #500724 0%, #831843 100%); --fm-chart-hero-color: #ffffff;
+  --fm-sheet-bg: #fff8fa; --fm-wizard-bg: #fff3f7; --fm-inset-bg: #fce7ef; --fm-input-bg: #ffffff; --fm-ctrl-bg: #fce7ef;
+  --fm-chip-bg: #fce7ef; --fm-chip-color: #831843; --fm-chip-active-bg: #be185d; --fm-chip-active-color: #ffffff;
+  --fm-btn-pri-bg: #be185d; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #fce7ef; --fm-btn-sec-color: #831843;
+}
+html[data-ui-style="sakura-spring"][data-theme="dark"],
+html[data-ui-style="sakura-spring"][data-theme="dark"] body,
+html[data-ui-style="sakura-spring"][data-theme="dark"] .app-viewport {
+  --bg-body: #1b0b14; --bg-card: #28121f; --bg-card-subtle: #381a2b;
+  --primary: #f9a8d4; --primary-rgb: 249, 168, 212; --primary-solid: #db2777; --primary-ink: #ffffff; --primary-light: #3d182d;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #fdf2f8; --text-secondary: #e2b8cf; --border-card: rgba(249, 168, 212, 0.28);
+  --fm-card-bg: #28121f; --fm-card-border: 1.5px solid rgba(249, 168, 212, 0.28);
+  --fm-rich-hero-bg: linear-gradient(135deg, #500724 0%, #9d174d 62%, #be185d 100%); --fm-rich-hero-color: #fdf2f8;
+  --fm-sheet-bg: #23101b; --fm-wizard-bg: #1b0b14; --fm-inset-bg: #341727; --fm-input-bg: #1e0d17; --fm-ctrl-bg: #341727;
+  --fm-chip-bg: #381a2b; --fm-chip-color: #fdf2f8; --fm-chip-active-bg: #f9a8d4; --fm-chip-active-color: #3b0722;
+  --fm-btn-pri-bg: #db2777; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #381a2b; --fm-btn-sec-color: #fdf2f8;
+}
+
+/* 34. MID-AUTUMN (Trung Thu Đèn Lồng) */
+html[data-ui-style="mid-autumn"],
+html[data-ui-style="mid-autumn"] body,
+html[data-ui-style="mid-autumn"] .app-viewport {
+  --bg-body: #fff9eb; --bg-card: #ffffff; --bg-card-subtle: #fef0cc;
+  --primary: #9a3412; --primary-rgb: 154, 52, 18; --primary-solid: #9a3412; --primary-ink: #ffffff; --primary-light: #ffedd5;
+  --mint: #047857; --income: #047857; --expense: #b91c1c; --warning: #b45309;
+  --text-primary: #2d1606; --text-secondary: #6f4520; --border-card: rgba(180, 83, 9, 0.28);
+  --hero-gradient: linear-gradient(135deg, #172554 0%, #7c2d12 62%, #b45309 100%);
+  --fm-card-bg: #ffffff; --fm-card-border: 1.5px solid rgba(180, 83, 9, 0.24); --fm-card-radius: 18px; --fm-card-shadow: 0 8px 22px rgba(154, 52, 18, 0.12);
+  --fm-rich-hero-bg: linear-gradient(135deg, #172554 0%, #7c2d12 60%, #b45309 100%); --fm-rich-hero-color: #fffbeb; --fm-rich-hero-sub-bg: rgba(254, 243, 199, 0.18); --fm-rich-hero-sub-border: 1px solid rgba(253, 224, 71, 0.45);
+  --fm-chart-hero-bg: linear-gradient(155deg, #0f172a 0%, #1e1b4b 58%, #451a03 100%); --fm-chart-hero-color: #fef3c7;
+  --fm-sheet-bg: #fffcf3; --fm-wizard-bg: #fff9eb; --fm-inset-bg: #fef0cc; --fm-input-bg: #ffffff; --fm-ctrl-bg: #fef0cc;
+  --fm-chip-bg: #fef0cc; --fm-chip-color: #7c2d12; --fm-chip-active-bg: #9a3412; --fm-chip-active-color: #ffffff;
+  --fm-btn-pri-bg: #9a3412; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #fef0cc; --fm-btn-sec-color: #7c2d12;
+}
+html[data-ui-style="mid-autumn"][data-theme="dark"],
+html[data-ui-style="mid-autumn"][data-theme="dark"] body,
+html[data-ui-style="mid-autumn"][data-theme="dark"] .app-viewport {
+  --bg-body: #0e122b; --bg-card: #181f42; --bg-card-subtle: #232b57;
+  --primary: #fbbf24; --primary-rgb: 251, 191, 36; --primary-solid: #d97706; --primary-ink: #1a0d02; --primary-light: #2b2416;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #fefce8; --text-secondary: #cbd5e1; --border-card: rgba(251, 191, 36, 0.34);
+  --fm-card-bg: #181f42; --fm-card-border: 1.5px solid rgba(251, 191, 36, 0.32);
+  --fm-rich-hero-bg: linear-gradient(135deg, #0b1026 0%, #1e1b4b 55%, #78350f 100%); --fm-rich-hero-color: #fef3c7;
+  --fm-sheet-bg: #141a38; --fm-wizard-bg: #0e122b; --fm-inset-bg: #232b57; --fm-input-bg: #111632; --fm-ctrl-bg: #232b57;
+  --fm-chip-bg: #232b57; --fm-chip-color: #fef3c7; --fm-chip-active-bg: #fbbf24; --fm-chip-active-color: #1f1003;
+  --fm-btn-pri-bg: #d97706; --fm-btn-pri-color: #1a0d02; --fm-btn-sec-bg: #232b57; --fm-btn-sec-color: #fef3c7;
+}
+
+/* 35. CYBERPUNK 2099 (Acid Lime & Magenta Tech) */
+html[data-ui-style="cyberpunk-tokyo"],
+html[data-ui-style="cyberpunk-tokyo"] body,
+html[data-ui-style="cyberpunk-tokyo"] .app-viewport {
+  --bg-body: #f4f7fb; --bg-card: #ffffff; --bg-card-subtle: #e7eef7;
+  --primary: #0f172a; --primary-rgb: 15, 23, 42; --primary-solid: #0f172a; --primary-ink: #a3e635; --primary-light: #e2e8f0;
+  --mint: #0e7490; --income: #047857; --expense: #be123c; --warning: #b45309;
+  --text-primary: #090d16; --text-secondary: #3f4b5e; --border-card: #0f172a;
+  --hero-gradient: linear-gradient(135deg, #07040f 0%, #3b0764 58%, #be123c 100%);
+  --fm-card-bg: #ffffff; --fm-card-border: 2px solid #0f172a; --fm-card-radius: 6px; --fm-card-shadow: 3px 3px 0 #0f172a;
+  --fm-rich-hero-bg: linear-gradient(135deg, #07040f 0%, #3b0764 58%, #be123c 100%); --fm-rich-hero-color: #f8fafc; --fm-rich-hero-sub-bg: rgba(163, 230, 53, 0.16); --fm-rich-hero-sub-border: 1px solid #a3e635;
+  --fm-chart-hero-bg: linear-gradient(155deg, #07040f 0%, #170a2e 100%); --fm-chart-hero-color: #ecfccb;
+  --fm-sheet-bg: #ffffff; --fm-wizard-bg: #f4f7fb; --fm-inset-bg: #e7eef7; --fm-input-bg: #ffffff; --fm-ctrl-bg: #e7eef7;
+  --fm-chip-bg: #e7eef7; --fm-chip-color: #0f172a; --fm-chip-active-bg: #0f172a; --fm-chip-active-color: #a3e635;
+  --fm-btn-pri-bg: #0f172a; --fm-btn-pri-color: #a3e635; --fm-btn-sec-bg: #e7eef7; --fm-btn-sec-color: #0f172a;
+}
+html[data-ui-style="cyberpunk-tokyo"][data-theme="dark"],
+html[data-ui-style="cyberpunk-tokyo"][data-theme="dark"] body,
+html[data-ui-style="cyberpunk-tokyo"][data-theme="dark"] .app-viewport {
+  --bg-body: #07040f; --bg-card: #120923; --bg-card-subtle: #1d1035;
+  --primary: #a3e635; --primary-rgb: 163, 230, 53; --primary-solid: #84cc16; --primary-ink: #0a1403; --primary-light: #1e2a12;
+  --income: #4ade80; --expense: #fb7185; --warning: #fde047;
+  --text-primary: #f8fafc; --text-secondary: #d8b4fe; --border-card: #a3e635;
+  --fm-card-bg: #120923; --fm-card-border: 1.5px solid #f43f5e; --fm-card-shadow: 0 0 18px rgba(244, 63, 94, 0.2);
+  --fm-rich-hero-bg: linear-gradient(135deg, #07040f 0%, #2e1065 55%, #881337 100%); --fm-rich-hero-color: #f8fafc;
+  --fm-sheet-bg: #120923; --fm-wizard-bg: #07040f; --fm-inset-bg: #1d1035; --fm-input-bg: #0d0718; --fm-ctrl-bg: #1d1035;
+  --fm-chip-bg: #1d1035; --fm-chip-color: #ecfccb; --fm-chip-active-bg: #a3e635; --fm-chip-active-color: #0b1403;
+  --fm-btn-pri-bg: #a3e635; --fm-btn-pri-color: #091202; --fm-btn-sec-bg: #1d1035; --fm-btn-sec-color: #f8fafc;
+}
+
+/* 36. DESERT DUNE (Sa Mạc Hoàng Hôn) */
+html[data-ui-style="desert-dune"],
+html[data-ui-style="desert-dune"] body,
+html[data-ui-style="desert-dune"] .app-viewport {
+  --bg-body: #fbf3e8; --bg-card: #fffdf9; --bg-card-subtle: #f2e2ce;
+  --primary: #9a3412; --primary-rgb: 154, 52, 18; --primary-solid: #9a3412; --primary-ink: #ffffff; --primary-light: #ffedd5;
+  --mint: #0f766e; --income: #0f766e; --expense: #b91c1c; --warning: #b45309;
+  --text-primary: #33190b; --text-secondary: #6e462d; --border-card: rgba(154, 52, 18, 0.24);
+  --hero-gradient: linear-gradient(135deg, #5c1c07 0%, #9a3412 56%, #d97706 100%);
+  --fm-card-bg: #fffdf9; --fm-card-border: 1.5px solid rgba(154, 52, 18, 0.2); --fm-card-radius: 18px;
+  --fm-rich-hero-bg: linear-gradient(135deg, #5c1c07 0%, #9a3412 56%, #c2410c 100%); --fm-rich-hero-color: #fffbeb; --fm-rich-hero-sub-bg: rgba(255, 251, 235, 0.16); --fm-rich-hero-sub-border: 1px solid rgba(255, 251, 235, 0.34);
+  --fm-chart-hero-bg: linear-gradient(155deg, #3c1205 0%, #7c2d12 100%); --fm-chart-hero-color: #ffedd5;
+  --fm-sheet-bg: #fffaf2; --fm-wizard-bg: #fbf3e8; --fm-inset-bg: #f2e2ce; --fm-input-bg: #fffdf9; --fm-ctrl-bg: #f2e2ce;
+  --fm-chip-bg: #f2e2ce; --fm-chip-color: #7c2d12; --fm-chip-active-bg: #9a3412; --fm-chip-active-color: #ffffff;
+  --fm-btn-pri-bg: #9a3412; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #f2e2ce; --fm-btn-sec-color: #7c2d12;
+}
+html[data-ui-style="desert-dune"][data-theme="dark"],
+html[data-ui-style="desert-dune"][data-theme="dark"] body,
+html[data-ui-style="desert-dune"][data-theme="dark"] .app-viewport {
+  --bg-body: #1c100a; --bg-card: #2a180f; --bg-card-subtle: #3a2216;
+  --primary: #fdba74; --primary-rgb: 253, 186, 116; --primary-solid: #c2410c; --primary-ink: #ffffff; --primary-light: #3c2112;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #fff7ed; --text-secondary: #e2bfa3; --border-card: rgba(253, 186, 116, 0.28);
+  --fm-card-bg: #2a180f; --fm-card-border: 1.5px solid rgba(253, 186, 116, 0.26);
+  --fm-rich-hero-bg: linear-gradient(135deg, #3a1407 0%, #7c2d12 58%, #9a3412 100%); --fm-rich-hero-color: #fff7ed;
+  --fm-sheet-bg: #24150d; --fm-wizard-bg: #1c100a; --fm-inset-bg: #3a2216; --fm-input-bg: #1e120b; --fm-ctrl-bg: #3a2216;
+  --fm-chip-bg: #3a2216; --fm-chip-color: #ffedd5; --fm-chip-active-bg: #fdba74; --fm-chip-active-color: #2c1003;
+  --fm-btn-pri-bg: #c2410c; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #3a2216; --fm-btn-sec-color: #ffedd5;
+}
+
+/* 37. COSMIC GALAXY (Ngân Hà Vũ Trụ) */
+html[data-ui-style="cosmic-galaxy"],
+html[data-ui-style="cosmic-galaxy"] body,
+html[data-ui-style="cosmic-galaxy"] .app-viewport {
+  --bg-body: #f2f0fc; --bg-card: #ffffff; --bg-card-subtle: #e5e0f8;
+  --primary: #4c1d95; --primary-rgb: 76, 29, 149; --primary-solid: #4c1d95; --primary-ink: #ffffff; --primary-light: #ede9fe;
+  --mint: #0e7490; --income: #047857; --expense: #be123c; --warning: #b45309;
+  --text-primary: #1a1033; --text-secondary: #534678; --border-card: rgba(76, 29, 149, 0.24);
+  --hero-gradient: linear-gradient(135deg, #0f0728 0%, #3b0764 52%, #1d4ed8 100%);
+  --fm-card-bg: #ffffff; --fm-card-border: 1.5px solid rgba(76, 29, 149, 0.22); --fm-card-radius: 20px;
+  --fm-rich-hero-bg: linear-gradient(135deg, #0f0728 0%, #3b0764 52%, #1e40af 100%); --fm-rich-hero-color: #f5f3ff; --fm-rich-hero-sub-bg: rgba(196, 181, 253, 0.18); --fm-rich-hero-sub-border: 1px solid rgba(196, 181, 253, 0.4);
+  --fm-chart-hero-bg: linear-gradient(155deg, #09061a 0%, #2e1065 65%, #1e1b4b 100%); --fm-chart-hero-color: #ede9fe;
+  --fm-sheet-bg: #f8f6fe; --fm-wizard-bg: #f2f0fc; --fm-inset-bg: #e5e0f8; --fm-input-bg: #ffffff; --fm-ctrl-bg: #e5e0f8;
+  --fm-chip-bg: #e5e0f8; --fm-chip-color: #3b0764; --fm-chip-active-bg: #4c1d95; --fm-chip-active-color: #ffffff;
+  --fm-btn-pri-bg: #4c1d95; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #e5e0f8; --fm-btn-sec-color: #3b0764;
+}
+html[data-ui-style="cosmic-galaxy"][data-theme="dark"],
+html[data-ui-style="cosmic-galaxy"][data-theme="dark"] body,
+html[data-ui-style="cosmic-galaxy"][data-theme="dark"] .app-viewport {
+  --bg-body: #09061a; --bg-card: #140e30; --bg-card-subtle: #1f1747;
+  --primary: #c4b5fd; --primary-rgb: 196, 181, 253; --primary-solid: #7c3aed; --primary-ink: #ffffff; --primary-light: #261b50;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #f5f3ff; --text-secondary: #c4b5fd; --border-card: rgba(196, 181, 253, 0.3);
+  --fm-card-bg: #140e30; --fm-card-border: 1.5px solid rgba(196, 181, 253, 0.28);
+  --fm-rich-hero-bg: linear-gradient(135deg, #09061a 0%, #3b0764 52%, #1d4ed8 100%); --fm-rich-hero-color: #f5f3ff;
+  --fm-sheet-bg: #120c2b; --fm-wizard-bg: #09061a; --fm-inset-bg: #1f1747; --fm-input-bg: #0e0924; --fm-ctrl-bg: #1f1747;
+  --fm-chip-bg: #1f1747; --fm-chip-color: #ede9fe; --fm-chip-active-bg: #c4b5fd; --fm-chip-active-color: #1c0b3d;
+  --fm-btn-pri-bg: #7c3aed; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #1f1747; --fm-btn-sec-color: #ede9fe;
+}
+
+/* 38. EMERALD RAINFOREST (Rừng Mưa Nhiệt Đới) */
+html[data-ui-style="emerald-rainforest"],
+html[data-ui-style="emerald-rainforest"] body,
+html[data-ui-style="emerald-rainforest"] .app-viewport {
+  --bg-body: #eef7f2; --bg-card: #ffffff; --bg-card-subtle: #d9eee2;
+  --primary: #065f46; --primary-rgb: 6, 95, 70; --primary-solid: #065f46; --primary-ink: #ffffff; --primary-light: #d1fae5;
+  --mint: #15803d; --income: #15803d; --expense: #b91c1c; --warning: #b45309;
+  --text-primary: #0b261d; --text-secondary: #345c4c; --border-card: rgba(6, 95, 70, 0.24);
+  --hero-gradient: linear-gradient(135deg, #022c22 0%, #065f46 58%, #15803d 100%);
+  --fm-card-bg: #ffffff; --fm-card-border: 1.5px solid rgba(6, 95, 70, 0.2); --fm-card-radius: 18px;
+  --fm-rich-hero-bg: linear-gradient(135deg, #022c22 0%, #065f46 58%, #047857 100%); --fm-rich-hero-color: #ecfdf5; --fm-rich-hero-sub-bg: rgba(167, 243, 208, 0.16); --fm-rich-hero-sub-border: 1px solid rgba(110, 231, 183, 0.36);
+  --fm-chart-hero-bg: linear-gradient(155deg, #022019 0%, #064e3b 100%); --fm-chart-hero-color: #d1fae5;
+  --fm-sheet-bg: #f6fbf8; --fm-wizard-bg: #eef7f2; --fm-inset-bg: #d9eee2; --fm-input-bg: #ffffff; --fm-ctrl-bg: #d9eee2;
+  --fm-chip-bg: #d9eee2; --fm-chip-color: #064e3b; --fm-chip-active-bg: #065f46; --fm-chip-active-color: #ffffff;
+  --fm-btn-pri-bg: #065f46; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #d9eee2; --fm-btn-sec-color: #064e3b;
+}
+html[data-ui-style="emerald-rainforest"][data-theme="dark"],
+html[data-ui-style="emerald-rainforest"][data-theme="dark"] body,
+html[data-ui-style="emerald-rainforest"][data-theme="dark"] .app-viewport {
+  --bg-body: #051912; --bg-card: #0c291f; --bg-card-subtle: #143b2d;
+  --primary: #4ade80; --primary-rgb: 74, 222, 128; --primary-solid: #15803d; --primary-ink: #ffffff; --primary-light: #103224;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #ecfdf5; --text-secondary: #a7f3d0; --border-card: rgba(74, 222, 128, 0.28);
+  --fm-card-bg: #0c291f; --fm-card-border: 1.5px solid rgba(74, 222, 128, 0.26);
+  --fm-rich-hero-bg: linear-gradient(135deg, #022019 0%, #065f46 60%, #14532d 100%); --fm-rich-hero-color: #ecfdf5;
+  --fm-sheet-bg: #0a221a; --fm-wizard-bg: #051912; --fm-inset-bg: #143b2d; --fm-input-bg: #081c15; --fm-ctrl-bg: #143b2d;
+  --fm-chip-bg: #143b2d; --fm-chip-color: #d1fae5; --fm-chip-active-bg: #4ade80; --fm-chip-active-color: #04210f;
+  --fm-btn-pri-bg: #15803d; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #143b2d; --fm-btn-sec-color: #d1fae5;
+}
+
+/* 39. COFFEE ROASTERY (Quán Cà Phê Cổ) */
+html[data-ui-style="coffee-roastery"],
+html[data-ui-style="coffee-roastery"] body,
+html[data-ui-style="coffee-roastery"] .app-viewport {
+  --bg-body: #f7f0e6; --bg-card: #fffdf9; --bg-card-subtle: #ebdece;
+  --primary: #5c2d16; --primary-rgb: 92, 45, 22; --primary-solid: #5c2d16; --primary-ink: #ffffff; --primary-light: #f3e6d6;
+  --mint: #0f766e; --income: #0f766e; --expense: #b91c1c; --warning: #b45309;
+  --text-primary: #29140a; --text-secondary: #63422f; --border-card: rgba(92, 45, 22, 0.24);
+  --hero-gradient: linear-gradient(135deg, #271209 0%, #5c2d16 58%, #92400e 100%);
+  --fm-card-bg: #fffdf9; --fm-card-border: 1.5px solid rgba(92, 45, 22, 0.2); --fm-card-radius: 14px;
+  --fm-rich-hero-bg: linear-gradient(135deg, #271209 0%, #5c2d16 58%, #78350f 100%); --fm-rich-hero-color: #fef3c7; --fm-rich-hero-sub-bg: rgba(254, 243, 199, 0.16); --fm-rich-hero-sub-border: 1px solid rgba(253, 230, 138, 0.32);
+  --fm-chart-hero-bg: linear-gradient(155deg, #1c0d06 0%, #431d0e 100%); --fm-chart-hero-color: #fef3c7;
+  --fm-sheet-bg: #fbf6ef; --fm-wizard-bg: #f7f0e6; --fm-inset-bg: #ebdece; --fm-input-bg: #fffdf9; --fm-ctrl-bg: #ebdece;
+  --fm-chip-bg: #ebdece; --fm-chip-color: #431d0e; --fm-chip-active-bg: #5c2d16; --fm-chip-active-color: #fef3c7;
+  --fm-btn-pri-bg: #5c2d16; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #ebdece; --fm-btn-sec-color: #431d0e;
+}
+html[data-ui-style="coffee-roastery"][data-theme="dark"],
+html[data-ui-style="coffee-roastery"][data-theme="dark"] body,
+html[data-ui-style="coffee-roastery"][data-theme="dark"] .app-viewport {
+  --bg-body: #1a0f0a; --bg-card: #281710; --bg-card-subtle: #382117;
+  --primary: #eab308; --primary-rgb: 234, 179, 8; --primary-solid: #b45309; --primary-ink: #ffffff; --primary-light: #352312;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #fef3c7; --text-secondary: #dcc3a6; --border-card: rgba(234, 179, 8, 0.28);
+  --fm-card-bg: #281710; --fm-card-border: 1.5px solid rgba(234, 179, 8, 0.28);
+  --fm-rich-hero-bg: linear-gradient(135deg, #1c0d06 0%, #431d0e 58%, #78350f 100%); --fm-rich-hero-color: #fef3c7;
+  --fm-sheet-bg: #22140e; --fm-wizard-bg: #1a0f0a; --fm-inset-bg: #382117; --fm-input-bg: #1a0f0a; --fm-ctrl-bg: #382117;
+  --fm-chip-bg: #382117; --fm-chip-color: #fef3c7; --fm-chip-active-bg: #eab308; --fm-chip-active-color: #211005;
+  --fm-btn-pri-bg: #b45309; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #382117; --fm-btn-sec-color: #fef3c7;
+}
+
+/* 40. CRYSTAL ICE (Băng Tinh Pha Lê) */
+html[data-ui-style="crystal-ice"],
+html[data-ui-style="crystal-ice"] body,
+html[data-ui-style="crystal-ice"] .app-viewport {
+  --bg-body: #eef8fd; --bg-card: #ffffff; --bg-card-subtle: #d8eefb;
+  --primary: #0369a1; --primary-rgb: 3, 105, 161; --primary-solid: #0369a1; --primary-ink: #ffffff; --primary-light: #e0f2fe;
+  --mint: #0e7490; --income: #047857; --expense: #be123c; --warning: #b45309;
+  --text-primary: #08273d; --text-secondary: #2e5d7a; --border-card: rgba(3, 105, 161, 0.24);
+  --hero-gradient: linear-gradient(135deg, #082f49 0%, #0369a1 58%, #0284c7 100%);
+  --fm-card-bg: rgba(255, 255, 255, 0.92); --fm-card-border: 1.5px solid rgba(56, 189, 248, 0.38); --fm-card-radius: 18px;
+  --fm-rich-hero-bg: linear-gradient(135deg, #082f49 0%, #0369a1 58%, #0ea5e9 100%); --fm-rich-hero-color: #f0f9ff; --fm-rich-hero-sub-bg: rgba(224, 242, 254, 0.18); --fm-rich-hero-sub-border: 1px solid rgba(186, 230, 253, 0.45);
+  --fm-chart-hero-bg: linear-gradient(155deg, #062135 0%, #0c4a6e 100%); --fm-chart-hero-color: #e0f2fe;
+  --fm-sheet-bg: #f4fbff; --fm-wizard-bg: #eef8fd; --fm-inset-bg: #d8eefb; --fm-input-bg: #ffffff; --fm-ctrl-bg: #d8eefb;
+  --fm-chip-bg: #d8eefb; --fm-chip-color: #075985; --fm-chip-active-bg: #0369a1; --fm-chip-active-color: #ffffff;
+  --fm-btn-pri-bg: #0369a1; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #d8eefb; --fm-btn-sec-color: #075985;
+}
+html[data-ui-style="crystal-ice"][data-theme="dark"],
+html[data-ui-style="crystal-ice"][data-theme="dark"] body,
+html[data-ui-style="crystal-ice"][data-theme="dark"] .app-viewport {
+  --bg-body: #061523; --bg-card: #0c243a; --bg-card-subtle: #143654;
+  --primary: #7dd3fc; --primary-rgb: 125, 211, 252; --primary-solid: #0369a1; --primary-ink: #ffffff; --primary-light: #10324e;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #f0f9ff; --text-secondary: #bae6fd; --border-card: rgba(125, 211, 252, 0.32);
+  --fm-card-bg: #0c243a; --fm-card-border: 1.5px solid rgba(125, 211, 252, 0.32);
+  --fm-rich-hero-bg: linear-gradient(135deg, #061e30 0%, #075985 58%, #0284c7 100%); --fm-rich-hero-color: #f0f9ff;
+  --fm-sheet-bg: #0a1f32; --fm-wizard-bg: #061523; --fm-inset-bg: #143654; --fm-input-bg: #071929; --fm-ctrl-bg: #143654;
+  --fm-chip-bg: #143654; --fm-chip-color: #e0f2fe; --fm-chip-active-bg: #7dd3fc; --fm-chip-active-color: #052036;
+  --fm-btn-pri-bg: #0369a1; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #143654; --fm-btn-sec-color: #e0f2fe;
+}
+
+/* 41. SYNTH SUNSET (Hoàng Hôn Retro 80s) */
+html[data-ui-style="synth-sunset"],
+html[data-ui-style="synth-sunset"] body,
+html[data-ui-style="synth-sunset"] .app-viewport {
+  --bg-body: #fff4ed; --bg-card: #ffffff; --bg-card-subtle: #fde2d4;
+  --primary: #9d174d; --primary-rgb: 157, 23, 77; --primary-solid: #9d174d; --primary-ink: #ffffff; --primary-light: #fce7f3;
+  --mint: #c2410c; --income: #047857; --expense: #be123c; --warning: #b45309;
+  --text-primary: #2d0d25; --text-secondary: #6e3552; --border-card: rgba(157, 23, 77, 0.24);
+  --hero-gradient: linear-gradient(135deg, #4a044e 0%, #9d174d 52%, #ea580c 100%);
+  --fm-card-bg: #ffffff; --fm-card-border: 1.5px solid rgba(157, 23, 77, 0.22); --fm-card-radius: 16px;
+  --fm-rich-hero-bg: linear-gradient(135deg, #4a044e 0%, #9d174d 52%, #c2410c 100%); --fm-rich-hero-color: #fff7ed; --fm-rich-hero-sub-bg: rgba(255, 237, 213, 0.16); --fm-rich-hero-sub-border: 1px solid rgba(253, 186, 116, 0.42);
+  --fm-chart-hero-bg: linear-gradient(155deg, #2e0834 0%, #831843 60%, #9a3412 100%); --fm-chart-hero-color: #ffedd5;
+  --fm-sheet-bg: #fff9f5; --fm-wizard-bg: #fff4ed; --fm-inset-bg: #fde2d4; --fm-input-bg: #ffffff; --fm-ctrl-bg: #fde2d4;
+  --fm-chip-bg: #fde2d4; --fm-chip-color: #831843; --fm-chip-active-bg: #9d174d; --fm-chip-active-color: #ffffff;
+  --fm-btn-pri-bg: #9d174d; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #fde2d4; --fm-btn-sec-color: #831843;
+}
+html[data-ui-style="synth-sunset"][data-theme="dark"],
+html[data-ui-style="synth-sunset"][data-theme="dark"] body,
+html[data-ui-style="synth-sunset"][data-theme="dark"] .app-viewport {
+  --bg-body: #19091f; --bg-card: #281031; --bg-card-subtle: #3a1945;
+  --primary: #fb7185; --primary-rgb: 251, 113, 133; --primary-solid: #e11d48; --primary-ink: #ffffff; --primary-light: #3d1428;
+  --income: #4ade80; --expense: #fda4af; --warning: #fde047;
+  --text-primary: #fff1f2; --text-secondary: #f5b8c7; --border-card: rgba(251, 113, 133, 0.3);
+  --fm-card-bg: #281031; --fm-card-border: 1.5px solid rgba(251, 113, 133, 0.3);
+  --fm-rich-hero-bg: linear-gradient(135deg, #2e0834 0%, #9d174d 55%, #c2410c 100%); --fm-rich-hero-color: #fff7ed;
+  --fm-sheet-bg: #230d2a; --fm-wizard-bg: #19091f; --fm-inset-bg: #3a1945; --fm-input-bg: #1c0b23; --fm-ctrl-bg: #3a1945;
+  --fm-chip-bg: #3a1945; --fm-chip-color: #ffe4e6; --fm-chip-active-bg: #fb7185; --fm-chip-active-color: #2f0614;
+  --fm-btn-pri-bg: #e11d48; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #3a1945; --fm-btn-sec-color: #ffe4e6;
+}
+
+/* 42. HALLOWEEN NIGHT (Đêm Halloween) */
+html[data-ui-style="halloween-night"],
+html[data-ui-style="halloween-night"] body,
+html[data-ui-style="halloween-night"] .app-viewport {
+  --bg-body: #f5f1fa; --bg-card: #ffffff; --bg-card-subtle: #e9e0f5;
+  --primary: #581c87; --primary-rgb: 88, 28, 135; --primary-solid: #581c87; --primary-ink: #ffffff; --primary-light: #f3e8ff;
+  --mint: #c2410c; --income: #047857; --expense: #b91c1c; --warning: #c2410c;
+  --text-primary: #1f102c; --text-secondary: #5a426d; --border-card: rgba(88, 28, 135, 0.25);
+  --hero-gradient: linear-gradient(135deg, #1e0b2e 0%, #581c87 58%, #c2410c 100%);
+  --fm-card-bg: #ffffff; --fm-card-border: 1.5px solid rgba(88, 28, 135, 0.22); --fm-card-radius: 16px;
+  --fm-rich-hero-bg: linear-gradient(135deg, #1e0b2e 0%, #581c87 58%, #c2410c 100%); --fm-rich-hero-color: #fff7ed; --fm-rich-hero-sub-bg: rgba(251, 146, 60, 0.18); --fm-rich-hero-sub-border: 1px solid rgba(251, 146, 60, 0.48);
+  --fm-chart-hero-bg: linear-gradient(155deg, #13091a 0%, #3b0764 70%, #7c2d12 100%); --fm-chart-hero-color: #ffedd5;
+  --fm-sheet-bg: #faf7fe; --fm-wizard-bg: #f5f1fa; --fm-inset-bg: #e9e0f5; --fm-input-bg: #ffffff; --fm-ctrl-bg: #e9e0f5;
+  --fm-chip-bg: #e9e0f5; --fm-chip-color: #3b0764; --fm-chip-active-bg: #581c87; --fm-chip-active-color: #fde68a;
+  --fm-btn-pri-bg: #581c87; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #e9e0f5; --fm-btn-sec-color: #3b0764;
+}
+html[data-ui-style="halloween-night"][data-theme="dark"],
+html[data-ui-style="halloween-night"][data-theme="dark"] body,
+html[data-ui-style="halloween-night"][data-theme="dark"] .app-viewport {
+  --bg-body: #13091a; --bg-card: #21102d; --bg-card-subtle: #311942;
+  --primary: #fb923c; --primary-rgb: 251, 146, 60; --primary-solid: #c2410c; --primary-ink: #ffffff; --primary-light: #331c10;
+  --income: #4ade80; --expense: #fda4af; --warning: #fbbf24;
+  --text-primary: #fff7ed; --text-secondary: #e2c8f7; --border-card: rgba(251, 146, 60, 0.34);
+  --fm-card-bg: #21102d; --fm-card-border: 1.5px solid rgba(251, 146, 60, 0.32);
+  --fm-rich-hero-bg: linear-gradient(135deg, #13091a 0%, #581c87 58%, #9a3412 100%); --fm-rich-hero-color: #fff7ed;
+  --fm-sheet-bg: #1c0e26; --fm-wizard-bg: #13091a; --fm-inset-bg: #311942; --fm-input-bg: #160b1f; --fm-ctrl-bg: #311942;
+  --fm-chip-bg: #311942; --fm-chip-color: #ffedd5; --fm-chip-active-bg: #fb923c; --fm-chip-active-color: #240c02;
+  --fm-btn-pri-bg: #c2410c; --fm-btn-pri-color: #ffffff; --fm-btn-sec-bg: #311942; --fm-btn-sec-color: #ffedd5;
 }

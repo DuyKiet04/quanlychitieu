@@ -33,6 +33,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (typeof startSmartNotificationScheduler === "function") {
     startSmartNotificationScheduler();
   }
+  if (window.FinMasterSystemV88 && typeof window.FinMasterSystemV88.init === "function") {
+    window.FinMasterSystemV88.init();
+  }
   if (navigator.storage && typeof navigator.storage.persist === "function") {
     navigator.storage.persist().catch(() => {});
   }
@@ -107,10 +110,11 @@ window.addEventListener("DOMContentLoaded", async () => {
                   installingWorker.state === "installed" &&
                   navigator.serviceWorker.controller
                 ) {
-                  showToast(
-                    "Đã có bản cập nhật offline mới! Đang đồng bộ...",
-                    false,
-                  );
+                  if (window.FinMasterSystemV88?.showSwUpdateBanner) {
+                    window.FinMasterSystemV88.showSwUpdateBanner();
+                  } else {
+                    showToast("Đã có bản cập nhật offline mới! Đang đồng bộ...", false);
+                  }
                 }
               };
             }

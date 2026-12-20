@@ -41,7 +41,10 @@
 
       function closeSidebar() {
         const overlay = document.getElementById("appSidebarOverlay");
-        if (overlay) overlay.classList.remove("active");
+        if (!overlay) return;
+        overlay.classList.add("is-closing");
+        overlay.classList.remove("active");
+        setTimeout(() => overlay.classList.remove("is-closing"), 320);
       }
 
       /* Directional Facebook/iOS Screen Navigation */
@@ -144,24 +147,63 @@
           btn.classList.toggle("active", isActive);
         });
 
-        // Smooth directional screen reveal + OS depth slide
+        // Smooth directional screen EXIT (ghost slide/fade) + ENTER reveal
+        const fxOn = window.FinMasterSystemV88?.hasFxEnabled
+          ? window.FinMasterSystemV88.hasFxEnabled()
+          : true;
         document.querySelectorAll(".screen-view").forEach((screen) => {
+          if (screen._exitTimer) {
+            clearTimeout(screen._exitTimer);
+            screen._exitTimer = null;
+          }
+          if (window.anime && typeof window.anime.remove === "function") {
+            window.anime.remove(screen);
+          }
           if (screen.id === `screen-${tabName}`) {
+            screen.classList.remove("is-exiting", "exit-left", "exit-right", "exit-fade");
             screen.classList.add("active");
-            if (window.anime && tabName !== "map") {
-              anime({
-                targets: screen,
-                opacity: [0, 1],
-                translateX: [isGoingBack ? -22 : 22, 0],
-                scale: [0.985, 1],
-                duration: 220,
-                easing: "easeOutCubic",
-              });
+            if (window.anime && fxOn) {
+              if (tabName === "map") {
+                anime({
+                  targets: screen,
+                  opacity: [0, 1],
+                  duration: 180,
+                  easing: "easeOutCubic",
+                });
+              } else {
+                anime({
+                  targets: screen,
+                  opacity: [0, 1],
+                  translateX: [isGoingBack ? -20 : 20, 0],
+                  scale: [0.986, 1],
+                  duration: 220,
+                  easing: "easeOutCubic",
+                });
+              }
             }
-          } else {
+          } else if (screen.id === `screen-${prevTab}` && prevTab !== tabName && fxOn && screen.classList.contains("active")) {
             screen.classList.remove("active");
+            const exitCls = (tabName === "map" || prevTab === "map")
+              ? "exit-fade"
+              : (isGoingBack ? "exit-right" : "exit-left");
+            screen.classList.add("is-exiting");
+            void screen.offsetWidth;
+            screen.classList.add(exitCls);
+            screen._exitTimer = setTimeout(() => {
+              screen.classList.remove("is-exiting", "exit-left", "exit-right", "exit-fade");
+              screen.style.opacity = "";
+              screen.style.transform = "";
+              screen._exitTimer = null;
+            }, 210);
+          } else {
+            screen.classList.remove("active", "is-exiting", "exit-left", "exit-right", "exit-fade");
+            screen.style.opacity = "";
+            screen.style.transform = "";
           }
         });
+        if (typeof window.FinMasterSystemV88?.onScreenSwitched === "function") {
+          window.FinMasterSystemV88.onScreenSwitched(tabName, prevTab);
+        }
 
         // Tự động cuộn lên đầu màn hình + Wave Header Scroll Parallax
         const scrollContainer = document.querySelector(".main-scroll-view");
@@ -218,23 +260,27 @@
         }
 
         const activeScreenEl = document.getElementById(`screen-${tabName}`);
-        if (activeScreenEl && window.anime && tabName !== "map") {
-          setTimeout(() => {
-            const cards = activeScreenEl.querySelectorAll(
-              ".editorial-card, .hero-balance-card, .wallet-card-item, .bento-stat-card, .journal-card, .savings-card, .settings-group-card",
-            );
-            if (cards.length > 0 && cards.length <= 16) {
-              anime({
-                targets: cards,
-                opacity: [0, 1],
-                translateY: [14, 0],
-                scale: [0.985, 1],
-                delay: anime.stagger(36),
-                duration: 260,
-                easing: "easeOutCubic",
-              });
-            }
-          }, 30);
+        if (activeScreenEl && tabName !== "map") {
+          if (window.FinMasterThemeFX && typeof window.FinMasterThemeFX.animateScreenEntrance === "function") {
+            window.FinMasterThemeFX.animateScreenEntrance(activeScreenEl);
+          } else if (window.anime) {
+            setTimeout(() => {
+              const cards = activeScreenEl.querySelectorAll(
+                ".editorial-card, .hero-balance-card, .wallet-card-item, .bento-stat-card, .journal-card, .savings-card, .settings-group-card",
+              );
+              if (cards.length > 0 && cards.length <= 16) {
+                anime({
+                  targets: cards,
+                  opacity: [0, 1],
+                  translateY: [14, 0],
+                  scale: [0.985, 1],
+                  delay: anime.stagger(36),
+                  duration: 260,
+                  easing: "easeOutCubic",
+                });
+              }
+            }, 30);
+          }
         }
 
         window.FinMasterMotion?.refreshGliders?.();

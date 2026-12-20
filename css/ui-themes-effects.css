@@ -565,3 +565,15 @@ body.fm-tab-hidden .dark-chart-hero::after,
 body.is-map-screen .dark-chart-hero::after {
   animation-play-state: paused !important;
 }
+
+
+/* V84: Overview layout assignments for the 10 new themes (33..42) */
+html:is([data-ui-style="sakura-spring"], [data-ui-style="mid-autumn"], [data-ui-style="crystal-ice"], [data-ui-style="cosmic-galaxy"]) .modern-top-bento:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1fr) !important; gap: 9px !important;
+}
+html:is([data-ui-style="sakura-spring"], [data-ui-style="mid-autumn"], [data-ui-style="crystal-ice"], [data-ui-style="cosmic-galaxy"]) .modern-top-bento:not(.bento-size-square) .bento-balance-hero { order: -1; padding: 14px 14px 12px !important; }
+html:is([data-ui-style="cyberpunk-tokyo"], [data-ui-style="synth-sunset"], [data-ui-style="halloween-night"]) .modern-top-bento:not(.bento-size-square) {
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr) !important; gap: 8px !important;
+}
+html:is([data-ui-style="cyberpunk-tokyo"], [data-ui-style="synth-sunset"], [data-ui-style="halloween-night"]) .modern-top-bento:not(.bento-size-square) .bento-balance-hero { order: -1; }
+html:is([data-ui-style="desert-dune"], [data-ui-style="emerald-rainforest"], [data-ui-style="coffee-roastery"]) .mid-bento-row:not(.bento-size-square) .mini-map-widget-card { order: -1; }

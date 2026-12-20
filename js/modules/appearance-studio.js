@@ -34,6 +34,16 @@
     { id: "double-bevel", name: "Xếp tầng kép 3D", short: "Tầng kép", cat: "featured", desc: "2 tầng bóng xếp lệch nổi bật kiểu khối thẻ" },
     { id: "top-indicator", name: "Vạch báo đỉnh tab", short: "Vạch đỉnh", cat: "classic", desc: "Sát đáy tối giản với gạch sáng trên tab chọn" },
     { id: "festive-ribbon", name: "Thanh ruy-băng nổi", short: "Ruy-băng", cat: "special", desc: "Dải trang trí theo chủ đề ở mép + huy hiệu +" },
+    { id: "island-duo", name: "Đảo kép tách giữa", short: "Đảo kép", cat: "featured", desc: "2 cụm tab trái/phải tách riêng ôm nút + giữa" },
+    { id: "wave-scoop", name: "Gợn sóng kép trên", short: "Sóng kép", cat: "special", desc: "Mép trên uốn lượn 2 nhịp sóng SVG thật" },
+    { id: "trapezoid-deck", name: "Hình thang vát cạnh", short: "Hình thang", cat: "special", desc: "2 cánh vát nghiêng kiểu bảng điều khiển" },
+    { id: "floating-rail", name: "Thanh ray mảnh gọn", short: "Ray mảnh", cat: "classic", desc: "Thanh nổi siêu gọn, chấm tròn phát sáng đáy" },
+    { id: "hex-hub", name: "Lục giác trung tâm", short: "Lục giác", cat: "special", desc: "Thanh nổi kèm nút + cắt hình lục giác 6 cạnh" },
+    { id: "side-tab-stack", name: "Cạnh phải nút viên nang", short: "Nút nang phải", cat: "featured", desc: "Cụm tab lệch trái, nút + viên nang cao bên phải" },
+    { id: "bracket-frame", name: "Khung ngoặc 4 góc", short: "Ngoặc góc", cat: "classic", desc: "Thanh nhẹ điểm 4 góc chữ L sắc nét" },
+    { id: "pill-underline", name: "Viên thuốc gạch chân", short: "Gạch chân", cat: "classic", desc: "Viên thuốc nổi có thanh gạch dài dưới tab chọn" },
+    { id: "step-pedestal", name: "Bục bậc thang giữa", short: "Bục giữa", cat: "special", desc: "Đường cắt bậc thang SVG nâng nổi nút + trung tâm" },
+    { id: "aura-ring-dock", name: "Viền đôi nổi khối", short: "Viền đôi", cat: "featured", desc: "Khung viền kép đồng tâm ôm vòng hào quang +" },
   ];
 
   const HEADER_STYLES = [
@@ -57,6 +67,16 @@
     { id: "transparent-hero", name: "Trong suốt hòa sóng", short: "Trong suốt", cat: "classic", desc: "Không nền riêng, nằm trực tiếp trên sóng chủ đề" },
     { id: "aurora-mesh", name: "Phủ ánh sáng đa lớp", short: "Ánh đa lớp", cat: "special", desc: "Chồng vệt sáng mờ trên màu nền của chủ đề" },
     { id: "retro-ticket", name: "Khung tem viền đứt", short: "Tem viền đứt", cat: "special", desc: "Cách lề với đường viền đứt nét hoài cổ" },
+    { id: "notch-cutout", name: "Khuyết vòm đáy giữa", short: "Khuyết vòm", cat: "special", desc: "Đáy header khoét vòm cong mềm ở trung tâm" },
+    { id: "angled-slash", name: "Cắt chéo hiện đại", short: "Cắt chéo", cat: "special", desc: "Cạnh đáy cắt vát nghiêng chéo đầy năng lượng" },
+    { id: "dual-stripe", name: "Song viền kẻ kép", short: "Viền kép", cat: "classic", desc: "Hai đường kẻ song song sắc nét dưới đáy" },
+    { id: "badge-left", name: "Cụm huy hiệu nổi trái", short: "Huy hiệu trái", cat: "featured", desc: "Bọc cụm avatar & tên vào thẻ pill nổi bên trái" },
+    { id: "compact-ticker", name: "Thanh siêu gọn nổi", short: "Siêu gọn", cat: "classic", desc: "Chiều cao mảnh, bo viên thuốc cách lề gọn gàng" },
+    { id: "elevated-tab", name: "Chân vòm nhô giữa", short: "Nhô vòm giữa", cat: "featured", desc: "Phần giữa nhô cong nhẹ xuống như thẻ danh mục" },
+    { id: "split-corner", name: "Tách 3 cụm riêng biệt", short: "Tách 3 cụm", cat: "special", desc: "Avatar riêng | tiêu đề riêng | nút phải riêng" },
+    { id: "corner-ribbon", name: "Cắt vát góc phải 45°", short: "Vát góc phải", cat: "special", desc: "Cắt chéo dứt khoát góc phải dưới kiểu kỹ thuật" },
+    { id: "magazine-rule", name: "Kiểu tạp chí (2 vạch)", short: "Tạp chí", cat: "classic", desc: "Vạch kẻ trên + dưới rõ ràng, khoảng cách chữ rộng" },
+    { id: "bubble-cloud", name: "Đáy vòm kép gợn", short: "Vòm kép", cat: "featured", desc: "Bo tròn 2 nhịp đáy kép mềm mại tinh tế" },
   ];
 
   const WAVE_STYLES = [
@@ -80,6 +100,16 @@
     { id: "curtain-drape", name: "Curtain Drape", short: "Màn rủ", cat: "special", desc: "2 màn cong mở nhẹ từ trung tâm" },
     { id: "tilt-curve", name: "Tilt Horizon", short: "Chân trời nghiêng", cat: "classic", desc: "Đường chữ S nghiêng hiện đại" },
     { id: "clean-fade", name: "Gradient Fade", short: "Chuyển mờ dần", cat: "classic", desc: "Tan mượt xuống nền không đường cắt" },
+    { id: "heartbeat-pulse", name: "Nhịp sóng xung", short: "Nhịp xung", cat: "special", desc: "Đường nhịp tim tài chính sắc nét chuyển động" },
+    { id: "aurora-ribbons", name: "Dải lụa cực quang", short: "Lụa 3 lớp", cat: "featured", desc: "Ba dải lụa dài uyển chuyển trôi lệch pha" },
+    { id: "drip-drops", name: "Giọt sương rủ mềm", short: "Giọt sương", cat: "special", desc: "Đường rủ giọt tròn mượt mà tinh nghịch" },
+    { id: "castle-battlement", name: "Răng tường thành", short: "Tường thành", cat: "special", desc: "Nhịp ô vuông đều phong cách kiến trúc cổ" },
+    { id: "lotus-petals", name: "Cánh hoa sen", short: "Hoa sen", cat: "featured", desc: "Chuỗi cánh vòm nhọn nối tiếp thanh thoát" },
+    { id: "film-sprocket", name: "Răng thước phim", short: "Thước phim", cat: "special", desc: "Họa tiết rìa răng cưa phim nhựa đều nhịp" },
+    { id: "sine-harmonics", name: "Sóng điều hòa", short: "Điều hòa", cat: "classic", desc: "Hai nhịp sóng sin giao thoa mượt mà" },
+    { id: "prism-shards", name: "Mảnh pha lê nhọn", short: "Pha lê", cat: "special", desc: "Đường cắt góc cạnh sắc như tinh thể băng" },
+    { id: "star-garland", name: "Dây đèn lễ hội", short: "Dây đèn", cat: "featured", desc: "Đường dây võng đều kết hợp chóp sáng nhỏ" },
+    { id: "horizon-glow", name: "Chân trời tỏa sáng", short: "Chân trời", cat: "classic", desc: "Vòm ngang rộng kèm lớp hào quang mờ" },
   ];
 
   // Seamless repeating SVG path geometry for all 20 Bottom Decorations
@@ -104,6 +134,16 @@
     "curtain-drape": { mode: "breathe", front: "M0,0 L1440,0 L1440,90 Q1080,96 720,46 Q360,96 0,90 Z", back: "M0,0 L1440,0 L1440,78 Q1080,104 720,64 Q360,104 0,78 Z", extra: "" },
     "tilt-curve": { mode: "scroll", front: "M0,0 L1440,0 L1440,70 C1080,30 360,110 0,70 Z", back: "M0,0 L1440,0 L1440,80 C1080,112 360,42 0,80 Z", extra: "" },
     "clean-fade": { mode: "fade", front: "M0,0 L1440,0 L1440,100 L0,100 Z", back: "", extra: "" },
+    "heartbeat-pulse": { mode: "scroll", front: "M0,0 L1440,0 L1440,66 L1220,66 L1185,40 L1150,94 L1115,52 L1085,66 L720,66 L500,66 L465,40 L430,94 L395,52 L365,66 L0,66 Z", back: "M0,0 L1440,0 L1440,76 L1120,76 L1080,58 L1045,92 L1010,76 L720,76 L400,76 L360,58 L325,92 L290,76 L0,76 Z", extra: "" },
+    "aurora-ribbons": { mode: "scroll", front: "M0,0 L1440,0 L1440,56 Q1260,92 1080,56 T720,56 T360,56 T0,56 Z", back: "M0,0 L1440,0 L1440,72 Q1260,40 1080,72 T720,72 T360,72 T0,72 Z", extra: "M0,0 L1440,0 L1440,86 Q1260,108 1080,86 T720,86 T360,86 T0,86 Z" },
+    "drip-drops": { mode: "scroll", front: "M0,0 L1440,0 L1440,52 L1340,52 Q1320,96 1300,52 L1120,52 Q1100,102 1080,52 L900,52 Q880,88 860,52 L720,52 L620,52 Q600,96 580,52 L400,52 Q380,102 360,52 L180,52 Q160,88 140,52 L0,52 Z", back: "M0,0 L1440,0 L1440,66 L1220,66 Q1200,98 1180,66 L800,66 Q780,98 760,66 L480,66 Q460,98 440,66 L0,66 Z", extra: "" },
+    "castle-battlement": { mode: "scroll", front: "M0,0 L1440,0 L1440,64 L1320,64 L1320,90 L1200,90 L1200,64 L1080,64 L1080,90 L960,90 L960,64 L840,64 L840,90 L720,90 L720,64 L600,64 L600,90 L480,90 L480,64 L360,64 L360,90 L240,90 L240,64 L120,64 L120,90 L0,90 Z", back: "M0,0 L1440,0 L1440,78 L1260,78 L1260,96 L1140,96 L1140,78 L900,78 L900,96 L780,96 L780,78 L540,78 L540,96 L420,96 L420,78 L180,78 L180,96 L60,96 L60,78 L0,78 Z", extra: "" },
+    "lotus-petals": { mode: "scroll", front: "M0,0 L1440,0 L1440,78 Q1350,104 1260,54 Q1170,104 1080,78 Q990,104 900,54 Q810,104 720,78 Q630,104 540,54 Q450,104 360,78 Q270,104 180,54 Q90,104 0,78 Z", back: "M0,0 L1440,0 L1440,86 Q1260,60 1080,88 Q900,60 720,88 Q540,60 360,88 Q180,60 0,86 Z", extra: "" },
+    "film-sprocket": { mode: "scroll", front: "M0,0 L1440,0 L1440,70 L1380,70 L1360,92 L1300,92 L1280,70 L1200,70 L1180,92 L1120,92 L1100,70 L1020,70 L1000,92 L940,92 L920,70 L840,70 L820,92 L760,92 L740,70 L660,70 L640,92 L580,92 L560,70 L480,70 L460,92 L400,92 L380,70 L300,70 L280,92 L220,92 L200,70 L120,70 L100,92 L40,92 L20,70 L0,70 Z", back: "M0,0 L1440,0 L1440,82 L0,82 Z", extra: "" },
+    "sine-harmonics": { mode: "scroll", front: "M0,0 L1440,0 L1440,68 C1320,38 1200,98 1080,68 C960,38 840,98 720,68 C600,38 480,98 360,68 C240,38 120,98 0,68 Z", back: "M0,0 L1440,0 L1440,76 C1320,104 1200,48 1080,76 C960,104 840,48 720,76 C600,104 480,48 360,76 C240,104 120,48 0,76 Z", extra: "" },
+    "prism-shards": { mode: "scroll", front: "M0,0 L1440,0 L1440,60 L1320,96 L1180,48 L1040,92 L900,42 L720,88 L540,44 L380,96 L220,48 L90,90 L0,60 Z", back: "M0,0 L1440,0 L1440,74 L1260,44 L1080,96 L880,52 L720,94 L520,50 L320,96 L160,46 L0,74 Z", extra: "" },
+    "star-garland": { mode: "scroll", front: "M0,0 L1440,0 L1440,56 Q1260,102 1080,56 Q900,102 720,56 Q540,102 360,56 Q180,102 0,56 Z", back: "M0,0 L1440,0 L1440,68 Q1260,106 1080,68 Q900,106 720,68 Q540,106 360,68 Q180,106 0,68 Z", extra: "M0,0 L1440,0 L1440,76 L1260,94 L1080,76 L900,94 L720,76 L540,94 L360,76 L180,94 L0,76 Z" },
+    "horizon-glow": { mode: "breathe", front: "M0,0 L1440,0 L1440,78 Q720,38 0,78 Z", back: "M0,0 L1440,0 L1440,90 Q720,56 0,90 Z", extra: "" },
   };
 
   // Pure SVG mask + stroke silhouettes for shaped Bottom Nav skeletons.
@@ -124,6 +164,21 @@
       vb: "0 0 400 66",
       d: "M16,1 L384,1 L399,16 L399,50 L384,65 L16,65 L1,50 L1,16 Z",
       strokeWidth: 2.6,
+    },
+    "wave-scoop": {
+      vb: "0 0 400 72",
+      d: "M0,26 Q65,12 130,24 Q200,38 270,24 Q335,12 400,26 V72 H0 Z",
+      strokeWidth: 2.2,
+    },
+    "trapezoid-deck": {
+      vb: "0 0 400 66",
+      d: "M28,2 H372 L399,64 H1 Z",
+      strokeWidth: 2.4,
+    },
+    "step-pedestal": {
+      vb: "0 0 400 72",
+      d: "M18,22 H146 L154,8 H246 L254,22 H382 Q399,22 399,39 V55 Q399,71 382,71 H18 Q1,71 1,55 V39 Q1,22 18,22 Z",
+      strokeWidth: 2.2,
     },
   };
 
@@ -413,6 +468,36 @@
       case "festive-ribbon":
         body = `<rect x="6" y="18" width="88" height="20" rx="8" fill="${bar}" stroke="${bd}" stroke-width="1.2"/><rect x="12" y="18" width="76" height="3.2" fill="${accent}"/>${dots(30)}<circle cx="50" cy="18" r="7.5" fill="${cta}" stroke="${ctaRim}" stroke-width="1.4"/>`;
         break;
+      case "island-duo":
+        body = `<rect x="4" y="19" width="32" height="19" rx="9" fill="${bar}" stroke="${bd}" stroke-width="1"/><rect x="64" y="19" width="32" height="19" rx="9" fill="${bar}" stroke="${bd}" stroke-width="1"/><rect x="10" y="26" width="8" height="5" rx="2" fill="${act}"/><rect x="23" y="26" width="8" height="5" rx="2" fill="${item}" opacity="0.6"/><rect x="70" y="26" width="8" height="5" rx="2" fill="${item}" opacity="0.6"/><rect x="83" y="26" width="8" height="5" rx="2" fill="${item}" opacity="0.6"/><circle cx="50" cy="28" r="9.5" fill="${cta}" stroke="${ctaRim}" stroke-width="1.3"/>`;
+        break;
+      case "wave-scoop":
+        body = `<path d="M0,26 Q18,18 36,24 Q50,30 64,24 Q82,18 100,26 V42 H0 Z" fill="${bar}" stroke="${bd}" stroke-width="1"/>${dots(33)}<circle cx="50" cy="19" r="7" fill="${cta}" stroke="${ctaRim}" stroke-width="1.2"/>`;
+        break;
+      case "trapezoid-deck":
+        body = `<polygon points="10,19 90,19 98,40 2,40" fill="${bar}" stroke="${bd}" stroke-width="1.2"/>${dots(30)}<circle cx="50" cy="29" r="7" fill="${cta}" stroke="${ctaRim}" stroke-width="1.2"/>`;
+        break;
+      case "floating-rail":
+        body = `<rect x="10" y="23" width="80" height="13" rx="6.5" fill="${bar}" stroke="${bd}" stroke-width="0.9"/>${dots(29)}<circle cx="16" cy="36" r="1.8" fill="${accent}"/><circle cx="50" cy="29.5" r="5.5" fill="${cta}"/>`;
+        break;
+      case "hex-hub":
+        body = `<rect x="6" y="19" width="88" height="19" rx="10" fill="${bar}" stroke="${bd}" stroke-width="1"/>${dots(29)}<polygon points="50,15 59,20 59,30 50,35 41,30 41,20" fill="${cta}" stroke="${ctaRim}" stroke-width="1.2"/>`;
+        break;
+      case "side-tab-stack":
+        body = `<rect x="5" y="20" width="60" height="18" rx="9" fill="${bar}" stroke="${bd}" stroke-width="1"/><rect x="10" y="26" width="8" height="5" rx="2" fill="${act}"/><rect x="24" y="26" width="8" height="5" rx="2" fill="${item}" opacity="0.6"/><rect x="38" y="26" width="8" height="5" rx="2" fill="${item}" opacity="0.6"/><rect x="52" y="26" width="8" height="5" rx="2" fill="${item}" opacity="0.6"/><rect x="70" y="14" width="25" height="24" rx="12" fill="${cta}" stroke="${ctaRim}" stroke-width="1.2"/>`;
+        break;
+      case "bracket-frame":
+        body = `<rect x="7" y="18" width="86" height="20" fill="${bar}" fill-opacity="0.6"/><path d="M6,24 V17 H14 M86,17 H94 V24 M6,32 V39 H14 M86,39 H94 V32" fill="none" stroke="${accent}" stroke-width="1.6"/>${dots(29)}<circle cx="50" cy="28" r="6.5" fill="${cta}"/>`;
+        break;
+      case "pill-underline":
+        body = `<rect x="6" y="18" width="88" height="20" rx="10" fill="${bar}" stroke="${bd}" stroke-width="1"/><rect x="10" y="34" width="14" height="2.5" rx="1.2" fill="${accent}"/>${dots(28)}<circle cx="50" cy="28" r="6.8" fill="${cta}"/>`;
+        break;
+      case "step-pedestal":
+        body = `<path d="M6,24 H37 L40,16 H60 L63,24 H94 Q97,24 97,28 V38 Q97,41 94,41 H6 Q3,41 3,38 V28 Q3,24 6,24 Z" fill="${bar}" stroke="${bd}" stroke-width="1"/>${dots(32)}<circle cx="50" cy="20" r="6.5" fill="${cta}" stroke="${ctaRim}" stroke-width="1.2"/>`;
+        break;
+      case "aura-ring-dock":
+        body = `<rect x="4" y="16" width="92" height="24" rx="12" fill="none" stroke="${accent}" stroke-width="1.1" opacity="0.65"/><rect x="7" y="19" width="86" height="18" rx="9" fill="${bar}" stroke="${bd}" stroke-width="1"/>${dots(29)}<circle cx="50" cy="28" r="8.5" fill="none" stroke="${accent}" stroke-width="1.2" opacity="0.7"/><circle cx="50" cy="28" r="6" fill="${cta}"/>`;
+        break;
       default:
         body = `<rect x="6" y="18" width="88" height="20" rx="10" fill="${bar}" stroke="${bd}"/>${dots(29)}<circle cx="50" cy="28" r="7" fill="${cta}"/>`;
     }
@@ -486,6 +571,36 @@
         break;
       case "retro-ticket":
         b = `<rect x="5" y="6" width="90" height="25" rx="4" fill="${p}" stroke="${accent}" stroke-width="1.6" stroke-dasharray="4 2"/><rect x="12" y="15" width="32" height="5.5" rx="1.5" fill="#fff"/>${icons()}`;
+        break;
+      case "notch-cutout":
+        b = `<path d="M0,0 H100 V28 H64 Q50,15 36,28 H0 Z" fill="${p}"/><circle cx="12" cy="13" r="4.5" fill="#fff" opacity="0.9"/><rect x="21" y="10" width="26" height="5" rx="2.5" fill="#fff"/>${icons()}`;
+        break;
+      case "angled-slash":
+        b = `<polygon points="0,0 100,0 100,20 0,34" fill="${p}"/><circle cx="12" cy="14" r="4.5" fill="#fff" opacity="0.9"/><rect x="21" y="11" width="28" height="5" rx="2.5" fill="#fff"/>${icons()}`;
+        break;
+      case "dual-stripe":
+        b = `<rect width="100" height="24" fill="${p}"/><line x1="0" y1="27" x2="100" y2="27" stroke="${accent}" stroke-width="2"/><line x1="0" y1="31" x2="100" y2="31" stroke="${p}" stroke-width="1.4"/><circle cx="12" cy="12" r="4.5" fill="#fff"/><rect x="21" y="9" width="28" height="5" rx="2.5" fill="#fff"/>${icons()}`;
+        break;
+      case "badge-left":
+        b = `<rect width="100" height="28" fill="${p}" opacity="0.88"/><rect x="5" y="6" width="54" height="16" rx="8" fill="#fff" fill-opacity="0.22" stroke="#fff" stroke-width="0.9"/><circle cx="14" cy="14" r="4.5" fill="#fff"/><rect x="22" y="12" width="26" height="4" rx="2" fill="#fff"/>${icons()}`;
+        break;
+      case "compact-ticker":
+        b = `<rect x="8" y="10" width="84" height="18" rx="9" fill="${p}" stroke="${bd}" stroke-width="0.9"/><circle cx="18" cy="19" r="3.8" fill="#fff"/><rect x="26" y="17" width="24" height="4" rx="2" fill="#fff"/><circle cx="80" cy="19" r="2.5" fill="#fff" opacity="0.7"/>`;
+        break;
+      case "elevated-tab":
+        b = `<path d="M0,0 H100 V24 H66 Q50,36 34,24 H0 Z" fill="${p}"/><circle cx="12" cy="12" r="4.5" fill="#fff"/><rect x="21" y="9" width="28" height="5" rx="2.5" fill="#fff"/>${icons()}`;
+        break;
+      case "split-corner":
+        b = `<circle cx="14" cy="19" r="8" fill="${p}"/><rect x="27" y="10" width="38" height="18" rx="9" fill="${p}"/><rect x="70" y="10" width="25" height="18" rx="9" fill="${p}"/>`;
+        break;
+      case "corner-ribbon":
+        b = `<polygon points="0,0 100,0 100,16 84,32 0,32" fill="${p}"/><circle cx="12" cy="15" r="4.5" fill="#fff"/><rect x="21" y="12" width="28" height="5" rx="2.5" fill="#fff"/>${icons()}`;
+        break;
+      case "magazine-rule":
+        b = `<line x1="6" y1="6" x2="94" y2="6" stroke="${accent}" stroke-width="2"/><rect x="6" y="9" width="88" height="20" fill="${p}"/><line x1="6" y1="32" x2="94" y2="32" stroke="${accent}" stroke-width="2"/><rect x="24" y="16" width="52" height="5" rx="2" fill="#fff"/>`;
+        break;
+      case "bubble-cloud":
+        b = `<path d="M0,0 H100 V22 Q75,34 50,22 Q25,34 0,22 Z" fill="${p}"/><circle cx="12" cy="12" r="4.5" fill="#fff"/><rect x="21" y="9" width="28" height="5" rx="2.5" fill="#fff"/>${icons()}`;
         break;
       default:
         b = `<rect width="100" height="26" fill="${p}"/><rect x="12" y="10" width="34" height="6" rx="2" fill="#fff"/>`;
@@ -623,7 +738,7 @@
     const badge = document.getElementById("settingsAppearanceBadge");
     if (badge) {
       const customCount = (ap.navStyle !== "auto" ? 1 : 0) + (ap.headerStyle !== "auto" ? 1 : 0) + (ap.waveStyle !== "auto" ? 1 : 0);
-      badge.textContent = customCount ? `${customCount}/3 khung riêng` : "60 khung";
+      badge.textContent = customCount ? `${customCount}/3 khung riêng` : "90 khung";
     }
 
     const dirtyBar = document.getElementById("apDirtyIndicator");
@@ -713,7 +828,7 @@
     if (typeof triggerHaptic === "function") triggerHaptic("light");
     refreshStudioView(d);
     if (d.liveApply) applyAppearanceToDom(d);
-    if (typeof showToast === "function") showToast("Đã phối ngẫu nhiên 1 trong 8.000 khung giao diện!");
+    if (typeof showToast === "function") showToast("Đã phối ngẫu nhiên 1 trong 27.000 khung giao diện!");
   }
 
   async function applyAndSave() {

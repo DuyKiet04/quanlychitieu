@@ -649,3 +649,170 @@ html[data-ui-style="titanium-pro"] {
   --fm-nav-cta-border: rgba(255, 255, 255, 0.35);
   --fm-nav-accent: #fb923c;
 }
+
+html[data-ui-style="sakura-spring"] {
+  --fm-nav-bg: linear-gradient(180deg, #fff9fb 0%, #fce7f3 100%);
+  --fm-nav-bg-solid: #fff9fb;
+  --fm-nav-border-col: #be185d;
+  --fm-nav-item-color: #7a3b58;
+  --fm-nav-active-col: #be185d;
+  --fm-nav-cta-bg: radial-gradient(circle at 35% 30%, #f472b6, #be185d 80%);
+  --fm-nav-cta-color: #fff;
+  --fm-nav-cta-border: #fff;
+  --fm-nav-accent: #be185d;
+  --fm-nav-decor-bg: repeating-linear-gradient(135deg, #f472b6 0 7px, #fff1f5 7px 14px, #be185d 14px 21px);
+  --fm-nav-decor-h: 3.5px;
+}
+
+html[data-ui-style="sakura-spring"][data-theme="dark"] {
+  --fm-nav-bg: linear-gradient(180deg, #2d1221 0%, #1b0b14 100%);
+  --fm-nav-bg-solid: #2d1221;
+  --fm-nav-border-col: #f9a8d4;
+  --fm-nav-item-color: #e2b8cf;
+  --fm-nav-active-col: #f9a8d4;
+  --fm-nav-accent: #f9a8d4;
+}
+
+html[data-ui-style="mid-autumn"] {
+  --fm-nav-bg: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+  --fm-nav-bg-solid: #172554;
+  --fm-nav-border-col: #fbbf24;
+  --fm-nav-item-color: #cbd5e1;
+  --fm-nav-active-col: #fde047;
+  --fm-nav-cta-bg: radial-gradient(circle at 35% 30%, #fef08a, #d97706 78%);
+  --fm-nav-cta-color: #2d1606;
+  --fm-nav-cta-border: #fffbeb;
+  --fm-nav-accent: #fde047;
+  --fm-nav-decor-bg: linear-gradient(90deg, #9a3412 0%, #fbbf24 30%, #fef08a 50%, #fbbf24 70%, #9a3412 100%);
+  --fm-nav-decor-h: 3.5px;
+}
+
+html[data-ui-style="cyberpunk-tokyo"] {
+  --fm-nav-bg: #0b0518;
+  --fm-nav-bg-solid: #0b0518;
+  --fm-nav-border-col: #a3e635;
+  --fm-nav-item-color: #c4b5fd;
+  --fm-nav-active-col: #a3e635;
+  --fm-nav-cta-bg: #f43f5e;
+  --fm-nav-cta-color: #ffffff;
+  --fm-nav-cta-border: #a3e635;
+  --fm-nav-accent: #a3e635;
+  --fm-nav-decor-bg: repeating-linear-gradient(90deg, #a3e635 0 10px, #f43f5e 10px 20px, #06b6d4 20px 30px);
+  --fm-nav-decor-h: 3px;
+}
+
+html[data-ui-style="desert-dune"] {
+  --fm-nav-bg: linear-gradient(180deg, #fffaf2 0%, #f2e2ce 100%);
+  --fm-nav-bg-solid: #fffaf2;
+  --fm-nav-border-col: #b45309;
+  --fm-nav-item-color: #6e462d;
+  --fm-nav-active-col: #9a3412;
+  --fm-nav-cta-bg: linear-gradient(135deg, #d97706, #9a3412);
+  --fm-nav-cta-color: #fffbeb;
+  --fm-nav-cta-border: #fff7ed;
+  --fm-nav-accent: #9a3412;
+  --fm-nav-decor-bg: linear-gradient(90deg, #9a3412 0%, #f59e0b 50%, #9a3412 100%);
+  --fm-nav-decor-h: 3px;
+}
+
+html[data-ui-style="desert-dune"][data-theme="dark"] {
+  --fm-nav-bg: linear-gradient(180deg, #2d180e 0%, #1c100a 100%);
+  --fm-nav-bg-solid: #2d180e;
+  --fm-nav-border-col: #fdba74;
+  --fm-nav-item-color: #e2bfa3;
+  --fm-nav-active-col: #fdba74;
+  --fm-nav-accent: #fdba74;
+}
+
+html[data-ui-style="cosmic-galaxy"] {
+  --fm-nav-bg: linear-gradient(135deg, #140e30 0%, #3b0764 60%, #1e3a8a 100%);
+  --fm-nav-bg-solid: #140e30;
+  --fm-nav-border-col: #c4b5fd;
+  --fm-nav-item-color: #ddd6fe;
+  --fm-nav-active-col: #ffffff;
+  --fm-nav-cta-bg: linear-gradient(135deg, #7c3aed, #2563eb);
+  --fm-nav-cta-color: #fff;
+  --fm-nav-cta-border: #ede9fe;
+  --fm-nav-accent: #ffffff;
+  --fm-nav-decor-bg: linear-gradient(90deg, #7c3aed 0%, #c4b5fd 50%, #38bdf8 100%);
+  --fm-nav-decor-h: 3px;
+}
+
+html[data-ui-style="emerald-rainforest"] {
+  --fm-nav-bg: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
+  --fm-nav-bg-solid: #064e3b;
+  --fm-nav-border-col: #4ade80;
+  --fm-nav-item-color: #a7f3d0;
+  --fm-nav-active-col: #4ade80;
+  --fm-nav-cta-bg: linear-gradient(135deg, #22c55e, #047857);
+  --fm-nav-cta-color: #052e16;
+  --fm-nav-cta-border: #d1fae5;
+  --fm-nav-accent: #4ade80;
+  --fm-nav-decor-bg: linear-gradient(90deg, transparent, #4ade80 28%, #86efac 50%, #4ade80 72%, transparent);
+  --fm-nav-decor-h: 3px;
+}
+
+html[data-ui-style="coffee-roastery"] {
+  --fm-nav-bg: linear-gradient(180deg, #3b1d10 0%, #241108 100%);
+  --fm-nav-bg-solid: #3b1d10;
+  --fm-nav-border-col: #b45309;
+  --fm-nav-item-color: #dcc3a6;
+  --fm-nav-active-col: #fde68a;
+  --fm-nav-cta-bg: #b45309;
+  --fm-nav-cta-color: #fef3c7;
+  --fm-nav-cta-border: #fef3c7;
+  --fm-nav-accent: #fde68a;
+  --fm-nav-decor-bg: linear-gradient(90deg, #78350f 0%, #d97706 50%, #78350f 100%);
+  --fm-nav-decor-h: 3px;
+}
+
+html[data-ui-style="crystal-ice"] {
+  --fm-nav-bg: linear-gradient(180deg, rgba(240, 249, 255, 0.9) 0%, rgba(186, 230, 253, 0.85) 100%);
+  --fm-nav-bg-solid: rgba(240, 249, 255, 0.9);
+  --fm-nav-border-col: #0284c7;
+  --fm-nav-item-color: #0c4a6e;
+  --fm-nav-active-col: #0369a1;
+  --fm-nav-cta-bg: linear-gradient(135deg, #0ea5e9, #0369a1);
+  --fm-nav-cta-color: #fff;
+  --fm-nav-cta-border: #e0f2fe;
+  --fm-nav-accent: #0369a1;
+  --fm-nav-decor-bg: linear-gradient(90deg, rgba(186,230,253,0.4), #38bdf8 30%, #ffffff 50%, #38bdf8 70%, rgba(186,230,253,0.4));
+  --fm-nav-decor-h: 3px;
+}
+
+html[data-ui-style="crystal-ice"][data-theme="dark"] {
+  --fm-nav-bg: linear-gradient(180deg, #0c2c47 0%, #061523 100%);
+  --fm-nav-bg-solid: #0c2c47;
+  --fm-nav-border-col: #7dd3fc;
+  --fm-nav-item-color: #bae6fd;
+  --fm-nav-active-col: #7dd3fc;
+  --fm-nav-accent: #7dd3fc;
+}
+
+html[data-ui-style="synth-sunset"] {
+  --fm-nav-bg: linear-gradient(90deg, #4a044e 0%, #9d174d 52%, #c2410c 100%);
+  --fm-nav-bg-solid: #4a044e;
+  --fm-nav-border-col: #fdba74;
+  --fm-nav-item-color: #fed7aa;
+  --fm-nav-active-col: #fef08a;
+  --fm-nav-cta-bg: linear-gradient(135deg, #fbbf24, #e11d48);
+  --fm-nav-cta-color: #2e0619;
+  --fm-nav-cta-border: #fff7ed;
+  --fm-nav-accent: #fef08a;
+  --fm-nav-decor-bg: linear-gradient(90deg, #f43f5e 0%, #fbbf24 50%, #a855f7 100%);
+  --fm-nav-decor-h: 3.5px;
+}
+
+html[data-ui-style="halloween-night"] {
+  --fm-nav-bg: linear-gradient(180deg, #2e1065 0%, #13091a 100%);
+  --fm-nav-bg-solid: #2e1065;
+  --fm-nav-border-col: #fb923c;
+  --fm-nav-item-color: #e2c8f7;
+  --fm-nav-active-col: #fb923c;
+  --fm-nav-cta-bg: radial-gradient(circle at 35% 30%, #fdba74, #ea580c 78%);
+  --fm-nav-cta-color: #1c0802;
+  --fm-nav-cta-border: #fde68a;
+  --fm-nav-accent: #fb923c;
+  --fm-nav-decor-bg: repeating-linear-gradient(135deg, #ea580c 0 8px, #1f102c 8px 16px, #7e22ce 16px 24px);
+  --fm-nav-decor-h: 3.5px;
+}

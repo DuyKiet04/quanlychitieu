@@ -536,6 +536,10 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (window.FinMasterSystemV88?.closeTopLayerSmoothly) {
+          window.FinMasterSystemV88.closeTopLayerSmoothly();
+          return;
+        }
         const openModals = document.querySelectorAll(".modal-overlay.active");
         if (openModals.length > 0) {
           const topModal = openModals[openModals.length - 1];

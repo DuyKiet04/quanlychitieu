@@ -169,6 +169,16 @@
         "nordic-wood": "Nordic Timber UI",
         "pixel-arcade": "Pixel Retro 8-Bit UI",
         "titanium-pro": "Titanium Pro UI",
+        "sakura-spring": "Hoa Anh Đào UI",
+        "mid-autumn": "Trung Thu Đèn Lồng UI",
+        "cyberpunk-tokyo": "Cyberpunk 2099 UI",
+        "desert-dune": "Sa Mạc Hoàng Hôn UI",
+        "cosmic-galaxy": "Ngân Hà Vũ Trụ UI",
+        "emerald-rainforest": "Rừng Mưa Nhiệt Đới UI",
+        "coffee-roastery": "Quán Cà Phê Cổ UI",
+        "crystal-ice": "Băng Tinh Pha Lê UI",
+        "synth-sunset": "Hoàng Hôn Retro 80s UI",
+        "halloween-night": "Đêm Halloween UI",
       };
 
       function setUiStyleTheme(styleKey, save = true) {
